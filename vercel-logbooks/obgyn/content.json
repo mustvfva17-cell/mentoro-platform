@@ -1,0 +1,1319 @@
+{
+ "specialty": "obgyn",
+ "catalogueVersion": 1,
+ "sourceArchive": "mentoro-obgyn-logbook-draft-v1 (authored by MENTORO engineering from standard undergraduate obstetrics and gynecology curricula; clinical review pending)",
+ "roadmap": [
+  [
+   "Amenorrhoea",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Abnormal uterine bleeding",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Pelvic pain (acute and chronic)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Vaginal discharge and itching",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Bleeding in early pregnancy",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Bleeding in late pregnancy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Nausea and vomiting in pregnancy",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Reduced fetal movements",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Abdominal pain in pregnancy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Postmenopausal bleeding",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Breast lump or pain",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Urinary incontinence and pelvic floor symptoms",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Infertility presentation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hirsutism and irregular cycles",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Booking visit: history and risk assessment",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Routine antenatal visit: BP, urine, fundal height, fetal heart",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Antenatal screening and investigations",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Nutrition, supplements (folic acid, iron) and vaccination in pregnancy",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Prenatal screening for chromosomal and structural anomalies",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Rhesus-negative mother: anti-D prophylaxis",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Anaemia in pregnancy",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Medications and teratogens in pregnancy",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Antenatal counselling for birth plan and danger signs",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Multiple pregnancy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Fetal growth restriction and macrosomia",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Post-term pregnancy and induction of labour counselling",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hypertensive disorders: gestational hypertension and chronic hypertension",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Pre-eclampsia",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Eclampsia and magnesium sulfate: principles",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Gestational diabetes",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Pre-existing diabetes in pregnancy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hyperemesis gravidarum",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Cholestasis of pregnancy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Urinary tract infection and pyelonephritis in pregnancy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Thyroid disease in pregnancy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Heart disease in pregnancy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Venous thromboembolism in pregnancy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hepatitis B and C, HIV and syphilis in pregnancy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Preterm labour and preterm prelabour rupture of membranes",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Placenta praevia",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Placental abruption",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Alloimmunisation and haemolytic disease of the newborn",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Intrauterine fetal death",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Epilepsy, asthma and other chronic disease in pregnancy",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Stages of normal labour",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Assessment of a woman in labour",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Partogram: plotting and interpretation",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Fetal heart rate monitoring: intermittent auscultation",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "CTG interpretation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Pain relief in labour (including epidural)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Normal vaginal delivery (observed)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Active management of the third stage",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Examination of the placenta and membranes",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Perineal tears: classification and repair (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Episiotomy: indications and repair (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Induction and augmentation of labour",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Prolonged and obstructed labour",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Malpresentation and breech delivery",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Instrumental delivery: forceps and vacuum (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Caesarean section: indications and observation",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Vaginal birth after caesarean: counselling",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Shoulder dystocia",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cord prolapse",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Immediate postnatal care of the mother",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Postpartum haemorrhage: causes and initial management",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Puerperal sepsis and postpartum fever",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Breastfeeding: support and common problems",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Postnatal contraception counselling",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Postpartum depression and psychosis: screening",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Postnatal check at 6 weeks",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Care after caesarean section",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Perineal care and pelvic floor recovery",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Newborn: first assessment and Apgar score",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Neonatal resuscitation: basics (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Retained placenta and uterine inversion",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Threatened miscarriage",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Inevitable, incomplete and missed miscarriage",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Recurrent miscarriage",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Septic abortion",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ectopic pregnancy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Molar pregnancy and gestational trophoblastic disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ovarian torsion",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ruptured or haemorrhagic ovarian cyst",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pelvic inflammatory disease: acute presentation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Medical and surgical management of miscarriage: options",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Safe abortion care: legal and ethical framework",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Normal menstrual cycle and puberty",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Heavy menstrual bleeding",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Dysmenorrhoea",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Primary and secondary amenorrhoea",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Polycystic ovary syndrome",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Endometriosis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Adenomyosis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Uterine fibroids",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Endometrial polyps and hyperplasia",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ovarian cysts and adnexal masses",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Premenstrual syndrome",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pelvic organ prolapse",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Pelvic floor disorders and stress incontinence",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hyperprolactinaemia",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Bacterial vaginosis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Vulvovaginal candidiasis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Trichomoniasis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cervicitis: chlamydia and gonorrhoea",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pelvic inflammatory disease: long-term complications",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Syphilis and other sexually transmitted infections",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "HIV: counselling and prevention of mother-to-child transmission",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Genital herpes and genital warts",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Sexual health history and counselling",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Female genital mutilation: recognition, complications and counselling",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Domestic violence and sexual assault: recognition and referral",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cervical screening and HPV vaccination",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Assessment of the infertile couple",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ovulation disorders",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Tubal factor and male factor infertility",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ovulation induction: principles",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Assisted reproduction (IUI, IVF): overview",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Premature ovarian insufficiency",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Disorders of sex development",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Oocyte and fertility preservation counselling",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cervical intraepithelial neoplasia and cervical cancer: presentation",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cervical cancer prevention: screening and colposcopy (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Endometrial cancer",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ovarian cancer: presentation and tumour markers",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Vulval and vaginal lesions",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Breast examination and breast cancer awareness",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Gestational trophoblastic neoplasia",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Palliative care in gynaecological cancer",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hysterectomy: indications and observation",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Menopause: symptoms and assessment",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Hormone replacement therapy: indications and risks",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Osteoporosis and cardiovascular risk after menopause",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Contraception: counselling and choice (all methods)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Combined oral contraceptive pill: eligibility and risks",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Progestogen-only methods and implants",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Intrauterine device insertion (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Emergency contraception",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Sterilisation: female and male",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Preconception counselling",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Adolescent gynaecology",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Obstetric history: gravidity, parity and past pregnancies",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Gynaecological history: menstrual, sexual and contraceptive",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Dating the pregnancy: LMP and expected date",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Obstetric abdominal examination: inspection and fundal height",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Leopold manoeuvres: lie, presentation and engagement",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Fetal heart auscultation",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Breast and general examination",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Vaginal examination in labour (observed)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Speculum examination (observed)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Bimanual pelvic examination (observed)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Gynaecological abdominal examination",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Consent, chaperone and privacy during intimate examinations",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Blood pressure measurement and urine dipstick in pregnancy",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Peripheral intravenous cannulation",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Blood sampling and group and cross-match",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Urinary catheterisation",
+   "Core",
+   "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Cervical smear (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "High vaginal and endocervical swabs (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Delivery of the placenta and uterine massage (observed)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Bimanual compression for postpartum haemorrhage (observed)",
+   "Advanced",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Perineal suturing (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Newborn drying, warming and cord care",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Fluid balance and partogram charts",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Mock resuscitation drill: maternal collapse and PPH",
+   "Expanded",
+   "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Pipelle endometrial biopsy (observed)",
+   "Advanced",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Obstetric ultrasound: dating, presentation and fluid volume",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "First trimester scan: viability and location",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Anomaly scan overview",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Doppler studies in fetal growth restriction",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Gynaecological pelvic ultrasound (transabdominal and transvaginal)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Pregnancy test and serum hCG trends",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Full blood count, ferritin and blood group interpretation in pregnancy",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Oral glucose tolerance test",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Cervical cytology and HPV testing",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hysteroscopy and laparoscopy: indications (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "MRI and CT in gynaecology: indications",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hormone profile interpretation (FSH, LH, TSH, prolactin, AMH)",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "presentations",
+   "label": "Obstetric & Gynaecological Presentations",
+   "start": "Amenorrhoea",
+   "end": "Booking visit: history and risk assessment"
+  },
+  {
+   "id": "antenatal",
+   "label": "Antenatal Care",
+   "start": "Booking visit: history and risk assessment",
+   "end": "Hypertensive disorders: gestational hypertension and chronic hypertension"
+  },
+  {
+   "id": "complications",
+   "label": "Medical Disorders & Complications of Pregnancy",
+   "start": "Hypertensive disorders: gestational hypertension and chronic hypertension",
+   "end": "Stages of normal labour"
+  },
+  {
+   "id": "labour",
+   "label": "Labour & Delivery",
+   "start": "Stages of normal labour",
+   "end": "Immediate postnatal care of the mother"
+  },
+  {
+   "id": "postnatal",
+   "label": "Postpartum & Postnatal Care",
+   "start": "Immediate postnatal care of the mother",
+   "end": "Threatened miscarriage"
+  },
+  {
+   "id": "earlypreg",
+   "label": "Early Pregnancy Loss & Gynaecological Emergencies",
+   "start": "Threatened miscarriage",
+   "end": "Normal menstrual cycle and puberty"
+  },
+  {
+   "id": "gyn",
+   "label": "Gynaecological Disorders",
+   "start": "Normal menstrual cycle and puberty",
+   "end": "Bacterial vaginosis"
+  },
+  {
+   "id": "infection",
+   "label": "Gynaecological Infections & Sexual Health",
+   "start": "Bacterial vaginosis",
+   "end": "Assessment of the infertile couple"
+  },
+  {
+   "id": "fertility",
+   "label": "Infertility & Reproductive Endocrinology",
+   "start": "Assessment of the infertile couple",
+   "end": "Cervical intraepithelial neoplasia and cervical cancer: presentation"
+  },
+  {
+   "id": "oncology",
+   "label": "Gynaecological Oncology",
+   "start": "Cervical intraepithelial neoplasia and cervical cancer: presentation",
+   "end": "Menopause: symptoms and assessment"
+  },
+  {
+   "id": "menopause",
+   "label": "Menopause, Contraception & Family Planning",
+   "start": "Menopause: symptoms and assessment",
+   "end": "Obstetric history: gravidity, parity and past pregnancies"
+  },
+  {
+   "id": "exam",
+   "label": "History & Examination",
+   "start": "Obstetric history: gravidity, parity and past pregnancies",
+   "end": "Blood pressure measurement and urine dipstick in pregnancy"
+  },
+  {
+   "id": "skills",
+   "label": "Practical Skills & Procedures",
+   "start": "Blood pressure measurement and urine dipstick in pregnancy",
+   "end": "Obstetric ultrasound: dating, presentation and fluid volume"
+  },
+  {
+   "id": "imaging",
+   "label": "Imaging & Investigations",
+   "start": "Obstetric ultrasound: dating, presentation and fluid volume",
+   "end": null
+  }
+ ],
+ "patientJourney": [
+  "Booking and early pregnancy care",
+  "Routine antenatal follow-up",
+  "Screening and high-risk assessment",
+  "Admission and assessment in labour",
+  "Delivery and immediate care",
+  "Postpartum recovery and breastfeeding",
+  "Postnatal review and contraception",
+  "Gynaecological assessment and diagnosis",
+  "Treatment, follow-up and counselling"
+ ],
+ "clinicalInterpretation": [
+  "Correlating symptoms, examination and ultrasound findings in pregnancy and gynaecology",
+  "Interpreting CTG and the partogram together with the clinical picture",
+  "Interpreting blood pressure, urine protein and blood tests for pre-eclampsia",
+  "Recognising when an investigation changes management versus confirms the diagnosis",
+  "Understanding screening, risk and uncertainty when counselling a woman"
+ ],
+ "emergencyTemplates": {
+  "Antepartum Haemorrhage": {
+   "redFlags": [
+    "Vaginal bleeding after 24 weeks",
+    "Painful, rigid uterus or constant pain",
+    "Maternal tachycardia, hypotension or pallor",
+    "Reduced or absent fetal movements",
+    "Known placenta praevia or previous caesarean"
+   ],
+   "investigations": [
+    "Two large-bore IV lines and fluid resuscitation",
+    "Full blood count, clotting, group and cross-match",
+    "Fetal heart monitoring",
+    "Ultrasound for placental site (before any vaginal examination)",
+    "Senior obstetric and anaesthetic review; no digital vaginal examination until praevia is excluded"
+   ],
+   "ddx": [
+    "Placenta praevia",
+    "Placental abruption",
+    "Vasa praevia",
+    "Uterine rupture",
+    "Show or cervical or vaginal lesion",
+    "Preterm labour"
+   ]
+  },
+  "Postpartum Haemorrhage": {
+   "redFlags": [
+    "Heavy bleeding after delivery",
+    "Soft, poorly contracted uterus",
+    "Maternal tachycardia, pallor or falling blood pressure",
+    "Retained or incomplete placenta",
+    "Genital tract trauma"
+   ],
+   "investigations": [
+    "Call for help and start resuscitation with two IV lines",
+    "Uterine massage and uterotonics per local protocol",
+    "Bladder emptied; placenta and tears checked",
+    "Full blood count, clotting, group and cross-match",
+    "Early senior review and theatre decision"
+   ],
+   "ddx": [
+    "Uterine atony",
+    "Retained placenta or products",
+    "Genital tract trauma or tear",
+    "Coagulopathy",
+    "Uterine inversion",
+    "Uterine rupture"
+   ]
+  },
+  "Severe Pre-eclampsia / Eclampsia": {
+   "redFlags": [
+    "Severe headache or visual disturbance",
+    "Epigastric or right upper quadrant pain",
+    "Blood pressure at or above severe range",
+    "Seizure or altered consciousness",
+    "Hyperreflexia, clonus or reduced urine output"
+   ],
+   "investigations": [
+    "Airway, breathing and left-lateral positioning during a seizure",
+    "Blood pressure control and magnesium sulfate per local protocol",
+    "Full blood count, liver and renal function, urate",
+    "Fluid balance with urinary catheter and urine output",
+    "Fetal assessment and senior decision on delivery"
+   ],
+   "ddx": [
+    "Pre-eclampsia with severe features",
+    "Eclampsia",
+    "HELLP syndrome",
+    "Epilepsy or stroke",
+    "Hypertensive encephalopathy",
+    "Acute fatty liver of pregnancy"
+   ]
+  },
+  "Ectopic Pregnancy / Early Pregnancy Bleeding with Pain": {
+   "redFlags": [
+    "Pelvic or shoulder tip pain with amenorrhoea",
+    "Collapse, hypotension or tachycardia",
+    "Positive pregnancy test with no intrauterine pregnancy on scan",
+    "Abdominal tenderness or guarding",
+    "Previous ectopic pregnancy, PID or tubal surgery"
+   ],
+   "investigations": [
+    "Urine pregnancy test and serum hCG",
+    "Large-bore IV access, group and cross-match",
+    "Transvaginal ultrasound",
+    "Anti-D if Rhesus-negative per local protocol",
+    "Immediate senior and theatre team if unstable"
+   ],
+   "ddx": [
+    "Ectopic pregnancy",
+    "Miscarriage",
+    "Ruptured corpus luteum cyst",
+    "Ovarian torsion",
+    "Molar pregnancy",
+    "Appendicitis or pelvic inflammatory disease"
+   ]
+  },
+  "Intrapartum Fetal Compromise / Shoulder Dystocia": {
+   "redFlags": [
+    "Abnormal or pathological CTG",
+    "Meconium-stained liquor",
+    "Prolonged second stage or turtle sign after head delivery",
+    "Cord prolapse or abnormal presentation",
+    "Maternal fever or uterine tenderness"
+   ],
+   "investigations": [
+    "Check maternal position, oxytocin and contraction frequency",
+    "Vaginal examination to assess progress and cord",
+    "Call senior obstetrician, anaesthetist and neonatal team",
+    "Prepare for operative delivery per senior decision",
+    "Documented timing and manoeuvres for shoulder dystocia"
+   ],
+   "ddx": [
+    "Uteroplacental insufficiency",
+    "Cord compression",
+    "Uterine hyperstimulation",
+    "Placental abruption",
+    "Uterine rupture",
+    "Chorioamnionitis"
+   ]
+  },
+  "Maternal Sepsis": {
+   "redFlags": [
+    "Fever or hypothermia with tachycardia",
+    "Hypotension, confusion or reduced urine output",
+    "Offensive discharge or uterine tenderness",
+    "Recent delivery, miscarriage or termination",
+    "Breathing fast or low oxygen saturation"
+   ],
+   "investigations": [
+    "Blood cultures, lactate, full blood count and renal function",
+    "High vaginal swab, urine and wound cultures",
+    "IV fluids and broad-spectrum antibiotics per local protocol within the first hour",
+    "Source search (uterus, wound, urine, chest, breast)",
+    "Senior review and critical care discussion"
+   ],
+   "ddx": [
+    "Puerperal or intrauterine infection",
+    "Septic abortion",
+    "Urinary tract infection or pyelonephritis",
+    "Wound or caesarean site infection",
+    "Mastitis or breast abscess",
+    "Pneumonia or influenza"
+   ]
+  }
+ }
+}

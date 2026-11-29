@@ -22,6 +22,7 @@
     const ophthalmology = params.get('template') === 'ophthalmology';
     const orthopedics = params.get('template') === 'orthopedics';
     const gastroenterology = params.get('template') === 'gastroenterology';
+    const obgyn = params.get('template') === 'obgyn';
     const path = anesthesia
       ? '/logbooks/anesthesia-icu/index.html'
       : cardiology
@@ -34,6 +35,8 @@
               ? '/logbooks/orthopedics/index.html'
               : gastroenterology
               ? '/logbooks/gastroenterology/index.html'
+              : obgyn
+              ? '/logbooks/obgyn/index.html'
             : ophthalmology
               ? '/logbooks/ophthalmology/index.html'
               : surgery

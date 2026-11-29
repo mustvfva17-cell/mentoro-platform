@@ -3,7 +3,7 @@ import { listSpecialtyModules } from '../src/logbooks/module-registry.js';
 
 const modules = listSpecialtyModules();
 const ids = modules.map((module) => module.id);
-assert.equal(modules.length, 9, 'The central registry must contain nine specialty modules.');
+assert.equal(modules.length, 10, 'The central registry must contain ten specialty modules.');
 assert.equal(new Set(ids).size, ids.length, 'Specialty IDs must be unique.');
 
 const htmlModules = modules.filter((module) => module.renderer === 'HTML');
@@ -21,7 +21,8 @@ assert.deepEqual(
     '/logbooks/anesthesia-icu/index.html',
     '/logbooks/ophthalmology/index.html',
     '/logbooks/orthopedics/index.html',
-    '/logbooks/gastroenterology/index.html'
+    '/logbooks/gastroenterology/index.html',
+    '/logbooks/obgyn/index.html'
   ]),
   'Only currently integrated HTML runtime pages may be registered.'
 );
@@ -39,6 +40,7 @@ for (const module of htmlModules) {
 const anesthesia = modules.find((module) => module.id === 'anaesthesia-critical-care');
 const orthopedics = modules.find((module) => module.id === 'orthopedics');
 const gastroenterology = modules.find((module) => module.id === 'gastroenterology');
+const obgyn = modules.find((module) => module.id === 'obgyn');
 const ophthalmology = modules.find((module) => module.id === 'ophthalmology');
 assert.ok(anesthesia, 'Anesthesia & Critical Care must be registered.');
 assert.equal(anesthesia.lifecycle, 'draft',
@@ -54,20 +56,26 @@ assert.equal(ophthalmology.readOnlyMentorReview, true);
 
 assert.ok(orthopedics, 'Orthopedics must be registered.');
 assert.ok(gastroenterology, 'Gastroenterology must be registered.');
+assert.ok(obgyn, 'Obstetrics & Gynecology must be registered.');
 assert.equal(orthopedics.lifecycle, 'draft', 'Orthopedics must remain draft pending clinical review.');
 assert.equal(gastroenterology.lifecycle, 'draft', 'Gastroenterology must remain draft pending clinical review.');
+assert.equal(obgyn.lifecycle, 'draft', 'Obstetrics & Gynecology must remain draft pending clinical review.');
 assert.equal(orthopedics.renderer, 'HTML');
 assert.equal(gastroenterology.renderer, 'HTML');
+assert.equal(obgyn.renderer, 'HTML');
 assert.equal(orthopedics.htmlPath, '/logbooks/orthopedics/index.html');
 assert.equal(gastroenterology.htmlPath, '/logbooks/gastroenterology/index.html');
+assert.equal(obgyn.htmlPath, '/logbooks/obgyn/index.html');
 assert.equal(orthopedics.supportsMentorReview, true);
 assert.equal(gastroenterology.supportsMentorReview, true);
+assert.equal(obgyn.supportsMentorReview, true);
 assert.equal(orthopedics.readOnlyMentorReview, true);
 assert.equal(gastroenterology.readOnlyMentorReview, true);
+assert.equal(obgyn.readOnlyMentorReview, true);
 
 for (const module of modules.filter((candidate) => candidate.renderer !== 'HTML')) {
   assert.equal(module.htmlPath, undefined,
     `${module.id} must not claim an HTML runtime before one is ported.`);
 }
 
-console.log('Specialty registry contract passed: nine modules, nine registered HTML runtimes.');
+console.log('Specialty registry contract passed: ten modules, ten registered HTML runtimes.');

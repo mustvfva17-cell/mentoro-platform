@@ -1,7 +1,9 @@
 # Logbook photo attachments
 
 Source: `shared/logbook-flow/flow.js` (Photos block) and `flow.css`. Copies reach every logbook through `scripts/sync-logbook-flow.mjs`.
-Test: `scripts/test-logbook-photos.mjs` (CI step, all eight licensed logbooks at 390px).
+Test: `scripts/test-logbook-photos.mjs` (CI step, all licensed logbooks at 390px).
+
+Sensitive specialties: a logbook whose `<body>` carries `data-photo-sensitivity="intimate"` (Obstetrics & Gynecology) gets a stricter warning and consent tick-box.
 
 ## What the trainee sees
 - Entry forms (session, case, procedure, discussion, emergency) have an optional Photos box: up to 6 photos, camera or gallery.

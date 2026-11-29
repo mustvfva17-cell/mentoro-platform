@@ -14,7 +14,7 @@ Logbooks must not receive patient-identifying information. Keep the "do not ente
 - `public/logbooks/<slug>/` is the integrated logbook shown inside the platform. It saves to the cloud through an origin-checked postMessage bridge.
 - `vercel-logbooks/<slug>/` is the licensed standalone a trainee receives. It is local-first behind a license wall. Each folder is its own Vercel project root with its own `api/license/config.mjs` and `vercel.json`.
 - Slugs: `anesthesia-icu`, `cardiology`, `general-surgery`, `medical-oncology`, `neurology`, `ophthalmology`, `orthopedics`, `pediatrics`. The database slug for anaesthesia is `anaesthesia-critical-care`; the license form and admin link map use that one.
-- Slugs: `anesthesia-icu`, `cardiology`, `general-surgery`, `medical-oncology`, `neurology`, `ophthalmology`, `gastroenterology`, `pediatrics`. The database slug for anaesthesia is `anaesthesia-critical-care`; the license form and admin link map use that one.
+- Slugs: `anesthesia-icu`, `cardiology`, `general-surgery`, `medical-oncology`, `neurology`, `ophthalmology`, `gastroenterology`, `obgyn`, `pediatrics`. The database slug for anaesthesia is `anaesthesia-critical-care`; the license form and admin link map use that one.
 
 ## Parity guards (run by `npm run check:contracts`, which CI runs)
 - `scripts/check-logbook-ui-parity.mjs`: for the four multi-file logbooks, `style.css` and `content.json` are identical in both trees; for general-surgery, medical-oncology and pediatrics the first `<style>` block of `index.html` is identical. The interface may differ only in the storage layer (bridge vs license and local storage).

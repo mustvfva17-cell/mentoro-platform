@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "obgyn",
+  name: "Obstetrics & Gynecology",
+  sourceLabel: "Obstetrics & Gynecology",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/obgyn/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/obgyn/",
+  sourceArchive: "none (roadmap drafted by MENTORO engineering from standard undergraduate obstetrics and gynecology curricula)",
+  sourceArchiveStatus: "not audited by a clinician; an obstetrician-gynecologist must review tiers, depth, frequency and clinical prompts before assignment",
+});

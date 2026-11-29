@@ -1704,15 +1704,18 @@ html.mf .mf-sheet .mf-item small{color:var(--mf-muted);font-size:13px;font-weigh
 
   /* warning + editor */
   function overlay() { var o = el("div", "mp-ov"); o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); (document.querySelector("dialog[open]") || document.body).appendChild(o); return o; }
+  function sensitive() { return !!(document.body && document.body.getAttribute("data-photo-sensitivity") === "intimate"); }
   function warnGate(then) {
     var o = overlay(), card = el("div", "mp-card");
     card.appendChild(el("h3", "", "Before you add a photo"));
     var p = el("p", "mp-warn");
-    p.textContent = "Never include patient names, ID or file numbers, phone numbers, faces, wristbands or hospital labels. Cover anything that identifies a patient with the black box tool on the next screen.";
+    p.textContent = sensitive()
+      ? "Never photograph a patient's body, especially intimate areas, breasts, genitalia or a pregnant abdomen, and never an identifiable patient. Only photograph ultrasound screens, CTG traces, charts, specimens or equipment, and only with the patient's clear consent. Cover names, ID or file numbers, phone numbers, faces, wristbands and hospital labels with the black box tool on the next screen."
+      : "Never include patient names, ID or file numbers, phone numbers, faces, wristbands or hospital labels. Cover anything that identifies a patient with the black box tool on the next screen.";
     card.appendChild(p);
     card.appendChild(el("p", "mp-note", "Photos stay on this device only. They are not sent to MENTORO, your mentor or the cloud."));
     var lab = el("label", "mp-check"), cb = document.createElement("input"); cb.type = "checkbox"; lab.appendChild(cb);
-    lab.appendChild(document.createTextNode(" I will cover or crop out anything that identifies a patient."));
+    lab.appendChild(document.createTextNode(sensitive() ? " I have the patient's consent, this is not an intimate area, and I will cover anything that identifies her." : " I will cover or crop out anything that identifies a patient."));
     card.appendChild(lab);
     var row = el("div", "mp-row"), go = btn("Choose photo", "mp-primary", function () { o.remove(); then(); });
     go.disabled = true; cb.addEventListener("change", function () { go.disabled = !cb.checked; });
@@ -1788,7 +1791,7 @@ html.mf .mf-sheet .mf-item small{color:var(--mf-muted);font-size:13px;font-weigh
     var ids = (hidden.value || "").split(",").filter(Boolean), removed = [], fresh = [];
     var box = el("section", "mp-box"); box.setAttribute("aria-label", "Photos");
     var head = el("div", "mp-head"); head.appendChild(el("strong", "", "Photos (optional)")); var cnt = el("span", "mp-small"); head.appendChild(cnt); box.appendChild(head);
-    box.appendChild(el("p", "mp-warn", "No patient names, IDs or faces. Photos stay on this device only."));
+    box.appendChild(el("p", "mp-warn", sensitive() ? "No patient names, IDs or faces, and no photos of intimate areas. Patient consent first. Photos stay on this device only." : "No patient names, IDs or faces. Photos stay on this device only."));
     var grid = el("div", "mp-grid"); box.appendChild(grid);
     var err = el("div", "mp-err"); box.appendChild(err);
     var file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; file.multiple = true; file.className = "mp-file"; file.tabIndex = -1;
