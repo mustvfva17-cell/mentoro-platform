@@ -9,5 +9,8 @@
         { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), payment=(), usb=()" }
       ]
     }
+  ],
+  "crons": [
+    { "path": "/api/keepalive", "schedule": "17 3 * * *" }
   ]
 }
