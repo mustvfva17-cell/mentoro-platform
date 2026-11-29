@@ -351,6 +351,7 @@ function openEntryDialog(type, existing) {
     return "<label>" + esc(label) + "<select name=\"" + name + "\">" + options.map((option) => "<option value=\"" + esc(option) + "\" " + (option === value ? "selected" : "") + ">" + esc(option) + "</option>").join("") + "</select></label>";
   }
   let html = '<div class="privacy-banner">Do not enter patient-identifying information.</div>';
+  html += '<input type="hidden" name="photoIds" value="' + esc(existing && existing.photoIds || "") + '">';
   if (type === "session") {
     html += '<div class="field-grid">' + select("Course week", "courseWeek", ["Weeks 1–3", "Weeks 4–6", "Weeks 7–9", "Weeks 12–14", "Other / supplementary"], existing && existing.courseWeek || "Weeks 1–3") +
       input("Date", "date", existing && existing.date || today, "date") + input("Duration", "duration", existing && existing.duration || "") +

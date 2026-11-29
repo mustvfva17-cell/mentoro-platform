@@ -465,6 +465,7 @@ function openEntryDialog(type, existing) {
     return "<label>" + esc(label) + "<select name=\"" + name + "\">" + options.map((option) => "<option value=\"" + esc(option) + "\" " + (option === value ? "selected" : "") + ">" + esc(option) + "</option>").join("") + "</select></label>";
   }
   let html = '<div class="privacy-banner">Do not enter patient-identifying information.</div>';
+  html += '<input type="hidden" name="photoIds" value="' + esc(existing && existing.photoIds || "") + '">';
   if (type === "session") {
     html += '<div class="field-grid">' + input("Date", "date", existing && existing.date || today, "date") + input("Duration", "duration", existing && existing.duration || "") +
       input("Mentor", "mentor", existing && existing.mentor || "") + select("Setting", "setting", ["OPD", "Ward", "ER", "CCU", "Cath lab", "Clinic", "Teaching"], existing && existing.setting || "Ward") + '</div>' +
