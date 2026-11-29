@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const all = ['anesthesia-icu', 'cardiology', 'general-surgery', 'medical-oncology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'pediatrics'];
+const all = ['anesthesia-icu', 'cardiology', 'general-surgery', 'medical-oncology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'pediatrics'];
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 const shotDir = process.env.FLOW_SHOT_DIR;
@@ -75,6 +75,9 @@ for (const slug of slugs) {
   await page.click('.mp-addpick');
   await page.waitForSelector('.mp-ov .mp-warn', { timeout: 3000 }).catch(() => fail('warning gate did not appear before the picker'));
   if (shotDir) { fs.mkdirSync(shotDir, { recursive: true }); await page.screenshot({ path: path.join(shotDir, `${slug}-warn.png`) }); }
+  const gateText = await page.$eval('.mp-ov .mp-warn', (e) => e.textContent).catch(() => '');
+  if (slug === 'obgyn' && !/intimate/i.test(gateText)) fail('the OB/GYN photo warning must forbid intimate-area photos');
+  if (slug !== 'obgyn' && /intimate/i.test(gateText)) fail('only OB/GYN uses the intimate-area warning');
   const goDisabled = await page.$eval('.mp-ov .mp-primary', (b) => b.disabled).catch(() => null);
   if (goDisabled !== true) fail('Choose photo must stay disabled until the confirmation is ticked');
   await page.check('.mp-ov .mp-check input');

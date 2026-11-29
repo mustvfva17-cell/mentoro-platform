@@ -56,6 +56,8 @@ jobs:
         run: node scripts/test-logbook-bridge-reload.mjs orthopedics
       - name: Verify the Gastroenterology logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs gastroenterology
+      - name: Verify the Obstetrics & Gynecology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs obgyn
       - name: Verify the Ophthalmology logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs ophthalmology
       - name: Verify the Pediatrics logbook keeps unsynced edits after a workspace reload in Chromium
