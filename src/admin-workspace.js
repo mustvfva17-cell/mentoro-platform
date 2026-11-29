@@ -400,8 +400,13 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
     const licenseStudentLinkUnavailable = document.querySelector('#admin-license-link-unavailable');
     const licenseStudentLinkCopyButton = document.querySelector('#admin-license-copy-link');
     const STANDALONE_LOGBOOK_URLS = Object.freeze({
-      'general-surgery': 'https://mentoro-surgery.vercel.app/',
-      ophthalmology: 'https://mentoro-ophthalmology.vercel.app/'
+      'general-surgery': 'https://mentoro-general-surgery-logbook.vercel.app/',
+      ophthalmology: 'https://mentoro-ophthalmology.vercel.app/',
+      cardiology: 'https://cardiology-logbook-smoky.vercel.app/',
+      neurology: 'https://mentoro-neurology-logbook-project-v.vercel.app/',
+      'anaesthesia-critical-care': 'https://mentoro-anesthesia-critical-care-lo.vercel.app/',
+      pediatrics: 'https://mentoro-pediatrics.vercel.app/',
+      'medical-oncology': 'https://mentoro-oncology.vercel.app/'
     });
 
     async function callLicenseAdmin(action, payload = {}) {
