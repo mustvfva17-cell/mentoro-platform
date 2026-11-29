@@ -153,6 +153,10 @@ try {
       await page.click('[data-admin-view="overview"]');
       await page.click('[data-admin-goto="approvals"]');
       assert(`${name}: an attention shortcut opens its view`, await page.isVisible('[data-admin-panel="approvals"]'));
+      if (name.startsWith('mobile')) {
+        const clipped = await page.$$eval('.admin-nav-item', (items) => items.filter((i) => { const r = i.getBoundingClientRect(); return r.left < 0 || r.right > window.innerWidth + 1; }).length);
+        assert(`${name}: all six view tabs are fully visible without scrolling`, clipped === 0, `${clipped} clipped`);
+      }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert(`${name}: no horizontal page overflow`, overflow <= 1, `${overflow}px`);
     }

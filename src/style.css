@@ -435,3 +435,10 @@ h1,h2,h3,p { margin-top: 0; }
   .admin-table td { display: flex; justify-content: space-between; gap: 14px; padding: 5px 2px; border: 0; text-align: right; }
   .admin-table td::before { content: attr(data-label); flex: 0 0 auto; color: var(--muted); font-size: 11px; font-weight: 750; text-transform: uppercase; }
 }
+@media (max-width: 640px) {
+  .admin-nav { gap: 2px; padding: 4px; }
+  .admin-nav-item { position: relative; flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; min-height: 52px; padding: 6px 0; font-size: 9.5px; letter-spacing: -.1px; text-align: center; }
+  .admin-nav-icon { width: auto; font-size: 16px; line-height: 1; }
+  .admin-nav-label { flex: 0 0 auto; max-width: 100%; overflow: visible; }
+  .admin-nav-count { position: absolute; top: 2px; right: 50%; margin-right: -22px; min-width: 16px; padding: 1px 5px; font-size: 9.5px; line-height: 1.3; }
+}

@@ -190,6 +190,7 @@ export function applyAdminLayout({ root, esc, formatDate, enrollments = [], trai
       const on = item.dataset.adminView === view.id;
       item.classList.toggle('is-active', on);
       if (on) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current');
+      if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: Math.max(0, item.offsetLeft - (nav.clientWidth - item.offsetWidth) / 2), behavior: 'auto' });
     });
     header.innerHTML = '<p class="eyebrow">ADMIN WORKSPACE</p><h1>' + escape(view.title) + '</h1><p>' + escape(view.note) + '</p>';
     if (location.hash !== '#' + view.id) history.replaceState(null, '', '#' + view.id);
