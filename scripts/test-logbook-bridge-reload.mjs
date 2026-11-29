@@ -7,7 +7,8 @@ import { chromium } from 'playwright';
 // Regression test for the logbook <-> workspace bridge when the workspace tab is reloaded while a
 // logbook window stays open (docs/SYSTEM_REVIEW.md, finding 1). The workspace is simulated by
 // tests/browser/logbook-bridge-parent-stub.html, which replicates the silent drop in src/main.js;
-// the logbook is the real public/logbooks/cardiology page. Each scenario runs in its own browser
+// the logbook is the real public/logbooks/<specialty> page (default cardiology; pass the slug as the
+// first argument, e.g. `node scripts/test-logbook-bridge-reload.mjs neurology`). Each scenario runs in its own browser
 // context, so they cannot influence each other.
 //
 // Covered: no false "saved" status, a visible warning, the edit surviving the next open, the
@@ -17,12 +18,14 @@ import { chromium } from 'playwright';
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = resolve(projectRoot, 'public');
 const stubFile = resolve(projectRoot, 'tests/browser/logbook-bridge-parent-stub.html');
+const SLUG = process.argv[2] || process.env.MENTORO_BRIDGE_TEST_LOGBOOK || 'cardiology';
+if (!/^[a-z][a-z0-9-]*$/.test(SLUG)) throw new Error(`invalid logbook slug: ${SLUG}`);
 const port = Number(process.env.MENTORO_BRIDGE_TEST_PORT || 4179);
 const baseUrl = `http://127.0.0.1:${port}`;
 
 const INSTANCE = '11111111-2222-4333-8444-555555555555';
 const CLOUD_KEY = `cloud_${INSTANCE}`;
-const PREFIX = `mentoro_training_${INSTANCE}_cardiology_`;
+const PREFIX = `mentoro_training_${INSTANCE}_${SLUG}_`;
 const CACHE_KEY = `${PREFIX}state`;
 const META_KEY = `${PREFIX}sync_meta`;
 const BACKUP_KEY = `${PREFIX}unsynced_backups`;
@@ -82,7 +85,7 @@ async function editReflection(child, field, text) {
 // while the logbook window stays open, and an edit is entered that the workspace can no longer receive.
 async function orphanScenario(context) {
   const parent = await context.newPage();
-  await parent.goto(`${baseUrl}/parent.html`);
+  await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}`);
   const child = await openLogbook(context, parent, '#openBtn');
   await waitFor(child, () => document.getElementById('syncStatus')?.textContent.includes('Saved to secure cloud'));
   await editReflection(child, 'confident', 'BASELINE-EDIT acknowledged before reload');
@@ -186,7 +189,7 @@ const scenarios = {
   // A healthy workspace still confirms saves, and no false warning appears later.
   async D(check, context) {
     const parent = await context.newPage();
-    await parent.goto(`${baseUrl}/parent.html`);
+    await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}`);
     const child = await openLogbook(context, parent, '#openBtn');
     await waitFor(child, () => document.getElementById('syncStatus')?.textContent.includes('Saved to secure cloud'));
     await editReflection(child, 'confident', 'LIVE-PARENT-EDIT');
@@ -259,5 +262,5 @@ server.close();
 const all = outcomes.flat().sort((a, b) => a.label.localeCompare(b.label, 'en', { numeric: true }));
 for (const result of all) console.log(`${result.ok ? 'PASS' : 'FAIL'} | ${result.label} | ${result.detail}`);
 const failed = all.filter((result) => !result.ok);
-console.log(`\n${all.length - failed.length}/${all.length} bridge-reload checks passed.`);
+console.log(`\n${all.length - failed.length}/${all.length} bridge-reload checks passed for ${SLUG}.`);
 if (failed.length) process.exitCode = 1;

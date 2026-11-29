@@ -58,7 +58,7 @@ function flushHTMLLogbookState(instanceId) {
 function openHTMLLogbook(instanceId) {
   const existing = htmlLogbookWindows.get(instanceId);
   if (existing && !existing.closed) { existing.focus(); return; }
-  const child = window.open("/logbooks/cardiology/index.html?instance=" + instanceId, "_blank");
+  const child = window.open("/logbooks/" + (new URLSearchParams(window.location.search).get("logbook") || "cardiology").replace(/[^a-z0-9-]/g, "") + "/index.html?instance=" + instanceId, "_blank");
   htmlLogbookWindows.set(instanceId, child);
   htmlLogbookSync.set(instanceId, { revision: null, timer: null, saving: false, state: null, readOnly: false, cloudStateLoaded: false });
   log("parent: opened logbook, sync entry created (in-memory)");
