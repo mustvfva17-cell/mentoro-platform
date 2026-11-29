@@ -79,11 +79,18 @@ for (const [specialty, files] of Object.entries(mirrored)) {
 }
 
 // 4. Baseline response headers: the platform and every standalone logbook project use the same set.
-assertIdentical(
-  'vercel.json',
-  standaloneProjects.map((specialty) => `vercel-logbooks/${specialty}/vercel.json`),
-  'Baseline security headers'
-);
+// Only the `headers` section is shared. The platform's vercel.json also carries its own `crons` (the keep-alive),
+// which the standalone projects must not have.
+const headersOf = (path) => JSON.stringify(JSON.parse(read(path).toString('utf8')).headers);
+for (const specialty of standaloneProjects) {
+  const copy = `vercel-logbooks/${specialty}/vercel.json`;
+  assert.equal(
+    headersOf(copy),
+    headersOf('vercel.json'),
+    `Baseline security headers: ${copy} differs from vercel.json. Update every copy in the same pull request.`
+  );
+  console.log(`✓ ${copy} headers match vercel.json`);
+}
 
 // 5. License service configuration endpoint. Each standalone project ships its own copy of the function;
 //    a change (for example removing an environment override) must reach all of them.
