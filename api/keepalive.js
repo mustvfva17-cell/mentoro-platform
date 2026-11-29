@@ -16,28 +16,37 @@ export default async function handler(request, response) {
     return response.status(401).json({ error: 'unauthorized' });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  if (!supabaseUrl || !publishableKey) {
+  // The browser app reads VITE_SUPABASE_*, the server functions read SUPABASE_*. Production has had these point at different
+  // projects, so keep every distinct configured project awake instead of trusting one pair.
+  const pairs = [
+    [process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_PUBLISHABLE_KEY],
+    [process.env.SUPABASE_URL, process.env.SUPABASE_PUBLISHABLE_KEY]
+  ].filter(([url, key]) => url && key);
+  const seen = new Set();
+  const targets = pairs.filter(([url]) => (seen.has(url) ? false : seen.add(url)));
+  if (!targets.length) {
     return response.status(503).json({ error: 'supabase_configuration_missing' });
   }
 
-  try {
-    const base = new URL(supabaseUrl);
-    if (base.protocol !== 'https:' || !base.hostname.endsWith('.supabase.co')) {
-      return response.status(503).json({ error: 'supabase_configuration_invalid' });
+  const results = await Promise.all(targets.map(async ([supabaseUrl, publishableKey]) => {
+    try {
+      const base = new URL(supabaseUrl);
+      if (base.protocol !== 'https:' || !base.hostname.endsWith('.supabase.co')) {
+        return { project: base.hostname, ok: false, error: 'configuration_invalid' };
+      }
+      const target = new URL('/rest/v1/specialties?select=id&limit=1', base.origin);
+      const result = await fetch(target, {
+        headers: { apikey: publishableKey, Authorization: `Bearer ${publishableKey}`, Accept: 'application/json' },
+        signal: AbortSignal.timeout(15000)
+      });
+      // Any answer below 500 means the database was reached and woken.
+      return { project: base.hostname, ok: result.status < 500, supabaseStatus: result.status };
+    } catch {
+      return { project: 'unreachable', ok: false, error: 'unreachable' };
     }
-    const target = new URL('/rest/v1/specialties?select=id&limit=1', base.origin);
-    const result = await fetch(target, {
-      headers: { apikey: publishableKey, Authorization: `Bearer ${publishableKey}`, Accept: 'application/json' },
-      signal: AbortSignal.timeout(15000)
-    });
-    // Any answer below 500 means the database was reached and woken. A 5xx or a timeout is reported so the cron run shows as failed.
-    if (result.status >= 500) {
-      return response.status(502).json({ ok: false, supabaseStatus: result.status });
-    }
-    return response.status(200).json({ ok: true, supabaseStatus: result.status, checkedAt: new Date().toISOString() });
-  } catch {
-    return response.status(502).json({ ok: false, error: 'supabase_unreachable' });
-  }
+  }));
+
+  // The run succeeds when at least one project was reached; the body lists every project so a dead one is visible in the logs.
+  const reached = results.some((r) => r.ok);
+  return response.status(reached ? 200 : 502).json({ ok: reached, checkedAt: new Date().toISOString(), projects: results });
 }
