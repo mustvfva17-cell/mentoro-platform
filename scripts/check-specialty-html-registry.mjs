@@ -3,7 +3,7 @@ import { listSpecialtyModules } from '../src/logbooks/module-registry.js';
 
 const modules = listSpecialtyModules();
 const ids = modules.map((module) => module.id);
-assert.equal(modules.length, 7, 'The central registry must contain seven specialty modules.');
+assert.equal(modules.length, 8, 'The central registry must contain eight specialty modules.');
 assert.equal(new Set(ids).size, ids.length, 'Specialty IDs must be unique.');
 
 const htmlModules = modules.filter((module) => module.renderer === 'HTML');
@@ -19,7 +19,8 @@ assert.deepEqual(
     '/logbooks/neurology/index.html',
     '/logbooks/pediatrics/index.html',
     '/logbooks/anesthesia-icu/index.html',
-    '/logbooks/ophthalmology/index.html'
+    '/logbooks/ophthalmology/index.html',
+    '/logbooks/orthopedics/index.html'
   ]),
   'Only currently integrated HTML runtime pages may be registered.'
 );
@@ -35,6 +36,7 @@ for (const module of htmlModules) {
 }
 
 const anesthesia = modules.find((module) => module.id === 'anaesthesia-critical-care');
+const orthopedics = modules.find((module) => module.id === 'orthopedics');
 const ophthalmology = modules.find((module) => module.id === 'ophthalmology');
 assert.ok(anesthesia, 'Anesthesia & Critical Care must be registered.');
 assert.equal(anesthesia.lifecycle, 'draft',
@@ -48,9 +50,16 @@ assert.equal(ophthalmology.htmlPath, '/logbooks/ophthalmology/index.html');
 assert.equal(ophthalmology.supportsMentorReview, true);
 assert.equal(ophthalmology.readOnlyMentorReview, true);
 
+assert.ok(orthopedics, 'Orthopedics must be registered.');
+assert.equal(orthopedics.lifecycle, 'draft', 'Orthopedics must remain draft pending clinical review.');
+assert.equal(orthopedics.renderer, 'HTML');
+assert.equal(orthopedics.htmlPath, '/logbooks/orthopedics/index.html');
+assert.equal(orthopedics.supportsMentorReview, true);
+assert.equal(orthopedics.readOnlyMentorReview, true);
+
 for (const module of modules.filter((candidate) => candidate.renderer !== 'HTML')) {
   assert.equal(module.htmlPath, undefined,
     `${module.id} must not claim an HTML runtime before one is ported.`);
 }
 
-console.log('Specialty registry contract passed: seven modules, seven registered HTML runtimes.');
+console.log('Specialty registry contract passed: eight modules, eight registered HTML runtimes.');

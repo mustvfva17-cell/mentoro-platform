@@ -20,6 +20,7 @@
     const neurology = params.get('template') === 'neurology';
     const pediatrics = params.get('template') === 'pediatrics';
     const ophthalmology = params.get('template') === 'ophthalmology';
+    const orthopedics = params.get('template') === 'orthopedics';
     const path = anesthesia
       ? '/logbooks/anesthesia-icu/index.html'
       : cardiology
@@ -28,6 +29,8 @@
           ? '/logbooks/neurology/index.html'
           : pediatrics
             ? '/logbooks/pediatrics/index.html'
+            : orthopedics
+              ? '/logbooks/orthopedics/index.html'
             : ophthalmology
               ? '/logbooks/ophthalmology/index.html'
               : surgery

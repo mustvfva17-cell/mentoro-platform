@@ -1,0 +1,1120 @@
+{
+ "specialty": "orthopedics",
+ "catalogueVersion": 1,
+ "sourceArchive": "mentoro-orthopedics-logbook-draft-v1 (authored by MENTORO engineering from standard undergraduate orthopedics curricula; clinical review pending)",
+ "roadmap": [
+  [
+   "Acute limb injury (pain, swelling, deformity)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Suspected fracture in the emergency department",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Polytrauma patient in the emergency department",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Open wound over a fracture",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Swollen hot joint (septic arthritis versus other causes)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Acute low back pain with red flags",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Chronic mechanical back pain",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Neck pain and arm symptoms",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Shoulder pain",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Knee pain and swelling",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Painful hip in an adult",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Limp or painful hip in a child",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hand and wrist pain with numbness or tingling",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Foot and ankle pain",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Bone pain or pathological fracture",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Limb deformity or abnormal gait in a child",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Primary survey and trauma assessment of the injured limb",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Neurovascular assessment of an injured limb",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Fracture description and classification",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Principles of fracture healing and union",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Open fracture grading and early management",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Compartment syndrome: recognition",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Analgesia and splintage in the emergency setting",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Principles of reduction and immobilisation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Indications for operative fixation (plates, nails, external fixators)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Complications of fractures (malunion, nonunion, infection, stiffness)",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Venous thromboembolism prophylaxis in orthopedic patients",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Fat embolism syndrome",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Tetanus prophylaxis and wound care",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Clavicle fracture",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Shoulder dislocation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Proximal humerus fracture",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Humeral shaft fracture and radial nerve",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Supracondylar humerus fracture in a child",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Elbow dislocation and fractures around the elbow",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Both-bone forearm fracture",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Distal radius fracture (Colles)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Scaphoid fracture",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Metacarpal and phalangeal fractures",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Neck of femur fracture in an elderly patient",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Intertrochanteric fracture",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Femoral shaft fracture",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Hip dislocation",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Patella fracture and extensor mechanism injury",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Tibial plateau fracture",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Tibial shaft fracture",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Ankle fracture (Weber classification)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Calcaneus and foot fractures",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Knee dislocation and vascular injury",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pelvic ring injury and haemorrhage control",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acetabular fracture",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cervical spine injury and immobilisation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Thoracolumbar vertebral fractures (stable versus unstable)",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Spinal cord injury: assessment and ASIA grading",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Developmental dysplasia of the hip",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Congenital talipes equinovarus (clubfoot)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Perthes disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Slipped capital femoral epiphysis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Physeal (growth plate) injuries: Salter-Harris",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Greenstick and buckle fractures",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Child abuse: orthopedic red flags",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cerebral palsy: orthopedic problems",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Scoliosis in adolescents",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Rickets and bone deformity",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Torticollis and congenital limb anomalies",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute osteomyelitis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Chronic osteomyelitis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Septic arthritis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Tuberculosis of the spine and joints",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Prosthetic joint infection",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Rheumatoid arthritis: orthopedic manifestations",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Gout and pseudogout",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Ankylosing spondylitis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Osteoarthritis of the knee",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Osteoarthritis of the hip",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Indications for total joint replacement",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Osteoporosis and fragility fractures",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Avascular necrosis of the femoral head",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Rotator cuff disease and frozen shoulder",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Lateral epicondylitis and tendinopathies",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Carpal tunnel syndrome",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Trigger finger and Dupuytren contracture",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Plantar fasciitis and common foot disorders",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Bursitis and ganglion",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Ankle sprain",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Anterior cruciate ligament injury",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Meniscal injury",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Medial collateral ligament injury",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Patellar instability and anterior knee pain",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Achilles tendon rupture",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Muscle strain and contusion",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Lumbar disc prolapse and sciatica",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Cauda equina syndrome: recognition",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Lumbar canal stenosis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Spondylolisthesis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cervical spondylotic myelopathy and radiculopathy",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Spinal metastasis and cord compression",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Approach to a bone lesion on X-ray",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Benign bone tumours and cysts",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Osteosarcoma and Ewing sarcoma",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Metastatic bone disease",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Paget disease and metabolic bone disease",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Peripheral nerve injury: classification and examination",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Brachial plexus injury",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Volkmann ischaemic contracture",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Amputation: indications and levels",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Prosthetics, orthoses and mobility aids",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Rehabilitation after fracture or joint surgery",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Crutch and walking-frame training",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Orthopedic history (mechanism, pain, function, red flags)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "General principles: look, feel, move, special tests",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Shoulder examination",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Elbow, wrist and hand examination",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Spine examination and straight leg raise",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Hip examination and Thomas test",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Knee examination (effusion, ligaments, menisci)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Foot and ankle examination",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Limb length and gait assessment",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Peripheral neurovascular examination of the limbs",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Pediatric hip screening (Ortolani and Barlow)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Application of a back slab or splint",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Application and removal of a cast",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Sling, collar and brace application",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Log-roll and spinal immobilisation",
+   "Core",
+   "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Wound irrigation, dressing and suturing (basic)",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Joint aspiration",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Closed reduction under supervision",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Skin and skeletal traction",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Thomas splint application",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Pin-site care",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Consent and preoperative preparation for orthopedic surgery",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Operating theatre: scrubbing and assisting",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Postoperative round and wound check",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Systematic X-ray reading: adequacy, alignment, bone, cartilage, soft tissue",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Two views and adjacent joints in trauma imaging",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Pediatric X-ray interpretation basics",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Spine X-ray and flexion-extension views",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "CT scan in fractures and complex joints",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "MRI of the spine, knee and shoulder",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Bone scan and DEXA",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Inflammatory markers, blood cultures and joint fluid analysis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Nerve conduction studies and EMG",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ultrasound in orthopedics (hip, soft tissue)",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "presentations",
+   "label": "Clinical Presentations",
+   "start": "Acute limb injury (pain, swelling, deformity)",
+   "end": "Primary survey and trauma assessment of the injured limb"
+  },
+  {
+   "id": "trauma",
+   "label": "Trauma Principles & Fracture Care",
+   "start": "Primary survey and trauma assessment of the injured limb",
+   "end": "Clavicle fracture"
+  },
+  {
+   "id": "upper",
+   "label": "Upper Limb Fractures & Dislocations",
+   "start": "Clavicle fracture",
+   "end": "Neck of femur fracture in an elderly patient"
+  },
+  {
+   "id": "lower",
+   "label": "Lower Limb Fractures & Dislocations",
+   "start": "Neck of femur fracture in an elderly patient",
+   "end": "Pelvic ring injury and haemorrhage control"
+  },
+  {
+   "id": "pelvis",
+   "label": "Pelvis & Spine Trauma",
+   "start": "Pelvic ring injury and haemorrhage control",
+   "end": "Developmental dysplasia of the hip"
+  },
+  {
+   "id": "paeds",
+   "label": "Pediatric Orthopedics",
+   "start": "Developmental dysplasia of the hip",
+   "end": "Acute osteomyelitis"
+  },
+  {
+   "id": "infection",
+   "label": "Bone & Joint Infection and Inflammation",
+   "start": "Acute osteomyelitis",
+   "end": "Osteoarthritis of the knee"
+  },
+  {
+   "id": "degen",
+   "label": "Degenerative Joint & Soft-tissue Conditions",
+   "start": "Osteoarthritis of the knee",
+   "end": "Ankle sprain"
+  },
+  {
+   "id": "sports",
+   "label": "Sports Injuries",
+   "start": "Ankle sprain",
+   "end": "Lumbar disc prolapse and sciatica"
+  },
+  {
+   "id": "spine",
+   "label": "Spine Disorders",
+   "start": "Lumbar disc prolapse and sciatica",
+   "end": "Approach to a bone lesion on X-ray"
+  },
+  {
+   "id": "tumour",
+   "label": "Bone Tumours & Metabolic Bone Disease",
+   "start": "Approach to a bone lesion on X-ray",
+   "end": "Peripheral nerve injury: classification and examination"
+  },
+  {
+   "id": "nerve",
+   "label": "Nerve, Vascular & Rehabilitation",
+   "start": "Peripheral nerve injury: classification and examination",
+   "end": "Orthopedic history (mechanism, pain, function, red flags)"
+  },
+  {
+   "id": "hx",
+   "label": "History & Orthopedic Examination",
+   "start": "Orthopedic history (mechanism, pain, function, red flags)",
+   "end": "Application of a back slab or splint"
+  },
+  {
+   "id": "skills",
+   "label": "Practical Skills & Procedures",
+   "start": "Application of a back slab or splint",
+   "end": "Systematic X-ray reading: adequacy, alignment, bone, cartilage, soft tissue"
+  },
+  {
+   "id": "invest",
+   "label": "Imaging & Investigations",
+   "start": "Systematic X-ray reading: adequacy, alignment, bone, cartilage, soft tissue",
+   "end": null
+  }
+ ],
+ "patientJourney": [
+  "Initial assessment and primary survey",
+  "Diagnosis, classification and neurovascular status",
+  "Investigations ordered and reviewed",
+  "Reduction, immobilisation or surgical decision",
+  "Operative care and perioperative planning",
+  "Ward care and early mobilisation",
+  "Rehabilitation and return to function",
+  "Outpatient follow-up and healing review",
+  "Patient and family education"
+ ],
+ "clinicalInterpretation": [
+  "Correlating examination findings with imaging",
+  "Recognizing when imaging changes management versus confirms the diagnosis",
+  "Reading an X-ray systematically (adequacy, alignment, bone, cartilage, soft tissue)",
+  "Knowing when further imaging (CT or MRI) is needed versus proceeding to treatment",
+  "Understanding the limits of a single view and the need for adjacent joints"
+ ],
+ "emergencyTemplates": {
+  "Open Fracture": {
+   "redFlags": [
+    "Bone visible or wound communicating with a fracture",
+    "Pulseless, cold or pale distal limb",
+    "Heavy contamination or large soft-tissue loss",
+    "Signs of shock or other injuries"
+   ],
+   "investigations": [
+    "Neurovascular status documented",
+    "Two-view X-rays including adjacent joints",
+    "Tetanus status and antibiotics given",
+    "Wound photograph and sterile dressing",
+    "Blood tests and group and save"
+   ],
+   "ddx": [
+    "Open fracture (grade by Gustilo)",
+    "Closed fracture with skin abrasion",
+    "Joint wound with open dislocation",
+    "Vascular injury",
+    "Compartment syndrome",
+    "Contaminated soft-tissue injury only"
+   ]
+  },
+  "Compartment Syndrome": {
+   "redFlags": [
+    "Pain out of proportion to the injury",
+    "Pain on passive stretch of the muscles",
+    "Tense swollen limb after fracture, crush or tight cast",
+    "Paraesthesia or progressive weakness",
+    "Reduced consciousness limiting pain reports"
+   ],
+   "investigations": [
+    "Loosen casts and bandages to skin and re-assess",
+    "Serial documented limb checks",
+    "Compartment pressure measurement (per local practice)",
+    "Creatine kinase, potassium and renal function",
+    "Urgent senior surgical review"
+   ],
+   "ddx": [
+    "Acute compartment syndrome",
+    "Arterial injury",
+    "Deep vein thrombosis",
+    "Nerve injury",
+    "Severe soft-tissue contusion",
+    "Infection"
+   ]
+  },
+  "Polytrauma (ATLS)": {
+   "redFlags": [
+    "Airway compromise or reduced consciousness",
+    "Unstable pelvis or major haemorrhage",
+    "Signs of shock (tachycardia, hypotension)",
+    "Suspected spinal injury",
+    "Multiple long-bone fractures"
+   ],
+   "investigations": [
+    "Primary survey: airway, breathing, circulation, disability, exposure",
+    "Cervical spine control",
+    "Chest and pelvis X-ray, FAST scan",
+    "Bloods, cross-match, lactate",
+    "CT trauma series when stable"
+   ],
+   "ddx": [
+    "Hypovolaemic shock from fracture bleeding",
+    "Tension pneumothorax",
+    "Intra-abdominal bleeding",
+    "Head injury",
+    "Spinal cord injury",
+    "Pelvic ring disruption"
+   ]
+  },
+  "Hip Fracture (elderly)": {
+   "redFlags": [
+    "Fall with groin pain and inability to bear weight",
+    "Shortened and externally rotated leg",
+    "Confusion, anticoagulants or multiple comorbidities",
+    "Fracture from minimal trauma",
+    "Pressure areas or dehydration"
+   ],
+   "investigations": [
+    "Pelvis and hip X-ray with lateral view",
+    "Analgesia (including nerve block per local practice)",
+    "ECG, bloods, renal function, group and save",
+    "Anaesthetic and geriatric assessment",
+    "Plan for early surgery and mobilisation"
+   ],
+   "ddx": [
+    "Intracapsular neck of femur fracture",
+    "Intertrochanteric fracture",
+    "Pubic ramus fracture",
+    "Pathological fracture",
+    "Hip dislocation (prosthesis)",
+    "Hip osteoarthritis flare"
+   ]
+  },
+  "Septic Arthritis / Osteomyelitis": {
+   "redFlags": [
+    "Hot, swollen, painful joint with refusal to move it",
+    "Fever and raised inflammatory markers",
+    "Child who will not bear weight",
+    "Recent joint procedure, prosthesis or immunosuppression",
+    "Sepsis features"
+   ],
+   "investigations": [
+    "Blood cultures before antibiotics",
+    "CRP, ESR and white cell count",
+    "Joint aspiration for cell count, Gram stain and culture",
+    "X-ray, ultrasound or MRI as appropriate",
+    "Urgent senior orthopedic review"
+   ],
+   "ddx": [
+    "Septic arthritis",
+    "Acute osteomyelitis",
+    "Transient synovitis (child)",
+    "Gout or pseudogout",
+    "Reactive arthritis",
+    "Haemarthrosis"
+   ]
+  },
+  "Cauda Equina / Spinal Cord Injury": {
+   "redFlags": [
+    "Saddle numbness or altered perianal sensation",
+    "New urinary retention or incontinence",
+    "Bilateral leg weakness or sciatica",
+    "Reduced anal tone",
+    "Progressive neurological deficit"
+   ],
+   "investigations": [
+    "Full neurological examination, including anal tone and sensation",
+    "Bladder scan or post-void residual",
+    "Urgent MRI of the whole spine",
+    "Spinal precautions if trauma",
+    "Urgent senior review for decompression"
+   ],
+   "ddx": [
+    "Large central disc prolapse",
+    "Spinal metastasis or tumour",
+    "Spinal epidural abscess or haematoma",
+    "Traumatic cord injury",
+    "Guillain-Barre syndrome",
+    "Transverse myelitis"
+   ]
+  }
+ }
+}

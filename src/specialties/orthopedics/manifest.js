@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "orthopedics",
+  name: "Orthopedics",
+  sourceLabel: "Orthopedics",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/orthopedics/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/orthopedics/",
+  sourceArchive: "none (roadmap drafted by MENTORO engineering from standard undergraduate orthopedics curricula)",
+  sourceArchiveStatus: "not audited by a clinician; an orthopedic surgeon must review tiers, depth, frequency and clinical prompts before assignment",
+});
