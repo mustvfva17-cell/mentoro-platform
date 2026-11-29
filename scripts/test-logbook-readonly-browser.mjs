@@ -65,6 +65,7 @@ try {
     { template: 'neurology', path: '/logbooks/neurology/index.html' },
     { template: 'pediatrics', path: '/logbooks/pediatrics/index.html' },
     { template: 'ophthalmology', path: '/logbooks/ophthalmology/index.html' },
+    { template: 'orthopedics', path: '/logbooks/orthopedics/index.html' },
     { template: 'anesthesia-icu', path: '/logbooks/anesthesia-icu/index.html' }
   ];
 
@@ -110,7 +111,7 @@ try {
           Boolean(banner && !banner.hidden);
         return Boolean(readOnly && mentorPanel && !mentorPanel.hidden);
       }, null, { timeout: 3000 });
-      const guardedButtonSelector = ['cardiology', 'neurology', 'ophthalmology'].includes(testCase.template)
+      const guardedButtonSelector = ['cardiology', 'neurology', 'ophthalmology', 'orthopedics'].includes(testCase.template)
         ? '[data-road-toggle], [data-theory-toggle], [data-edit], [data-remove], [data-emergency-template], [data-add]'
         : 'button[title="Read-only logbook"]';
       const result = await logbook.evaluate((selector) => {

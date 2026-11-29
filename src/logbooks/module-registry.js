@@ -10,6 +10,7 @@ import neurology from "../specialties/neurology/manifest.js";
 import pediatrics from "../specialties/pediatrics/manifest.js";
 import anesthesiaIcu from "../specialties/anesthesia-icu/manifest.js";
 import ophthalmology from "../specialties/ophthalmology/manifest.js";
+import orthopedics from "../specialties/orthopedics/manifest.js";
 
 const modules = [
   generalSurgery,
@@ -19,6 +20,7 @@ const modules = [
   pediatrics,
   anesthesiaIcu,
   ophthalmology,
+  orthopedics,
 ];
 
 const byId = new Map(modules.map((module) => [module.id, module]));

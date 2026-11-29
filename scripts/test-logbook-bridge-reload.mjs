@@ -106,7 +106,8 @@ const ADAPTERS = {
   'anesthesia-icu': pediatricsAdapter,
   cardiology: cardiologyAdapter,
   neurology: cardiologyAdapter,
-  ophthalmology: cardiologyAdapter
+  ophthalmology: cardiologyAdapter,
+  orthopedics: cardiologyAdapter
 };
 const adapter = ADAPTERS[SLUG];
 if (!adapter) throw new Error(`no bridge-reload adapter for "${SLUG}" (known: ${Object.keys(ADAPTERS).join(', ')})`);
