@@ -98,6 +98,8 @@ const generalSurgeryAdapter = {
   }
 };
 const ADAPTERS = {
+  // Medical Oncology uses the same reflection form, notice and storage keys as General Surgery.
+  'medical-oncology': generalSurgeryAdapter,
   'general-surgery': generalSurgeryAdapter,
   pediatrics: pediatricsAdapter,
   // Anesthesia & ICU uses the same #ref* reflection form and wording as Pediatrics.
