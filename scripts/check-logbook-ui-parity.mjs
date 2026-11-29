@@ -3,7 +3,7 @@
 // This check fails when their user interface drifts apart.
 import { readFileSync } from 'node:fs';
 
-const multiFile = ['anesthesia-icu', 'cardiology', 'neurology', 'ophthalmology', 'orthopedics'];
+const multiFile = ['anesthesia-icu', 'cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology'];
 const singleFile = ['general-surgery', 'medical-oncology', 'pediatrics'];
 const read = (path) => readFileSync(path, 'utf8');
 const failures = [];

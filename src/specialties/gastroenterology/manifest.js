@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "gastroenterology",
+  name: "Gastroenterology & Hepatology",
+  sourceLabel: "Gastroenterology & Hepatology",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/gastroenterology/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/gastroenterology/",
+  sourceArchive: "none (roadmap drafted by MENTORO engineering from standard undergraduate gastroenterology curricula)",
+  sourceArchiveStatus: "not audited by a clinician; an gastroenterologist or hepatologist must review tiers, depth, frequency and clinical prompts before assignment",
+});
