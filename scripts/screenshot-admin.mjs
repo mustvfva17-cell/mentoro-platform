@@ -100,7 +100,19 @@ async function open(viewport, name) {
     if (url.pathname.startsWith('/storage/')) return json({ signedURL: '/object/sign/trainee-verification/x?token=t' });
     return json({});
   });
-  await context.route('**/api/license/admin', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ licenses }) }));
+  const adminCalls = [];
+  context.adminCalls = adminCalls;
+  const accountUsers = [0, 1, 2, 3].map((i) => ({ id: `u-${i}`, email: i < 3 ? `trainee${i}@example.com` : 'no.license@example.com', full_name: i < 3 ? names[i] : 'Hana Samir', account_status: 'VERIFIED', created_at: iso(-20 - i) }));
+  await context.route('**/api/license/admin', (route) => {
+    let body = {};
+    try { body = JSON.parse(route.request().postData() || '{}'); } catch { /* ignore */ }
+    adminCalls.push(body);
+    const payload = body.action === 'reveal-key' ? { ok: true, licenseCode: 'MTR-AAAA-BBBB-CCCC-DDDD-EEEE-FFFF-GGGG-HHHH' }
+      : body.action === 'reissue' ? { ok: true, licenseCode: 'MTR-NEW1-NEW2-NEW3-NEW4-NEW5-NEW6-NEW7-NEW8', displayOnce: true }
+      : body.action === 'list' ? { licenses: licenses.map((l) => ({ ...l, device_limit: 1, key_recoverable: true })), users: accountUsers }
+      : { ok: true };
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(payload) });
+  });
   const page = await context.newPage();
   await page.goto(`http://127.0.0.1:${PORT}/`);
   await page.waitForSelector('main.dashboard, .admin-layout', { timeout: 20000 });
@@ -157,6 +169,37 @@ try {
         const clipped = await page.$$eval('.admin-nav-item', (items) => items.filter((i) => { const r = i.getBoundingClientRect(); return r.left < 0 || r.right > window.innerWidth + 1; }).length);
         assert(`${name}: all six view tabs are fully visible without scrolling`, clipped === 0, `${clipped} clipped`);
       }
+      await page.click('[data-admin-view="licenses"]');
+      await page.waitForSelector('#admin-license-accounts table', { timeout: 5000 });
+      assert(`${name}: accounts panel lists registered accounts with their license`, (await page.$$('#admin-license-accounts tbody tr')).length === 4);
+      assert(`${name}: an account without a license says so`, (await page.textContent('#admin-license-accounts')).includes('No license'));
+      await page.screenshot({ path: `${outDir}/${name}-licenses-accounts.png`, fullPage: true });
+      await page.click('#admin-license-accounts [data-license-view-key]');
+      await page.fill('.admin-dialog input[name="reason"]', 'Trainee asked again');
+      await page.click('[data-dialog-confirm]');
+      await page.waitForSelector('#admin-license-code', { state: 'visible' });
+      assert(`${name}: view key shows the full key and logs a reason`, (await page.textContent('#admin-license-code')).startsWith('MTR-AAAA') && page.context().adminCalls.some((c) => c.action === 'reveal-key' && c.reason === 'Trainee asked again'));
+      await page.click('[data-license-limit]');
+      await page.fill('.admin-dialog input[name="deviceLimit"]', '3');
+      await page.fill('.admin-dialog input[name="reason"]', 'Two phones');
+      await page.click('[data-dialog-confirm]');
+      await page.waitForTimeout(400);
+      assert(`${name}: device limit is sent as 3 with a reason`, page.context().adminCalls.some((c) => c.action === 'set-device-limit' && c.deviceLimit === 3));
+      await page.click('[data-license-reissue]');
+      assert(`${name}: reissue warns that the old key stops working`, (await page.textContent('.admin-dialog')).includes('stops working immediately'));
+      await page.click('[data-dialog-cancel]');
+      await page.click('[data-account-delete]');
+      const confirmDisabled = await page.$eval('[data-dialog-confirm]', (b) => b.disabled);
+      assert(`${name}: delete user is blocked until the email is typed`, confirmDisabled === true);
+      await page.fill('.admin-dialog input[name="reason"]', 'Duplicate account');
+      await page.fill('#admin-dialog-typed', 'wrong@example.com');
+      assert(`${name}: a wrong email keeps delete blocked`, await page.$eval('[data-dialog-confirm]', (b) => b.disabled));
+      await page.screenshot({ path: `${outDir}/${name}-delete-dialog.png` });
+      await page.fill('#admin-dialog-typed', 'trainee0@example.com');
+      assert(`${name}: the matching email enables delete`, !(await page.$eval('[data-dialog-confirm]', (b) => b.disabled)));
+      await page.click('[data-dialog-confirm]');
+      await page.waitForTimeout(400);
+      assert(`${name}: delete sends the user id, confirmation email and reason`, page.context().adminCalls.some((c) => c.action === 'delete-user' && c.userId === 'u-0' && c.confirmEmail === 'trainee0@example.com' && c.reason === 'Duplicate account'));
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       assert(`${name}: no horizontal page overflow`, overflow <= 1, `${overflow}px`);
     }

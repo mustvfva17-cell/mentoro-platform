@@ -1,6 +1,7 @@
 import { getTemplateFields } from './logbook-schema.js';
 import { listSpecialtyModules } from './logbooks/module-registry.js';
-import { applyAdminLayout } from './admin-layout.js';
+import { applyAdminLayout } from './admin-layout.js'
+import { adminDialog } from './admin-dialog.js';
 
 const REGISTERED_HTML_LOGBOOK_MODULES = listSpecialtyModules().filter((module) =>
   module.renderer === 'HTML' && typeof module.htmlPath === 'string'
@@ -161,7 +162,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
               '</div></article>';
           }).join('') + '</div>' : '<div class="empty-state"><strong>No confirmed enrollments yet</strong><p>Confirmed bookings appear here when an enrollment and its individual logbook instance are created.</p></div>') +
         '</section>' +
-        '<section data-admin-section="licenses" class="section-block" id="admin-license-management"><div class="section-heading"><div><p class="eyebrow">PRODUCT ACCESS</p><h2>Standalone logbook licenses</h2></div><span class="status-chip status-chip--neutral">2 devices per license</span></div>' +
+        '<section data-admin-section="licenses" class="section-block" id="admin-license-management"><div class="section-heading"><div><p class="eyebrow">PRODUCT ACCESS</p><h2>Standalone logbook licenses</h2></div><span class="status-chip status-chip--neutral">Device limit set per license</span></div>' +
           '<p class="workspace-note">Issue a specialty-specific code for a trainee. The code is shown only once; keep it private and send it directly to the trainee. Each device stores its own local progress and must be backed up separately.</p>' +
           '<form id="admin-license-issue-form" class="admin-form-card">' +
             '<div class="admin-form-grid">' +
@@ -175,6 +176,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
             '</div><button class="button button--primary" type="submit">Generate license key</button>' +
           '</form>' +
           '<div id="admin-license-issued" class="empty-state" hidden><strong>New license key — shown once</strong><p>Send the student the logbook link below and share the license key privately. The key cannot be recovered later.</p><code id="admin-license-code"></code><button class="button button--secondary button--small" id="admin-license-copy" type="button">Copy license key</button><div id="admin-license-student-link-wrap" hidden><p><strong>Student logbook link</strong></p><a id="admin-license-student-link" target="_blank" rel="noopener noreferrer"></a><button class="button button--secondary button--small" id="admin-license-copy-link" type="button">Copy student link</button></div><p id="admin-license-link-unavailable" hidden>There is no confirmed standalone student URL configured for this specialty yet.</p></div>' +
+          '<div class="section-heading" style="margin-top:18px"><h3>Accounts and licenses</h3></div><div class="admin-toolbar"><input type="search" id="admin-account-search" placeholder="Search accounts by name or email" aria-label="Search accounts"></div><div id="admin-license-accounts"><div class="loading-panel"><span class="spinner"></span><p>Loading accounts…</p></div></div>' +
           '<div class="section-heading" style="margin-top:18px"><h3>Issued licenses</h3><button class="button button--secondary button--small" id="admin-license-refresh" type="button">Refresh</button></div>' +
           '<div id="admin-license-list"><div class="loading-panel"><span class="spinner"></span><p>Loading licenses…</p></div></div>' +
         '</section>' +
@@ -441,6 +443,131 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
       };
     }
 
+    let lastLicenses = [];
+    let lastUsers = [];
+    const accountsPanel = document.querySelector('#admin-license-accounts');
+    const accountSearch = document.querySelector('#admin-account-search');
+    const LICENSE_ERRORS = {
+      key_not_recoverable: 'This key was issued before keys were stored, so it cannot be shown. Reissue a new key instead.',
+      key_decryption_unavailable: 'The key store is not available right now. Try again, or reissue a new key.',
+      release_devices_first: 'More devices are active than that limit. Release devices first, then lower the limit.',
+      license_not_active: 'Only an active license can be changed.',
+      user_has_records: 'This account has training, logbook or review records, so it cannot be deleted without losing them. Suspend the account instead.',
+      confirmation_mismatch: 'The email you typed does not match this account.',
+      cannot_delete_self: 'You cannot delete your own account.',
+      cannot_delete_administrator: 'Administrator accounts cannot be deleted here. Remove the administrator role first.'
+    };
+    const explain = (error) => LICENSE_ERRORS[error?.message] || error?.message || 'The request failed.';
+
+    function renderAccounts() {
+      if (!accountsPanel) return;
+      const query = (accountSearch?.value || '').trim().toLowerCase();
+      const users = lastUsers.filter((u) => !query || (String(u.full_name || '') + ' ' + String(u.email || '')).toLowerCase().includes(query));
+      if (!lastUsers.length) {
+        accountsPanel.innerHTML = '<div class="empty-state"><strong>No accounts to show</strong><p>Registered accounts appear here with their license.</p></div>';
+        return;
+      }
+      const byEmail = new Map();
+      for (const license of lastLicenses) {
+        const key = String(license.trainee_email || '').toLowerCase();
+        if (!key) continue;
+        if (!byEmail.has(key)) byEmail.set(key, []);
+        byEmail.get(key).push(license);
+      }
+      const rows = users.map((user) => {
+        const email = String(user.email || '').toLowerCase();
+        const licenses = byEmail.get(email) || [];
+        const licenseCell = licenses.length
+          ? licenses.map((l) => '<div class="admin-account-license"><span class="specialty-label">' + escape(l.specialty_slug) + '</span> …' + escape(l.license_hint) +
+              ' <span class="status-chip status-chip--' + (l.status === 'ACTIVE' ? 'good' : 'neutral') + '">' + escape(l.status) + '</span> ' +
+              '<small>' + (l.logbook_license_devices || []).filter((d) => !d.revoked_at).length + '/' + escape(l.device_limit || 1) + ' devices</small> ' +
+              (l.status === 'ACTIVE' ? '<button class="button button--quiet button--small" type="button" data-license-view-key="' + escape(l.id) + '">View key</button>' : '') + '</div>').join('')
+          : '<span class="muted">No license</span>';
+        return '<tr><td data-label="Account"><strong>' + escape(user.full_name || '—') + '</strong><br><small>' + escape(user.email || '') + '</small></td>' +
+          '<td data-label="Status"><span class="status-chip status-chip--neutral">' + escape(user.account_status || '—') + '</span></td>' +
+          '<td data-label="Licenses">' + licenseCell + '</td>' +
+          '<td data-label="Actions"><button class="button button--secondary button--small" type="button" data-account-issue="' + escape(user.id) + '">Issue license</button> ' +
+          '<button class="button button--quiet button--small admin-danger-text" type="button" data-account-delete="' + escape(user.id) + '">Delete user…</button></td></tr>';
+      }).join('');
+      accountsPanel.innerHTML = '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Account</th><th>Status</th><th>Licenses</th><th>Actions</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="4">No account matches that search.</td></tr>') + '</tbody></table></div>';
+    }
+    accountSearch?.addEventListener('input', renderAccounts);
+
+    function showKey(code, heading, note) {
+      issuedCode.textContent = code;
+      const strong = issuedPanel.querySelector('strong');
+      const para = issuedPanel.querySelector('p');
+      if (strong) strong.textContent = heading;
+      if (para) para.textContent = note;
+      if (licenseStudentLinkWrap) licenseStudentLinkWrap.hidden = true;
+      if (licenseStudentLinkUnavailable) licenseStudentLinkUnavailable.hidden = true;
+      issuedPanel.hidden = false;
+      issuedPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    async function runLicenseAction(button, label, action, payload, onDone) {
+      busy(button, true, label);
+      try {
+        const result = await callLicenseAdmin(action, payload);
+        await onDone(result);
+      } catch (error) {
+        showMessage(explain(error), 'error');
+      } finally {
+        busy(button, false);
+      }
+    }
+
+    licenseSection?.addEventListener('click', async (event) => {
+      const viewKey = event.target.closest('[data-license-view-key]');
+      const reissue = event.target.closest('[data-license-reissue]');
+      const limit = event.target.closest('[data-license-limit]');
+      const issueFor = event.target.closest('[data-account-issue]');
+      const del = event.target.closest('[data-account-delete]');
+      if (viewKey) {
+        const values = await adminDialog({ title: 'View license key', intro: 'The view is recorded in the audit log with your reason.', confirmLabel: 'Show key', fields: [{ name: 'reason', label: 'Reason', required: true, minlength: 3, maxlength: 500, placeholder: 'e.g. Trainee asked for the key again' }] });
+        if (!values) return;
+        await runLicenseAction(viewKey, 'Opening…', 'reveal-key', { licenseId: viewKey.dataset.licenseViewKey, reason: values.reason }, (r) => {
+          showKey(r.licenseCode, 'License key', 'Share it privately with the trainee. This view was recorded in the audit log.');
+        });
+      } else if (reissue) {
+        const values = await adminDialog({ title: 'Reissue license key', danger: true, intro: 'The current key stops working immediately and every device activated with it is released. The new key is shown once here.', confirmLabel: 'Reissue key', fields: [{ name: 'reason', label: 'Reason', required: true, minlength: 3, maxlength: 500, placeholder: 'e.g. Key was shared by mistake' }] });
+        if (!values) return;
+        await runLicenseAction(reissue, 'Reissuing…', 'reissue', { licenseId: reissue.dataset.licenseReissue, reason: values.reason }, async (r) => {
+          showKey(r.licenseCode, 'New license key — shown once', 'The old key no longer works. Send the trainee this key privately.');
+          await refreshLicenseList();
+        });
+      } else if (limit) {
+        const values = await adminDialog({ title: 'Device limit', intro: 'How many phones may use this license at the same time (1 to 10).', confirmLabel: 'Save limit', fields: [{ name: 'deviceLimit', label: 'Devices allowed', type: 'number', min: 1, max: 10, value: limit.dataset.licenseLimitValue || 1 }, { name: 'reason', label: 'Reason', required: true, minlength: 3, maxlength: 500 }] });
+        if (!values) return;
+        await runLicenseAction(limit, 'Saving…', 'set-device-limit', { licenseId: limit.dataset.licenseLimit, deviceLimit: values.deviceLimit, reason: values.reason }, async () => {
+          await refreshLicenseList();
+          showMessage('Device limit updated to ' + values.deviceLimit + '.', 'success');
+        });
+      } else if (issueFor) {
+        const user = lastUsers.find((u) => u.id === issueFor.dataset.accountIssue);
+        if (!user || !licenseIssueForm) return;
+        licenseIssueForm.querySelector('[name="traineeLabel"]').value = user.full_name || '';
+        licenseIssueForm.querySelector('[name="traineeEmail"]').value = user.email || '';
+        licenseIssueForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        licenseIssueForm.querySelector('[name="specialtySlug"]')?.focus();
+      } else if (del) {
+        const user = lastUsers.find((u) => u.id === del.dataset.accountDelete);
+        if (!user) return;
+        const values = await adminDialog({
+          title: 'Delete this user?', danger: true, confirmLabel: 'Delete user permanently',
+          intro: 'This permanently removes <strong>' + escape(user.full_name || user.email || 'this account') + '</strong> (' + escape(user.email || '') + ') and revokes their licenses. It cannot be undone. Accounts that have training, logbook or review records are refused and should be suspended instead. The deletion is recorded in the audit log.',
+          fields: [{ name: 'reason', label: 'Reason', required: true, minlength: 3, maxlength: 500 }],
+          typedConfirm: { label: 'Type the account email to confirm', expected: user.email || '' }
+        });
+        if (!values) return;
+        await runLicenseAction(del, 'Deleting…', 'delete-user', { userId: user.id, confirmEmail: user.email || '', reason: values.reason }, async () => {
+          await refreshLicenseList();
+          showMessage('User deleted.', 'success');
+        });
+      }
+    });
+
     function renderLicenseList(licenses) {
       if (!licenseList) return;
       if (!licenses.length) {
@@ -456,11 +583,12 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
           '<span class="status-chip status-chip--' + (status === 'ACTIVE' ? 'good' : 'neutral') + '">' + escape(status) + '</span></div>' +
           '<h3>' + escape(license.trainee_label) + '</h3>' +
           (license.trainee_email ? '<p>' + escape(license.trainee_email) + '</p>' : '') +
-          '<p><strong>Key:</strong> …' + escape(license.license_hint) + ' · <strong>Devices:</strong> ' + devices.activeCount + '/2</p>' +
+          '<p><strong>Key:</strong> …' + escape(license.license_hint) + ' · <strong>Devices:</strong> ' + devices.activeCount + '/' + escape(license.device_limit || 1) + '</p>' +
           '<p><strong>Issued:</strong> ' + escape(formatDate(license.created_at)) +
           (license.expires_at ? ' · <strong>Expires:</strong> ' + escape(formatDate(license.expires_at)) : ' · No expiry') + '</p>' +
           '<div class="license-device-list">' + devices.rows + '</div>' +
           '<div class="mentor-review-actions">' +
+            (status === 'ACTIVE' ? '<button class="button button--secondary button--small" type="button" data-license-view-key="' + escape(license.id) + '">View key</button><button class="button button--secondary button--small" type="button" data-license-limit="' + escape(license.id) + '" data-license-limit-value="' + escape(license.device_limit || 1) + '">Device limit</button><button class="button button--secondary button--small" type="button" data-license-reissue="' + escape(license.id) + '">Reissue key</button>' : '') +
             (status === 'ACTIVE' ? '<button class="button button--secondary button--small" type="button" data-license-reset="' + escape(license.id) + '">Release all devices</button><button class="button button--secondary button--small" type="button" data-license-revoke="' + escape(license.id) + '">Revoke license</button>' : '') +
           '</div></div></article>';
       }).join('') + '</div>';
@@ -471,7 +599,10 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
       licenseList.innerHTML = '<div class="loading-panel"><span class="spinner"></span><p>Loading licenses…</p></div>';
       try {
         const result = await callLicenseAdmin('list');
-        renderLicenseList(Array.isArray(result.licenses) ? result.licenses : []);
+        lastLicenses = Array.isArray(result.licenses) ? result.licenses : [];
+        lastUsers = Array.isArray(result.users) ? result.users : [];
+        renderLicenseList(lastLicenses);
+        renderAccounts();
       } catch (error) {
         licenseList.innerHTML = '<div class="empty-state empty-state--error"><strong>Could not load licenses</strong><p>' + escape(error?.message || 'License list request failed.') + '</p></div>';
       }
@@ -567,7 +698,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
         );
         await refreshLicenseList();
         showMessage(releaseButton ? 'Device released. The trainee can activate a replacement device.' :
-          resetButton ? 'All devices released. The trainee can activate up to two devices again.' :
+          resetButton ? 'All devices released. The trainee can activate again within the device limit of the license.' :
             'License revoked. Existing devices will be blocked on their next validation.', 'success');
       } catch (error) {
         showMessage(error?.message || 'Could not update this license.', 'error');
