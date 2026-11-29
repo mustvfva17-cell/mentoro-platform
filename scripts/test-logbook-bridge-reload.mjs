@@ -20,12 +20,45 @@ const publicRoot = resolve(projectRoot, 'public');
 const stubFile = resolve(projectRoot, 'tests/browser/logbook-bridge-parent-stub.html');
 const SLUG = process.argv[2] || process.env.MENTORO_BRIDGE_TEST_LOGBOOK || 'cardiology';
 if (!/^[a-z][a-z0-9-]*$/.test(SLUG)) throw new Error(`invalid logbook slug: ${SLUG}`);
+
+// Per-logbook adapters. The scenarios are the same for every logbook; only how a field is edited, how it is read
+// back, and the exact status strings differ. Add an entry here (and keep the cloud-save contract identical:
+// a visible "Not saved to the cloud" error, an unsynced marker, a recovery/conflict notice) when porting the fix.
+const cardiologyAdapter = {
+  storagePrefix: (instance, slug) => `mentoro_training_${instance}_${slug}_`,
+  // The two reflection fields used as the "acknowledged baseline" and the "orphaned" edit.
+  baselineField: 'confident',
+  orphanField: 'limited',
+  savedText: 'Saved to secure cloud',
+  connectedPattern: /Secure cloud logbook connected|Saved to secure cloud/,
+  async edit(child, field, text) {
+    await child.click('[data-view="progress"]');
+    await child.fill(`textarea[name="${field}"]`, text);
+    await child.click('#reflectionForm button[type="submit"]');
+  },
+  async read(child, field) {
+    await child.click('[data-view="progress"]');
+    return child.inputValue(`textarea[name="${field}"]`);
+  },
+  // Apply a change to the cloud copy's state object, as another device would.
+  // Must be a self-contained arrow function: it is serialised and run inside the workspace page.
+  setCloudField: (state, field, value) => {
+    state.reflection = Object.assign({}, state.reflection, { [field]: value });
+  }
+};
+const ADAPTERS = {
+  cardiology: cardiologyAdapter,
+  neurology: cardiologyAdapter,
+  ophthalmology: cardiologyAdapter
+};
+const adapter = ADAPTERS[SLUG];
+if (!adapter) throw new Error(`no bridge-reload adapter for "${SLUG}" (known: ${Object.keys(ADAPTERS).join(', ')})`);
 const port = Number(process.env.MENTORO_BRIDGE_TEST_PORT || 4179);
 const baseUrl = `http://127.0.0.1:${port}`;
 
 const INSTANCE = '11111111-2222-4333-8444-555555555555';
 const CLOUD_KEY = `cloud_${INSTANCE}`;
-const PREFIX = `mentoro_training_${INSTANCE}_${SLUG}_`;
+const PREFIX = adapter.storagePrefix(INSTANCE, SLUG);
 const CACHE_KEY = `${PREFIX}state`;
 const META_KEY = `${PREFIX}sync_meta`;
 const BACKUP_KEY = `${PREFIX}unsynced_backups`;
@@ -75,11 +108,7 @@ async function openLogbook(context, parent, buttonSelector) {
   await child.waitForLoadState('load');
   return child;
 }
-async function editReflection(child, field, text) {
-  await child.click('[data-view="progress"]');
-  await child.fill(`textarea[name="${field}"]`, text);
-  await child.click('#reflectionForm button[type="submit"]');
-}
+const editReflection = (child, field, text) => adapter.edit(child, field, text);
 
 // A fresh workspace + logbook with an acknowledged baseline edit; then the workspace tab is reloaded
 // while the logbook window stays open, and an edit is entered that the workspace can no longer receive.
@@ -87,13 +116,13 @@ async function orphanScenario(context) {
   const parent = await context.newPage();
   await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}`);
   const child = await openLogbook(context, parent, '#openBtn');
-  await waitFor(child, () => document.getElementById('syncStatus')?.textContent.includes('Saved to secure cloud'));
-  await editReflection(child, 'confident', 'BASELINE-EDIT acknowledged before reload');
+  await waitFor(child, (saved) => document.getElementById('syncStatus')?.textContent.includes(saved), adapter.savedText);
+  await editReflection(child, adapter.baselineField, 'BASELINE-EDIT acknowledged before reload');
   await waitFor(parent, (key) => (JSON.parse(localStorage.getItem(key) || '{}').revision || 0) >= 2, CLOUD_KEY);
   const revBefore = (await cloudOf(parent)).revision;
   await parent.reload();
   await parent.waitForLoadState('load');
-  await editReflection(child, 'limited', `${MARKER} entered after parent reload`);
+  await editReflection(child, adapter.orphanField, `${MARKER} entered after parent reload`);
   return { parent, child, revBefore };
 }
 const waitForWarning = (child) => waitFor(child, () => {
@@ -111,7 +140,7 @@ const scenarios = {
     const { parent, child, revBefore } = await orphanScenario(context);
     await child.waitForTimeout(2500);
     const early = await statusOf(child);
-    check('A1 an unacknowledged edit never claims a cloud save', !early.includes('Saved to secure cloud'), JSON.stringify(early));
+    check('A1 an unacknowledged edit never claims a cloud save', !early.includes(adapter.savedText), JSON.stringify(early));
     await waitForWarning(child);
     check('A2 a visible "not saved to the cloud" error appears', true, JSON.stringify(await statusOf(child)));
     const meta = await readJson(child, META_KEY);
@@ -121,15 +150,14 @@ const scenarios = {
 
     const reopened = await openLogbook(context, parent, '#reopenBtn');
     await waitFor(reopened, () => Boolean(document.getElementById('recoveryNotice')));
-    await reopened.click('[data-view="progress"]');
-    const limited = await reopened.inputValue('textarea[name="limited"]');
-    const confident = await reopened.inputValue('textarea[name="confident"]');
+    const limited = await adapter.read(reopened, adapter.orphanField);
+    const confident = await adapter.read(reopened, adapter.baselineField);
     check('A5 the reopened logbook restored the unsynced edit', limited.includes(MARKER), JSON.stringify(limited));
     check('A6 the reopened logbook kept the acknowledged edit', confident.includes('BASELINE-EDIT'), JSON.stringify(confident));
     await cloudHasMarker(parent, revBefore);
     check('A7 the restored edit reached the cloud', true, `revision ${(await cloudOf(parent)).revision}`);
-    await waitFor(reopened, () => document.getElementById('syncStatus')?.textContent.includes('Saved to secure cloud') &&
-      (document.getElementById('recoveryNotice')?.textContent || '').includes('restored and saved'));
+    await waitFor(reopened, (saved) => document.getElementById('syncStatus')?.textContent.includes(saved) &&
+      (document.getElementById('recoveryNotice')?.textContent || '').includes('restored and saved'), adapter.savedText);
     const after = await readJson(reopened, META_KEY);
     check('A8 after the acknowledgement the marker is clean and the notice confirms the save', Boolean(after && after.dirty === false), JSON.stringify(after));
   },
@@ -177,9 +205,8 @@ const scenarios = {
       localStorage.setItem(cloudKey, JSON.stringify(cloud));
     }, { cloudKey: CLOUD_KEY, cacheKey: CACHE_KEY });
     const reopened = await openLogbook(context, parent, '#reopenBtn');
-    await waitFor(reopened, () => /Secure cloud logbook connected|Saved to secure cloud/.test(document.getElementById('syncStatus')?.textContent || ''));
-    await reopened.click('[data-view="progress"]');
-    const kept = await reopened.inputValue('textarea[name="limited"]');
+    await waitFor(reopened, (source) => new RegExp(source).test(document.getElementById('syncStatus')?.textContent || ''), adapter.connectedPattern.source);
+    const kept = await adapter.read(reopened, adapter.orphanField);
     const quiet = (await reopened.$('#recoveryNotice')) === null && (await reopened.$('#conflictNotice')) === null;
     const meta = await readJson(reopened, META_KEY);
     check('F1 identical local and cloud state: edit kept, no notices, marker clean', kept.includes(MARKER) && quiet && Boolean(meta && meta.dirty === false),
@@ -191,10 +218,10 @@ const scenarios = {
     const parent = await context.newPage();
     await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}`);
     const child = await openLogbook(context, parent, '#openBtn');
-    await waitFor(child, () => document.getElementById('syncStatus')?.textContent.includes('Saved to secure cloud'));
-    await editReflection(child, 'confident', 'LIVE-PARENT-EDIT');
+    await waitFor(child, (saved) => document.getElementById('syncStatus')?.textContent.includes(saved), adapter.savedText);
+    await editReflection(child, adapter.baselineField, 'LIVE-PARENT-EDIT');
     await waitFor(parent, (key) => JSON.stringify(JSON.parse(localStorage.getItem(key) || '{}').state).includes('LIVE-PARENT-EDIT'), CLOUD_KEY);
-    await waitFor(child, () => document.getElementById('syncStatus')?.textContent.includes('Saved to secure cloud') && !document.getElementById('syncStatus').classList.contains('error'));
+    await waitFor(child, (saved) => document.getElementById('syncStatus')?.textContent.includes(saved) && !document.getElementById('syncStatus').classList.contains('error'), adapter.savedText);
     const meta = await readJson(child, META_KEY);
     check('D1 healthy workspace: edit acknowledged, status saved, marker clean', Boolean(meta && meta.dirty === false), JSON.stringify(await statusOf(child)));
     await child.waitForTimeout(9500);
@@ -208,33 +235,32 @@ async function conflictScenario(check, context, choice) {
   await waitForWarning(child);
   await child.close();
   // Another device saved in the meantime.
-  await parent.evaluate((key) => {
+  const elsewhere = await parent.evaluate(({ key, field, patch }) => {
     const cloud = JSON.parse(localStorage.getItem(key));
-    cloud.state.reflection = Object.assign({}, cloud.state.reflection, { confident: 'CLOUD-ELSEWHERE' });
+    cloud.state = (new Function('state', 'field', 'value', `(${patch})(state, field, value); return state;`))(cloud.state, field, 'CLOUD-ELSEWHERE');
     cloud.revision += 1;
     localStorage.setItem(key, JSON.stringify(cloud));
-  }, CLOUD_KEY);
+    return true;
+  }, { key: CLOUD_KEY, field: adapter.baselineField, patch: adapter.setCloudField.toString() });
+  if (!elsewhere) throw new Error('could not change the cloud copy');
   const reopened = await openLogbook(context, parent, '#reopenBtn');
   await waitFor(reopened, () => Boolean(document.getElementById('conflictNotice')));
-  await reopened.click('[data-view="progress"]');
-  const shownConfident = await reopened.inputValue('textarea[name="confident"]');
-  const shownLimited = await reopened.inputValue('textarea[name="limited"]');
+  const shownConfident = await adapter.read(reopened, adapter.baselineField);
+  const shownLimited = await adapter.read(reopened, adapter.orphanField);
   check(`${tag}1 the cloud version is shown while a conflict is pending`, shownConfident === 'CLOUD-ELSEWHERE' && shownLimited === '', JSON.stringify({ shownConfident, shownLimited }));
   const backups = await reopened.evaluate((key) => localStorage.getItem(key) || '', BACKUP_KEY);
   check(`${tag}2 the device edits are preserved in a backup`, backups.includes(MARKER), `backup contains the edit: ${backups.includes(MARKER)}`);
 
   if (choice === 'restore') {
     await reopened.click('#restoreDeviceEdits');
-    await reopened.click('[data-view="progress"]');
-    const restored = await reopened.inputValue('textarea[name="limited"]');
+    const restored = await adapter.read(reopened, adapter.orphanField);
     check('B3 "Restore my device edits" brings the edit back', restored.includes(MARKER), JSON.stringify(restored));
     await cloudHasMarker(parent, 0);
     check('B4 the restored edit reached the cloud', true, `revision ${(await cloudOf(parent)).revision}`);
   } else {
     reopened.once('dialog', (dialog) => dialog.accept());
     await reopened.click('#keepCloudVersion');
-    await reopened.click('[data-view="progress"]');
-    const kept = await reopened.inputValue('textarea[name="limited"]');
+    const kept = await adapter.read(reopened, adapter.orphanField);
     const cloud = await cloudOf(parent);
     check('C3 "Keep the cloud version" leaves the cloud and the form untouched', kept === '' && !JSON.stringify(cloud.state).includes(MARKER), `revision ${cloud.revision}`);
   }
