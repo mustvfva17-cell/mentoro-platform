@@ -24,6 +24,8 @@ if (!/^[a-z][a-z0-9-]*$/.test(SLUG)) throw new Error(`invalid logbook slug: ${SL
 // Per-logbook adapters. The scenarios are the same for every logbook; only how a field is edited, how it is read
 // back, and the exact status strings differ. Add an entry here (and keep the cloud-save contract identical:
 // a visible "Not saved to the cloud" error, an unsynced marker, a recovery/conflict notice) when porting the fix.
+// The local copy of the whole state, read from localStorage inside the page (self-contained arrow function).
+const defaultReadLocalState = (prefix) => JSON.parse(localStorage.getItem(prefix + 'state'));
 const cardiologyAdapter = {
   storagePrefix: (instance, slug) => `mentoro_training_${instance}_${slug}_`,
   // The two reflection fields used as the "acknowledged baseline" and the "orphaned" edit.
@@ -67,7 +69,36 @@ const pediatricsAdapter = {
     state.reflection = Object.assign({}, state.reflection, { [field]: value });
   }
 };
+// General Surgery (inline script in index.html): status is a notice element, the local copy is split across
+// mentoro_v4_* keys, and the sync marker/backups use keys in the same family.
+const generalSurgeryAdapter = {
+  storagePrefix: (instance) => `mentoro_training_${instance}_`,
+  metaName: 'mentoro_v4_sync_meta',
+  backupName: 'mentoro_v4_unsynced_backups',
+  statusSelector: '#cloud-sync-notice',
+  baselineField: 'refAreas',
+  orphanField: 'refLimited',
+  savedText: 'Saved to this training’s secure cloud logbook',
+  connectedPattern: /Cloud logbook (loaded|connected)|Saved to this training’s secure cloud logbook/,
+  async edit(child, field, text) {
+    await child.click('button[data-view="progress"]:visible');
+    await child.fill(`#${field}`, text);
+    await child.click('button:has-text("Save reflection")');
+  },
+  async read(child, field) {
+    await child.click('button[data-view="progress"]:visible');
+    return child.inputValue(`#${field}`);
+  },
+  setCloudField: (state, field, value) => {
+    state.reflection = Object.assign({}, state.reflection, { [field]: value });
+  },
+  readLocalState: (prefix) => {
+    const read = (name, fallback) => JSON.parse(localStorage.getItem(prefix + 'mentoro_v4_' + name) || fallback);
+    return { sessions: read('sessions', '[]'), cases: read('cases', '[]'), procedures: read('procedures', '[]'), roadmap: read('roadmap', '{}'), emergency: read('emergency', '[]'), reflection: read('reflection', '{}') };
+  }
+};
 const ADAPTERS = {
+  'general-surgery': generalSurgeryAdapter,
   pediatrics: pediatricsAdapter,
   // Anesthesia & ICU uses the same #ref* reflection form and wording as Pediatrics.
   'anesthesia-icu': pediatricsAdapter,
@@ -83,9 +114,9 @@ const baseUrl = `http://127.0.0.1:${port}`;
 const INSTANCE = '11111111-2222-4333-8444-555555555555';
 const CLOUD_KEY = `cloud_${INSTANCE}`;
 const PREFIX = adapter.storagePrefix(INSTANCE, SLUG);
-const CACHE_KEY = `${PREFIX}state`;
-const META_KEY = `${PREFIX}sync_meta`;
-const BACKUP_KEY = `${PREFIX}unsynced_backups`;
+const STATUS_SELECTOR = adapter.statusSelector || '#syncStatus';
+const META_KEY = `${PREFIX}${adapter.metaName || 'sync_meta'}`;
+const BACKUP_KEY = `${PREFIX}${adapter.backupName || 'unsynced_backups'}`;
 const MARKER = 'ORPHANED-MARKER-123';
 
 const MIME = {
@@ -124,7 +155,7 @@ const browser = await chromium.launch({
 
 const waitFor = (page, predicate, argument, timeout = 15000) => page.waitForFunction(predicate, argument, { timeout });
 const cloudOf = (parent) => parent.evaluate((key) => JSON.parse(localStorage.getItem(key) || '{}'), CLOUD_KEY);
-const statusOf = (page) => page.textContent('#syncStatus');
+const statusOf = (page) => page.textContent(STATUS_SELECTOR);
 const readJson = (page, key) => page.evaluate((storageKey) => JSON.parse(localStorage.getItem(storageKey) || 'null'), key);
 
 async function openLogbook(context, parent, buttonSelector) {
@@ -140,7 +171,7 @@ async function orphanScenario(context) {
   const parent = await context.newPage();
   await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}`);
   const child = await openLogbook(context, parent, '#openBtn');
-  await waitFor(child, (source) => new RegExp(source).test(document.getElementById('syncStatus')?.textContent || ''), adapter.connectedPattern.source);
+  await waitFor(child, (source) => new RegExp(source).test(window.__bridgeStatusNode()?.textContent || ''), adapter.connectedPattern.source);
   await editReflection(child, adapter.baselineField, 'BASELINE-EDIT acknowledged before reload');
   await waitFor(parent, (key) => (JSON.parse(localStorage.getItem(key) || '{}').revision || 0) >= 2, CLOUD_KEY);
   const revBefore = (await cloudOf(parent)).revision;
@@ -150,7 +181,7 @@ async function orphanScenario(context) {
   return { parent, child, revBefore };
 }
 const waitForWarning = (child) => waitFor(child, () => {
-  const node = document.getElementById('syncStatus');
+  const node = window.__bridgeStatusNode();
   return node.classList.contains('error') && node.textContent.includes('Not saved to the cloud');
 });
 const cloudHasMarker = (parent, revisionAbove = 0) => waitFor(parent, (args) => {
@@ -180,7 +211,7 @@ const scenarios = {
     check('A6 the reopened logbook kept the acknowledged edit', confident.includes('BASELINE-EDIT'), JSON.stringify(confident));
     await cloudHasMarker(parent, revBefore);
     check('A7 the restored edit reached the cloud', true, `revision ${(await cloudOf(parent)).revision}`);
-    await waitFor(reopened, (saved) => document.getElementById('syncStatus')?.textContent.includes(saved) &&
+    await waitFor(reopened, (saved) => window.__bridgeStatusNode()?.textContent.includes(saved) &&
       (document.getElementById('recoveryNotice')?.textContent || '').includes('restored and saved'), adapter.savedText);
     const after = await readJson(reopened, META_KEY);
     check('A8 after the acknowledgement the marker is clean and the notice confirms the save', Boolean(after && after.dirty === false), JSON.stringify(after));
@@ -222,14 +253,14 @@ const scenarios = {
     const { parent, child } = await orphanScenario(context);
     await waitForWarning(child);
     await child.close();
-    await parent.evaluate(({ cloudKey, cacheKey }) => {
+    await parent.evaluate(({ cloudKey, prefix, reader }) => {
       const cloud = JSON.parse(localStorage.getItem(cloudKey));
-      cloud.state = JSON.parse(localStorage.getItem(cacheKey));
+      cloud.state = (new Function('prefix', `return (${reader})(prefix);`))(prefix);
       cloud.revision += 1;
       localStorage.setItem(cloudKey, JSON.stringify(cloud));
-    }, { cloudKey: CLOUD_KEY, cacheKey: CACHE_KEY });
+    }, { cloudKey: CLOUD_KEY, prefix: PREFIX, reader: (adapter.readLocalState || defaultReadLocalState).toString() });
     const reopened = await openLogbook(context, parent, '#reopenBtn');
-    await waitFor(reopened, (source) => new RegExp(source).test(document.getElementById('syncStatus')?.textContent || ''), adapter.connectedPattern.source);
+    await waitFor(reopened, (source) => new RegExp(source).test(window.__bridgeStatusNode()?.textContent || ''), adapter.connectedPattern.source);
     const kept = await adapter.read(reopened, adapter.orphanField);
     const quiet = (await reopened.$('#recoveryNotice')) === null && (await reopened.$('#conflictNotice')) === null;
     const meta = await readJson(reopened, META_KEY);
@@ -242,10 +273,10 @@ const scenarios = {
     const parent = await context.newPage();
     await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}`);
     const child = await openLogbook(context, parent, '#openBtn');
-    await waitFor(child, (source) => new RegExp(source).test(document.getElementById('syncStatus')?.textContent || ''), adapter.connectedPattern.source);
+    await waitFor(child, (source) => new RegExp(source).test(window.__bridgeStatusNode()?.textContent || ''), adapter.connectedPattern.source);
     await editReflection(child, adapter.baselineField, 'LIVE-PARENT-EDIT');
     await waitFor(parent, (key) => JSON.stringify(JSON.parse(localStorage.getItem(key) || '{}').state).includes('LIVE-PARENT-EDIT'), CLOUD_KEY);
-    await waitFor(child, (saved) => document.getElementById('syncStatus')?.textContent.includes(saved) && !document.getElementById('syncStatus').classList.contains('error'), adapter.savedText);
+    await waitFor(child, (saved) => window.__bridgeStatusNode()?.textContent.includes(saved) && !window.__bridgeStatusNode().classList.contains('error'), adapter.savedText);
     const meta = await readJson(child, META_KEY);
     check('D1 healthy workspace: edit acknowledged, status saved, marker clean', Boolean(meta && meta.dirty === false), JSON.stringify(await statusOf(child)));
     await child.waitForTimeout(9500);
@@ -296,6 +327,9 @@ const outcomes = await Promise.all(Object.entries(scenarios).map(async ([name, r
   const results = [];
   const check = (label, ok, detail) => results.push({ label, ok: Boolean(ok), detail });
   const context = await browser.newContext();
+  await context.addInitScript((selector) => {
+    window.__bridgeStatusNode = () => document.querySelector(selector);
+  }, STATUS_SELECTOR);
   try {
     await run(check, context);
   } catch (error) {
