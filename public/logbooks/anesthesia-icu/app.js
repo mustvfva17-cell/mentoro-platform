@@ -218,12 +218,19 @@ const previewMode = pageParams.get('mode') === 'preview' ||
 let readOnlyMode = pageParams.get('readonly') === '1';
 let cloudReady = previewMode;
 let cloudDirty = false;
+let lastQueuedSnapshot = '';
+let ackTimer = null;
+let ackedFingerprint = null;
+const ACK_TIMEOUT_MS = 8000;
 let saveTimer = null;
 let mentorReviews = [];
 const reviewMessages = Object.create(null);
 const reviewPending = new Set();
 const storagePrefix = 'mentoro_anesthesia_preview_';
-const store={get:(k,f='')=>{try{return localStorage.getItem(storagePrefix+k)??f}catch(e){return f}},set:(k,v)=>{try{localStorage.setItem(storagePrefix+k,v)}catch(e){}}};
+// Bridge mode keeps a local copy of the trainee's entries under its own instance-scoped key (like the other logbooks),
+// so an edit that the workspace never acknowledged survives until the logbook is reopened.
+const bridgeStoragePrefix = instanceId && !previewMode && !licensedMode ? 'mentoro_training_' + instanceId + '_anesthesia-icu_' : storagePrefix;
+const store={get:(k,f='')=>{try{return localStorage.getItem(bridgeStoragePrefix+k)??f}catch(e){return f}},set:(k,v)=>{try{localStorage.setItem(bridgeStoragePrefix+k,v)}catch(e){}}};
 function emptyState(){return {sessions:[],cases:[],procedures:[],roadmap:{},emergency:[],reflection:{}};}
 function makeId(){return window.crypto&&typeof window.crypto.randomUUID==='function'?window.crypto.randomUUID():'anesthesia-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);}
 function normalizeState(value){
@@ -251,15 +258,148 @@ function normalizeState(value){
  return {state,changed};
 }
 let cachedSnapshot=null;
-if(previewMode){try{const raw=store.get('state','');if(raw)cachedSnapshot=normalizeState(JSON.parse(raw));}catch(_){cachedSnapshot=null;}}
+if(previewMode||bridgeStoragePrefix!==storagePrefix){try{const raw=store.get('state','');if(raw)cachedSnapshot=normalizeState(JSON.parse(raw));}catch(_){cachedSnapshot=null;}}
 var data=previewMode?(cachedSnapshot?.state||emptyState()):emptyState();
 function currentCloudState(){return {sessions:data.sessions,cases:data.cases,procedures:data.procedures,roadmap:data.roadmap,emergency:data.emergency,reflection:data.reflection};}
 function syncStatus(message,isError=false){const el=document.getElementById('syncStatus');if(!el)return;el.textContent=message;el.classList.toggle('error',Boolean(isError));}
 function setCloudLoading(loading){const el=document.querySelector('main.content');if(el){el.inert=Boolean(loading);if(loading)el.setAttribute('aria-busy','true');else el.removeAttribute('aria-busy');}}
+function canonical(value) {
+  if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
+  if (value && typeof value === "object") {
+    return "{" + Object.keys(value).filter(function (key) { return value[key] !== undefined; }).sort().map(function (key) {
+      return JSON.stringify(key) + ":" + canonical(value[key]);
+    }).join(",") + "}";
+  }
+  return JSON.stringify(value);
+}
+// Key-order independent fingerprint: PostgreSQL jsonb does not preserve object key order.
+function fingerprint(stateObject) {
+  const text = canonical(stateObject);
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ code, 2654435761);
+    h2 = Math.imul(h2 ^ code, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) + ":" + text.length;
+}
+function readSyncMeta() {
+  try {
+    const meta = JSON.parse(store.get("sync_meta", "null"));
+    return meta && typeof meta === "object" ? meta : null;
+  } catch (_) { return null; }
+}
+function markSyncMeta(dirty, knownCloudFingerprint) {
+  if (knownCloudFingerprint !== undefined) ackedFingerprint = knownCloudFingerprint;
+  store.set("sync_meta", JSON.stringify({
+    dirty: Boolean(dirty),
+    ackedFingerprint: ackedFingerprint,
+    updatedAt: new Date().toISOString()
+  }));
+}
+function armAckTimer() {
+  if (ackTimer) clearTimeout(ackTimer);
+  ackTimer = setTimeout(function () {
+    ackTimer = null;
+    if (cloudDirty) {
+      syncStatus("Not saved to the cloud. Your edits are kept on this device — close this window and reopen the logbook from the MENTORO workspace to sync them.", true);
+    }
+  }, ACK_TIMEOUT_MS);
+}
+function readBackups() {
+  try {
+    const list = JSON.parse(store.get("unsynced_backups", "[]"));
+    return Array.isArray(list) ? list : [];
+  } catch (_) { return []; }
+}
+function keepUnsyncedBackup(stateObject) {
+  const list = readBackups();
+  list.push({ savedAt: new Date().toISOString(), state: stateObject });
+  store.set("unsynced_backups", JSON.stringify(list.slice(-3)));
+}
+function planRecovery(localObject, cloudObject) {
+  const meta = readSyncMeta();
+  if (!meta || meta.dirty !== true) return null;
+  const cloudFp = fingerprint(cloudObject);
+  // The save landed even though its acknowledgement never arrived.
+  if (fingerprint(localObject) === cloudFp) return null;
+  // The cloud still holds what this device last synced, so the local edits are strictly newer.
+  return { action: meta.ackedFingerprint && meta.ackedFingerprint === cloudFp ? "adopt" : "conflict" };
+}
+function showNotice(id, text, buttons) {
+  let node = document.getElementById(id);
+  if (!node) {
+    node = document.createElement("div");
+    node.id = id;
+    node.setAttribute("role", "status");
+    node.style.cssText = "margin:12px 0;padding:12px 14px;border:1px solid currentColor;border-radius:10px;font-size:14px;line-height:1.45";
+    const anchor = document.getElementById("syncStatus");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(node, anchor.nextSibling);
+    else if (document.querySelector("main.content")) document.querySelector("main.content").prepend(node);
+  }
+  node.textContent = "";
+  const message = document.createElement("p");
+  message.style.margin = "0 0 8px";
+  message.textContent = text;
+  node.appendChild(message);
+  (buttons || []).forEach(function (spec) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn";
+    button.id = spec.id;
+    button.textContent = spec.label;
+    button.style.marginRight = "8px";
+    button.addEventListener("click", spec.onClick);
+    node.appendChild(button);
+  });
+}
+function removeNotice(id) {
+  const node = document.getElementById(id);
+  if (node) node.remove();
+}
+function finishRecoveryNotice() {
+  const node = document.getElementById("recoveryNotice");
+  if (!node) return;
+  node.textContent = "Edits from your previous session were restored and saved to the cloud.";
+  setTimeout(function () { removeNotice("recoveryNotice"); }, 10000);
+}
+function offerBackupRestore() {
+  if (readOnlyMode || !readBackups().length) return;
+  showNotice("conflictNotice", "Edits from an earlier session never reached the cloud, and the cloud version changed in the meantime. They are kept on this device.", [
+    { id: "restoreDeviceEdits", label: "Restore my device edits", onClick: restoreBackup },
+    { id: "keepCloudVersion", label: "Keep the cloud version", onClick: discardBackup }
+  ]);
+}
+function restoreBackup() {
+  const list = readBackups();
+  const latest = list[list.length - 1];
+  removeNotice("conflictNotice");
+  if (!latest) return;
+  data = normalizeState(latest.state).state;
+  store.set("unsynced_backups", JSON.stringify(list.slice(0, -1)));
+  render();
+  save({ flushNow: true });
+  offerBackupRestore();
+}
+function discardBackup() {
+  if (!window.confirm("Discard the edits kept on this device? This cannot be undone.")) return;
+  store.set("unsynced_backups", JSON.stringify(readBackups().slice(0, -1)));
+  removeNotice("conflictNotice");
+  offerBackupRestore();
+}
 function postCloudState(flushNow=false){
- if(!instanceId||previewMode||!window.opener||!cloudReady||readOnlyMode)return;
- try{window.opener.postMessage({type:'MENTORO_LOGBOOK_STATE_CHANGED',instanceId,state:currentCloudState(),flushNow:flushNow===true},window.location.origin);cloudDirty=true;syncStatus('Saving to MENTORO cloud…');}
- catch(_){syncStatus('Cloud connection unavailable',true);}
+  if(!instanceId||previewMode||!window.opener||!cloudReady||readOnlyMode)return;
+  const snapshot=JSON.stringify(currentCloudState());
+  lastQueuedSnapshot=snapshot;
+  cloudDirty=true;
+  try{
+    window.opener.postMessage({type:'MENTORO_LOGBOOK_STATE_CHANGED',instanceId,state:JSON.parse(snapshot),flushNow:flushNow===true},window.location.origin);
+    syncStatus('Saving to MENTORO cloud…');
+    armAckTimer();
+  }catch(_){syncStatus('Cloud connection unavailable',true);}
 }
 function save(options={}){
  if(readOnlyMode)return;
@@ -272,6 +412,8 @@ function save(options={}){
   return;
  }
  if(!cloudReady){syncStatus('Waiting for the MENTORO cloud state to load. No changes were saved.',true);return;}
+ store.set('state',JSON.stringify(currentCloudState()));
+ markSyncMeta(true);
  if(saveTimer)clearTimeout(saveTimer);
  if(options.flushNow)postCloudState(true);else saveTimer=setTimeout(()=>postCloudState(false),500);
 }
@@ -322,16 +464,38 @@ function receiveParentMessage(event){
  }
  if(message.type==='MENTORO_LOGBOOK_SET_READ_ONLY'){readOnlyMode=true;render();syncStatus('Read-only mentor review mode');return;}
  if(message.type==='MENTORO_LOGBOOK_LOAD_STATE'){
-  readOnlyMode=readOnlyMode||message.readOnly===true;let normalized={state:emptyState(),changed:false};
-  if(message.hasCloudState&&message.state&&typeof message.state==='object')normalized=normalizeState(message.state);
-  data=normalized.state;cloudReady=true;cloudDirty=false;setCloudLoading(false);
+  readOnlyMode=readOnlyMode||message.readOnly===true;
+  let normalized={state:emptyState(),changed:false};let recovery=null;let cloudFingerprint=null;
+  // What this device held before the cloud copy arrived (the instance-scoped local copy).
+  const localBefore=JSON.parse(JSON.stringify(cachedSnapshot?cachedSnapshot.state:emptyState()));
+  if(message.hasCloudState&&message.state&&typeof message.state==='object'){
+   normalized=normalizeState(message.state);data=normalized.state;
+   cloudFingerprint=fingerprint(currentCloudState());
+   if(!readOnlyMode)recovery=planRecovery(localBefore,currentCloudState());
+  }else if(!readOnlyMode&&cachedSnapshot&&Object.keys(cachedSnapshot.state).length){
+   // An earlier first save may have been interrupted; keep the local copy and push it.
+   normalized={state:normalizeState(localBefore).state,changed:true};data=normalized.state;
+  }else{data=normalized.state;if(!readOnlyMode)normalized.changed=true;} // first open: create the cloud copy, as the other logbooks do
+  if(recovery&&recovery.action==='adopt'){data=normalizeState(localBefore).state;normalized.changed=true;}
+  else if(recovery&&recovery.action==='conflict'){keepUnsyncedBackup(localBefore);}
+  cloudReady=true;cloudDirty=false;
+  lastQueuedSnapshot=JSON.stringify(currentCloudState());
+  if(!readOnlyMode){store.set('state',lastQueuedSnapshot);markSyncMeta(Boolean(recovery&&recovery.action==='adopt'),cloudFingerprint);}
+  setCloudLoading(false);
   render();syncStatus(readOnlyMode?'Read-only mentor review mode':'Connected · cloud state loaded');
+  if(!readOnlyMode&&recovery&&recovery.action==='adopt')showNotice('recoveryNotice','Edits from your previous session were found on this device and are being saved to the cloud.');
+  offerBackupRestore();
   if(normalized.changed&&!readOnlyMode)postCloudState(true);
   return;
  }
  if(message.type==='MENTORO_LOGBOOK_SAVE_RESULT'){
-  if(message.ok){cloudDirty=false;syncStatus('Saved to MENTORO cloud');}
-  else syncStatus(message.error||'Cloud save failed',true);return;
+  if(ackTimer){clearTimeout(ackTimer);ackTimer=null;}
+  if(message.ok){
+   if(JSON.stringify(currentCloudState())===lastQueuedSnapshot){
+    cloudDirty=false;markSyncMeta(false,fingerprint(JSON.parse(lastQueuedSnapshot)));finishRecoveryNotice();syncStatus('Saved to MENTORO cloud');
+   }else{syncStatus('Saving to MENTORO cloud…');armAckTimer();}
+  }else{cloudDirty=true;syncStatus(message.error||'Cloud save failed',true);}
+  return;
  }
  if(message.type==='MENTORO_LOGBOOK_LOAD_ERROR'){setCloudLoading(false);cloudReady=false;syncStatus(message.error||'Could not load cloud logbook',true);return;}
 }

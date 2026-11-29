@@ -69,6 +69,8 @@ const pediatricsAdapter = {
 };
 const ADAPTERS = {
   pediatrics: pediatricsAdapter,
+  // Anesthesia & ICU uses the same #ref* reflection form and wording as Pediatrics.
+  'anesthesia-icu': pediatricsAdapter,
   cardiology: cardiologyAdapter,
   neurology: cardiologyAdapter,
   ophthalmology: cardiologyAdapter
@@ -138,7 +140,7 @@ async function orphanScenario(context) {
   const parent = await context.newPage();
   await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}`);
   const child = await openLogbook(context, parent, '#openBtn');
-  await waitFor(child, (saved) => document.getElementById('syncStatus')?.textContent.includes(saved), adapter.savedText);
+  await waitFor(child, (source) => new RegExp(source).test(document.getElementById('syncStatus')?.textContent || ''), adapter.connectedPattern.source);
   await editReflection(child, adapter.baselineField, 'BASELINE-EDIT acknowledged before reload');
   await waitFor(parent, (key) => (JSON.parse(localStorage.getItem(key) || '{}').revision || 0) >= 2, CLOUD_KEY);
   const revBefore = (await cloudOf(parent)).revision;
@@ -240,7 +242,7 @@ const scenarios = {
     const parent = await context.newPage();
     await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}`);
     const child = await openLogbook(context, parent, '#openBtn');
-    await waitFor(child, (saved) => document.getElementById('syncStatus')?.textContent.includes(saved), adapter.savedText);
+    await waitFor(child, (source) => new RegExp(source).test(document.getElementById('syncStatus')?.textContent || ''), adapter.connectedPattern.source);
     await editReflection(child, adapter.baselineField, 'LIVE-PARENT-EDIT');
     await waitFor(parent, (key) => JSON.stringify(JSON.parse(localStorage.getItem(key) || '{}').state).includes('LIVE-PARENT-EDIT'), CLOUD_KEY);
     await waitFor(child, (saved) => document.getElementById('syncStatus')?.textContent.includes(saved) && !document.getElementById('syncStatus').classList.contains('error'), adapter.savedText);
