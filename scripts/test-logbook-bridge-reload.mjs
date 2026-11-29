@@ -46,7 +46,29 @@ const cardiologyAdapter = {
     state.reflection = Object.assign({}, state.reflection, { [field]: value });
   }
 };
+// Pediatrics (inline script in index.html): the reflection is a set of #ref* textareas saved by a "Save reflection"
+// button, which writes every field from the page.
+const pediatricsAdapter = {
+  storagePrefix: (instance, slug) => `mentoro_training_${instance}_${slug}_`,
+  baselineField: 'refAreas',
+  orphanField: 'refLimited',
+  savedText: 'Saved to MENTORO cloud',
+  connectedPattern: /Connected · cloud state loaded|Saved to MENTORO cloud/,
+  async edit(child, field, text) {
+    await child.click('[data-view="progress"]');
+    await child.fill(`#${field}`, text);
+    await child.click('button:has-text("Save reflection")');
+  },
+  async read(child, field) {
+    await child.click('[data-view="progress"]');
+    return child.inputValue(`#${field}`);
+  },
+  setCloudField: (state, field, value) => {
+    state.reflection = Object.assign({}, state.reflection, { [field]: value });
+  }
+};
 const ADAPTERS = {
+  pediatrics: pediatricsAdapter,
   cardiology: cardiologyAdapter,
   neurology: cardiologyAdapter,
   ophthalmology: cardiologyAdapter
