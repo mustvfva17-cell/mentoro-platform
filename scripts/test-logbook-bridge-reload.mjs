@@ -169,9 +169,9 @@ const editReflection = (child, field, text) => adapter.edit(child, field, text);
 
 // A fresh workspace + logbook with an acknowledged baseline edit; then the workspace tab is reloaded
 // while the logbook window stays open, and an edit is entered that the workspace can no longer receive.
-async function orphanScenario(context) {
+async function orphanScenario(context, query = '') {
   const parent = await context.newPage();
-  await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}`);
+  await parent.goto(`${baseUrl}/parent.html?logbook=${SLUG}${query}`);
   const child = await openLogbook(context, parent, '#openBtn');
   await waitFor(child, (source) => new RegExp(source).test(window.__bridgeStatusNode()?.textContent || ''), adapter.connectedPattern.source);
   await editReflection(child, adapter.baselineField, 'BASELINE-EDIT acknowledged before reload');
@@ -268,6 +268,19 @@ const scenarios = {
     const meta = await readJson(reopened, META_KEY);
     check('F1 identical local and cloud state: edit kept, no notices, marker clean', kept.includes(MARKER) && quiet && Boolean(meta && meta.dirty === false),
       JSON.stringify({ keptEdit: kept.includes(MARKER), quiet, dirty: meta && meta.dirty }));
+  },
+
+  // The fixed workspace (src/main.js re-adopts the logbook window it opened) saves an edit made after the workspace reload
+  // without the logbook window being closed and reopened.
+  async G(check, context) {
+    const { parent, child } = await orphanScenario(context, '&adopt=1');
+    await cloudHasMarker(parent);
+    await waitFor(child, (source) => new RegExp(source).test(window.__bridgeStatusNode()?.textContent || ''), adapter.savedText);
+    const status = await statusOf(child);
+    const meta = await readJson(child, META_KEY);
+    const stillThere = await adapter.read(child, adapter.orphanField);
+    check('G1 after a workspace reload the open logbook window is re-adopted and its edit reaches the cloud', true, `revision ${(await cloudOf(parent)).revision}`);
+    check('G2 the logbook confirms the save, keeps the edit and the marker is clean', status.includes(adapter.savedText) && stillThere.includes(MARKER) && Boolean(meta && meta.dirty === false), JSON.stringify({ status, kept: stillThere.includes(MARKER), dirty: meta && meta.dirty }));
   },
 
   // A healthy workspace still confirms saves, and no false warning appears later.
