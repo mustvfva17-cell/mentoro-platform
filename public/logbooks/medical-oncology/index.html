@@ -1121,9 +1121,91 @@ function setCloudLoading(loading){
  content.inert=loading || !htmlCloudReady;
  if(loading)content.setAttribute('aria-busy','true');else content.removeAttribute('aria-busy');
 }
+function setCloudNotice(text,kind){if(window.__setCloudNotice)window.__setCloudNotice(text,kind);}
+let ackTimer = null;
+let ackedRevision = null;
+let htmlCloudDirty = false;
+let lastQueuedCloudSnapshot = '';
+const ACK_TIMEOUT_MS = 8000;
+const SYNC_META_KEY = 'mentoro_v4_sync_meta';
+const UNSYNCED_BACKUPS_KEY = 'mentoro_v4_unsynced_backups';
+function canonicalState(value){
+ if(Array.isArray(value))return '['+value.map(canonicalState).join(',')+']';
+ if(value&&typeof value==='object')return '{'+Object.keys(value).filter(k=>value[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canonicalState(value[k])).join(',')+'}';
+ return JSON.stringify(value);
+}
+function sameState(a,b){return canonicalState(a)===canonicalState(b);}
+function readSyncMeta(){try{const meta=JSON.parse(store.get(SYNC_META_KEY,'null'));return meta&&typeof meta==='object'?meta:null;}catch(_){return null;}}
+function markSyncMeta(dirty,knownCloudRevision){
+ if(knownCloudRevision!==undefined)ackedRevision=knownCloudRevision;
+ store.set(SYNC_META_KEY,JSON.stringify({dirty:Boolean(dirty),ackedRevision:ackedRevision,updatedAt:new Date().toISOString()}));
+}
+function armAckTimer(){
+ if(ackTimer)clearTimeout(ackTimer);
+ ackTimer=setTimeout(()=>{ackTimer=null;if(htmlCloudDirty)setCloudNotice('Not saved to the cloud. Your edits are kept on this device — close this window and reopen the logbook from the MENTORO workspace to sync them.','error');},ACK_TIMEOUT_MS);
+}
+function readUnsyncedBackups(){try{const list=JSON.parse(store.get(UNSYNCED_BACKUPS_KEY,'[]'));return Array.isArray(list)?list:[];}catch(_){return [];}}
+function keepUnsyncedBackup(stateObject){const list=readUnsyncedBackups();list.push({savedAt:new Date().toISOString(),state:stateObject});store.set(UNSYNCED_BACKUPS_KEY,JSON.stringify(list.slice(-3)));}
+// The cloud revision is the conflict signal; a state comparison only suppresses false alarms.
+function planRecovery(localObject,cloudObject,cloudRevision){
+ const meta=readSyncMeta();
+ if(!meta||meta.dirty!==true)return null;
+ if(sameState(localObject,cloudObject))return null;
+ return {action:Number.isInteger(meta.ackedRevision)&&meta.ackedRevision===cloudRevision?'adopt':'conflict'};
+}
+function applyStateObject(source){
+ data.sessions=Array.isArray(source.sessions)?source.sessions:[];
+ data.cases=Array.isArray(source.cases)?source.cases:[];
+ data.procedures=Array.isArray(source.procedures)?source.procedures:[];
+ data.roadmap=source.roadmap&&typeof source.roadmap==='object'?source.roadmap:{};
+ data.emergency=Array.isArray(source.emergency)?source.emergency:[];
+ data.reflection=source.reflection&&typeof source.reflection==='object'?source.reflection:{};
+}
+function persistLocalState(){
+ store.set('mentoro_v4_sessions',JSON.stringify(data.sessions));store.set('mentoro_v4_cases',JSON.stringify(data.cases));store.set('mentoro_v4_procedures',JSON.stringify(data.procedures));store.set('mentoro_v4_roadmap',JSON.stringify(data.roadmap));store.set('mentoro_v4_emergency',JSON.stringify(data.emergency));store.set('mentoro_v4_reflection',JSON.stringify(data.reflection));
+}
+// Recovery notices use the page's own notice style (privacy-note, placed above the main content).
+function showSyncNotice(id,text,buttons){
+ let node=document.getElementById(id);
+ if(!node){
+  node=document.createElement('div');node.id=id;node.className='privacy-note';node.setAttribute('role','status');
+  const content=document.querySelector('main.content');if(content)content.prepend(node);else document.body.prepend(node);
+ }
+ node.textContent='';
+ const message=document.createElement('p');message.style.margin='0 0 8px';message.textContent=text;node.appendChild(message);
+ (buttons||[]).forEach(spec=>{const button=document.createElement('button');button.type='button';button.className='btn';button.id=spec.id;button.textContent=spec.label;button.style.marginRight='8px';button.addEventListener('click',spec.onClick);node.appendChild(button);});
+}
+function removeSyncNotice(id){const node=document.getElementById(id);if(node)node.remove();}
+function finishRecoveryNotice(){
+ const node=document.getElementById('recoveryNotice');if(!node)return;
+ node.textContent='Edits from your previous session were restored and saved to the cloud.';
+ setTimeout(()=>removeSyncNotice('recoveryNotice'),10000);
+}
+function offerBackupRestore(){
+ if(readonlyMode||!readUnsyncedBackups().length)return;
+ showSyncNotice('conflictNotice','Edits from an earlier session never reached the cloud, and the cloud version changed in the meantime. They are kept on this device.',[
+  {id:'restoreDeviceEdits',label:'Restore my device edits',onClick:restoreUnsyncedBackup},
+  {id:'keepCloudVersion',label:'Keep the cloud version',onClick:discardUnsyncedBackup}
+ ]);
+}
+function restoreUnsyncedBackup(){
+ const list=readUnsyncedBackups();const latest=list[list.length-1];
+ removeSyncNotice('conflictNotice');
+ if(!latest)return;
+ applyStateObject(latest.state);
+ store.set(UNSYNCED_BACKUPS_KEY,JSON.stringify(list.slice(0,-1)));
+ render();save();
+ offerBackupRestore();
+}
+function discardUnsyncedBackup(){
+ if(!window.confirm('Discard the edits kept on this device? This cannot be undone.'))return;
+ store.set(UNSYNCED_BACKUPS_KEY,JSON.stringify(readUnsyncedBackups().slice(0,-1)));
+ removeSyncNotice('conflictNotice');
+ offerBackupRestore();
+}
 function notifyCloudStateChanged(options={}){
  if(readonlyMode||!instanceId||!window.opener||!htmlCloudReady)return;
- try{window.opener.postMessage({type:'MENTORO_LOGBOOK_STATE_CHANGED',instanceId,state:currentCloudState(),flushNow:options.flushNow===true},window.location.origin);}catch(e){}
+ try{const snapshot=JSON.stringify(currentCloudState());lastQueuedCloudSnapshot=snapshot;htmlCloudDirty=true;window.opener.postMessage({type:'MENTORO_LOGBOOK_STATE_CHANGED',instanceId,state:JSON.parse(snapshot),flushNow:options.flushNow===true},window.location.origin);setCloudNotice('Saving to this training’s secure cloud logbook… Do not enter patient-identifying information.');armAckTimer();}catch(e){}
 }
 window.addEventListener('pagehide',()=>notifyCloudStateChanged({flushNow:true}));
 function save(){
@@ -1134,6 +1216,7 @@ function save(){
   return;
  }
  store.set('mentoro_v4_sessions',JSON.stringify(data.sessions));store.set('mentoro_v4_cases',JSON.stringify(data.cases));store.set('mentoro_v4_procedures',JSON.stringify(data.procedures));store.set('mentoro_v4_roadmap',JSON.stringify(data.roadmap));store.set('mentoro_v4_emergency',JSON.stringify(data.emergency));store.set('mentoro_v4_reflection',JSON.stringify(data.reflection));
+ if(instanceId&&window.opener&&htmlCloudReady&&!previewMode)markSyncMeta(true);
  notifyCloudStateChanged();
 }
 function labelView(v){return v==='dashboard'?'Overview':v==='cases'?'Clinical Cases':v==='emergency'?'Emergency':v==='progress'?'Progress':v.charAt(0).toUpperCase()+v.slice(1)}
@@ -1516,8 +1599,9 @@ window.addEventListener('message',event=>{
  const setCloudNotice=(text,kind='info')=>{
   let note=document.getElementById('cloud-sync-notice');
   if(!note){note=document.createElement('div');note.id='cloud-sync-notice';note.className='privacy-note';note.setAttribute('role','status');const content=document.querySelector('main.content');if(kind==='error'&&content)content.before(note);else content?.prepend(note);}
-  note.textContent=text;note.style.display='block';note.hidden=false;note.style.borderColor=kind==='error'?'var(--danger)':'';
+  note.textContent=text;note.style.display='block';note.hidden=false;note.classList.toggle('error',kind==='error');note.style.borderColor=kind==='error'?'var(--danger)':'';
  };
+ window.__setCloudNotice=setCloudNotice;
  if(msg.type==='MENTORO_LOGBOOK_SET_READ_ONLY'){
   readonlyMode=true;
   render();
@@ -1527,21 +1611,24 @@ window.addEventListener('message',event=>{
  if(msg.type==='MENTORO_LOGBOOK_LOAD_STATE'){
   readonlyMode=readonlyMode||msg.readOnly===true;
   window.__mentoroCloudRevision=Number(msg.revision||0);
+  const cloudRevision=window.__mentoroCloudRevision;
+  const localBefore=JSON.parse(JSON.stringify(currentCloudState()));
   if(msg.hasCloudState&&msg.state&&typeof msg.state==='object'){
-   data.sessions=Array.isArray(msg.state.sessions)?msg.state.sessions:[];
-   data.cases=Array.isArray(msg.state.cases)?msg.state.cases:[];
-   data.procedures=Array.isArray(msg.state.procedures)?msg.state.procedures:[];
-   data.roadmap=msg.state.roadmap&&typeof msg.state.roadmap==='object'?msg.state.roadmap:{};
-   data.emergency=Array.isArray(msg.state.emergency)?msg.state.emergency:[];
-   data.reflection=msg.state.reflection&&typeof msg.state.reflection==='object'?msg.state.reflection:{};
+   applyStateObject(msg.state);
+   const recovery=readonlyMode?null:planRecovery(localBefore,currentCloudState(),cloudRevision);
+   if(recovery&&recovery.action==='adopt')applyStateObject(localBefore);
+   else if(recovery&&recovery.action==='conflict')keepUnsyncedBackup(localBefore);
    htmlCloudReady = true;setCloudLoading(false);
-   if(!readonlyMode){
-    store.set('mentoro_v4_sessions',JSON.stringify(data.sessions));store.set('mentoro_v4_cases',JSON.stringify(data.cases));store.set('mentoro_v4_procedures',JSON.stringify(data.procedures));store.set('mentoro_v4_roadmap',JSON.stringify(data.roadmap));store.set('mentoro_v4_emergency',JSON.stringify(data.emergency));store.set('mentoro_v4_reflection',JSON.stringify(data.reflection));
-   }
+   lastQueuedCloudSnapshot=JSON.stringify(currentCloudState());htmlCloudDirty=false;
+   if(!readonlyMode){persistLocalState();markSyncMeta(Boolean(recovery&&recovery.action==='adopt'),cloudRevision);}
    render();
    setCloudNotice(readonlyMode
     ? 'Read-only mentor review loaded. Editing and saving are disabled. Do not enter patient-identifying information.'
     : 'Cloud logbook loaded for this confirmed training. Changes sync automatically. Do not enter patient-identifying information.');
+   if(!readonlyMode){
+    if(recovery&&recovery.action==='adopt'){showSyncNotice('recoveryNotice','Edits from your previous session were found on this device and are being saved to the cloud.');notifyCloudStateChanged({force:true});}
+    offerBackupRestore();
+   }
   }else{
    htmlCloudReady = true;setCloudLoading(false);
    if(readonlyMode){
@@ -1557,7 +1644,14 @@ window.addEventListener('message',event=>{
   setCloudLoading(false);
   setCloudNotice('Could not connect this logbook to MENTORO: ' + String(msg.error||'Unknown error') + '. Editing is disabled. Close and reopen this logbook after the connection is restored.', 'error');
  }else if(msg.type==='MENTORO_LOGBOOK_SAVE_RESULT'){
-  if(msg.ok){window.__mentoroCloudRevision=Number(msg.revision||window.__mentoroCloudRevision||0);setCloudNotice('Saved to this training’s secure cloud logbook. Do not enter patient-identifying information.');}
+  if(ackTimer){clearTimeout(ackTimer);ackTimer=null;}
+  if(msg.ok){
+   window.__mentoroCloudRevision=Number(msg.revision||window.__mentoroCloudRevision||0);
+   if(JSON.stringify(currentCloudState())===lastQueuedCloudSnapshot){
+    htmlCloudDirty=false;markSyncMeta(false,window.__mentoroCloudRevision);finishRecoveryNotice();
+    setCloudNotice('Saved to this training’s secure cloud logbook. Do not enter patient-identifying information.');
+   }else{setCloudNotice('Saving to this training’s secure cloud logbook… Do not enter patient-identifying information.');armAckTimer();}
+  }
   else setCloudNotice(String(msg.error||'Cloud save failed. Export a backup before closing this tab.'),'error');
  }
 });

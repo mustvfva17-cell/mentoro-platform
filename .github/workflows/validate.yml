@@ -58,3 +58,5 @@ jobs:
         run: node scripts/test-logbook-bridge-reload.mjs anesthesia-icu
       - name: Verify the General Surgery logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs general-surgery
+      - name: Verify the Medical Oncology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs medical-oncology
