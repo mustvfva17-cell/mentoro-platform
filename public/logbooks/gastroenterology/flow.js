@@ -1,0 +1,382 @@
+/* MENTORO Flow: shared mobile layer. Source of truth: shared/logbook-flow/flow.js. Generated copies: do not edit by hand.
+   Adds a bottom navigation, quick-log and menu sheets, and chips on top of the existing logbook UI. It only clicks existing controls. */
+(function () {
+  "use strict";
+  var mq = window.matchMedia("(max-width:760px)");
+  var ICON = {
+    home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    list: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    road: '<path d="M9 11l3 3 8-8M4 12v7h14"/>',
+    more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>'
+  };
+  function svg(name, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + "</svg>"; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var nav, scrim, sheet;
+  function viewButtons() { return $$("[data-view]").filter(function (b) { return !b.closest(".mf-nav") && !b.closest(".mf-sheet"); }); }
+  function viewBtn(v) { return viewButtons().filter(function (b) { return b.getAttribute("data-view") === v; })[0]; }
+  function label(b) { var l = $(".nav-label", b); var t = (l ? l.textContent : b.textContent) || ""; return t.replace(/\s+/g, " ").trim() || b.getAttribute("title") || b.getAttribute("data-view"); }
+  function goView(v) { var b = viewBtn(v); if (b) b.click(); closeSheet(); window.scrollTo(0, 0); }
+  function currentView() { var b = viewButtons().filter(function (x) { return x.classList.contains("active") || x.getAttribute("aria-current") === "page"; })[0]; return b ? b.getAttribute("data-view") : "dashboard"; }
+  function primaryLog() {
+    var c = $("#quickAddHero") || $$(".hero button, .hero-panel button").filter(function (b) { return /exposure|log/i.test(b.textContent); })[0] || $("#quickAddButton") || $$(".quick-add > button")[0];
+    return c;
+  }
+  function closeSheet() { if (sheet) sheet.classList.remove("on"); if (scrim) scrim.classList.remove("on"); }
+  function openSheet(title, items) {
+    sheet.innerHTML = '<div class="mf-grab"></div><h2></h2>';
+    sheet.querySelector("h2").textContent = title;
+    items.forEach(function (it) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "mf-item";
+      var s = document.createElement("span"); s.textContent = it.text; b.appendChild(s);
+      if (it.hint) { var h = document.createElement("small"); h.textContent = it.hint; b.appendChild(h); }
+      b.addEventListener("click", function () { closeSheet(); it.run(); });
+      sheet.appendChild(b);
+    });
+    sheet.classList.add("on"); scrim.classList.add("on");
+  }
+  function clickIf(sel) { var b = $(sel); if (b) b.click(); }
+  function entriesItems() {
+    var skip = { dashboard: 1, roadmap: 1, progress: 1 };
+    return viewButtons().filter(function (b) { return !skip[b.getAttribute("data-view")]; }).map(function (b) { var v = b.getAttribute("data-view"); return { text: label(b), run: function () { goView(v); } }; });
+  }
+  function moreItems() {
+    var items = [];
+    if (viewBtn("progress")) items.push({ text: label(viewBtn("progress")), run: function () { goView("progress"); } });
+    var map = [["#exportButton", "Export backup"], ["#importBackupButton", "Import backup"], ["#printButton", "Print / Save PDF"]];
+    map.forEach(function (m) { if ($(m[0])) items.push({ text: m[1], run: function () { clickIf(m[0]); } }); });
+    $$("button").forEach(function (b) {
+      var oc = b.getAttribute("onclick") || "";
+      if (/exportLogbook/.test(oc)) items.push({ text: "Export backup", run: function () { b.click(); } });
+      if (/window\.print/.test(oc)) items.push({ text: "Print / Save PDF", run: function () { b.click(); } });
+    });
+    if (window.MentoroPhotos) items.push({ text: "Photos", hint: "On this device", run: function () { window.MentoroPhotos.openGallery(); } });
+    var th = $("#themeButton") || $("#themeToggle");
+    if (th) items.push({ text: "Light / dark mode", run: function () { th.click(); } });
+    var st = $("#syncStatus"); var lic = $("#mentoroLicenseStatus,[data-license-status]");
+    if (lic) items.push({ text: "License", hint: lic.textContent.trim().slice(0, 60), run: function () {} });
+    return items;
+  }
+  function logItems() {
+    var q = $$(".quick-menu button");
+    if (q.length) return q.map(function (b) { return { text: b.textContent.trim(), run: function () { b.click(); } }; });
+    return null;
+  }
+  function build() {
+    if (nav) return;
+    scrim = document.createElement("div"); scrim.className = "mf-scrim"; scrim.addEventListener("click", closeSheet);
+    sheet = document.createElement("div"); sheet.className = "mf-sheet"; sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
+    nav = document.createElement("nav"); nav.className = "mf-nav"; nav.setAttribute("aria-label", "Logbook");
+    function item(id, ico, text, fn) { var b = document.createElement("button"); b.type = "button"; b.dataset.mf = id; b.innerHTML = svg(ico) + "<span>" + text + "</span>"; b.addEventListener("click", fn); return b; }
+    nav.appendChild(item("home", "home", "Home", function () { goView("dashboard"); }));
+    nav.appendChild(item("entries", "list", "Entries", function () { openSheet("Entries", entriesItems()); }));
+    var log = document.createElement("button"); log.type = "button"; log.className = "mf-log"; log.dataset.mf = "log"; log.setAttribute("aria-label", "Log today's exposure");
+    log.innerHTML = '<span class="mf-fab">' + svg("plus", 2.6) + '</span><span class="mf-lbl">Log</span>';
+    log.addEventListener("click", function () { var p = primaryLog(); if (p) p.click(); });
+    nav.appendChild(log);
+    nav.appendChild(item("roadmap", "road", "Roadmap", function () { goView("roadmap"); }));
+    nav.appendChild(item("more", "more", "More", function () { openSheet("More", moreItems()); }));
+    document.body.appendChild(scrim); document.body.appendChild(sheet); document.body.appendChild(nav);
+    syncNav();
+  }
+  function syncNav() {
+    if (!nav) return;
+    var v = currentView();
+    var inEntries = ["dashboard", "roadmap"].indexOf(v) < 0 && v !== "progress";
+    var cur = v === "dashboard" ? "home" : v === "roadmap" ? "roadmap" : inEntries ? "entries" : "more";
+    $$("button", nav).forEach(function (b) { if (b.dataset.mf === cur) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  }
+  /* chips */
+  function iso(d) { var z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); }
+  function fire(el) { el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
+  function chipSelect(sel) {
+    if (sel.dataset.mfChips || sel.multiple || sel.options.length < 2 || sel.options.length > 6) return;
+    sel.dataset.mfChips = "1";
+    var wrap = document.createElement("div"); wrap.className = "mf-chips"; wrap.setAttribute("role", "group");
+    function paint() { $$(".mf-chip", wrap).forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.v === sel.value ? "true" : "false"); }); }
+    Array.prototype.forEach.call(sel.options, function (o) {
+      var c = document.createElement("button"); c.type = "button"; c.className = "mf-chip"; c.dataset.v = o.value; c.textContent = o.textContent.trim() || o.value;
+      c.addEventListener("click", function () { sel.value = o.value; fire(sel); paint(); }); wrap.appendChild(c);
+    });
+    sel.classList.add("mf-hidden-select"); sel.setAttribute("tabindex", "-1"); sel.parentNode.insertBefore(wrap, sel.nextSibling); paint();
+    sel.addEventListener("change", paint);
+  }
+  function chipDate(inp) {
+    if (inp.dataset.mfChips) return; inp.dataset.mfChips = "1";
+    var wrap = document.createElement("div"); wrap.className = "mf-chips";
+    [["Today", 0], ["Yesterday", 1]].forEach(function (p) {
+      var c = document.createElement("button"); c.type = "button"; c.className = "mf-chip"; c.textContent = p[0];
+      c.addEventListener("click", function () { var d = new Date(); d.setDate(d.getDate() - p[1]); inp.value = iso(d); fire(inp); paint(); }); wrap.appendChild(c);
+    });
+    function paint() { var t = iso(new Date()), y = new Date(); y.setDate(y.getDate() - 1); var yy = iso(y); $$(".mf-chip", wrap).forEach(function (c, i) { c.setAttribute("aria-pressed", inp.value === (i ? yy : t) ? "true" : "false"); }); }
+    inp.parentNode.insertBefore(wrap, inp.nextSibling); inp.addEventListener("change", paint); inp.addEventListener("input", paint); paint();
+  }
+  function enhance() {
+    if (!mq.matches) return;
+    $$("dialog select, .modal select").forEach(chipSelect);
+    $$("dialog input[type=date], .modal input[type=date]").forEach(chipDate);
+  }
+  function apply() {
+    var on = mq.matches;
+    document.documentElement.classList.toggle("mf", on);
+    if (on) { build(); enhance(); syncNav(); window.scrollTo(0, 0); }
+  }
+  var t;
+  var mo = new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { if (mq.matches) { enhance(); syncNav(); } }, 60); });
+  function start() {
+    apply(); mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+    if (mq.addEventListener) mq.addEventListener("change", apply);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+/* MENTORO Photos: device-only photo attachments for logbook entries. Source of truth: shared/logbook-flow/flow.js.
+   Photos are compressed, re-encoded (EXIF and location data removed) and stored in this browser's IndexedDB only.
+   Entries keep just the photo ids (field photoIds). A form opts in by containing <input type="hidden" name="photoIds">. */
+(function () {
+  "use strict";
+  var MAX_PER_ENTRY = 6, MAX_SIDE = 1600, TARGET_BYTES = 400 * 1024;
+  var inst = (new URLSearchParams(location.search).get("instance") || "").replace(/[^0-9a-f-]/gi, "");
+  var DB_NAME = "mentoro_photos:" + location.pathname.replace(/[^\w]+/g, "_") + ":" + (inst || "device");
+  var dbp = null, urls = [];
+  function $(s, r) { return (r || document).querySelector(s); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function btn(text, cls, fn) { var b = el("button", cls, text); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; }
+  function openDb() {
+    if (dbp) return dbp;
+    dbp = new Promise(function (resolve, reject) {
+      if (!window.indexedDB) return reject(new Error("This browser cannot store photos."));
+      var r = indexedDB.open(DB_NAME, 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore("photos", { keyPath: "id" }); };
+      r.onsuccess = function () { resolve(r.result); };
+      r.onerror = function () { reject(new Error("Photo storage is not available in this browser mode.")); };
+    });
+    return dbp;
+  }
+  function tx(mode, fn) {
+    return openDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var t = db.transaction("photos", mode), s = t.objectStore("photos"), out = fn(s);
+        t.oncomplete = function () { resolve(out && out.result !== undefined ? out.result : undefined); };
+        t.onerror = t.onabort = function () { reject(t.error || new Error("Photo storage failed.")); };
+      });
+    });
+  }
+  function dbGet(id) { return tx("readonly", function (s) { return s.get(id); }); }
+  function dbPut(rec) { return tx("readwrite", function (s) { return s.put(rec); }); }
+  function dbDel(id) { return tx("readwrite", function (s) { return s.delete(id); }); }
+  function dbAll() { return tx("readonly", function (s) { return s.getAll(); }).then(function (r) { return r || []; }); }
+  function newId() { return "ph-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10); }
+  function url(blob) { var u = URL.createObjectURL(blob); urls.push(u); return u; }
+  function fmt(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+  function purgeStale() {
+    return dbAll().then(function (all) {
+      var cutoff = Date.now() - 3600 * 1000;
+      return Promise.all(all.filter(function (p) { return !p.committed && p.createdAt < cutoff; }).map(function (p) { return dbDel(p.id); }));
+    }).catch(function () {});
+  }
+
+  /* warning + editor */
+  function overlay() { var o = el("div", "mp-ov"); o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); (document.querySelector("dialog[open]") || document.body).appendChild(o); return o; }
+  function warnGate(then) {
+    var o = overlay(), card = el("div", "mp-card");
+    card.appendChild(el("h3", "", "Before you add a photo"));
+    var p = el("p", "mp-warn");
+    p.textContent = "Never include patient names, ID or file numbers, phone numbers, faces, wristbands or hospital labels. Cover anything that identifies a patient with the black box tool on the next screen.";
+    card.appendChild(p);
+    card.appendChild(el("p", "mp-note", "Photos stay on this device only. They are not sent to MENTORO, your mentor or the cloud."));
+    var lab = el("label", "mp-check"), cb = document.createElement("input"); cb.type = "checkbox"; lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(" I will cover or crop out anything that identifies a patient."));
+    card.appendChild(lab);
+    var row = el("div", "mp-row"), go = btn("Choose photo", "mp-primary", function () { o.remove(); then(); });
+    go.disabled = true; cb.addEventListener("change", function () { go.disabled = !cb.checked; });
+    row.appendChild(btn("Cancel", "mp-ghost", function () { o.remove(); })); row.appendChild(go);
+    card.appendChild(row); o.appendChild(card);
+  }
+  function decode(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () { return viaImg(file); });
+    }
+    return viaImg(file);
+  }
+  function viaImg(file) {
+    return new Promise(function (resolve, reject) {
+      var u = URL.createObjectURL(file), i = new Image();
+      i.onload = function () { URL.revokeObjectURL(u); resolve(i); };
+      i.onerror = function () { URL.revokeObjectURL(u); reject(new Error("This image format is not supported. Use a JPEG or PNG photo.")); };
+      i.src = u;
+    });
+  }
+  function toBlob(canvas, q) { return new Promise(function (res) { canvas.toBlob(res, "image/jpeg", q); }); }
+  function compress(canvas) {
+    var q = 0.72;
+    function attempt(c) {
+      return toBlob(c, q).then(function (b) {
+        if (b && b.size > TARGET_BYTES && q > 0.5) { q -= 0.1; return attempt(c); }
+        if (b && b.size > TARGET_BYTES && c.width > 900) {
+          var s = document.createElement("canvas"); s.width = Math.round(c.width * 0.8); s.height = Math.round(c.height * 0.8);
+          s.getContext("2d").drawImage(c, 0, 0, s.width, s.height); return attempt(s);
+        }
+        return { blob: b, w: c.width, h: c.height };
+      });
+    }
+    return attempt(canvas);
+  }
+  function editor(file, done) {
+    decode(file).then(function (src) {
+      var sw = src.width || src.naturalWidth, sh = src.height || src.naturalHeight, k = Math.min(1, MAX_SIDE / Math.max(sw, sh));
+      var cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(sw * k)); cv.height = Math.max(1, Math.round(sh * k));
+      var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(src, 0, 0, cv.width, cv.height);
+      if (src.close) src.close();
+      var base = document.createElement("canvas"); base.width = cv.width; base.height = cv.height; base.getContext("2d").drawImage(cv, 0, 0);
+      var rects = [], drag = null, o = overlay(), card = el("div", "mp-card mp-edit");
+      card.appendChild(el("h3", "", "Cover patient details"));
+      card.appendChild(el("p", "mp-note", "Drag over names, numbers, faces or labels to hide them with a black box. This cannot be undone after you add the photo."));
+      var view = el("div", "mp-canvas"); cv.className = "mp-cv"; view.appendChild(cv); card.appendChild(view);
+      function paint() {
+        ctx.drawImage(base, 0, 0); ctx.fillStyle = "#000";
+        rects.concat(drag ? [drag] : []).forEach(function (r) { ctx.fillRect(Math.min(r.x, r.x + r.w), Math.min(r.y, r.y + r.h), Math.abs(r.w), Math.abs(r.h)); });
+        count.textContent = rects.length ? rects.length + " covered" : "Nothing covered yet";
+      }
+      function pt(e) { var b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) * cv.width / b.width, y: (e.clientY - b.top) * cv.height / b.height }; }
+      cv.addEventListener("pointerdown", function (e) { var p = pt(e); drag = { x: p.x, y: p.y, w: 0, h: 0 }; cv.setPointerCapture(e.pointerId); e.preventDefault(); });
+      cv.addEventListener("pointermove", function (e) { if (!drag) return; var p = pt(e); drag.w = p.x - drag.x; drag.h = p.y - drag.y; paint(); });
+      function end() { if (drag && Math.abs(drag.w) > 6 && Math.abs(drag.h) > 6) rects.push(drag); drag = null; paint(); }
+      cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+      var count = el("div", "mp-count"); card.appendChild(count);
+      var msg = el("div", "mp-err"); card.appendChild(msg);
+      var row = el("div", "mp-row"), add = btn("Add photo", "mp-primary", function () {
+        add.disabled = true; add.textContent = "Saving...";
+        compress(cv).then(function (r) { o.remove(); done(r); }).catch(function (err) { add.disabled = false; add.textContent = "Add photo"; msg.textContent = err.message || "Could not process this photo."; });
+      });
+      row.appendChild(btn("Cancel", "mp-ghost", function () { o.remove(); }));
+      row.appendChild(btn("Undo", "mp-ghost", function () { rects.pop(); paint(); }));
+      row.appendChild(add); card.appendChild(row); o.appendChild(card); paint();
+    }).catch(function (err) { alert(err.message || "Could not read this photo."); });
+  }
+
+  /* entry form section */
+  function mount(hidden) {
+    if (hidden.dataset.mp) return; hidden.dataset.mp = "1";
+    var form = hidden.form || hidden.closest("form"); if (!form) return;
+    var ids = (hidden.value || "").split(",").filter(Boolean), removed = [], fresh = [];
+    var box = el("section", "mp-box"); box.setAttribute("aria-label", "Photos");
+    var head = el("div", "mp-head"); head.appendChild(el("strong", "", "Photos (optional)")); var cnt = el("span", "mp-small"); head.appendChild(cnt); box.appendChild(head);
+    box.appendChild(el("p", "mp-warn", "No patient names, IDs or faces. Photos stay on this device only."));
+    var grid = el("div", "mp-grid"); box.appendChild(grid);
+    var err = el("div", "mp-err"); box.appendChild(err);
+    var file = document.createElement("input"); file.type = "file"; file.accept = "image/*"; file.multiple = true; file.className = "mp-file"; file.tabIndex = -1;
+    var cam = document.createElement("input"); cam.type = "file"; cam.accept = "image/*"; cam.setAttribute("capture", "environment"); cam.className = "mp-file"; cam.tabIndex = -1;
+    var row = el("div", "mp-row"), addCam = btn("Take photo", "mp-ghost mp-addcam"), addPick = btn("Add from gallery", "mp-ghost mp-addpick");
+    row.appendChild(addCam); row.appendChild(addPick); box.appendChild(row); box.appendChild(file); box.appendChild(cam);
+    var queue = Promise.resolve();
+    function sync() { hidden.value = ids.join(","); hidden.dispatchEvent(new Event("input", { bubbles: true })); cnt.textContent = ids.length + " of " + MAX_PER_ENTRY; addCam.disabled = addPick.disabled = ids.length >= MAX_PER_ENTRY; }
+    function drawGrid() {
+      grid.innerHTML = "";
+      ids.forEach(function (id) {
+        var cell = el("div", "mp-cell"), img = el("img"); img.alt = "Attached photo"; cell.appendChild(img);
+        dbGet(id).then(function (r) { if (r) img.src = url(r.blob); else { ids = ids.filter(function (x) { return x !== id; }); cell.remove(); sync(); } });
+        img.addEventListener("click", function () { dbGet(id).then(function (r) { if (r) view(r.blob); }); });
+        var rm = btn("Remove", "mp-rm", function () { ids = ids.filter(function (x) { return x !== id; }); if (fresh.indexOf(id) < 0) removed.push(id); else dbDel(id); sync(); drawGrid(); });
+        rm.setAttribute("aria-label", "Remove photo"); rm.textContent = "\u00d7"; cell.appendChild(rm); grid.appendChild(cell);
+      });
+      sync();
+    }
+    function ingest(files) {
+      Array.prototype.slice.call(files).forEach(function (f) {
+        queue = queue.then(function () {
+          if (ids.length >= MAX_PER_ENTRY) { err.textContent = "Up to " + MAX_PER_ENTRY + " photos per entry."; return; }
+          return new Promise(function (resolve) {
+            editor(f, function (r) {
+              var rec = { id: newId(), blob: r.blob, w: r.w, h: r.h, bytes: r.blob.size, createdAt: Date.now(), committed: false };
+              dbPut(rec).then(function () { ids.push(rec.id); fresh.push(rec.id); err.textContent = ""; drawGrid(); resolve(); })
+                .catch(function (e) { err.textContent = e.message || "Could not save the photo."; resolve(); });
+            });
+            var t = setInterval(function () { if (!document.querySelector(".mp-ov")) { clearInterval(t); resolve(); } }, 200);
+          });
+        });
+      });
+    }
+    var gate = false;
+    function pick(input) { return function () { err.textContent = ""; var go = function () { input.value = ""; input.click(); }; if (gate) go(); else warnGate(function () { gate = true; if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); go(); }); }; }
+    addPick.addEventListener("click", pick(file)); addCam.addEventListener("click", pick(cam));
+    file.addEventListener("change", function () { ingest(file.files); }); cam.addEventListener("change", function () { ingest(cam.files); });
+    form.addEventListener("submit", function () {
+      var label = ["focus", "presentation", "procedure", "topic", "complaint", "template"].map(function (n) { var f = form.elements[n]; return f && f.value; }).filter(Boolean)[0] || "Logbook entry";
+      var d = form.elements.date && form.elements.date.value || "";
+      ids.forEach(function (id) { dbGet(id).then(function (r) { if (r) { r.committed = true; r.label = label; r.date = d; dbPut(r); } }); });
+      removed.forEach(function (id) { dbDel(id); });
+    }, true);
+    var host = hidden.parentNode, anchor = host === form ? form.querySelector(".modal-actions,.dialog-actions,.form-actions") : null;
+    if (anchor) host.insertBefore(box, anchor); else host.appendChild(box);
+    drawGrid();
+  }
+  function scan() { Array.prototype.forEach.call(document.querySelectorAll("input[name=photoIds]:not([data-mp])"), mount); }
+
+  /* full-size viewer and gallery */
+  function view(blob) {
+    var o = overlay(), card = el("div", "mp-card mp-viewer"), img = el("img"); img.alt = "Photo"; img.src = url(blob);
+    card.appendChild(img); card.appendChild(btn("Close", "mp-primary", function () { o.remove(); })); o.appendChild(card);
+  }
+  function backup() {
+    dbAll().then(function (all) {
+      return Promise.all(all.filter(function (p) { return p.committed; }).map(function (p) {
+        return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { res({ id: p.id, label: p.label || "", date: p.date || "", w: p.w, h: p.h, createdAt: p.createdAt, data: fr.result }); }; fr.readAsDataURL(p.blob); });
+      }));
+    }).then(function (list) {
+      var b = new Blob([JSON.stringify({ type: "mentoro-photos", version: 1, exportedAt: new Date().toISOString(), photos: list })], { type: "application/json" });
+      var a = document.createElement("a"); a.href = url(b); a.download = "mentoro-photos-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove();
+    });
+  }
+  function restore(file, done) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var n = 0;
+      try {
+        var obj = JSON.parse(fr.result); if (!obj || obj.type !== "mentoro-photos" || !Array.isArray(obj.photos)) throw new Error("bad");
+        Promise.all(obj.photos.map(function (p) {
+          if (!p || typeof p.id !== "string" || typeof p.data !== "string" || p.data.indexOf("data:image/jpeg;base64,") !== 0) return null;
+          return fetch(p.data).then(function (r) { return r.blob(); }).then(function (blob) { n++; return dbPut({ id: p.id, blob: blob, w: p.w, h: p.h, bytes: blob.size, createdAt: p.createdAt || Date.now(), committed: true, label: p.label || "", date: p.date || "" }); });
+        })).then(function () { done(n); }).catch(function () { done(-1); });
+      } catch (_) { done(-1); }
+    };
+    fr.readAsText(file);
+  }
+  function gallery() {
+    var o = overlay(), card = el("div", "mp-card mp-gal");
+    card.appendChild(el("h3", "", "Photos on this device"));
+    card.appendChild(el("p", "mp-note", "Stored in this browser only. Back them up to keep a copy: clearing browser data or changing phone removes them."));
+    var list = el("div", "mp-list"), info = el("div", "mp-small"); card.appendChild(info); card.appendChild(list);
+    var msg = el("div", "mp-err"); card.appendChild(msg);
+    var imp = document.createElement("input"); imp.type = "file"; imp.accept = "application/json,.json"; imp.className = "mp-file"; imp.tabIndex = -1;
+    imp.addEventListener("change", function () { if (imp.files[0]) restore(imp.files[0], function (n) { msg.textContent = n < 0 ? "That file is not a MENTORO photo backup." : "Restored " + n + " photo" + (n === 1 ? "" : "s") + "."; msg.className = n < 0 ? "mp-err" : "mp-ok"; load(); }); });
+    function load() {
+      dbAll().then(function (all) {
+        all = all.filter(function (p) { return p.committed; }).sort(function (a, b) { return b.createdAt - a.createdAt; });
+        var total = all.reduce(function (s, p) { return s + p.bytes; }, 0); info.textContent = all.length + " photo" + (all.length === 1 ? "" : "s") + ", " + fmt(total);
+        list.innerHTML = "";
+        if (!all.length) list.appendChild(el("div", "mp-empty", "No photos yet. Add them from an entry form."));
+        all.forEach(function (p) {
+          var r = el("div", "mp-item"), img = el("img"); img.alt = "Photo"; img.src = url(p.blob); img.addEventListener("click", function () { view(p.blob); });
+          var t = el("div", "mp-meta"); t.appendChild(el("strong", "", p.label || "Logbook entry")); t.appendChild(el("small", "", [p.date, fmt(p.bytes)].filter(Boolean).join(" \u00b7 ")));
+          var del = btn("Delete", "mp-del", function () { if (confirm("Delete this photo from this device? The entry keeps its text.")) dbDel(p.id).then(load); });
+          r.appendChild(img); r.appendChild(t); r.appendChild(del); list.appendChild(r);
+        });
+      }).catch(function (e) { info.textContent = e.message || "Photos are not available."; });
+    }
+    var row = el("div", "mp-row");
+    row.appendChild(btn("Back up photos", "mp-ghost", backup)); row.appendChild(btn("Restore photos", "mp-ghost", function () { imp.value = ""; imp.click(); }));
+    card.appendChild(row); card.appendChild(imp);
+    card.appendChild(btn("Close", "mp-primary", function () { o.remove(); })); o.appendChild(card); load();
+  }
+  window.MentoroPhotos = { openGallery: gallery, maxPerEntry: MAX_PER_ENTRY };
+  function start() {
+    purgeStale(); scan();
+    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+    if (!document.querySelector(".mf-nav")) {
+      var pill = btn("Photos", "mp-pill", gallery); pill.setAttribute("aria-label", "Photos on this device"); document.body.appendChild(pill);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

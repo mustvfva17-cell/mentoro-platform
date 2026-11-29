@@ -1,0 +1,1127 @@
+{
+ "specialty": "gastroenterology",
+ "catalogueVersion": 1,
+ "sourceArchive": "mentoro-gastroenterology-logbook-draft-v1 (authored by MENTORO engineering from standard undergraduate gastroenterology and hepatology curricula; clinical review pending)",
+ "roadmap": [
+  [
+   "Dyspepsia and epigastric pain",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Heartburn and regurgitation",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Dysphagia (solids, liquids, odynophagia)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Nausea and vomiting",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Haematemesis and melaena",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Rectal bleeding",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Acute abdominal pain (medical causes)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Chronic abdominal pain",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Acute diarrhoea",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Chronic diarrhoea",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Constipation",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Jaundice",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Abdominal distension and ascites",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Weight loss and anorexia",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Iron deficiency anaemia of GI origin",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Abnormal liver function tests found incidentally",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Gastro-oesophageal reflux disease",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Barrett oesophagus and complications of reflux",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Achalasia and oesophageal motility disorders",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Oesophageal varices (recognition)",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Eosinophilic oesophagitis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hiatus hernia",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Functional dyspepsia",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Gastritis and gastropathy",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Peptic ulcer disease",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Helicobacter pylori infection and eradication",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "NSAID-related gastrointestinal injury",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute upper GI bleeding: initial resuscitation and risk assessment",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Variceal versus non-variceal bleeding",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Lower GI bleeding: causes and approach",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Obscure GI bleeding",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Zollinger-Ellison syndrome",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Stress ulcer prophylaxis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Coeliac disease",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Lactose intolerance and carbohydrate malabsorption",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Malabsorption syndromes: approach",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Small intestinal bacterial overgrowth",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Intestinal obstruction (medical assessment)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Chronic mesenteric ischaemia",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Short bowel syndrome",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ulcerative colitis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Crohn disease",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Acute severe colitis: recognition and escalation",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Extra-intestinal manifestations of IBD",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Irritable bowel syndrome",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Diverticular disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ischaemic colitis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Microscopic colitis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Clostridioides difficile infection",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Anorectal disorders: haemorrhoids, fissure, fistula",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Chronic constipation: motility disorders",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute viral hepatitis (A and E)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Chronic hepatitis B",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Chronic hepatitis C",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Hepatitis C direct-acting antiviral therapy: principles and monitoring",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hepatitis B vaccination and prevention",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute liver failure: recognition and referral",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Drug-induced liver injury",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Autoimmune hepatitis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Alcohol-related liver disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Metabolic dysfunction-associated steatotic liver disease",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Wilson disease and haemochromatosis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Interpretation of liver function tests (hepatocellular versus cholestatic)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Compensated cirrhosis: assessment and surveillance",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Decompensated cirrhosis: ascites",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Spontaneous bacterial peritonitis",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hepatic encephalopathy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Portal hypertension and variceal bleeding prevention",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hepatorenal syndrome",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Child-Pugh and MELD scoring",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hepatocellular carcinoma surveillance",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hepatopulmonary syndrome and portopulmonary hypertension",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Liver transplant: indications and referral",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Nutrition in cirrhosis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Primary biliary cholangitis and primary sclerosing cholangitis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Biliary colic and gallstone disease",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Acute cholecystitis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Choledocholithiasis and cholangitis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Obstructive jaundice: approach",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Acute pancreatitis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Severity assessment of acute pancreatitis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Chronic pancreatitis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pancreatic cancer: presentation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cholangiocarcinoma and gallbladder cancer",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "ERCP: indications and complications",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Infectious diarrhoea and gastroenteritis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Oral rehydration and fluid management in diarrhoea",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Typhoid and paratyphoid fever",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Amoebiasis and giardiasis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Schistosomiasis (hepatosplenic disease)",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Helminth infections of the gut",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Liver abscess (pyogenic and amoebic)",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cholera",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Travellers' diarrhoea and antibiotic-associated diarrhoea",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Colorectal cancer: presentation and red flags",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Colorectal cancer screening and polyp surveillance",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Oesophageal and gastric cancer: presentation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hepatocellular carcinoma: diagnosis and treatment overview",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hereditary GI cancer syndromes (Lynch, FAP)",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Neuroendocrine tumours of the GI tract",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Palliation in advanced GI malignancy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Malnutrition screening and nutritional assessment",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Enteral and parenteral nutrition: indications",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Obesity and its liver and GI complications",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Functional GI disorders: Rome criteria overview",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Gastroparesis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "GI manifestations of systemic disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "GI problems in pregnancy and in older adults",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Medications and the liver: dose adjustment in liver disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "GI and liver history: symptom analysis and alarm features",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Alcohol, drug and travel history",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "General inspection: jaundice, anaemia, stigmata of chronic liver disease",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Abdominal inspection and palpation",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Liver, spleen and kidney palpation and percussion",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Shifting dullness and fluid thrill",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Auscultation of the abdomen",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Digital rectal examination",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Hernia and groin examination",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Assessment of hydration and nutrition",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Asterixis and mental state in liver disease",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Peripheral intravenous cannulation",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Nasogastric tube insertion",
+   "Core",
+   "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Diagnostic abdominal paracentesis",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Therapeutic paracentesis and albumin replacement",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Observing upper GI endoscopy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Observing colonoscopy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Stool collection and examination",
+   "Core",
+   "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Per-rectal examination and proctoscopy (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Blood sampling and interpretation of liver and GI tests",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Liver biopsy: indications and observation",
+   "Advanced",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Fluid chart, stool chart and nutrition chart",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Blood transfusion in GI bleeding",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Ascitic fluid analysis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Insertion of a Sengstaken-Blakemore tube (observation only)",
+   "Advanced",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Abdominal X-ray interpretation",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Abdominal ultrasound: liver, gallbladder, spleen and ascites",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Liver stiffness (elastography) and fibrosis scores",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "CT and MRI of the abdomen: indications",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "MRCP and ERCP: choosing the test",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Upper GI endoscopy findings",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Colonoscopy and biopsy findings",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Tumour markers (AFP, CEA, CA 19-9) and their limits",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Serology and viral load for hepatitis B and C",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Stool tests: culture, H. pylori antigen, calprotectin",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Capsule endoscopy and breath tests",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "presentations",
+   "label": "Clinical Presentations",
+   "start": "Dyspepsia and epigastric pain",
+   "end": "Gastro-oesophageal reflux disease"
+  },
+  {
+   "id": "upper",
+   "label": "Oesophagus & Upper GI Disorders",
+   "start": "Gastro-oesophageal reflux disease",
+   "end": "Peptic ulcer disease"
+  },
+  {
+   "id": "pud",
+   "label": "Peptic Ulcer Disease & GI Bleeding",
+   "start": "Peptic ulcer disease",
+   "end": "Coeliac disease"
+  },
+  {
+   "id": "small",
+   "label": "Small Bowel & Malabsorption",
+   "start": "Coeliac disease",
+   "end": "Ulcerative colitis"
+  },
+  {
+   "id": "ibd",
+   "label": "Inflammatory Bowel Disease & Colon",
+   "start": "Ulcerative colitis",
+   "end": "Acute viral hepatitis (A and E)"
+  },
+  {
+   "id": "hepatitis",
+   "label": "Viral & Acute Liver Disease",
+   "start": "Acute viral hepatitis (A and E)",
+   "end": "Compensated cirrhosis: assessment and surveillance"
+  },
+  {
+   "id": "cirrhosis",
+   "label": "Cirrhosis & Portal Hypertension",
+   "start": "Compensated cirrhosis: assessment and surveillance",
+   "end": "Biliary colic and gallstone disease"
+  },
+  {
+   "id": "biliary",
+   "label": "Biliary Tract, Gallbladder & Pancreas",
+   "start": "Biliary colic and gallstone disease",
+   "end": "Infectious diarrhoea and gastroenteritis"
+  },
+  {
+   "id": "infection",
+   "label": "GI Infections & Endemic Disease",
+   "start": "Infectious diarrhoea and gastroenteritis",
+   "end": "Colorectal cancer: presentation and red flags"
+  },
+  {
+   "id": "neoplasia",
+   "label": "GI Neoplasia & Screening",
+   "start": "Colorectal cancer: presentation and red flags",
+   "end": "Malnutrition screening and nutritional assessment"
+  },
+  {
+   "id": "nutrition",
+   "label": "Nutrition, Functional & Systemic",
+   "start": "Malnutrition screening and nutritional assessment",
+   "end": "GI and liver history: symptom analysis and alarm features"
+  },
+  {
+   "id": "exam",
+   "label": "History & Abdominal Examination",
+   "start": "GI and liver history: symptom analysis and alarm features",
+   "end": "Peripheral intravenous cannulation"
+  },
+  {
+   "id": "skills",
+   "label": "Practical Skills & Procedures",
+   "start": "Peripheral intravenous cannulation",
+   "end": "Abdominal X-ray interpretation"
+  },
+  {
+   "id": "imaging",
+   "label": "Imaging & Investigations",
+   "start": "Abdominal X-ray interpretation",
+   "end": null
+  }
+ ],
+ "patientJourney": [
+  "Initial assessment and red flags",
+  "Diagnosis and severity assessment",
+  "Investigations ordered and reviewed",
+  "Endoscopy, imaging or procedure decision",
+  "Medical or interventional management",
+  "Ward care, monitoring and nutrition",
+  "Complications and escalation",
+  "Outpatient follow-up and surveillance",
+  "Patient and family education"
+ ],
+ "clinicalInterpretation": [
+  "Correlating symptoms and examination findings with endoscopy or imaging",
+  "Interpreting liver function tests, viral markers and inflammatory markers together",
+  "Recognising when an investigation changes management versus confirms the diagnosis",
+  "Knowing when endoscopy or cross-sectional imaging is needed versus empirical treatment",
+  "Understanding screening and surveillance intervals and their limits"
+ ],
+ "emergencyTemplates": {
+  "Upper GI Bleeding": {
+   "redFlags": [
+    "Haematemesis or melaena",
+    "Tachycardia, hypotension or postural drop",
+    "Known cirrhosis, varices or liver disease",
+    "NSAID, aspirin, anticoagulant or steroid use",
+    "Haemoglobin falling or ongoing bleeding"
+   ],
+   "investigations": [
+    "Two large-bore IV lines and fluid resuscitation",
+    "Full blood count, urea, clotting, group and cross-match",
+    "Risk score (Glasgow-Blatchford) documented",
+    "Urgent endoscopy planned per local practice",
+    "Proton pump inhibitor and, if varices suspected, vasoactive drug and antibiotics per senior advice"
+   ],
+   "ddx": [
+    "Peptic ulcer bleed",
+    "Oesophageal or gastric varices",
+    "Mallory-Weiss tear",
+    "Erosive gastritis or oesophagitis",
+    "Upper GI malignancy",
+    "Angiodysplasia or Dieulafoy lesion"
+   ]
+  },
+  "Acute Liver Failure / Decompensation": {
+   "redFlags": [
+    "Jaundice with confusion or drowsiness",
+    "Asterixis or reduced consciousness",
+    "Prolonged INR or bleeding",
+    "Hypoglycaemia",
+    "Paracetamol or other toxin exposure"
+   ],
+   "investigations": [
+    "Glucose, liver function tests, INR and ammonia where available",
+    "Paracetamol level and toxicology screen",
+    "Viral hepatitis serology and autoimmune screen",
+    "Abdominal ultrasound with Doppler",
+    "Early senior review and liver unit contact"
+   ],
+   "ddx": [
+    "Acute viral hepatitis",
+    "Drug-induced liver injury (including paracetamol)",
+    "Autoimmune hepatitis",
+    "Acute-on-chronic liver failure",
+    "Ischaemic hepatitis",
+    "Wilson disease or Budd-Chiari syndrome"
+   ]
+  },
+  "Acute Pancreatitis": {
+   "redFlags": [
+    "Severe epigastric pain radiating to the back",
+    "Persistent vomiting and tachycardia",
+    "Hypotension or signs of dehydration",
+    "Hypoxia or oliguria",
+    "Alcohol or gallstone history"
+   ],
+   "investigations": [
+    "Serum lipase or amylase",
+    "Full blood count, urea, creatinine, calcium and glucose",
+    "Liver function tests and triglycerides",
+    "Abdominal ultrasound for gallstones",
+    "IV fluids, analgesia and severity scoring"
+   ],
+   "ddx": [
+    "Biliary acute pancreatitis",
+    "Alcohol-related pancreatitis",
+    "Hypertriglyceridaemia pancreatitis",
+    "Perforated peptic ulcer",
+    "Acute cholecystitis",
+    "Mesenteric ischaemia"
+   ]
+  },
+  "Cirrhosis with Ascites and Fever": {
+   "redFlags": [
+    "Fever or abdominal pain in a patient with ascites",
+    "Worsening confusion",
+    "Falling urine output or rising creatinine",
+    "Gastrointestinal bleeding",
+    "Hypotension"
+   ],
+   "investigations": [
+    "Diagnostic paracentesis with cell count and culture",
+    "Blood cultures",
+    "Renal function and electrolytes",
+    "Albumin and antibiotics per senior advice",
+    "Review of diuretics and precipitants"
+   ],
+   "ddx": [
+    "Spontaneous bacterial peritonitis",
+    "Secondary peritonitis",
+    "Hepatorenal syndrome",
+    "Hepatic encephalopathy",
+    "Variceal bleeding",
+    "Hepatocellular carcinoma with decompensation"
+   ]
+  },
+  "Acute Cholangitis / Obstructive Jaundice": {
+   "redFlags": [
+    "Fever, jaundice and right upper quadrant pain",
+    "Confusion or hypotension",
+    "Rising bilirubin with sepsis",
+    "Previous biliary surgery or stones",
+    "Painless jaundice with weight loss"
+   ],
+   "investigations": [
+    "Blood cultures and inflammatory markers",
+    "Liver function tests and clotting",
+    "Abdominal ultrasound for duct dilatation",
+    "Antibiotics and fluids per senior advice",
+    "Early MRCP or ERCP decision by senior team"
+   ],
+   "ddx": [
+    "Acute cholangitis",
+    "Choledocholithiasis",
+    "Acute cholecystitis",
+    "Pancreatic head or biliary malignancy",
+    "Mirizzi syndrome",
+    "Acute hepatitis"
+   ]
+  },
+  "Severe Diarrhoea / Acute Colitis": {
+   "redFlags": [
+    "Bloody diarrhoea with fever or abdominal pain",
+    "More than six stools a day with tachycardia",
+    "Signs of dehydration or electrolyte loss",
+    "Abdominal distension or severe tenderness",
+    "Recent antibiotics or hospital stay"
+   ],
+   "investigations": [
+    "Assessment of hydration and vital signs",
+    "Stool culture, ova and parasites, C. difficile test",
+    "Full blood count, CRP, electrolytes and renal function",
+    "Abdominal X-ray if distension or toxic colitis suspected",
+    "Oral or IV rehydration and senior review"
+   ],
+   "ddx": [
+    "Infectious colitis",
+    "Acute severe ulcerative colitis",
+    "Clostridioides difficile infection",
+    "Crohn disease flare",
+    "Ischaemic colitis",
+    "Toxic megacolon"
+   ]
+  }
+ }
+}
