@@ -191,7 +191,9 @@ async function handleAdminAction(action: string, body: JsonRecord, request: Requ
     if (ciphertext) {
       await adminClient.from("logbook_licenses").update({ key_ciphertext: ciphertext }).eq("id", data.license_id);
     }
-    let deviceLimit = 1;
+    // A new license starts on one phone; an administrator may raise it per license (1 to 10).
+    const defaults = { deviceLimit: 1 };
+    let deviceLimit = defaults.deviceLimit;
     const requestedLimit = Number(body.deviceLimit);
     if (Number.isInteger(requestedLimit) && requestedLimit > 1 && requestedLimit <= 10) {
       const { data: limitResult } = await adminClient.rpc("set_mentoro_license_device_limit", {
