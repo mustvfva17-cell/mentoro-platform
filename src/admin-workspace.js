@@ -1,5 +1,6 @@
 import { getTemplateFields } from './logbook-schema.js';
 import { listSpecialtyModules } from './logbooks/module-registry.js';
+import { applyAdminLayout } from './admin-layout.js';
 
 const REGISTERED_HTML_LOGBOOK_MODULES = listSpecialtyModules().filter((module) =>
   module.renderer === 'HTML' && typeof module.htmlPath === 'string'
@@ -121,7 +122,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
           '<article class="stat-card"><span>Bookings to confirm</span><strong>' + applications.length + '</strong><small>Approved by the assigned mentor</small></article>' +
           '<article class="stat-card"><span>Training offerings</span><strong>' + offerings.length + '</strong><small>' + offerings.filter((item) => item.status === 'PUBLISHED').length + ' published</small></article>' +
         '</section>' +
-        '<section class="section-block" id="admin-enrollment-lifecycle"><div class="section-heading"><div><p class="eyebrow">TRAINING CONTROL</p><h2>Enrollment lifecycle</h2></div><span class="count-badge">' + enrollments.length + '</span></div>' +
+        '<section data-admin-section="enrollments" class="section-block" id="admin-enrollment-lifecycle"><div class="section-heading"><div><p class="eyebrow">TRAINING CONTROL</p><h2>Enrollment lifecycle</h2></div><span class="count-badge">' + enrollments.length + '</span></div>' +
           '<p class="workspace-note">Start only during the scheduled window, complete after its scheduled end, or cancel a confirmed/active training with a recorded reason. Status changes are validated by the database and written to the audit log.</p>' +
           (enrollments.length ? '<div class="mentor-queue-grid">' + enrollments.map((enrollment) => {
             const traineeRel = enrollment.trainee_profiles || {};
@@ -147,7 +148,8 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
             if (['CONFIRMED', 'ACTIVE'].includes(enrollment.status)) {
               actions += '<button class="button button--secondary button--small" type="button" data-admin-enrollment-action="CANCEL" data-enrollment-id="' + escape(enrollment.id) + '">Cancel training</button>';
             }
-            return '<article class="activity-card admin-enrollment-card" data-admin-enrollment-card>' +
+            const needsAction = (enrollment.status === 'CONFIRMED' && startTime <= now && endTime > now) || (enrollment.status === 'ACTIVE' && endTime <= now);
+            return '<article class="activity-card admin-enrollment-card" data-admin-enrollment-card data-status="' + escape(enrollment.status) + '" data-needs-action="' + needsAction + '">' +
               '<div class="activity-main"><div class="training-card-heading"><span class="specialty-label">' + escape(specialty.name_en || 'Clinical training') + '</span><span class="status-chip status-chip--' + (['CONFIRMED', 'ACTIVE'].includes(enrollment.status) ? 'good' : 'neutral') + '">' + escape(enrollment.status) + '</span></div>' +
               '<h3>' + escape(offering.title || 'Training') + '</h3>' +
               '<p><strong>Trainee:</strong> ' + escape(traineeProfile.full_name || traineeProfile.email || 'Trainee') + '</p>' +
@@ -159,7 +161,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
               '</div></article>';
           }).join('') + '</div>' : '<div class="empty-state"><strong>No confirmed enrollments yet</strong><p>Confirmed bookings appear here when an enrollment and its individual logbook instance are created.</p></div>') +
         '</section>' +
-        '<section class="section-block" id="admin-license-management"><div class="section-heading"><div><p class="eyebrow">PRODUCT ACCESS</p><h2>Standalone logbook licenses</h2></div><span class="status-chip status-chip--neutral">2 devices per license</span></div>' +
+        '<section data-admin-section="licenses" class="section-block" id="admin-license-management"><div class="section-heading"><div><p class="eyebrow">PRODUCT ACCESS</p><h2>Standalone logbook licenses</h2></div><span class="status-chip status-chip--neutral">2 devices per license</span></div>' +
           '<p class="workspace-note">Issue a specialty-specific code for a trainee. The code is shown only once; keep it private and send it directly to the trainee. Each device stores its own local progress and must be backed up separately.</p>' +
           '<form id="admin-license-issue-form" class="admin-form-card">' +
             '<div class="admin-form-grid">' +
@@ -176,7 +178,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
           '<div class="section-heading" style="margin-top:18px"><h3>Issued licenses</h3><button class="button button--secondary button--small" id="admin-license-refresh" type="button">Refresh</button></div>' +
           '<div id="admin-license-list"><div class="loading-panel"><span class="spinner"></span><p>Loading licenses…</p></div></div>' +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">IDENTITY & ACCESS</p><h2>Trainee verification</h2></div><span class="count-badge">' + verificationDocs.length + '</span></div>' +
+        '<section data-admin-section="verification" class="section-block"><div class="section-heading"><div><p class="eyebrow">IDENTITY & ACCESS</p><h2>Trainee verification</h2></div><span class="count-badge">' + verificationDocs.length + '</span></div>' +
           '<p class="workspace-note">Approving verification unlocks trainee applications. Review the private document in the authorized verification workflow before deciding.</p>' +
           (verificationDocs.length ? '<div class="mentor-queue-grid">' + verificationDocs.map((doc) => {
             const trainee = doc.trainee_profiles || {};
@@ -192,7 +194,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
               '<div class="mentor-review-buttons"><button class="button button--primary button--small" type="button" data-verification-decision="APPROVE" data-trainee-id="' + escape(doc.trainee_profile_id) + '" data-document-id="' + escape(doc.id) + '">Approve trainee</button><button class="button button--secondary button--small" type="button" data-verification-decision="REJECT" data-trainee-id="' + escape(doc.trainee_profile_id) + '" data-document-id="' + escape(doc.id) + '">Request new document</button></div></div></article>';
           }).join('') + '</div>' : '<div class="empty-state"><strong>No verification documents waiting</strong><p>New trainee submissions will appear here.</p></div>') +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">IDENTITY & ACCESS</p><h2>Register a mentor account</h2></div><span class="count-badge">' + mentors.length + '</span></div>' +
+        '<section data-admin-section="register-mentor" class="section-block"><div class="section-heading"><div><p class="eyebrow">IDENTITY & ACCESS</p><h2>Register a mentor account</h2></div><span class="count-badge">' + mentors.length + '</span></div>' +
           '<p class="workspace-note">The person must create a separate account, select “This is a dedicated Mentor account” during sign-up, and confirm their email. That selection only defers trainee-profile creation; it grants no role. Register the confirmed email here before they sign in. The database rejects admin identities, trainee access, and accounts with trainee history. This does not create an Auth account or publish training automatically.</p>' +
           '<form id="admin-mentor-register-form" class="admin-form-card">' +
             '<div class="admin-form-grid">' +
@@ -205,7 +207,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
               '<div class="field admin-form-wide"><label class="checkbox-field"><input name="dedicatedMentor" type="checkbox" value="yes" required> I confirm this is a dedicated mentor account and I have checked that it has no existing trainee applications, enrollments, or verification records.</label><small>If an account already has trainee history, use a different account. Mentor access takes priority when a profile has multiple active roles.</small></div>' +
             '</div><button class="button button--primary" type="submit">Register mentor access</button></form>' +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">BOOKING CONTROL</p><h2>Mentor-approved applications</h2></div><span class="count-badge">' + applications.length + '</span></div>' +
+        '<section data-admin-section="applications" class="section-block"><div class="section-heading"><div><p class="eyebrow">BOOKING CONTROL</p><h2>Mentor-approved applications</h2></div><span class="count-badge">' + applications.length + '</span></div>' +
           '<p class="workspace-note">Confirming an application creates its enrollment and its own independent logbook instance. Confirmation is performed by a server-checked administrator RPC.</p>' +
           (applications.length ? '<div class="mentor-queue-grid">' + applications.map((item) => {
             const trainee = item.trainee_profiles || {};
@@ -220,7 +222,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
             '<div class="mentor-review-buttons"><button class="button button--primary button--small" type="button" data-confirm-application="' + escape(item.id) + '">Confirm booking & create logbook</button></div></div></article>';
           }).join('') + '</div>' : '<div class="empty-state"><strong>No bookings need confirmation</strong><p>Applications approved by mentors will appear here.</p></div>') +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">EXISTING HTML LOGBOOKS</p><h2>Use a logbook you already have</h2></div><span class="status-chip status-chip--neutral">Existing asset</span></div>' +
+        '<section data-admin-section="html-logbooks" class="section-block"><div class="section-heading"><div><p class="eyebrow">EXISTING HTML LOGBOOKS</p><h2>Use a logbook you already have</h2></div><span class="status-chip status-chip--neutral">Existing asset</span></div>' +
           '<p class="workspace-note">These are existing interactive HTML logbooks, not forms we need to rebuild in JSON. Preview the original UI and complete end-to-end trainee and assigned-mentor checks before any clinical template is approved for real enrollment.</p>' +
           '<div class="mentor-queue-grid">' +
             REGISTERED_HTML_LOGBOOK_MODULES.map((module) =>
@@ -233,7 +235,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
           '</div>' +
           '<p class="workspace-note">Registered HTML runtimes are previewed here from the central module registry. Preview data is isolated in this browser. Clinical publication and trainee assignment remain blocked until an authorized reviewer completes the required review.</p>' +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">LOGBOOK REVIEW</p><h2>Template versions</h2></div><span class="count-badge">' + allTemplateVersions.length + '</span></div>' +
+        '<section data-admin-section="template-versions" class="section-block"><div class="section-heading"><div><p class="eyebrow">LOGBOOK REVIEW</p><h2>Template versions</h2></div><span class="count-badge">' + allTemplateVersions.length + '</span></div>' +
           '<p class="workspace-note">Review the structure and source notes before any clinical template can be marked assignable. Draft templates are not bookable; this screen does not publish or activate them.</p>' +
           (allTemplateVersions.length ? '<div class="mentor-queue-grid">' + allTemplateVersions.map((version) => {
             const template = version.template || {};
@@ -267,7 +269,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
               '</div></article>';
           }).join('') + '</div>' : '<div class="empty-state"><strong>No logbook templates yet</strong><p>Create the first specialty-specific draft below.</p></div>') +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">OPTIONAL ADVANCED TOOL</p><h2>Manual template creation</h2></div><span class="status-chip status-chip--neutral">Draft only</span></div>' +
+        '<section data-admin-section="manual-template" class="section-block"><div class="section-heading"><div><p class="eyebrow">OPTIONAL ADVANCED TOOL</p><h2>Manual template creation</h2></div><span class="status-chip status-chip--neutral">Draft only</span></div>' +
           '<details class="admin-advanced-template-details"><summary>Build a new template from scratch (JSON)</summary>' +
           '<p class="workspace-note">Use this only when no existing HTML logbook is available. It creates a draft definition, not a copy of an existing HTML UI. Saving does not make it bookable; clinical review and a compatible runtime are still required.</p>' +
           (specialties.length ? '<form id="admin-template-form" class="admin-form-card">' +
@@ -283,7 +285,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
             '<div class="empty-state"><strong>No active specialties</strong><p>Add an active specialty before drafting a logbook template.</p></div>') +
           '</details>' +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">OPTIONAL ADVANCED TOOL</p><h2>Manual template versioning</h2></div><span class="status-chip status-chip--neutral">Immutable versions</span></div>' +
+        '<section data-admin-section="manual-versioning" class="section-block"><div class="section-heading"><div><p class="eyebrow">OPTIONAL ADVANCED TOOL</p><h2>Manual template versioning</h2></div><span class="status-chip status-chip--neutral">Immutable versions</span></div>' +
           '<details class="admin-advanced-template-details"><summary>Create a version using JSON</summary>' +
           '<p class="workspace-note">Use this advanced fallback when a template already exists and its schema needs a new version. The current HTML asset does not need to be re-created here.</p>' +
           (existingTemplates.length ? '<form id="admin-template-version-form" class="admin-form-card">' +
@@ -298,7 +300,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
             '<div class="empty-state"><strong>No existing templates to version</strong><p>Create a new specialty template first.</p></div>') +
           '</details>' +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">CLINICAL GOVERNANCE</p><h2>Logbook template review</h2></div><span class="count-badge">' + allTemplateVersions.filter((version) => version.status === 'DRAFT').length + '</span></div>' +
+        '<section data-admin-section="template-review" class="section-block"><div class="section-heading"><div><p class="eyebrow">CLINICAL GOVERNANCE</p><h2>Logbook template review</h2></div><span class="count-badge">' + allTemplateVersions.filter((version) => version.status === 'DRAFT').length + '</span></div>' +
           '<p class="workspace-note">Review the schema and clinical source notes before publishing. Publication makes this version assignable to new training offerings; it does not change existing logbook instances.</p>' +
           (allTemplateVersions.filter((version) => version.status === 'DRAFT').length
             ? '<div class="mentor-queue-grid">' + allTemplateVersions.filter((version) => version.status === 'DRAFT').map((version) => {
@@ -326,7 +328,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
             }).join('') + '</div>'
             : '<div class="empty-state"><strong>No template drafts awaiting review</strong><p>New drafts will appear here for clinical review before they can be assigned to training.</p></div>') +
         '</section>' +
-        '<section class="section-block" id="admin-assign-logbook"><div class="section-heading"><div><p class="eyebrow">TRAINEE RECORDS</p><h2>Assign a training enrollment</h2></div><span class="status-chip status-chip--neutral">Admin only</span></div>' +
+        '<section data-admin-section="assign" class="section-block" id="admin-assign-logbook"><div class="section-heading"><div><p class="eyebrow">TRAINEE RECORDS</p><h2>Assign a training enrollment</h2></div><span class="status-chip status-chip--neutral">Admin only</span></div>' +
           '<p class="workspace-note">Choose a trainee and an available published training slot. The system creates a new enrollment and its own empty logbook atomically; assigning the same specialty again later creates a separate record.</p>' +
           (traineeProfiles.length && assignableAdminSlots.length
             ? '<form id="admin-assign-logbook-form" class="admin-form-card"><div class="admin-form-grid">' +
@@ -343,7 +345,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
                 (!assignableAdminSlots.length ? 'A future open slot with an approved mentor and a published, assignable HTML logbook is required.' : '') +
               '</p></div>') +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">TRAINING SETUP</p><h2>Create training offering</h2></div><span class="status-chip status-chip--neutral">Admin only</span></div>' +
+        '<section data-admin-section="create-offering" class="section-block"><div class="section-heading"><div><p class="eyebrow">TRAINING SETUP</p><h2>Create training offering</h2></div><span class="status-chip status-chip--neutral">Admin only</span></div>' +
           '<p class="workspace-note">Create a draft offering while its logbook template is being prepared, or publish immediately when the mentor is approved/public and the matching template version is published and assignable. The database validates all constraints.</p>' +
           (mentors.length && specialties.length && templateVersions.length
             ? '<form id="admin-offering-form" class="admin-form-card">' +
@@ -365,7 +367,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
                 (!templateVersions.length ? 'Add an active logbook template and version before creating an offering.' : '') +
                 '</p></div>') +
         '</section>' +
-        '<section class="section-block"><div class="section-heading"><div><p class="eyebrow">TRAINING OPERATIONS</p><h2>Training offerings & slots</h2></div><span class="count-badge">' + offerings.length + '</span></div>' +
+        '<section data-admin-section="offerings" class="section-block"><div class="section-heading"><div><p class="eyebrow">TRAINING OPERATIONS</p><h2>Training offerings & slots</h2></div><span class="count-badge">' + offerings.length + '</span></div>' +
           (offerings.length ? '<div class="mentor-queue-grid">' + offerings.map((offering) => {
             const mentor = offering.mentor_profiles || {};
             const specialty = offering.specialties || {};
@@ -378,6 +380,12 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
       '</main>',
       user
     );
+    applyAdminLayout({
+      root: document.querySelector('main.dashboard'), esc: escape, formatDate, enrollments, offerings, specialties,
+      trainees: traineeProfiles, mentors,
+      verificationCount: verificationDocs.length, applicationCount: applications.length,
+      draftTemplateCount: allTemplateVersions.filter((version) => version.status === 'DRAFT').length
+    });
 
     const licenseSection = document.querySelector('#admin-license-management');
     const licenseIssueForm = document.querySelector('#admin-license-issue-form');

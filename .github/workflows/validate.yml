@@ -62,3 +62,5 @@ jobs:
         run: node scripts/test-logbook-bridge-reload.mjs general-surgery
       - name: Verify the Medical Oncology logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs medical-oncology
+      - name: Verify the admin workspace views and controls in Chromium (desktop and mobile)
+        run: node scripts/screenshot-admin.mjs /tmp/admin-shots --check
