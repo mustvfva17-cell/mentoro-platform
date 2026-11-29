@@ -62,6 +62,48 @@ function normalizeLicenseCode(value: unknown): string | null {
   return normalized;
 }
 
+// Optional recoverable key. Without LICENSE_KEY_ENC_SECRET the key stays hash-only and cannot be shown again.
+async function encryptionKey(): Promise<CryptoKey | null> {
+  const secret = Deno.env.get("LICENSE_KEY_ENC_SECRET");
+  if (!secret || secret.length < 24) return null;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("mentoro-license-key:" + secret));
+  return await crypto.subtle.importKey("raw", digest, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+
+function toBase64(bytes: Uint8Array): string {
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary);
+}
+
+function fromBase64(value: string): Uint8Array {
+  return Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
+}
+
+async function encryptLicenseCode(code: string): Promise<string | null> {
+  const key = await encryptionKey();
+  if (!key) return null;
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(code)));
+  return toBase64(iv) + "." + toBase64(cipher);
+}
+
+async function decryptLicenseCode(stored: string): Promise<string | null> {
+  const key = await encryptionKey();
+  if (!key) return null;
+  try {
+    const [iv, cipher] = stored.split(".");
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(iv) }, key, fromBase64(cipher));
+    return new TextDecoder().decode(plain);
+  } catch {
+    return null;
+  }
+}
+
+function validReason(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length >= 3 && value.length <= 500;
+}
+
 function validUuid(value: unknown): value is string {
   return typeof value === "string" &&
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
@@ -145,6 +187,21 @@ async function handleAdminAction(action: string, body: JsonRecord, request: Requ
       p_issued_by: auth.userId,
     });
     if (error || data?.ok !== true) return response(400, { error: "license_issue_failed" });
+    const ciphertext = await encryptLicenseCode(normalizedCode);
+    if (ciphertext) {
+      await adminClient.from("logbook_licenses").update({ key_ciphertext: ciphertext }).eq("id", data.license_id);
+    }
+    // A new license starts on one phone; an administrator may raise it per license (1 to 10).
+    const defaults = { deviceLimit: 1 };
+    let deviceLimit = defaults.deviceLimit;
+    const requestedLimit = Number(body.deviceLimit);
+    if (Number.isInteger(requestedLimit) && requestedLimit > 1 && requestedLimit <= 10) {
+      const { data: limitResult } = await adminClient.rpc("set_mentoro_license_device_limit", {
+        p_license_id: data.license_id, p_device_limit: requestedLimit, p_actor_profile_id: auth.userId,
+        p_reason: "Set when the license was issued",
+      });
+      if (limitResult?.ok === true) deviceLimit = requestedLimit;
+    }
     return response(201, {
       ok: true,
       license: {
@@ -154,7 +211,7 @@ async function handleAdminAction(action: string, body: JsonRecord, request: Requ
         traineeEmail,
         specialtySlug,
         expiresAt: expiresAt ? expiresAt.toISOString() : null,
-        deviceLimit: 1,
+        deviceLimit,
       },
       licenseCode,
       displayOnce: true,
@@ -164,11 +221,18 @@ async function handleAdminAction(action: string, body: JsonRecord, request: Requ
   if (action === "list") {
     const { data: licenses, error } = await adminClient
       .from("logbook_licenses")
-      .select("id,license_hint,trainee_label,trainee_email,specialty_slug,status,expires_at,device_limit,created_at,logbook_license_devices(id,activated_at,last_validated_at,revoked_at)")
+      .select("id,license_hint,trainee_label,trainee_email,specialty_slug,status,expires_at,device_limit,created_at,key_ciphertext,logbook_license_devices(id,activated_at,last_validated_at,revoked_at)")
       .order("created_at", { ascending: false })
       .limit(250);
     if (error) return response(500, { error: "license_list_failed" });
-    return response(200, { licenses: licenses || [] });
+    // The ciphertext never leaves the server; the admin only learns whether the key can be shown.
+    const safe = (licenses || []).map(({ key_ciphertext, ...license }: JsonRecord) => ({ ...license, key_recoverable: Boolean(key_ciphertext) }));
+    const { data: users } = await adminClient
+      .from("profiles")
+      .select("id,email,full_name,account_status,created_at")
+      .order("created_at", { ascending: false })
+      .limit(500);
+    return response(200, { licenses: safe, users: users || [] });
   }
 
   if (action === "revoke") {
@@ -200,6 +264,63 @@ async function handleAdminAction(action: string, body: JsonRecord, request: Requ
       p_reason: body.reason,
     });
     if (error) return response(400, { error: "device_revoke_failed" });
+    return response(data?.ok ? 200 : 409, data || { ok: false });
+  }
+
+  if (action === "reveal-key") {
+    if (!validUuid(body.licenseId) || !validReason(body.reason)) return response(400, { error: "invalid_request" });
+    const { data: row, error } = await adminClient
+      .from("logbook_licenses").select("id,status,key_ciphertext").eq("id", body.licenseId).maybeSingle();
+    if (error || !row) return response(404, { error: "license_not_found" });
+    if (!row.key_ciphertext) return response(409, { error: "key_not_recoverable" });
+    const code = await decryptLicenseCode(row.key_ciphertext as string);
+    if (!code) return response(503, { error: "key_decryption_unavailable" });
+    const { error: auditError } = await adminClient.from("logbook_license_audit").insert({
+      license_id: row.id, actor_profile_id: auth.userId, event_type: "KEY_VIEWED", reason: (body.reason as string).trim(),
+    });
+    if (auditError) return response(500, { error: "audit_failed" });
+    const chunks = code.slice(3).match(/.{1,4}/g) || [];
+    return response(200, { ok: true, licenseCode: "MTR-" + chunks.join("-") });
+  }
+
+  if (action === "reissue") {
+    if (!validUuid(body.licenseId) || !validReason(body.reason)) return response(400, { error: "invalid_request" });
+    const licenseCode = randomCode("MTR-");
+    const normalizedCode = normalizeLicenseCode(licenseCode);
+    if (!normalizedCode) return response(500, { error: "license_generation_failed" });
+    const { data, error } = await adminClient.rpc("reissue_mentoro_license_key", {
+      p_license_id: body.licenseId,
+      p_new_hash: await sha256Hex(normalizedCode),
+      p_new_hint: normalizedCode.slice(-8),
+      p_key_ciphertext: await encryptLicenseCode(normalizedCode),
+      p_actor_profile_id: auth.userId,
+      p_reason: body.reason,
+    });
+    if (error) return response(400, { error: "license_reissue_failed" });
+    if (!data?.ok) return response(409, data || { ok: false });
+    return response(200, { ok: true, licenseCode, displayOnce: true, releasedDevices: data.released_devices });
+  }
+
+  if (action === "set-device-limit") {
+    const limit = Number(body.deviceLimit);
+    if (!validUuid(body.licenseId) || !validReason(body.reason) || !Number.isInteger(limit) || limit < 1 || limit > 10) {
+      return response(400, { error: "invalid_request" });
+    }
+    const { data, error } = await adminClient.rpc("set_mentoro_license_device_limit", {
+      p_license_id: body.licenseId, p_device_limit: limit, p_actor_profile_id: auth.userId, p_reason: body.reason,
+    });
+    if (error) return response(400, { error: "device_limit_failed" });
+    return response(data?.ok ? 200 : 409, data || { ok: false });
+  }
+
+  if (action === "delete-user") {
+    if (!validUuid(body.userId) || !validReason(body.reason) || typeof body.confirmEmail !== "string") {
+      return response(400, { error: "invalid_request" });
+    }
+    const { data, error } = await adminClient.rpc("admin_delete_user", {
+      p_user_id: body.userId, p_actor_profile_id: auth.userId, p_confirm_email: body.confirmEmail, p_reason: body.reason,
+    });
+    if (error) return response(400, { error: "user_delete_failed" });
     return response(data?.ok ? 200 : 409, data || { ok: false });
   }
 
@@ -293,7 +414,7 @@ Deno.serve(async (request: Request) => {
   const action = typeof body.action === "string" ? body.action : "";
   try {
     const { userClient, adminClient } = clients();
-    if (["issue", "list", "revoke", "reset-devices", "revoke-device"].includes(action)) {
+    if (["issue", "list", "revoke", "reset-devices", "revoke-device", "reveal-key", "reissue", "set-device-limit", "delete-user"].includes(action)) {
       return await handleAdminAction(action, body, request, userClient, adminClient);
     }
     if (["activate", "validate"].includes(action)) {
