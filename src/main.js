@@ -144,29 +144,58 @@ async function flushHTMLLogbookState(instanceId) {
     postHTMLLogbookMessage(instanceId, { type: 'MENTORO_LOGBOOK_SAVE_RESULT', ok: false, error: String(detail).includes('LOGBOOK_STATE_CONFLICT') ? 'This logbook changed in another tab. Close this tab and reopen it to load the latest saved version.' : detail });
   } finally { sync.saving = false; }
 }
+async function loadHTMLLogbookForChild(instanceId) {
+  try {
+    const { data, error } = await supabase.rpc('get_my_logbook_html_state', { p_instance_id: instanceId });
+    if (error) throw error;
+    const sync = htmlLogbookSync.get(instanceId);
+    if (!sync) return;
+    sync.revision = Number(data?.revision ?? 0);
+    sync.cloudStateLoaded = true;
+    postHTMLLogbookMessage(instanceId, { type: 'MENTORO_LOGBOOK_LOAD_STATE', state: data?.state && typeof data.state === 'object' ? data.state : null, revision: sync.revision, hasCloudState: sync.revision > 0, readOnly: sync.readOnly === true });
+    const { data: reviews, error: reviewsError } = await supabase.rpc('get_my_logbook_html_item_reviews', { p_instance_id: instanceId });
+    postHTMLLogbookMessage(instanceId, {
+      type: 'MENTORO_LOGBOOK_LOAD_REVIEWS',
+      reviews: Array.isArray(reviews) ? reviews : [],
+      error: reviewsError?.message || null
+    });
+  } catch (error) {
+    postHTMLLogbookMessage(instanceId, { type: 'MENTORO_LOGBOOK_LOAD_ERROR', error: error?.message || 'Could not load this training logbook.' });
+  }
+}
+// After the workspace tab is reloaded, the logbook window it opened stays alive but the in-memory maps above are empty,
+// so every message from that window used to be dropped silently. Re-adopt a window that this tab opened, is same-origin,
+// shows a registered logbook and names the instance it was opened for. Saves are still checked against the cloud
+// revision by the server, and the logbook decides for itself how to merge its device copy with the loaded cloud state.
+function adoptOrphanedHTMLLogbook(source, instanceId) {
+  try {
+    if (!source || source.closed || source.opener !== window || htmlLogbookWindows.has(instanceId)) return null;
+    const location = source.location;
+    if (location.origin !== window.location.origin || !REGISTERED_HTML_LOGBOOK_PATHS.has(location.pathname)) return null;
+    const params = new URLSearchParams(location.search);
+    if (params.get('instance') !== instanceId) return null;
+    htmlLogbookWindows.set(instanceId, source);
+    htmlLogbookSync.set(instanceId, {
+      revision: null, timer: null, saving: false, state: null,
+      readOnly: params.get('readonly') === '1',
+      cloudStateLoaded: false, enrollmentId: '', lifecycleMonitor: null
+    });
+    return source;
+  } catch (_) { return null; }
+}
 window.addEventListener('message', async (event) => {
   if (event.origin !== window.location.origin || !event.data || typeof event.data !== 'object') return;
   const { type, instanceId } = event.data;
-  const child = htmlLogbookWindows.get(instanceId);
+  let child = htmlLogbookWindows.get(instanceId);
+  if (!child && /^[0-9a-f-]{36}$/i.test(instanceId || '') && (type === 'MENTORO_LOGBOOK_READY' || type === 'MENTORO_LOGBOOK_STATE_CHANGED')) {
+    child = adoptOrphanedHTMLLogbook(event.source, instanceId);
+    // A state change from a re-adopted window cannot be saved until the cloud copy is loaded: load it first, and the
+    // logbook sends its unsynced edits again once it has merged them with that copy.
+    if (child && type === 'MENTORO_LOGBOOK_STATE_CHANGED') { await loadHTMLLogbookForChild(instanceId); return; }
+  }
   if (!child || child.closed || event.source !== child || !/^[0-9a-f-]{36}$/i.test(instanceId || '')) return;
   if (type === 'MENTORO_LOGBOOK_READY') {
-    try {
-      const { data, error } = await supabase.rpc('get_my_logbook_html_state', { p_instance_id: instanceId });
-      if (error) throw error;
-      const sync = htmlLogbookSync.get(instanceId);
-      if (!sync) return;
-      sync.revision = Number(data?.revision ?? 0);
-      sync.cloudStateLoaded = true;
-      postHTMLLogbookMessage(instanceId, { type: 'MENTORO_LOGBOOK_LOAD_STATE', state: data?.state && typeof data.state === 'object' ? data.state : null, revision: sync.revision, hasCloudState: sync.revision > 0, readOnly: sync.readOnly === true });
-      const { data: reviews, error: reviewsError } = await supabase.rpc('get_my_logbook_html_item_reviews', { p_instance_id: instanceId });
-      postHTMLLogbookMessage(instanceId, {
-        type: 'MENTORO_LOGBOOK_LOAD_REVIEWS',
-        reviews: Array.isArray(reviews) ? reviews : [],
-        error: reviewsError?.message || null
-      });
-    } catch (error) {
-      postHTMLLogbookMessage(instanceId, { type: 'MENTORO_LOGBOOK_LOAD_ERROR', error: error?.message || 'Could not load this training logbook.' });
-    }
+    await loadHTMLLogbookForChild(instanceId);
     return;
   }
   if (type === 'MENTORO_LOGBOOK_MENTOR_REVIEW') {

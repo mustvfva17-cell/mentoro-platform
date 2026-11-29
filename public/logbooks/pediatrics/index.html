@@ -1349,7 +1349,7 @@ function receiveParentMessage(event){
   readOnlyMode=readOnlyMode||message.readOnly===true;
   let changed=false;let recovery=null;let cloudFingerprint=null;
   // What this device held before the cloud copy arrived (the instance-scoped local cache).
-  const localBefore=JSON.parse(JSON.stringify(cachedSnapshot?cachedSnapshot.state:emptyState()));
+  const localBefore=JSON.parse(JSON.stringify(cloudReady?currentCloudState():(cachedSnapshot?cachedSnapshot.state:emptyState())));
   if(message.hasCloudState&&message.state&&typeof message.state==='object'){
    const normalized=normalizeState(message.state);data=normalized.state;changed=normalized.changed;
    cloudFingerprint=fingerprint(currentCloudState());
