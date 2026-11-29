@@ -66,5 +66,7 @@ jobs:
         run: node scripts/test-logbook-bridge-reload.mjs medical-oncology
       - name: Verify the MENTORO Flow mobile layer on all seven licensed logbooks at 390px
         run: node scripts/test-logbook-flow-mobile.mjs
+      - name: Verify device-only photo attachments on all eight licensed logbooks at 390px
+        run: node scripts/test-logbook-photos.mjs
       - name: Verify the admin workspace views and controls in Chromium (desktop and mobile)
         run: node scripts/screenshot-admin.mjs /tmp/admin-shots --check
