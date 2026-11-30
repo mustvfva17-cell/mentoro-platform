@@ -63,6 +63,8 @@ const licenseRecord = {
 };
 
 const server = createServer((request, response) => {
+  // Only the page itself is served; the PWA files (service worker, register script) are covered by test-general-surgery-pwa.mjs.
+  if (/\.(js|webmanifest|png)$/.test(request.url.split('?')[0])) { response.statusCode = 404; response.end(); return; }
   response.statusCode = 200;
   response.setHeader('Content-Type', 'text/html; charset=utf-8');
   response.end(request.url === '/seed' ? '<!doctype html><title>seed</title>' : html);

@@ -38,8 +38,9 @@ console.log('General Surgery runtime contract passed: backup export and cloud br
 // The standalone Vercel deployment has its own HTML copy and inline scripts.
 // Keep it in syntax validation; the public/ runtime check alone does not cover it.
 const standaloneHtml = readFileSync(new URL('../vercel-logbooks/general-surgery/index.html', import.meta.url), 'utf8');
+// External scripts (the offline service worker registration) are not inline code and are tested by test-general-surgery-pwa.mjs.
 // The shared MENTORO Flow mobile layer is inlined by scripts/sync-logbook-flow.mjs and verified there.
-const standaloneScripts = [...standaloneHtml.matchAll(/<script\b(?![^>]*\bid="mentoro-flow-js")[^>]*>([\s\S]*?)<\/script>/gi)];
+const standaloneScripts = [...standaloneHtml.matchAll(/<script\b(?![^>]*\bid="mentoro-flow-js")(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
 assert.equal(standaloneScripts.length, 2,
   'The standalone General Surgery page must keep its license runtime and app scripts.');
 standaloneScripts.forEach((match, index) => {

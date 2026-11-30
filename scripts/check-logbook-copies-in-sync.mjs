@@ -93,7 +93,11 @@ for (const [specialty, files] of Object.entries(mirrored)) {
 // 4. Baseline response headers: the platform and every standalone logbook project use the same set.
 // Only the `headers` section is shared. The platform's vercel.json also carries its own `crons` (the keep-alive),
 // which the standalone projects must not have.
-const headersOf = (path) => JSON.stringify(JSON.parse(read(path).toString('utf8')).headers);
+// A standalone project may add its own routes (for example the General Surgery service worker and manifest),
+// so only the catch-all baseline entry is compared.
+const headersOf = (path) => JSON.stringify(
+  JSON.parse(read(path).toString('utf8')).headers.filter((entry) => entry.source === '/(.*)')
+);
 for (const specialty of standaloneProjects) {
   const copy = `vercel-logbooks/${specialty}/vercel.json`;
   assert.equal(
