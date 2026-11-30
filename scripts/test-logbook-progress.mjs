@@ -7,18 +7,22 @@ import { chromium } from 'playwright';
 
 // Roadmap linkage on save, per-specialty places, minimum counts, sign-off display and the rotation summary.
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const all = ['cardiology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'neurology'];
+const all = ['anesthesia-icu', 'cardiology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'neurology'];
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const shotDir = process.env.PROGRESS_SHOT_DIR;
 if (shotDir) mkdirSync(shotDir, { recursive: true });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
-const bannedPlaces = { cardiology: [], orthopedics: ['CCU', 'Cath lab'], gastroenterology: ['CCU', 'Cath lab'], obgyn: ['CCU', 'Cath lab'], ent: ['CCU', 'Cath lab'], neurology: ['Cath lab'] };
+const bannedPlaces = { 'anesthesia-icu': ['CCU', 'Cath lab'], cardiology: [], orthopedics: ['CCU', 'Cath lab'], gastroenterology: ['CCU', 'Cath lab'], obgyn: ['CCU', 'Cath lab'], ent: ['CCU', 'Cath lab'], neurology: ['Cath lab'] };
 const browser = await chromium.launch();
 try {
   for (const slug of slugs) {
-    const content = JSON.parse(readFileSync(join(repo, 'vercel-logbooks', slug, 'content.json'), 'utf8'));
-    const minItem = Object.keys(content.minimums)[0];
-    const minimum = content.minimums[minItem];
+    const anes = slug === 'anesthesia-icu';
+    const content = anes ? null : JSON.parse(readFileSync(join(repo, 'vercel-logbooks', slug, 'content.json'), 'utf8'));
+    const minItem = anes ? 'Pre-operative patient for anesthetic assessment' : Object.keys(content.minimums)[0];
+    const minimum = anes ? 3 : content.minimums[minItem];
+    const SUM = anes ? 'summary' : 'view-summary';
+    const F = anes ? '#modalForm' : '#entryForm';
+    const openAdd = async (type, view) => { await page.click(`[data-view="${view}"]`); if (anes) await page.evaluate((k) => openModal(k), type); else await page.click(`[data-add="${type}"]`); };
     const base = join(repo, 'vercel-logbooks', slug);
     const srv = createServer((q, r) => {
       let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
@@ -40,22 +44,22 @@ try {
     await page.waitForFunction(() => window.MentoroLogbook && window.MentoroLogbook.items().length > 0, null, { timeout: 8000 }).catch(async (e) => { console.log(await page.evaluate(() => ({ml: !!window.MentoroLogbook, ex: !!window.MentoroExtras, body: document.body.innerText.slice(0, 200)}))); console.log(errors); throw e; });
 
     // Places come from this specialty, not cardiology.
-    await page.click('[data-view="sessions"]');
-    await page.click('[data-add="session"]');
+    if (!anes) {
+    await openAdd('session', 'sessions');
     const places = await page.$$eval('#entryForm select[name="setting"] option', (o) => o.map((x) => x.value));
     for (const bad of bannedPlaces[slug]) assert.ok(!places.includes(bad), `${slug}: place list must not offer ${bad}`);
     assert.deepEqual(places, content.places, `${slug}: place list`);
     await page.click('#dialogCancel');
+    }
 
     // Save `minimum` cases linked to one roadmap item: the item must count x of y and tick at y.
     for (let i = 1; i <= minimum; i++) {
-      await page.click('[data-view="cases"]');
-      await page.click('[data-add="case"]');
-      await page.fill('#entryForm input[name="presentation"]', `Case ${i}`);
+      await openAdd('case', 'cases');
+      await page.fill(`${F} input[name="presentation"]`, `Case ${i}`);
       await page.fill('[data-mx-search]', minItem.split(' ').slice(0, 2).join(' '));
       await page.click(`[data-mx-results] .mx-hit:has-text("${minItem.replace(/"/g, '\\"')}")`);
-      assert.equal(await page.locator('#entryForm input[name="roadmapIds"]').count(), 1);
-      await page.click('#entryForm button[type="submit"]');
+      assert.equal(await page.locator(`${F} input[name="roadmapIds"]`).count(), 1);
+      await page.click(anes ? '#modalForm .btn.primary' : '#entryForm button[type="submit"]');
       const state = await page.evaluate(() => JSON.parse(JSON.stringify(window.MentoroLogbook.data.roadmap)));
       const id = await page.evaluate((t) => window.MentoroLogbook.items().find((x) => x.item === t).id, minItem);
       assert.equal(state['~' + id].n, i, `${slug}: marker count after case ${i}`);
@@ -72,7 +76,7 @@ try {
     // Removing a linked entry drops the count and the automatic tick.
     await page.click('[data-view="cases"]');
     page.once('dialog', (d) => d.accept());
-    await page.click('#caseRows [data-remove]');
+    await page.click(anes ? '#caseRows [onclick^="removeItem"]' : '#caseRows [data-remove]');
     const id2 = await page.evaluate((t) => window.MentoroLogbook.items().find((x) => x.item === t).id, minItem);
     assert.notEqual(await page.evaluate((i) => window.MentoroLogbook.data.roadmap[i], id2), 'done', `${slug}: auto tick removed when below the minimum`);
 
@@ -82,13 +86,14 @@ try {
       l.data.cases.forEach((c) => l.reviews.push({ item_type: 'case', item_id: c.id, decision: 'VERIFIED', is_current: true }));
     });
     // Summary page.
+    if (anes) await page.evaluate(() => closeModal());
     await page.click('[data-view="summary"]');
-    await page.waitForSelector('#view-summary .mx-bars');
-    const summary = await page.innerText('#view-summary');
+    await page.waitForSelector('#' + SUM + ' .mx-bars');
+    const summary = await page.innerText('#' + SUM + '');
     assert.match(summary, /Rotation summary/); assert.match(summary, /Still missing/); assert.match(summary, /Mentor final evaluation/);
     assert.match(summary, new RegExp(`Clinical cases\\s*${minimum - 1}`), `${slug}: summary case total`);
     await page.click('[data-mx-final]');
-    await page.waitForSelector('#view-summary .mx-final:has-text("Waiting for your mentor")');
+    await page.waitForSelector('#' + SUM + ' .mx-final:has-text("Waiting for your mentor")');
     if (shotDir) await page.screenshot({ path: `${shotDir}/${slug}-summary.png`, fullPage: true });
     assert.deepEqual(errors, [], `${slug}: page errors ${errors.join(' | ')}`);
     console.log(`${slug}: linkage, places, minimum ${minimum}, sign-off, summary passed`);

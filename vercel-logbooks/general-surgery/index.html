@@ -2308,7 +2308,7 @@ html.dark .mfs-box{background:#1c2331;color:#e7ebf3}html.dark .mfs-btn{backgroun
   }
   function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
   function renderSummary() {
-    var l = L(); var host = document.getElementById("view-summary"); if (!l || !host) return;
+    var l = L(); var host = (document.getElementById("view-summary") || document.getElementById("summary")); if (!l || !host) return;
     var lk = links(), rev = latestReviews(), all = trackable();
     var rows = entries().filter(function (r) { return !isFinalEval(r); });
     var cnt = { session: 0, case: 0, procedure: 0, discussion: 0, emergency: 0 }, ver = 0, dates = [];
@@ -2346,14 +2346,14 @@ html.dark .mfs-box{background:#1c2331;color:#e7ebf3}html.dark .mfs-btn{backgroun
     l.save(); l.render();
   }
   var busy = false;
-  function render() { if (busy) return; busy = true; try { if (L()) { decorateRoadmap(); decorateReview(); if (document.getElementById("view-summary") && document.getElementById("view-summary").classList.contains("active")) renderSummary(); } } finally { busy = false; } }
+  function render() { if (busy) return; busy = true; try { if (L()) { decorateRoadmap(); decorateReview(); if ((document.getElementById("view-summary") || document.getElementById("summary")) && (document.getElementById("view-summary") || document.getElementById("summary")).classList.contains("active")) renderSummary(); } } finally { busy = false; } }
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-mx-final]")) requestFinal();
     if (e.target.closest("[data-mx-print]")) window.print();
   });
   function watch() {
     ["roadRows", "mentorReviewPanel"].forEach(function (id) { var n = document.getElementById(id); if (!n || n.dataset.mxWatch) return; n.dataset.mxWatch = "1"; new MutationObserver(function () { render(); }).observe(n, { childList: true, subtree: true }); });
-    var s = document.getElementById("view-summary"); if (s && !s.dataset.mxWatch) { s.dataset.mxWatch = "1"; new MutationObserver(function () { if (s.classList.contains("active") && !s.children.length) renderSummary(); }).observe(s, { attributes: true, attributeFilter: ["class"] }); }
+    var s = (document.getElementById("view-summary") || document.getElementById("summary")); if (s && !s.dataset.mxWatch) { s.dataset.mxWatch = "1"; new MutationObserver(function () { if (s.classList.contains("active") && !s.children.length) renderSummary(); }).observe(s, { attributes: true, attributeFilter: ["class"] }); }
     render();
   }
   window.MentoroExtras = { sync: sync, decorateDialog: decorateDialog, render: function () { watch(); render(); } };
