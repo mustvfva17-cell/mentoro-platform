@@ -17,7 +17,9 @@ const browser = await chromium.launch();
 try {
   for (const slug of slugs) {
     const anes = ['anesthesia-icu', 'pediatrics', 'medical-oncology', 'general-surgery'].includes(slug);
-    const noReviews = ['medical-oncology', 'general-surgery'].includes(slug);
+    // Surgery and oncology now have the mentor-review path (stable entry ids + reviews getter), so every logbook is tested for sign-off.
+    const noReviews = false;
+    const legacySingleFile = ['medical-oncology', 'general-surgery'].includes(slug);
     const content = anes ? null : JSON.parse(readFileSync(join(repo, 'vercel-logbooks', slug, 'content.json'), 'utf8'));
     let minItem = anes ? '' : Object.keys(content.minimums)[0];
     const minimum = 3;
@@ -39,7 +41,7 @@ try {
     const page = await ctx.newPage();
     const errors = []; page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
-    if (await page.waitForSelector('#licenseCodeInput', { timeout: noReviews ? 7000 : 15000 }).then(() => true, () => false)) {
+    if (await page.waitForSelector('#licenseCodeInput', { timeout: legacySingleFile ? 7000 : 15000 }).then(() => true, () => false)) {
     await page.fill('#licenseCodeInput', 'MTR-AAAA-BBBB-CCCC-DDDD-EEEE-FFFF-GGGG-HHHH');
     await page.click('#licenseActivateButton');
     await page.waitForSelector('#mentoroLicenseGate', { state: 'detached', timeout: 10000 });
