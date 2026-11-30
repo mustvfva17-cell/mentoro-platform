@@ -4,7 +4,7 @@
 // Bump CACHE_VERSION when this file's caching rules change; the page itself is refreshed
 // network-first, so normal releases reach students without a version bump.
 const CACHE_VERSION = 'mentoro-surgery-shell-v1';
-const SHELL = ['/', '/manifest.webmanifest', '/pwa-register.js', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png'];
+const SHELL = ['/', '/manifest.webmanifest', '/pwa-register.js', '/icons/icon-192.png', '/icons/apple-touch-icon.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
