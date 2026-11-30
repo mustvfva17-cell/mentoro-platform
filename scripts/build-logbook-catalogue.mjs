@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 // The college ophthalmology logbook is a private copy and is deliberately not listed.
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(repo, 'src/logbook-catalogue.json');
-const slugs = ['anesthesia-icu', 'cardiology', 'general-surgery', 'medical-oncology', 'neurology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'pediatrics'];
+const slugs = ['anesthesia-icu', 'cardiology', 'general-surgery', 'medical-oncology', 'neurology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-student', 'pediatrics'];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
 const browser = await chromium.launch();
 const result = {};

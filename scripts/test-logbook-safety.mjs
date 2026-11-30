@@ -8,8 +8,8 @@ import { chromium } from 'playwright';
 // Every standalone logbook: first-open patient-data notice, "Clear data on this device" with confirmation,
 // license activation kept after clearing. The four newer multi-file logbooks also get accessibility checks.
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const all = ['anesthesia-icu', 'cardiology', 'general-surgery', 'medical-oncology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'pediatrics'];
-const a11y = ['orthopedics', 'gastroenterology', 'obgyn', 'ent'];
+const all = ['anesthesia-icu', 'cardiology', 'general-surgery', 'medical-oncology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-student', 'pediatrics'];
+const a11y = ['orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-student'];
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const shotDir = process.env.SAFETY_SHOT_DIR;
 if (shotDir) mkdirSync(shotDir, { recursive: true });

@@ -11,6 +11,7 @@ NAMES = {
  "gastroenterology": ("Gastroenterology & Hepatology", "Mentoro Gastro"),
  "obgyn": ("Obstetrics & Gynecology", "Mentoro OB/GYN"),
  "ent": ("Ear, Nose & Throat", "Mentoro ENT"),
+ "ophthalmology-student": ("Ophthalmology (student)", "Mentoro Eye"),
  "pediatrics": ("Pediatrics", "Mentoro Pediatrics"),
  "medical-oncology": ("Medical Oncology", "Mentoro Oncology"),
 }
