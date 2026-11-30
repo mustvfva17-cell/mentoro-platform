@@ -294,7 +294,7 @@ function buildRoadmap() {
         groupLabel: group.label
       });
     }
-    if (group.id === "nerve") {
+    if (group.id === "imaging") {
       content.patientJourney.forEach((item, index) => items.push({
         id: "journey_" + index,
         item: item,
