@@ -70,6 +70,8 @@ jobs:
         run: node scripts/test-logbook-bridge-reload.mjs obgyn
       - name: Verify the Ear, Nose & Throat logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs ent
+      - name: Verify the Ophthalmology (student) logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs ophthalmology-student
       - name: Verify the Ophthalmology logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs ophthalmology
       - name: Verify the Pediatrics logbook keeps unsynced edits after a workspace reload in Chromium

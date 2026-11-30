@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "ophthalmology-student",
+  name: "Ophthalmology (student)",
+  sourceLabel: "Ophthalmology (student)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/ophthalmology-student/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/ophthalmology-student/",
+  sourceArchive: "none (roadmap drafted by MENTORO engineering from standard undergraduate ophthalmology curricula)",
+  sourceArchiveStatus: "not audited by a clinician; an ophthalmologist must review tiers, depth, frequency and clinical prompts before assignment",
+});
