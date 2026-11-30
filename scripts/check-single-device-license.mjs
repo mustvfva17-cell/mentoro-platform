@@ -34,7 +34,8 @@ const paths = [
   'vercel-logbooks/ophthalmology/shared/license-runtime.js',
   'vercel-logbooks/orthopedics/shared/license-runtime.js',
   'vercel-logbooks/gastroenterology/shared/license-runtime.js',
-  'vercel-logbooks/obgyn/shared/license-runtime.js'
+  'vercel-logbooks/obgyn/shared/license-runtime.js',
+  'vercel-logbooks/ent/shared/license-runtime.js'
 ];
 
 for (const path of paths) {

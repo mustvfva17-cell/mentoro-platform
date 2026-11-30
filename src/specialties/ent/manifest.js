@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "ent",
+  name: "Ear, Nose & Throat",
+  sourceLabel: "Ear, Nose & Throat",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/ent/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/ent/",
+  sourceArchive: "none (roadmap drafted by MENTORO engineering from standard undergraduate ear, nose and throat curricula)",
+  sourceArchiveStatus: "not audited by a clinician; an ENT (otolaryngology) specialist must review tiers, depth, frequency and clinical prompts before assignment",
+});

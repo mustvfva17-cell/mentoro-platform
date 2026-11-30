@@ -1,0 +1,1297 @@
+{
+ "specialty": "ent",
+ "catalogueVersion": 1,
+ "sourceArchive": "mentoro-ent-logbook-draft-v1 (authored by MENTORO engineering from standard undergraduate ear, nose and throat curricula; clinical review pending)",
+ "roadmap": [
+  [
+   "Sore throat",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Hoarseness and voice change",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Dysphagia",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Odynophagia",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Neck lump",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Nasal obstruction",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Epistaxis",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Facial pain and headache of sinonasal origin",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Earache (otalgia): primary and referred",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Discharging ear (otorrhoea)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Hearing loss",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Tinnitus",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Vertigo and dizziness",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Stridor",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Snoring and sleep-disordered breathing",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Loss of smell",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Facial weakness",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Persistent cough with throat symptoms",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Globus sensation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Drooling and feeding difficulty in a child",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Anatomy and physiology of the external, middle and inner ear",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Impacted wax",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Otitis externa",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Acute otitis media",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Otitis media with effusion (glue ear)",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Chronic suppurative otitis media",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Cholesteatoma: recognition and referral",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Tympanic membrane perforation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Complications of otitis media (mastoiditis, intracranial)",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Otosclerosis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pinna haematoma and external ear trauma",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Foreign body in the ear",
+   "Core",
+   "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Barotrauma and noise-induced hearing loss",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Malignant (necrotising) otitis externa",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Mastoid surgery: indications (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Conductive versus sensorineural hearing loss",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Presbycusis",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Sudden sensorineural hearing loss",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Paediatric hearing screening and developmental impact",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hearing aids and bone-conduction devices",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Cochlear implantation: candidacy",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Benign paroxysmal positional vertigo",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Vestibular neuritis and labyrinthitis",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Meniere disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acoustic neuroma (vestibular schwannoma): presentation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Bell palsy and facial nerve assessment",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Ototoxicity and medication review",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Anatomy of the nose and paranasal sinuses",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute rhinosinusitis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Chronic rhinosinusitis with and without polyps",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Allergic rhinitis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Non-allergic and vasomotor rhinitis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Nasal polyposis",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Deviated nasal septum",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Septal haematoma and nasal trauma",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Nasal fractures: assessment and reduction timing",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Nasal foreign body",
+   "Core",
+   "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Rhinitis medicamentosa",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Complications of sinusitis (orbital, intracranial)",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Fungal sinus disease",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Functional endoscopic sinus surgery: indications (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Septoplasty and turbinate surgery: indications (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Anosmia and olfactory dysfunction",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute tonsillitis and pharyngitis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Recurrent tonsillitis: criteria for tonsillectomy",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Peritonsillar abscess (quinsy)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Infectious mononucleosis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Oral candidiasis and mouth ulcers",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Oral and oropharyngeal lesions: when to refer",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Adenoid hypertrophy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Obstructive sleep apnoea in children",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Obstructive sleep apnoea in adults",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Deep neck space infections",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Retropharyngeal abscess",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Tonsillectomy and adenoidectomy: indications and care (observed)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Laryngopharyngeal reflux",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Ankyloglossia (tongue tie) and paediatric feeding problems",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Dysphagia investigation pathway",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pharyngeal pouch and oesophageal causes of dysphagia",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Anatomy and physiology of the larynx",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute laryngitis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Croup (laryngotracheobronchitis)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Acute epiglottitis and supraglottitis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Vocal cord nodules and polyps",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Vocal cord palsy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Laryngomalacia and congenital stridor",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Subglottic stenosis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Chronic hoarseness: red flags and laryngoscopy",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Voice disorders and voice rest",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Tracheostomy: indications and care",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Tracheostomy tube change and emergency management",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Bronchoscopy and rigid endoscopy: indications (observed)",
+   "Advanced",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Airway assessment and difficult airway recognition",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Recurrent respiratory papillomatosis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Differential diagnosis of a neck lump by age and site",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Reactive and infective cervical lymphadenopathy",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Thyroglossal duct cyst",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Branchial cleft anomalies",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Lymphatic and vascular malformations of the neck",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute sialadenitis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Salivary gland stones (sialolithiasis)",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Salivary gland tumours",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Thyroid nodule and goitre: ENT assessment",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Thyroidectomy: indications and voice or calcium complications (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Fine-needle aspiration of a neck lump",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Parotid and submandibular examination",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Cervical lymph node levels",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Mumps and viral parotitis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Carotid body tumour and vascular neck masses",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Risk factors for head and neck cancer (tobacco, alcohol, HPV)",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Oral cavity cancer: presentation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Oropharyngeal cancer and HPV: presentation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Laryngeal cancer: presentation and red flags",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Nasopharyngeal carcinoma: presentation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Sinonasal malignancy: presentation",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hypopharyngeal cancer: presentation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Neck node metastasis and unknown primary",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Two-week-wait and urgent suspected cancer referral",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Staging and multidisciplinary team discussion",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Principles of surgery, radiotherapy and chemotherapy in head and neck cancer",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Voice, swallowing and nutrition after treatment",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Palliative care in advanced head and neck cancer",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Skin cancer of the head and neck: recognition",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Management of epistaxis: first aid, cautery and packing",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Posterior epistaxis and surgical options",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute airway obstruction: recognition and escalation",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Foreign body inhalation and ingestion in children",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Button battery and sharp object ingestion",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Fish bone and food bolus impaction",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Post-tonsillectomy haemorrhage",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Neck trauma and penetrating injury",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Facial fractures: recognition",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Temporal bone trauma and cerebrospinal fluid leak",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Angioedema and anaphylaxis of the airway",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Sudden hearing loss: urgent steroid pathway",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Facial nerve palsy: acute assessment",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Ear and nose trauma: wound care",
+   "Core",
+   "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Cricothyroidotomy and surgical airway: indications (discussion)",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "ENT history taking",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Examination of the ear with otoscopy",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Tuning fork tests (Rinne and Weber)",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Examination of the nose and anterior rhinoscopy",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Examination of the mouth, tonsils and oropharynx",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Examination of the neck",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Cranial nerve examination for ENT",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Examination of the larynx: indirect and flexible laryngoscopy (observed)",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Head and neck examination for cancer",
+   "Core",
+   "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Assessment of the child with an ENT complaint",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Voice and swallowing assessment",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Balance assessment: Dix-Hallpike and head impulse tests",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Microsuction and ear syringing of wax",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Removal of ear foreign body",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Removal of nasal foreign body",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Nasal packing and cautery for epistaxis",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Ear wick insertion and aural toilet",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Tympanometry and audiometry",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Flexible nasendoscopy",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Peritonsillar abscess aspiration or drainage (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Grommet insertion (observed)",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Tracheostomy care and suctioning",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Neck lump fine-needle aspiration",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Local anaesthesia for ENT procedures",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Intraoperative ENT assisting",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Antibiotic and steroid prescribing for ENT infections",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Writing an ENT referral letter",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Pure-tone audiometry interpretation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Tympanogram interpretation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "CT of the paranasal sinuses and temporal bones",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "MRI of the head and neck: indications",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Neck ultrasound and ultrasound-guided biopsy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Barium swallow and videofluoroscopy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Allergy testing in rhinitis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Sleep study interpretation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Biopsy and histology request in head and neck lesions",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Imaging in neck masses and suspected cancer",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "presentations",
+   "label": "ENT Presentations",
+   "start": "Sore throat",
+   "end": "Anatomy and physiology of the external, middle and inner ear"
+  },
+  {
+   "id": "ear",
+   "label": "Ear Disorders",
+   "start": "Anatomy and physiology of the external, middle and inner ear",
+   "end": "Conductive versus sensorineural hearing loss"
+  },
+  {
+   "id": "hearing",
+   "label": "Hearing, Balance & Facial Nerve",
+   "start": "Conductive versus sensorineural hearing loss",
+   "end": "Anatomy of the nose and paranasal sinuses"
+  },
+  {
+   "id": "nose",
+   "label": "Nose & Paranasal Sinuses",
+   "start": "Anatomy of the nose and paranasal sinuses",
+   "end": "Acute tonsillitis and pharyngitis"
+  },
+  {
+   "id": "throat",
+   "label": "Mouth, Pharynx & Tonsils",
+   "start": "Acute tonsillitis and pharyngitis",
+   "end": "Anatomy and physiology of the larynx"
+  },
+  {
+   "id": "larynx",
+   "label": "Larynx, Airway & Voice",
+   "start": "Anatomy and physiology of the larynx",
+   "end": "Differential diagnosis of a neck lump by age and site"
+  },
+  {
+   "id": "neck",
+   "label": "Neck Masses, Salivary Glands & Thyroid",
+   "start": "Differential diagnosis of a neck lump by age and site",
+   "end": "Risk factors for head and neck cancer (tobacco, alcohol, HPV)"
+  },
+  {
+   "id": "oncology",
+   "label": "Head & Neck Oncology",
+   "start": "Risk factors for head and neck cancer (tobacco, alcohol, HPV)",
+   "end": "Management of epistaxis: first aid, cautery and packing"
+  },
+  {
+   "id": "emerg",
+   "label": "ENT Emergencies & Trauma",
+   "start": "Management of epistaxis: first aid, cautery and packing",
+   "end": "ENT history taking"
+  },
+  {
+   "id": "exam",
+   "label": "History & Examination",
+   "start": "ENT history taking",
+   "end": "Microsuction and ear syringing of wax"
+  },
+  {
+   "id": "skills",
+   "label": "Practical Skills & Procedures",
+   "start": "Microsuction and ear syringing of wax",
+   "end": "Pure-tone audiometry interpretation"
+  },
+  {
+   "id": "imaging",
+   "label": "Imaging & Investigations",
+   "start": "Pure-tone audiometry interpretation",
+   "end": null
+  }
+ ],
+ "patientJourney": [
+  "Presentation and first assessment in the ENT clinic",
+  "History, examination and red-flag screening",
+  "Investigation: audiology, endoscopy and imaging",
+  "Diagnosis and working differential",
+  "Medical treatment and counselling",
+  "Surgical decision-making and consent",
+  "Peri-operative and post-operative care",
+  "Follow-up and rehabilitation (hearing, voice, swallowing)",
+  "Referral, multidisciplinary discussion and safety-netting"
+ ],
+ "clinicalInterpretation": [
+  "Correlating symptoms, examination and audiometry in hearing loss",
+  "Interpreting endoscopy and imaging findings in the context of symptoms",
+  "Recognising red-flag features that change urgency of referral",
+  "Recognising when an investigation changes management versus confirms the diagnosis",
+  "Counselling patients and parents about risk, watchful waiting and uncertainty"
+ ],
+ "emergencyTemplates": {
+  "Epistaxis": {
+   "redFlags": [
+    "Active bleeding for more than 20 minutes despite pressure",
+    "Haemodynamic instability or pallor",
+    "Anticoagulant or antiplatelet use, or known bleeding disorder",
+    "Posterior bleeding with blood in the throat",
+    "Recurrent bleeding in a child or older adult"
+   ],
+   "investigations": [
+    "Airway, breathing and circulation with IV access if heavy bleeding",
+    "Pressure over the soft part of the nose, head forward, ice and topical vasoconstrictor per local protocol",
+    "Full blood count, clotting and group and screen if significant bleeding",
+    "Anterior rhinoscopy to find the source and cautery or packing",
+    "Early senior ENT review for posterior bleeding"
+   ],
+   "ddx": [
+    "Anterior septal (Little area) bleeding",
+    "Posterior bleeding",
+    "Trauma or fracture",
+    "Coagulopathy or anticoagulant effect",
+    "Hereditary haemorrhagic telangiectasia",
+    "Tumour or juvenile angiofibroma"
+   ]
+  },
+  "Acute Airway Obstruction / Stridor": {
+   "redFlags": [
+    "Stridor at rest, drooling or inability to swallow",
+    "Tripod posture, use of accessory muscles or cyanosis",
+    "Muffled voice with fever (supraglottitis)",
+    "Sudden onset after eating or play (foreign body)",
+    "Rapid swelling of lips, tongue or throat"
+   ],
+   "investigations": [
+    "Call for senior airway help early (ENT and anaesthesia)",
+    "High-flow oxygen and keep the patient calm and upright, do not examine the throat forcefully",
+    "Pulse oximetry and continuous monitoring",
+    "Nebulised adrenaline, dexamethasone or adrenaline IM per cause and local protocol",
+    "Prepare for urgent surgical airway if needed"
+   ],
+   "ddx": [
+    "Croup",
+    "Epiglottitis or supraglottitis",
+    "Foreign body",
+    "Angioedema or anaphylaxis",
+    "Deep neck space infection",
+    "Laryngeal trauma or tumour",
+    "Bilateral vocal cord palsy"
+   ]
+  },
+  "Peritonsillar Abscess / Deep Neck Infection": {
+   "redFlags": [
+    "Trismus with severe unilateral throat pain",
+    "Drooling or inability to swallow saliva",
+    "Uvula deviation and soft palate bulge",
+    "Neck swelling, stiffness or torticollis",
+    "Fever with airway compromise or sepsis"
+   ],
+   "investigations": [
+    "Airway assessment first",
+    "Full blood count, CRP and blood cultures if septic",
+    "IV fluids and IV antibiotics per local protocol",
+    "CT of the neck with contrast if deep neck space infection is suspected",
+    "ENT review for needle aspiration, incision and drainage"
+   ],
+   "ddx": [
+    "Peritonsillar abscess (quinsy)",
+    "Peritonsillitis",
+    "Retropharyngeal or parapharyngeal abscess",
+    "Ludwig angina",
+    "Infectious mononucleosis",
+    "Lemierre syndrome"
+   ]
+  },
+  "Foreign Body (Airway, Oesophagus, Ear, Nose)": {
+   "redFlags": [
+    "Sudden choking or coughing in a child, stridor or wheeze",
+    "Drooling or inability to swallow after ingestion",
+    "Button battery or multiple magnets ingested",
+    "Sharp object or fish bone with chest or neck pain",
+    "Unilateral foul nasal discharge in a child"
+   ],
+   "investigations": [
+    "Airway assessment and oxygen, back blows and chest thrusts if complete obstruction per resuscitation guidance",
+    "Chest and neck X-ray where appropriate (radiolucent items may be missed)",
+    "Urgent endoscopy and removal for button battery or airway foreign body",
+    "Nil by mouth and senior ENT or surgical review",
+    "Document time of ingestion and the object"
+   ],
+   "ddx": [
+    "Airway foreign body",
+    "Oesophageal foreign body or food bolus impaction",
+    "Nasal foreign body",
+    "Ear foreign body",
+    "Croup or infection",
+    "Asthma"
+   ]
+  },
+  "Sudden Sensorineural Hearing Loss": {
+   "redFlags": [
+    "Hearing loss developing over 72 hours or less",
+    "Unilateral loss with tinnitus or vertigo",
+    "Other neurological symptoms or signs",
+    "Recent head injury, ear surgery or ototoxic drug",
+    "Hearing loss in a child"
+   ],
+   "investigations": [
+    "Otoscopy and tuning fork tests to separate conductive from sensorineural loss",
+    "Urgent pure-tone audiometry",
+    "Start steroids urgently per local protocol after senior ENT advice",
+    "MRI of the internal auditory meatus to exclude retrocochlear causes",
+    "Blood tests per local protocol and early follow-up audiometry"
+   ],
+   "ddx": [
+    "Idiopathic sudden sensorineural hearing loss",
+    "Acoustic neuroma",
+    "Meniere disease",
+    "Viral labyrinthitis",
+    "Ototoxicity",
+    "Autoimmune inner ear disease",
+    "Stroke affecting the inner ear (AICA)"
+   ]
+  },
+  "Complications of Sinusitis": {
+   "redFlags": [
+    "Eyelid swelling, proptosis or pain on eye movement",
+    "Reduced vision, double vision or ophthalmoplegia",
+    "Severe headache, neck stiffness or reduced consciousness",
+    "Forehead swelling (Pott puffy tumour)",
+    "Fever with periorbital cellulitis in a child"
+   ],
+   "investigations": [
+    "Visual acuity, colour vision, pupils and eye movements",
+    "Full blood count, CRP and blood cultures",
+    "Urgent contrast CT of the orbits and sinuses",
+    "IV antibiotics per local protocol",
+    "Joint ENT, ophthalmology and paediatric or neurosurgical review"
+   ],
+   "ddx": [
+    "Preseptal cellulitis",
+    "Orbital cellulitis or subperiosteal abscess",
+    "Cavernous sinus thrombosis",
+    "Meningitis or intracranial abscess",
+    "Frontal osteomyelitis",
+    "Dacryocystitis"
+   ]
+  }
+ }
+}
