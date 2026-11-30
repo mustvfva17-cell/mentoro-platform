@@ -129,3 +129,4 @@ html.mf .mf-sheet .mf-item small{color:var(--mf-muted);font-size:13px;font-weigh
 html.mf .mfs-link{display:none}
 html.dark .mfs-box{background:#1c2331;color:#e7ebf3}html.dark .mfs-btn{background:#263045;color:#e7ebf3;border-color:#3a4660}
 .sidebar{overflow-y:auto}
+@media(min-width:761px){.mp-pill{left:auto;right:20px;bottom:20px}}

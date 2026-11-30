@@ -44,6 +44,13 @@ try {
     if (shotDir) await page.screenshot({ path: `${shotDir}/${slug}-notice.png` });
     await page.click('#mfs-notice button');
     assert.equal(await page.locator('#mfs-notice').count(), 0);
+    // On desktop the floating Photos button must not cover the sidebar controls.
+    const overlaps = await page.evaluate(() => {
+      const pill = document.querySelector('.mp-pill'); if (!pill) return 0;
+      const pr = pill.getBoundingClientRect();
+      return [...document.querySelectorAll('.sidebar button, .sidebar a, #mfsClearButton')].filter((e) => { const q = e.getBoundingClientRect(); return q.width && !(q.right < pr.left || q.left > pr.right || q.bottom < pr.top || q.top > pr.bottom); }).length;
+    });
+    assert.equal(overlaps, 0, `${slug}: the Photos button covers sidebar controls`);
     // Seed device data, then try to clear it.
     await page.evaluate(() => { localStorage.setItem('mentoro_training_x_demo_sessions', '[{"a":1}]'); localStorage.setItem('mentoro_theme', 'dark'); });
     await page.click('#mfsClearButton');
