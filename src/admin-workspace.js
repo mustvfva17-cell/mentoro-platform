@@ -406,7 +406,10 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
       neurology: 'https://mentoro-neurology-logbook-project-v.vercel.app/',
       'anaesthesia-critical-care': 'https://mentoro-anesthesia-critical-care-lo.vercel.app/',
       pediatrics: 'https://mentoro-pediatrics.vercel.app/',
-      'medical-oncology': 'https://mentoro-oncology.vercel.app/'
+      'medical-oncology': 'https://mentoro-oncology.vercel.app/',
+      orthopedics: 'https://mentoro-orthopedics.vercel.app/',
+      gastroenterology: 'https://mentoro-gastroenterology.vercel.app/',
+      obgyn: 'https://mentoro-obgyn.vercel.app/'
     });
 
     async function callLicenseAdmin(action, payload = {}) {
