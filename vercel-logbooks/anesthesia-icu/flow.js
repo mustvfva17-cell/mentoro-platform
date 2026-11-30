@@ -579,7 +579,7 @@
       var txt = p.min ? (Math.min(p.n, p.min) + " of " + p.min + " done (provisional target)") : (p.n + " linked");
       if (p.last) txt += " \u00b7 last " + p.last;
       s.innerHTML = '<span class="mx-badge ' + (p.met ? "ok" : "warn") + '">' + h(txt) + "</span>" +
-        (p.n ? '<span class="mx-badge ' + (p.signed ? "ok" : "") + '">' + (p.signed ? "Mentor signed off" : "Awaiting mentor sign-off") + "</span>" : "");
+        (p.n && Array.isArray(l.reviews) ? '<span class="mx-badge ' + (p.signed ? "ok" : "") + '">' + (p.signed ? "Mentor signed off" : "Awaiting mentor sign-off") + "</span>" : "");
       cell.appendChild(s);
     });
     // Items with a minimum but nothing logged yet still show the target.
@@ -629,7 +629,8 @@
     var finBody;
     if (fin) {
       finBody = finRev && finRev.is_current ? '<p><strong>Mentor decision: ' + h(finRev.decision.replace("_", " ").toLowerCase()) + "</strong></p>" + (finRev.feedback ? "<blockquote>" + h(finRev.feedback) + "</blockquote>" : "") : "<p class=\"muted\">Requested " + h(fin.item.date || "") + ". Waiting for your mentor to review it in the mentor view.</p>";
-    } else finBody = '<p class="muted">Ask your mentor for a final evaluation when the rotation ends. This saves a request your mentor can review, with a note.</p>' + (l.readOnly ? "" : '<button class="button primary" type="button" data-mx-final>Request final evaluation</button>');
+    } else if (!Array.isArray(l.reviews)) finBody = '<p class="muted">Mentor sign-off is not available in this logbook yet. Print or save this page as PDF and ask your mentor to sign it.</p>';
+    else finBody = '<p class="muted">Ask your mentor for a final evaluation when the rotation ends. This saves a request your mentor can review, with a note.</p>' + (l.readOnly ? "" : '<button class="button primary" type="button" data-mx-final>Request final evaluation</button>');
     html += '<article class="panel mx-final"><div class="panel-heading"><div><h2>Mentor final evaluation</h2><p>Completed by your mentor.</p></div></div>' + finBody +
       '<div class="mx-sign"><span>Mentor signature: ____________________</span><span>Date: ____________</span></div></article>';
     html += '<p class="mx-actions"><button class="button secondary" type="button" data-mx-print>Print / Save PDF</button></p>';

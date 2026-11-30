@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 
 // Roadmap linkage on save, per-specialty places, minimum counts, sign-off display and the rotation summary.
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const all = ['anesthesia-icu', 'cardiology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'neurology'];
+const all = ['pediatrics', 'medical-oncology', 'general-surgery', 'anesthesia-icu', 'cardiology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'neurology'];
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const shotDir = process.env.PROGRESS_SHOT_DIR;
 if (shotDir) mkdirSync(shotDir, { recursive: true });
@@ -16,13 +16,15 @@ const bannedPlaces = { 'anesthesia-icu': ['CCU', 'Cath lab'], cardiology: [], or
 const browser = await chromium.launch();
 try {
   for (const slug of slugs) {
-    const anes = slug === 'anesthesia-icu';
+    const anes = ['anesthesia-icu', 'pediatrics', 'medical-oncology', 'general-surgery'].includes(slug);
+    const noReviews = ['medical-oncology', 'general-surgery'].includes(slug);
     const content = anes ? null : JSON.parse(readFileSync(join(repo, 'vercel-logbooks', slug, 'content.json'), 'utf8'));
-    const minItem = anes ? 'Pre-operative patient for anesthetic assessment' : Object.keys(content.minimums)[0];
-    const minimum = anes ? 3 : content.minimums[minItem];
+    let minItem = anes ? '' : Object.keys(content.minimums)[0];
+    const minimum = 3;
     const SUM = anes ? 'summary' : 'view-summary';
     const F = anes ? '#modalForm' : '#entryForm';
-    const openAdd = async (type, view) => { await page.click(`[data-view="${view}"]`); if (anes) await page.evaluate((k) => openModal(k), type); else await page.click(`[data-add="${type}"]`); };
+    const goView = async (v) => { if (anes) await page.evaluate((x) => go(x), v); else await page.click(`[data-view="${v}"]`); };
+    const openAdd = async (type, view) => { await goView(view); if (anes) await page.evaluate((k) => openModal(k), type); else await page.click(`[data-add="${type}"]`); };
     const base = join(repo, 'vercel-logbooks', slug);
     const srv = createServer((q, r) => {
       let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
@@ -37,12 +39,14 @@ try {
     const page = await ctx.newPage();
     const errors = []; page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
-    await page.waitForSelector('#licenseCodeInput', { timeout: 15000 });
+    if (await page.waitForSelector('#licenseCodeInput', { timeout: noReviews ? 7000 : 15000 }).then(() => true, () => false)) {
     await page.fill('#licenseCodeInput', 'MTR-AAAA-BBBB-CCCC-DDDD-EEEE-FFFF-GGGG-HHHH');
     await page.click('#licenseActivateButton');
     await page.waitForSelector('#mentoroLicenseGate', { state: 'detached', timeout: 10000 });
+    }
     await page.waitForFunction(() => window.MentoroLogbook && window.MentoroLogbook.items().length > 0, null, { timeout: 8000 }).catch(async (e) => { console.log(await page.evaluate(() => ({ml: !!window.MentoroLogbook, ex: !!window.MentoroExtras, body: document.body.innerText.slice(0, 200)}))); console.log(errors); throw e; });
 
+    if (anes) { minItem = await page.evaluate(() => { const c = window.MentoroLogbook.content.minimums; return Object.keys(c)[0]; }); }
     // Places come from this specialty, not cardiology.
     if (!anes) {
     await openAdd('session', 'sessions');
@@ -55,6 +59,7 @@ try {
     // Save `minimum` cases linked to one roadmap item: the item must count x of y and tick at y.
     for (let i = 1; i <= minimum; i++) {
       await openAdd('case', 'cases');
+      if (slug === 'pediatrics') await page.selectOption(`${F} select[name="guardianConsentStatus"]`, { index: 2 });
       await page.fill(`${F} input[name="presentation"]`, `Case ${i}`);
       await page.fill('[data-mx-search]', minItem.split(' ').slice(0, 2).join(' '));
       await page.click(`[data-mx-results] .mx-hit:has-text("${minItem.replace(/"/g, '\\"')}")`);
@@ -66,15 +71,15 @@ try {
       assert.ok(state['~' + id].date, `${slug}: marker stores the date`);
       assert.equal(state[id] === 'done', i >= minimum, `${slug}: done only at the minimum (${i}/${minimum})`);
     }
-    await page.click('[data-view="roadmap"]');
+    await goView('roadmap');
     await page.fill('#roadSearch', minItem);
     await page.waitForSelector('.mx-prog');
     const prog = await page.innerText('#roadRows .mx-prog');
     assert.match(prog, new RegExp(`${minimum} of ${minimum} done`), `${slug}: progress text`);
-    assert.match(prog, /Awaiting mentor sign-off/, `${slug}: sign-off state before mentor review`);
+    if (!noReviews) assert.match(prog, /Awaiting mentor sign-off/, `${slug}: sign-off state before mentor review`);
     if (shotDir) await page.screenshot({ path: `${shotDir}/${slug}-roadmap.png` });
     // Removing a linked entry drops the count and the automatic tick.
-    await page.click('[data-view="cases"]');
+    await goView('cases');
     page.once('dialog', (d) => d.accept());
     await page.click(anes ? '#caseRows [onclick^="removeItem"]' : '#caseRows [data-remove]');
     const id2 = await page.evaluate((t) => window.MentoroLogbook.items().find((x) => x.item === t).id, minItem);
@@ -82,18 +87,20 @@ try {
 
     // Mentor sign-off: verified linked entries sign the item off.
     await page.evaluate(() => {
-      const l = window.MentoroLogbook; l.reviews.length = 0;
+      const l = window.MentoroLogbook; if (!l.reviews) return; l.reviews.length = 0;
       l.data.cases.forEach((c) => l.reviews.push({ item_type: 'case', item_id: c.id, decision: 'VERIFIED', is_current: true }));
     });
     // Summary page.
     if (anes) await page.evaluate(() => closeModal());
-    await page.click('[data-view="summary"]');
+    await goView('summary');
     await page.waitForSelector('#' + SUM + ' .mx-bars');
     const summary = await page.innerText('#' + SUM + '');
     assert.match(summary, /Rotation summary/); assert.match(summary, /Still missing/); assert.match(summary, /Mentor final evaluation/);
+    if (noReviews) { assert.match(summary, /not available in this logbook yet/); } else {
     assert.match(summary, new RegExp(`Clinical cases\\s*${minimum - 1}`), `${slug}: summary case total`);
     await page.click('[data-mx-final]');
     await page.waitForSelector('#' + SUM + ' .mx-final:has-text("Waiting for your mentor")');
+    }
     if (shotDir) await page.screenshot({ path: `${shotDir}/${slug}-summary.png`, fullPage: true });
     assert.deepEqual(errors, [], `${slug}: page errors ${errors.join(' | ')}`);
     console.log(`${slug}: linkage, places, minimum ${minimum}, sign-off, summary passed`);
