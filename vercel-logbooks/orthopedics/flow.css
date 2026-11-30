@@ -6,7 +6,7 @@ html.mf{--mf-navy:#14213a;--mf-red:#c91f33;--mf-red-d:#a51628;--mf-red-s:#fdeef0
 html.mf body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;font-size:16px;overflow-x:hidden}
 /* hide the old mobile navigation and sidebar: Flow nav replaces them */
 html.mf .mf-oldnav,html.mf aside,html.mf .sidebar,html.mf .mobile-nav,html.mf .mobile-menu-btn,html.mf .theme-toggle,html.mf .crumb,html.mf .mobile-title{display:none!important}
-html.mf .topbar::before{content:"mentoro";font-weight:800;font-size:20px;letter-spacing:-.04em;color:var(--mf-red);order:0}
+html.mf .topbar::before{content:"";display:block;width:116px;height:28px;background:url("./mentoro_lockup.png") no-repeat left center/contain;order:0}
 html.mf .topbar:has(img)::before,html.mf .topbar:has(.mobile-brand)::before{display:none}
 html.mf .topbar{height:auto!important}
 html.mf .top-brand img,html.mf .topbar img{height:28px!important;width:auto!important}

@@ -39,7 +39,8 @@
   function clickIf(sel) { var b = $(sel); if (b) b.click(); }
   function entriesItems() {
     var skip = { dashboard: 1, roadmap: 1, progress: 1 };
-    return viewButtons().filter(function (b) { return !skip[b.getAttribute("data-view")]; }).map(function (b) { var v = b.getAttribute("data-view"); return { text: label(b), run: function () { goView(v); } }; });
+    var seen = {};
+    return viewButtons().filter(function (b) { var v = b.getAttribute("data-view"); if (skip[v] || seen[v]) return false; seen[v] = 1; return true; }).map(function (b) { var v = b.getAttribute("data-view"); return { text: label(b), run: function () { goView(v); } }; });
   }
   function moreItems() {
     var items = [];

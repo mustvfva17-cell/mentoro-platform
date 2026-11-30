@@ -14,7 +14,7 @@
 <div class="app">
 
 <aside class="sidebar">
-  <div class="brand"><img class="brand-logo" src="./mentoro_logo.svg" alt="MENTORO logo"><div class="brand-sub">Anesthesia & Critical Care Logbook</div></div>
+  <div class="brand"><img class="brand-logo" src="./mentoro_logo.png" alt="MENTORO logo"><div class="brand-sub">Anesthesia & Critical Care Logbook</div></div>
   <nav class="nav">
     <div class="nav-title">Workspace</div>
     <button class="active" data-view="dashboard" title="Overview"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-6h4v6h3a1 1 0 0 0 1-1v-9"/></svg></span><span class="nav-label">Overview</span></button>
@@ -32,7 +32,7 @@
 
 <div class="main">
 
-<header class="topbar"><div class="top-brand"><img src="./mentoro_logo.svg" alt="MENTORO"></div><div class="crumb"><strong>MENTORO</strong> <span>/ Anesthesia & Critical Care / </span><span id="crumb">Overview</span></div><div class="top-actions"><button class="btn icon-btn theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button><div class="quick-add"><button class="btn primary" onclick="toggleQuickAdd()" aria-expanded="false">+ Log</button><div class="quick-menu" id="quickMenu"><button onclick="openExposureModal();closeQuickAdd()">Today's exposure</button><button onclick="quickOpen('session')">Detailed session</button><button onclick="quickOpen('case')">Detailed case</button><button onclick="quickOpen('procedure')">Procedure</button><button onclick="go('emergency');closeQuickAdd()">Emergency</button></div></div></div></header>
+<header class="topbar"><div class="top-brand"><img src="./mentoro_lockup.png" alt="MENTORO"></div><div class="crumb"><strong>MENTORO</strong> <span>/ Anesthesia & Critical Care / </span><span id="crumb">Overview</span></div><div class="top-actions"><button class="btn icon-btn theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button><div class="quick-add"><button class="btn primary" onclick="toggleQuickAdd()" aria-expanded="false">+ Log</button><div class="quick-menu" id="quickMenu"><button onclick="openExposureModal();closeQuickAdd()">Today's exposure</button><button onclick="quickOpen('session')">Detailed session</button><button onclick="quickOpen('case')">Detailed case</button><button onclick="quickOpen('procedure')">Procedure</button><button onclick="go('emergency');closeQuickAdd()">Emergency</button></div></div></div></header>
 
 <main class="content">
 <div class="sync-status" id="syncStatus" role="status" aria-live="polite">Preparing logbook…</div>
