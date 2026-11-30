@@ -2405,7 +2405,7 @@ html.dark .mfs-box{background:#1c2331;color:#e7ebf3}html.dark .mfs-btn{backgroun
       var cell = row.cells[0]; if (!cell || cell.querySelector(".mx-prog")) return;
       var p = progress(it, lk, rev); if (!p.n && !p.min) return;
       var s = document.createElement("div"); s.className = "mx-prog";
-      var txt = p.min ? (Math.min(p.n, p.min) + " of " + p.min + " done") : (p.n + " linked");
+      var txt = p.min ? (Math.min(p.n, p.min) + " of " + p.min + " done (provisional target)") : (p.n + " linked");
       if (p.last) txt += " \u00b7 last " + p.last;
       s.innerHTML = '<span class="mx-badge ' + (p.met ? "ok" : "warn") + '">' + h(txt) + "</span>" +
         (p.n ? '<span class="mx-badge ' + (p.signed ? "ok" : "") + '">' + (p.signed ? "Mentor signed off" : "Awaiting mentor sign-off") + "</span>" : "");
@@ -2415,7 +2415,7 @@ html.dark .mfs-box{background:#1c2331;color:#e7ebf3}html.dark .mfs-btn{backgroun
     [].forEach.call(body.querySelectorAll("[data-road-toggle]"), function (btn) {
       var it = items[btn.dataset.roadToggle], row = btn.closest("tr"); if (!it || !row || row.cells[0].querySelector(".mx-prog")) return;
       var need = minOf(it); if (!need) return;
-      var s = document.createElement("div"); s.className = "mx-prog"; s.innerHTML = '<span class="mx-badge warn">0 of ' + need + " done</span>"; row.cells[0].appendChild(s);
+      var s = document.createElement("div"); s.className = "mx-prog"; s.innerHTML = '<span class="mx-badge warn">0 of ' + need + ' done (provisional target)</span>'; row.cells[0].appendChild(s);
     });
   }
   /* Mentor panel: show which roadmap items each entry covers, so a verification also signs those items off. */
