@@ -61,6 +61,26 @@ npm run build
 
 GitHub Actions installs with `npm ci` against the committed `package-lock.json`. Do not edit the lockfile by hand; regenerate it with npm when dependency definitions intentionally change.
 
+## Optional: Chrome DevTools MCP for agent-assisted development
+
+The repo root carries a project-scoped `.mcp.json` that registers the
+[`chrome-devtools-mcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp)
+server, so opening this repository in an MCP-capable coding agent (such as
+Claude Code) offers Chrome DevTools automation without any global install.
+
+Prerequisites: Node.js 20.19 or newer and a current stable Chrome. The server
+runs through `npx`; nothing is installed globally.
+
+The `--isolated=true` flag makes the server launch Chrome with a temporary,
+separate profile that is deleted when the browser closes. It never touches
+your default Chrome profile, cookies, or logins.
+
+What the tool can see: everything inside the Chrome instance it launches -
+pages it opens, plus their network requests, console messages, DOM,
+screenshots, and performance traces. Anything you open or type in that
+browser (including credentials) is visible to the MCP client, so keep
+sensitive browsing in your regular Chrome, which the tool cannot access.
+
 ## Preview environment
 
 Use a dedicated non-production Supabase project for local development and Preview deployments. Configure the public browser variables only in the Vercel Preview environment:
