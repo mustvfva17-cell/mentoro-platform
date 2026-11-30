@@ -327,7 +327,7 @@ let activeGroup = "presentations";
 function setView(view) {
   activeView = view;
   document.querySelectorAll(".view").forEach((section) => section.classList.toggle("active", section.id === "view-" + view));
-  document.querySelectorAll("[data-view]").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
+  document.querySelectorAll("[data-view]").forEach((button) => { const on = button.dataset.view === view; button.classList.toggle("active", on); if (on) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current"); });
   window.scrollTo({ top: 0, behavior: "instant" });
   render();
 }
@@ -393,7 +393,7 @@ function renderRecordList(containerId, type) {
     const detail = [item.date, item.setting, item.role, item.mentor].filter(Boolean).join(" · ");
     return "<article class=\"record-card\"><div class=\"record-main\"><strong>" + esc(title) + "</strong><div class=\"record-meta\"><small>" + esc(detail || item.template || "Saved activity") + "</small></div>" +
       (item.learning || item.reflection || item.takeaways ? "<small>" + esc(item.learning || item.reflection || item.takeaways).slice(0, 180) + "</small>" : "") +
-      "</div><div class=\"record-actions\"><button class=\"mini-button\" data-edit=\"" + esc(item.id) + "\" data-type=\"" + type + "\" " + (readOnlyMode ? "disabled" : "") + ">Edit</button><button class=\"mini-button danger\" data-remove=\"" + esc(item.id) + "\" data-type=\"" + type + "\" " + (readOnlyMode ? "disabled" : "") + ">Remove</button></div></article>";
+      "</div><div class=\"record-actions\"><button class=\"mini-button\" aria-label=\"Edit " + esc(title) + "\" data-edit=\"" + esc(item.id) + "\" data-type=\"" + type + "\" " + (readOnlyMode ? "disabled" : "") + ">Edit</button><button class=\"mini-button danger\" aria-label=\"Remove " + esc(title) + "\" data-remove=\"" + esc(item.id) + "\" data-type=\"" + type + "\" " + (readOnlyMode ? "disabled" : "") + ">Remove</button></div></article>";
   }).join("");
 }
 function renderDashboard() {
@@ -425,7 +425,7 @@ function renderEmergencyTemplates() {
 function renderEmergencyRows() {
   const root = document.getElementById("emergencyRows");
   root.innerHTML = data.emergency.length ? data.emergency.slice().reverse().map((item) =>
-    "<article class=\"record-card\"><div class=\"record-main\"><strong>" + esc(item.template || "Emergency case") + "</strong><small>" + esc([item.date, item.complaint, item.decision].filter(Boolean).join(" · ")) + "</small></div><div class=\"record-actions\"><button class=\"mini-button\" data-edit=\"" + esc(item.id) + "\" data-type=\"emergency\" " + (readOnlyMode ? "disabled" : "") + ">Edit</button><button class=\"mini-button danger\" data-remove=\"" + esc(item.id) + "\" data-type=\"emergency\" " + (readOnlyMode ? "disabled" : "") + ">Remove</button></div></article>"
+    "<article class=\"record-card\"><div class=\"record-main\"><strong>" + esc(item.template || "Emergency case") + "</strong><small>" + esc([item.date, item.complaint, item.decision].filter(Boolean).join(" · ")) + "</small></div><div class=\"record-actions\"><button class=\"mini-button\" aria-label=\"Edit " + esc(item.template || "emergency case") + "\" data-edit=\"" + esc(item.id) + "\" data-type=\"emergency\" " + (readOnlyMode ? "disabled" : "") + ">Edit</button><button class=\"mini-button danger\" aria-label=\"Remove " + esc(item.template || "emergency case") + "\" data-remove=\"" + esc(item.id) + "\" data-type=\"emergency\" " + (readOnlyMode ? "disabled" : "") + ">Remove</button></div></article>"
   ).join("") : "<div class=\"empty-state\">No emergency records yet.</div>";
 }
 function render() {

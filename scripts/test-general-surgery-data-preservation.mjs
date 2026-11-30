@@ -78,6 +78,7 @@ let browser;
 try {
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext();
+  await context.addInitScript(() => { try { localStorage.setItem('mentoro_safety_notice_ack_v1', '1'); } catch (_) {} }); // the first-open patient-data notice has its own test
   const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.stack || error.message));
