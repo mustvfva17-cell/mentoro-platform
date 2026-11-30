@@ -1123,5 +1123,46 @@
     "Toxic megacolon"
    ]
   }
+ },
+ "places": [
+  "GI / Liver clinic",
+  "Ward",
+  "ER",
+  "Endoscopy unit",
+  "Radiology / Imaging",
+  "Day-case unit",
+  "Teaching"
+ ],
+ "minimums": {
+  "Dyspepsia and epigastric pain": 3,
+  "Heartburn and regurgitation": 3,
+  "Nausea and vomiting": 3,
+  "Acute abdominal pain (medical causes)": 3,
+  "Acute diarrhoea": 3,
+  "Constipation": 3,
+  "Jaundice": 3,
+  "Gastro-oesophageal reflux disease": 3,
+  "Peptic ulcer disease": 3,
+  "Helicobacter pylori infection and eradication": 3,
+  "Irritable bowel syndrome": 3,
+  "Chronic hepatitis C": 3,
+  "Metabolic dysfunction-associated steatotic liver disease": 3,
+  "Interpretation of liver function tests (hepatocellular versus cholestatic)": 3,
+  "Biliary colic and gallstone disease": 3,
+  "Infectious diarrhoea and gastroenteritis": 3,
+  "Oral rehydration and fluid management in diarrhoea": 3,
+  "Malnutrition screening and nutritional assessment": 3,
+  "GI and liver history: symptom analysis and alarm features": 3,
+  "Alcohol, drug and travel history": 3,
+  "General inspection: jaundice, anaemia, stigmata of chronic liver disease": 3,
+  "Abdominal inspection and palpation": 3,
+  "Liver, spleen and kidney palpation and percussion": 3,
+  "Assessment of hydration and nutrition": 3,
+  "Peripheral intravenous cannulation": 5,
+  "Blood sampling and interpretation of liver and GI tests": 5,
+  "Fluid chart, stool chart and nutrition chart": 5,
+  "Abdominal X-ray interpretation": 3,
+  "Abdominal ultrasound: liver, gallbladder, spleen and ascites": 3,
+  "Serology and viral load for hepatitis B and C": 3
  }
 }
