@@ -50,6 +50,8 @@ jobs:
         run: node scripts/test-general-surgery-data-preservation.mjs
       - name: Verify General Surgery installs as an app and opens offline in Chromium
         run: node scripts/test-general-surgery-pwa.mjs
+      - name: Verify every standalone logbook installs as an app and opens offline in Chromium
+        run: node scripts/test-logbook-pwa.mjs
       - name: Verify the Cardiology logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs cardiology
       - name: Verify the Neurology logbook keeps unsynced edits after a workspace reload in Chromium
@@ -60,6 +62,8 @@ jobs:
         run: node scripts/test-logbook-bridge-reload.mjs gastroenterology
       - name: Verify the Obstetrics & Gynecology logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs obgyn
+      - name: Verify the Ear, Nose & Throat logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs ent
       - name: Verify the Ophthalmology logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs ophthalmology
       - name: Verify the Pediatrics logbook keeps unsynced edits after a workspace reload in Chromium

@@ -86,8 +86,8 @@ assert.match(app, /content\.emergencyTemplates\)\.length !== 6/,
   "Runtime must validate all six emergency templates.");
 assert.match(app, /coveredIndexes\.size !== content\.roadmap\.length/,
   "Runtime must reject incomplete or overlapping roadmap grouping.");
-assert.match(app, /group\.id === "nerve"/,
-  "Patient-journey prompts must attach to the source Nerve, Vascular & Rehabilitation group.");
+assert.match(app, /group\.id === "imaging"/,
+  "Patient-journey prompts must attach to the last Imaging group (the source nerve group does not exist here).");
 
 for (const fn of [
   "app_private.admin_assign_trainee_enrollment_logbook",
