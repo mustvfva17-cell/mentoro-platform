@@ -455,3 +455,9 @@ h1,h2,h3,p { margin-top: 0; }
 .admin-danger-text { color: var(--red); }
 .admin-account-license { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
 @media (max-width: 640px) { .admin-dialog-actions { flex-direction: column-reverse; } .admin-dialog-actions .button { width: 100%; } }
+
+.pf-total{margin:0 0 12px}.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pf-card{position:relative;border:1px solid var(--line,#e3e7ee);border-radius:12px;padding:14px;background:#fff}
+.pf-card h3{margin:0 0 4px;font-size:1rem}.pf-status{position:absolute;top:14px;right:14px;font-size:.72rem;text-transform:capitalize;opacity:.7}
+.pf-bar{height:8px;border-radius:99px;background:#eceff4;overflow:hidden;margin:10px 0}.pf-bar i{display:block;height:100%;background:#c8202f;border-radius:99px}
+.pf-main{margin:0 0 4px}.pf-sub{margin:0;font-size:.85rem;opacity:.75}
