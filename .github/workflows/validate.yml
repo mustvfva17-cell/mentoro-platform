@@ -54,6 +54,8 @@ jobs:
         run: node scripts/test-logbook-pwa.mjs
       - name: Verify the patient-data notice, Clear data on this device and accessibility in Chromium
         run: node scripts/test-logbook-safety.mjs
+      - name: Logbook progress (roadmap links, minimums, sign-off, summary)
+        run: node scripts/test-logbook-progress.mjs
       - name: Verify the Cardiology logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs cardiology
       - name: Verify the Neurology logbook keeps unsynced edits after a workspace reload in Chromium

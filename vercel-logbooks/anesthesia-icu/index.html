@@ -33,6 +33,7 @@
     <div class="nav-title">Tools</div>
     <button data-view="emergency" title="Emergency"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 20h20L12 4Z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg></span><span class="nav-label">Emergency</span></button>
     <button data-view="progress" title="Progress"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg></span><span class="nav-label">Progress</span></button>
+    <button data-view="summary" title="Rotation summary"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg></span><span class="nav-label">Rotation summary</span></button>
   </nav>
   <div class="side-bottom"><div class="journey"><p class="journey-tag">Observe · Discuss · Participate · Reflect · Improve</p></div><button class="btn print-btn" onclick="exportLogbook()"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="13" width="12" height="7" rx="1"/><path d="M6 13H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2"/></svg></span>Export backup</button><button class="btn print-btn" id="importBackupButton" type="button">Import backup</button><input id="importBackupInput" type="file" accept="application/json,.json" hidden><button class="btn print-btn" onclick="window.print()">Print / Save PDF</button></div>
 </aside>
@@ -129,6 +130,7 @@
     <div class="card pad"><div class="section-head" style="margin:0 0 9px"><div><h2>4. Clinical Setting</h2><p>Most frequent setting and where I want more exposure</p></div></div><div class="checks"><label><input type="checkbox" name="settingOverall" value="OPD">OPD</label><label><input type="checkbox" name="settingOverall" value="Ward">Ward</label><label><input type="checkbox" name="settingOverall" value="ER">ER</label><label><input type="checkbox" name="settingOverall" value="OR">OR</label><label><input type="checkbox" name="settingOverall" value="Procedure">Procedure</label></div><div class="form-grid" style="margin-top:10px"><div class="field"><label>Most frequent setting</label><input id="refFrequentSetting"></div><div class="field"><label>Want more exposure to</label><input id="refWantExposure"></div></div><div class="field" style="margin-top:10px"><label>My Next-Step Plan</label><textarea id="refNext"></textarea></div><button class="btn primary" style="margin-top:10px" onclick="saveReflection()">Save reflection</button><span id="reflectionStatus" class="helper-save">Saved locally</span></div>
   </div>
 </section>
+<section id="summary" class="view"></section>
 <section id="mentorReviewPanel" class="card pad mentor-review-panel" hidden></section>
 </main>
 </div>
