@@ -13,7 +13,7 @@
 }
 :root[data-theme="dark"]{
   --bg:#121417;--surface:#1b1e23;--surface-2:#23262c;--ink:#f3f4f6;--text:#c7cbd1;
-  --muted:#9aa0a8;--muted-2:#7d838c;--line:#2e323a;--line-soft:#282b32;--track:#2c3038;
+  --muted:#9aa0a8;--muted-2:#8f959d;--line:#2e323a;--line-soft:#282b32;--track:#2c3038;
   --red:#e5495c;--red-2:#ff8a96;--danger:#ff6b7a;--on-accent:#fff;
   --accent-soft:rgba(229,73,92,.14);--accent-border:rgba(229,73,92,.4);--accent-border-strong:rgba(229,73,92,.6);
   --green:#3ddc9a;--green-soft:rgba(61,220,154,.14);--green-border:rgba(61,220,154,.4);
@@ -54,7 +54,7 @@ button,input,textarea,select{font:inherit} button{cursor:pointer}
 @media print{.content{padding:0}.view{display:block!important}.card{box-shadow:none}.table-wrap{overflow:visible}.modal{display:none!important}}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;font-size:15px}
 body,.card,.sidebar,.topbar,.modal-card,.quick-menu,.template,.btn,.input,.select,.field input,.field textarea,.field select,.checkbtn,.mini-btn,.tag,.status-filter,.filter,.phase-tab,.group-btn,.subtab,.type-choice,.pick-item,.checks label,.close,.table th,.table td{transition:background-color .2s ease,border-color .2s ease,color .2s ease}
-[data-theme="dark"] .brand-logo{background:#fff;border-radius:8px;padding:3px}
+[data-theme="dark"] .brand-logo{background:transparent;border-radius:0;padding:0}
 @media(max-width:720px){.theme-toggle{display:inline-flex!important}}
 
 .privacy-note{margin:0 0 12px;padding:10px 12px;border:1px solid var(--accent-border);background:var(--accent-soft);border-radius:10px;font-size:12px;line-height:1.45;color:var(--text)}.privacy-note strong{color:var(--ink)}
@@ -193,7 +193,7 @@ th{font-weight:650!important}
 .view.active:has(>.hero-grid){gap:12px}
 .view.active:has(>.hero-grid)>.title{margin:0!important}
 /* the logo's dark wordmark disappears on dark surfaces: seat it on a light chip */
-:root[data-theme="dark"] :is(.topbar,.sidebar,.brand) img{background:#fff;border-radius:10px;padding:5px 9px;box-sizing:content-box}
+:root[data-theme="dark"] :is(.topbar,.sidebar,.brand) img{background:transparent;border-radius:0;padding:0;box-sizing:content-box}
 
 
 /* MENTORO central cloud bridge and mentor-review UI. */
@@ -206,3 +206,6 @@ th{font-weight:650!important}
 /* Keep standalone logbook views mutually exclusive on mobile and desktop. */
 .content > section.view:not(.active){display:none!important}
 .content > section.view.active{display:block!important}
+/* Form controls in dark mode */
+[data-theme="dark"] input:not([type=checkbox]):not([type=radio]),[data-theme="dark"] select,[data-theme="dark"] textarea{background:#222b37;color:#f3f5f8;border-color:#3a4757}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#8b93a1}
