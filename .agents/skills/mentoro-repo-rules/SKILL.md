@@ -34,7 +34,7 @@ Logbooks must not receive patient-identifying information. Keep the "do not ente
 - Merging a migration does not apply it. Applying needs Supabase access, and rollback-only tests live in `supabase/tests/`.
 
 ## Supabase projects
-- Production is `mentoro-prod` (ref `lyrptruumedvrqaufmbu`). Development is `mentoro-dev` (ref `ocsgokwtfwhgeintsokr`, see `docs/IMPLEMENTATION_STATUS.md`), pinned only for the preview branch named in `api/license/config.js`.
+- Production is `mentoro-prod` (ref `lyrptruumedvrqaufmbu`). Development is `mentoro-dev` (ref `ocsgokwtfwhgeintsokr`, see `docs/IMPLEMENTATION_STATUS.md`). No dev URL or key ships in code; a Preview that should use Development must set its own environment variables in Vercel.
 - The browser reads `VITE_SUPABASE_*`. `api/license/admin.js` prefers `VITE_*` then `SUPABASE_*`; `api/license/config.js` prefers `SUPABASE_*` then `VITE_*`, the standalone `config.mjs` reads `SUPABASE_*` only; `api/keepalive.js` touches both. Both sets in a Vercel environment must point at the same project. Do not edit Vercel environment variables without the owner's go-ahead.
 - `api/keepalive.js` runs daily from `vercel.json` crons and touches every configured project so a free project does not pause.
 

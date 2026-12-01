@@ -10,3 +10,9 @@
 .brand-logo{display:block;width:132px;height:auto;max-height:124px;object-fit:contain}
 .brand small{margin-top:0}
 @media(max-width:760px){.brand-logo{width:96px}}
+
+/* Accessibility: keyboard focus, skip link and reduced motion (parity with Pediatrics and Medical Oncology). */
+.skip-link{position:absolute;left:8px;top:-60px;min-height:44px;display:inline-flex;align-items:center;z-index:100;background:#fff;color:#1a2233;border:2px solid #c91f33;border-radius:8px;padding:10px 14px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:8px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

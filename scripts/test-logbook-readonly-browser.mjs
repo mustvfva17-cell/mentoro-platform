@@ -74,6 +74,7 @@ try {
 
   for (const testCase of cases) {
     const context = await browser.newContext();
+    await context.addInitScript(() => { try { localStorage.setItem('mentoro_safety_notice_ack_v1', '1'); } catch (_) {} }); // the first-open patient-data notice has its own test
     try {
       const parent = await context.newPage();
       const harnessUrl = `${baseUrl}/tests/browser/logbook-readonly-harness.html?template=${testCase.template}`;
