@@ -60,6 +60,16 @@ for (const slug of slugs) {
   if (home.overflow > 0) failures.push(`${slug}: home overflows horizontally by ${home.overflow}px`);
   if (home.small.length) failures.push(`${slug}: home has controls under 44px: ${home.small.join(', ')}`);
 
+  // The Entries sheet must list each entry type once (the page can carry two sets of view buttons).
+  await page.click('.mf-nav [data-mf="entries"]');
+  await page.waitForTimeout(300);
+  const entryTexts = await page.$$eval('.mf-sheet .mf-item span', (n) => n.map((e) => e.textContent.trim()));
+  if (shotDir) await page.screenshot({ path: path.join(shotDir, `${slug}-entries.png`) });
+  if (!entryTexts.length || new Set(entryTexts).size !== entryTexts.length) failures.push(`${slug}: Entries sheet is empty or repeats items: ${entryTexts.join(', ')}`);
+  await page.click('.mf-scrim', { position: { x: 10, y: 10 } }).catch(() => {});
+  // The real Mentoro logo must be present and loaded in the header.
+  const logoOk = await page.evaluate(() => [...document.querySelectorAll('img[src*="mentoro_logo"],img[src*="mentoro_lockup"]')].some((i) => i.complete && i.naturalWidth > 0));
+  if (!logoOk) failures.push(`${slug}: the Mentoro logo image is missing or did not load`);
   await page.click('.mf-nav .mf-log');
   await page.waitForTimeout(500);
   const form = await probe();

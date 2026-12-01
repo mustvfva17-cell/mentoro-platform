@@ -73,7 +73,7 @@ assert.equal(catalogue.emergencyInvestigations['Difficult / Failed Airway'].leng
 assert.equal(html.split('<script>').length - 1, 0, 'The HTML page must not duplicate an inline runtime.');
 assert.ok(html.includes('<script src="./app.js" defer></script>'));
 assert.ok(html.includes('<link rel="stylesheet" href="./style.css">'));
-assert.ok(html.includes('/logbooks/anesthesia-icu/mentoro_logo.svg'));
+assert.ok(html.includes('/logbooks/anesthesia-icu/mentoro_logo.png'));
 assert.ok(html.includes('id="syncStatus"'));
 assert.ok(html.includes('id="readonlyBanner"'));
 assert.ok(html.includes('id="mentorReviewPanel"'));
