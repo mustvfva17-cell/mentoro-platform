@@ -7,12 +7,12 @@ import { chromium } from 'playwright';
 
 // Roadmap linkage on save, per-specialty places, minimum counts, sign-off display and the rotation summary.
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const all = ['pediatrics', 'medical-oncology', 'general-surgery', 'anesthesia-icu', 'cardiology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'neurology'];
+const all = ['ophthalmology-student', 'pediatrics', 'medical-oncology', 'general-surgery', 'anesthesia-icu', 'cardiology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'neurology'];
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const shotDir = process.env.PROGRESS_SHOT_DIR;
 if (shotDir) mkdirSync(shotDir, { recursive: true });
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
-const bannedPlaces = { 'anesthesia-icu': ['CCU', 'Cath lab'], cardiology: [], orthopedics: ['CCU', 'Cath lab'], gastroenterology: ['CCU', 'Cath lab'], obgyn: ['CCU', 'Cath lab'], ent: ['CCU', 'Cath lab'], neurology: ['Cath lab'] };
+const bannedPlaces = { 'ophthalmology-student': ['CCU', 'Cath lab'], 'anesthesia-icu': ['CCU', 'Cath lab'], cardiology: [], orthopedics: ['CCU', 'Cath lab'], gastroenterology: ['CCU', 'Cath lab'], obgyn: ['CCU', 'Cath lab'], ent: ['CCU', 'Cath lab'], neurology: ['Cath lab'] };
 const browser = await chromium.launch();
 try {
   for (const slug of slugs) {
