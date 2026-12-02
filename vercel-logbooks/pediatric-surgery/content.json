@@ -1,0 +1,1114 @@
+{
+  "specialty": "pediatric-surgery",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-pediatric-surgery-logbook-draft-v1 (authored by MENTORO engineering from the ISCP Paediatric Surgery Curriculum version 2, October 2026; clinical review pending)",
+  "roadmap": [
+    [
+      "Inguinal hernia in an infant: presentation and timing of repair",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Incarcerated inguinal hernia in a child",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hydrocele and the patent processus vaginalis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Undescended testis: examination and referral timing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Impalpable testis: examination under anaesthesia and laparoscopy",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Umbilical and supraumbilical hernia in a child",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Epigastric hernia in a child",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute scrotum: testicular torsion versus torsion of the appendix testis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Persistent cervical lymphadenopathy in a child",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thyroglossal cyst",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Branchial cyst and branchial sinus",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Skin and subcutaneous lesions in children",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Peripheral vascular access in a child",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Central venous line and port insertion",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Central venous line care, complications and removal",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Projectile non-bilious vomiting in a young infant: pyloric stenosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bilious vomiting in a neonate: the surgical differential",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Gastro-oesophageal reflux in infancy: when it is surgical",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Gastrostomy insertion, change and removal",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fundoplication in a child",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Acute appendicitis: diagnosis and appendicectomy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Appendicitis with perforation and abscess",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Intussusception: enema reduction and operative reduction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Constipation and faecal impaction in children",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hirschsprung disease: rectal biopsy and pull-through",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hirschsprung-associated enterocolitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Meckel diverticulum and lower gastrointestinal bleeding",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Inflammatory bowel disease: surgical aspects in children",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Intestinal obstruction from adhesions and adhesiolysis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Short bowel syndrome and bowel-lengthening surgery",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Stoma formation and closure in children",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Upper gastrointestinal endoscopy in children",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Choledochal cyst",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Biliary atresia and the Kasai portoenterostomy",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Acute cholecystitis and cholecystectomy in children",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pancreatitis in children: surgical aspects",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Splenectomy and post-splenectomy advice",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Non-operative management of liver and spleen injury",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urinary tract infection in children: imaging and referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Haematuria in children: assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Foreskin problems: phimosis, balanitis xerotica obliterans and paraphimosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Circumcision and preputioplasty",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Distal hypospadias repair",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Proximal hypospadias repair and urethral fistula",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Meatotomy and meatoplasty",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pelvi-ureteric junction obstruction and pyeloplasty",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vesico-ureteric junction obstruction",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Posterior urethral valves: resection and vesicostomy",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Vesico-ureteric reflux and endoscopic injection",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urinary tract calculi in children",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Neuropathic bladder and clean intermittent catheterisation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bladder exstrophy and epispadias complex",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Duplication of the urinary tract and ureterocele",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Differences of sex development: initial assessment",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal replacement therapy and dialysis access in children",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Antenatal counselling for a suspected congenital anomaly",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Oesophageal atresia with tracheo-oesophageal fistula",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Congenital diaphragmatic hernia",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Gastroschisis and exomphalos",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Duodenal atresia",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Jejunoileal and colonic atresia",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Malrotation and midgut volvulus",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Meconium ileus",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Necrotising enterocolitis: medical management and indications for surgery",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Necrotising enterocolitis with intestinal perforation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anorectal malformation: initial management and anoplasty",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anorectal malformation: posterior sagittal anorectoplasty",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Sacrococcygeal teratoma",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Congenital lung lesions: CPAM, sequestration and bronchogenic cyst",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neonatal pneumothorax and chest drain insertion",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neonatal inguinal hernia: timing of repair",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Preformed silo and abdominal wall closure",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Abdominal mass in a child: Wilms tumour",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neuroblastoma and ganglioneuroma",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hepatoblastoma",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Rhabdomyosarcoma, including urogenital sites",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mediastinal and thoracic masses, including lymphoma and germ cell tumours",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Ovarian and testicular tumours in children",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Adrenal tumours: neuroblastoma and phaeochromocytoma",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Cervical lymph node biopsy for suspected malignancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tumour biopsy: open and laparoscopic",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Role of the surgeon in the multidisciplinary tumour board",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Central venous access in the child with cancer",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Febrile neutropenia in a child with a central line",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thyroid swelling and thyroidectomy in children",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Parathyroid disease in children",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Pancreatic and adrenal endocrine lesions",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Endocrine disease and its effect on anaesthesia and surgery",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Gonadal surgery in differences of sex development",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Primary survey and the injured child",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Blunt abdominal trauma: non-operative management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Solid organ injury: liver, spleen and kidney",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Penetrating abdominal trauma",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pneumothorax and haemothorax: tube thoracostomy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Polytrauma with haemorrhagic shock",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cervical and thoracic spine injury in children",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Abdominal compartment syndrome",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Emergency vascular injury in a child",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Burns: initial assessment and fluid resuscitation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recognition of non-accidental injury and safeguarding action",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Head injury in a child: when to image",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Stridor in a child: assessment and urgency",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Inhaled foreign body",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Ingested foreign body",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Oesophageal stricture and dilatation",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Empyema and pleural effusion in a child",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Resection of a congenital pulmonary airway malformation",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Aortopexy for tracheomalacia",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Pectus deformity: assessment and referral",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Preoperative assessment of the surgical child",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Consent and assent for surgery in a child",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Paediatric fluid and electrolyte management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Blood transfusion in children",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Postoperative pain management in children",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Postoperative nausea and vomiting",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Wound infection and dehiscence",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nutrition in the surgical child",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Day-case surgery and enhanced recovery",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "The WHO surgical safety checklist in paediatric theatre",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Postoperative fever: assessment and escalation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recognising the septic child and starting treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neonatal examination and assessment of gestation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Abdominal examination in an infant",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Communicating with the child and the family",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Safeguarding and child protection procedures",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Breaking bad news to a family",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Working in the multidisciplinary paediatric team",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Audit, governance and reporting in paediatric surgery",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Documentation, handover and referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Abdominal ultrasound in children",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Plain radiograph interpretation: the neonatal gas pattern",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Contrast studies: upper gastrointestinal series and enema",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "CT and MRI in paediatric surgical diagnosis",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diagnostic laparoscopy in children",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Suturing and wound closure in children",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Incision and drainage of an abscess",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Suprapubic catheterisation",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urethral catheterisation in children",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Emergency drug and dose calculation in children",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recognition and management of anaphylaxis in theatre",
+      "Core",
+      "Observed",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "childhood-general",
+      "label": "General Surgery of Childhood",
+      "start": "Inguinal hernia in an infant: presentation and timing of repair",
+      "end": "Projectile non-bilious vomiting in a young infant: pyloric stenosis"
+    },
+    {
+      "id": "gi",
+      "label": "Gastrointestinal Conditions",
+      "start": "Projectile non-bilious vomiting in a young infant: pyloric stenosis",
+      "end": "Choledochal cyst"
+    },
+    {
+      "id": "hepatobiliary",
+      "label": "Liver, Biliary, Pancreas & Spleen",
+      "start": "Choledochal cyst",
+      "end": "Urinary tract infection in children: imaging and referral"
+    },
+    {
+      "id": "urology",
+      "label": "Urology & Genitourinary Surgery",
+      "start": "Urinary tract infection in children: imaging and referral",
+      "end": "Antenatal counselling for a suspected congenital anomaly"
+    },
+    {
+      "id": "neonatal",
+      "label": "Neonatal Surgery",
+      "start": "Antenatal counselling for a suspected congenital anomaly",
+      "end": "Abdominal mass in a child: Wilms tumour"
+    },
+    {
+      "id": "oncology",
+      "label": "Paediatric Surgical Oncology",
+      "start": "Abdominal mass in a child: Wilms tumour",
+      "end": "Thyroid swelling and thyroidectomy in children"
+    },
+    {
+      "id": "endocrine",
+      "label": "Endocrine Surgery in Childhood",
+      "start": "Thyroid swelling and thyroidectomy in children",
+      "end": "Primary survey and the injured child"
+    },
+    {
+      "id": "trauma",
+      "label": "Trauma & Acute Care Surgery",
+      "start": "Primary survey and the injured child",
+      "end": "Stridor in a child: assessment and urgency"
+    },
+    {
+      "id": "thoracic-airway",
+      "label": "Thoracic Surgery & Airway Emergencies",
+      "start": "Stridor in a child: assessment and urgency",
+      "end": "Preoperative assessment of the surgical child"
+    },
+    {
+      "id": "perioperative",
+      "label": "Perioperative Care",
+      "start": "Preoperative assessment of the surgical child",
+      "end": "Recognising the septic child and starting treatment"
+    },
+    {
+      "id": "assessment",
+      "label": "Assessment, Communication & Professional Practice",
+      "start": "Recognising the septic child and starting treatment",
+      "end": "Abdominal ultrasound in children"
+    },
+    {
+      "id": "procedures",
+      "label": "Procedures, Investigations & Emergency Care",
+      "start": "Abdominal ultrasound in children",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, age and urgency triage",
+    "History from the parent or carer and the child",
+    "Examination of an infant or child, including hydration and abdomen",
+    "Differential diagnosis and identification of red flags",
+    "Targeted investigation: bloods, urine, ultrasound and imaging",
+    "Discussion with the supervising paediatric surgeon",
+    "Observing or assisting definitive treatment",
+    "Postoperative or post-treatment review and follow-up planning",
+    "Family communication, safety-netting and safeguarding check"
+  ],
+  "clinicalInterpretation": [
+    "Correlating the gas pattern on a plain radiograph with the likely level of obstruction",
+    "Reading an ultrasound report of the infant urinary tract against the clinical picture",
+    "Recognising when bilious vomiting and a normal examination still need urgent imaging",
+    "Deciding when a child with abdominal pain needs surgery, observation or discharge",
+    "Understanding the limits of a single assessment and the need for senior review"
+  ],
+  "emergencyTemplates": {
+    "Acute Scrotum / Testicular Torsion": {
+      "redFlags": [
+        "Sudden severe scrotal pain with nausea or vomiting",
+        "High-riding or horizontally lying testis with an absent cremasteric reflex",
+        "Pain for more than a few hours, or a dusky testis on examination",
+        "Fever with a swollen, erythematous scrotum suggesting epididymo-orchitis or abscess"
+      ],
+      "investigations": [
+        "Immediate surgical review; do not delay for imaging when torsion is suspected",
+        "Doppler ultrasound only when it will not delay theatre",
+        "Urine dipstick and culture",
+        "Bloods if the child is systemically unwell"
+      ],
+      "ddx": [
+        "Testicular torsion",
+        "Torsion of the appendix testis",
+        "Epididymo-orchitis",
+        "Incarcerated inguinal hernia",
+        "Idiopathic scrotal oedema",
+        "Testicular tumour"
+      ]
+    },
+    "Bilious Vomiting in the Neonate": {
+      "redFlags": [
+        "Green or bile-stained vomiting at any age in the first months",
+        "Abdominal distension or absent stools",
+        "Lethargy, poor perfusion or temperature instability",
+        "Bloody stool or peritonism"
+      ],
+      "investigations": [
+        "Nil by mouth, intravenous access and fluid resuscitation",
+        "Abdominal radiograph",
+        "Upper gastrointestinal contrast study when malrotation is suspected",
+        "Blood gas, glucose and electrolytes",
+        "Surgical review before any further feeding"
+      ],
+      "ddx": [
+        "Malrotation with midgut volvulus",
+        "Duodenal atresia or web",
+        "Jejunoileal atresia",
+        "Meconium ileus",
+        "Necrotising enterocolitis",
+        "Hirschsprung disease with enterocolitis"
+      ]
+    },
+    "Necrotising Enterocolitis with Perforation": {
+      "redFlags": [
+        "Abdominal distension with discoloured abdominal wall",
+        "Free air on radiograph",
+        "Fixed loop or gasless abdomen",
+        "Rising lactate, worsening acidosis or shock"
+      ],
+      "investigations": [
+        "Serial abdominal radiographs including a lateral decubitus view",
+        "Full blood count, blood gas, lactate and blood culture",
+        "Broad-spectrum antibiotics after cultures",
+        "Urgent surgical review for laparotomy"
+      ],
+      "ddx": [
+        "Necrotising enterocolitis with perforation",
+        "Spontaneous intestinal perforation of the preterm",
+        "Malrotation with volvulus",
+        "Hirschsprung enterocolitis",
+        "Sepsis of another source with ileus"
+      ]
+    },
+    "Intussusception": {
+      "redFlags": [
+        "Intermittent screaming with drawing up of the legs",
+        "Redcurrant-jelly stool",
+        "Lethargy or shock",
+        "Abdominal mass with distension and bilious vomiting"
+      ],
+      "investigations": [
+        "Ultrasound of the abdomen to confirm the target sign",
+        "Intravenous access and fluid resuscitation",
+        "Air or contrast enema reduction by an experienced team",
+        "Bloods and cross-match if surgery is likely"
+      ],
+      "ddx": [
+        "Ileocolic intussusception",
+        "Ileal duplication cyst acting as a lead point",
+        "Meckel diverticulum",
+        "Henoch-Schonlein purpura with bowel involvement",
+        "Lymphoma as a pathological lead point"
+      ]
+    },
+    "Paediatric Polytrauma with Haemorrhagic Shock": {
+      "redFlags": [
+        "Tachycardia with weak or absent peripheral pulses",
+        "Hypotension in a child is a late sign",
+        "Reduced conscious level or deteriorating Glasgow Coma Scale",
+        "Abdominal distension after blunt trauma"
+      ],
+      "investigations": [
+        "Primary survey with simultaneous resuscitation",
+        "Large-bore access and blood products per massive transfusion protocol",
+        "Focused assessment with sonography for trauma",
+        "Trauma series radiographs and targeted CT once stabilised",
+        "Early senior surgical and anaesthetic involvement"
+      ],
+      "ddx": [
+        "Solid organ injury",
+        "Mesenteric or bowel injury",
+        "Pelvic fracture with retroperitoneal bleeding",
+        "Haemothorax",
+        "Spinal injury with neurogenic shock"
+      ]
+    },
+    "Stridor and Airway Obstruction": {
+      "redFlags": [
+        "Stridor at rest with sternal recession",
+        "Drooling, tripod positioning or inability to lie flat",
+        "Cyanosis, exhaustion or falling saturations",
+        "Sudden onset while eating or playing"
+      ],
+      "investigations": [
+        "Do not examine the throat if epiglottitis is suspected",
+        "Senior anaesthetic and ENT review in a controlled environment",
+        "Neck and chest radiograph only if the child is stable",
+        "Flexible or rigid endoscopy in theatre"
+      ],
+      "ddx": [
+        "Inhaled foreign body",
+        "Croup",
+        "Epiglottitis",
+        "Bacterial tracheitis",
+        "Laryngomalacia",
+        "Tracheomalacia with vascular compression"
+      ]
+    },
+    "Inhaled Foreign Body": {
+      "redFlags": [
+        "Sudden choking episode followed by cough or wheeze",
+        "Unilateral reduced air entry or wheeze",
+        "Persistent cough or pneumonia that does not resolve",
+        "Complete obstruction with inability to cry or breathe"
+      ],
+      "investigations": [
+        "Back blows and chest thrusts if complete obstruction, not blind finger sweeps",
+        "Inspiratory and expiratory chest radiographs",
+        "Rigid bronchoscopy for removal",
+        "Post-removal radiograph and respiratory review"
+      ],
+      "ddx": [
+        "Inhaled foreign body",
+        "Asthma exacerbation",
+        "Bronchiolitis",
+        "Lobar pneumonia with effusion",
+        "Congenital lobar overinflation"
+      ]
+    },
+    "Febrile Neutropenia with a Central Line": {
+      "redFlags": [
+        "Temperature with an absolute neutrophil count below the local threshold",
+        "Rigors, hypotension or mottled skin",
+        "Line-site erythema, pain or discharge",
+        "Mucositis or recent intensive chemotherapy"
+      ],
+      "investigations": [
+        "Blood cultures from the line and a peripheral vein",
+        "Full blood count, urea, electrolytes, liver function and lactate",
+        "Broad-spectrum antibiotics within the local time target",
+        "Chest radiograph if respiratory signs are present"
+      ],
+      "ddx": [
+        "Central line-associated bloodstream infection",
+        "Neutropenic sepsis of another source",
+        "Line thrombosis or occlusion",
+        "Tumour fever",
+        "Drug reaction"
+      ]
+    }
+  }
+}

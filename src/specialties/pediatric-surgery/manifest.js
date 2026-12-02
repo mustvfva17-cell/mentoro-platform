@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "pediatric-surgery",
+  name: "Pediatric Surgery",
+  sourceLabel: "Pediatric surgery (ISCP curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/pediatric-surgery/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/pediatric-surgery/",
+  sourceArchive: "ISCP Paediatric Surgery Curriculum, version 2 (October 2026), appendices 2-4",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published ISCP paediatric surgery curriculum; a paediatric surgeon must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});

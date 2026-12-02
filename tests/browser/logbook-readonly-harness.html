@@ -25,6 +25,7 @@
     const obgyn = params.get('template') === 'obgyn';
     const ent = params.get('template') === 'ent';
     const ophthalmologyClinical = params.get('template') === 'ophthalmology-clinical';
+    const pediatricSurgery = params.get('template') === 'pediatric-surgery';
     const path = anesthesia
       ? '/logbooks/anesthesia-icu/index.html'
       : cardiology
@@ -41,6 +42,8 @@
               ? '/logbooks/obgyn/index.html'
               : ent
               ? '/logbooks/ent/index.html'
+            : pediatricSurgery
+              ? '/logbooks/pediatric-surgery/index.html'
             : ophthalmologyClinical
               ? '/logbooks/ophthalmology-clinical/index.html'
             : ophthalmology
