@@ -1,0 +1,1056 @@
+{
+  "specialty": "ophthalmology-clinical",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-ophthalmology-clinical-logbook-draft-v1 (authored by MENTORO engineering from the RCOphth 2020 undergraduate and foundation curriculum for ophthalmology and the ICO residency curriculum section list; clinical review pending)",
+  "roadmap": [
+    [
+      "Red eye: separating sight-threatening from self-limiting causes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Gradual deterioration of vision",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sudden or subacute loss of vision",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Painful eye with reduced vision",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diplopia and ocular misalignment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Transient visual symptoms: amaurosis fugax, migraine aura, papilloedema",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Watery, discharging or irritable eye",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Eyelid lump, swelling or lesion",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Ocular trauma: blunt, penetrating and chemical",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Flashes, floaters and a curtain across the vision",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Squint or abnormal head posture in a child",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "White pupillary reflex (leucocoria) in a child",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Ocular manifestations of systemic disease",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Visual impairment and its impact on daily living",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Conjunctivitis: viral, bacterial and allergic",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anterior uveitis (iritis)",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bacterial keratitis (corneal ulcer)",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Herpes simplex keratitis",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Herpes zoster ophthalmicus",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Scleritis and episcleritis",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Blepharitis and dry eye disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Corneal abrasion and subtarsal foreign body",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chemical injury to the eye",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Hyphaema after blunt trauma",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Penetrating eye injury",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Acute angle-closure glaucoma",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Orbital cellulitis",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Infective endophthalmitis",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Pterygium and conjunctival surface lesions",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Age-related cataract: assessment and counselling",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pre-senile cataract: steroid, diabetic, traumatic and uveitic",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Biometry and intraocular lens power calculation",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Observing phacoemulsification cataract surgery",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Post-operative care and complications after cataract surgery",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Dislocated lens and lens-induced glaucoma",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Primary open-angle glaucoma: risk factors and diagnosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Optic disc cupping and contour assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tonometry: measuring intraocular pressure",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Gonioscopy and angle assessment",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Visual field testing and interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute angle-closure glaucoma: recognition and same-day referral",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Medical treatment of glaucoma and adherence",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Laser and surgical treatment of glaucoma: SLT and trabeculectomy",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Dry age-related macular degeneration",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neovascular (wet) age-related macular degeneration and anti-VEGF treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diabetic retinopathy: screening and grading",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diabetic macular oedema",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Retinal vein occlusion",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Central retinal artery occlusion",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Posterior vitreous detachment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vitreous haemorrhage",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Rhegmatogenous retinal detachment",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Retinopathy of prematurity: risk and screening pathway",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Retinal imaging: colour fundus photography and OCT",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Optic neuritis",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Non-arteritic anterior ischaemic optic neuropathy",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Giant cell arteritis and arteritic ischaemic optic neuropathy",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Papilloedema and raised intracranial pressure",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Third, fourth and sixth cranial nerve palsies",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pupil abnormalities: RAPD, Horner syndrome, Adie pupil",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Visual field defects and their localisation",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Nystagmus and oscillopsia",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Transient monocular visual loss (amaurosis fugax)",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Migraine with visual aura",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Optic atrophy and the pale optic disc",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Thyroid eye disease",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Orbital blow-out fracture",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Proptosis and orbital masses",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Ptosis: assessment and causes",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Ectropion and entropion",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Chalazion and meibomian cyst",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Basal cell carcinoma of the eyelid",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Squamous cell carcinoma and melanoma of the eyelid",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Nasolacrimal duct obstruction and dacryocystitis",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Lacrimal syringing and tear film assessment",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Enucleation, evisceration and anophthalmic socket care",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Amblyopia: definition, causes and management",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Strabismus: cover test and assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Accommodative esotropia and intermittent exotropia",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Congenital cataract",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Congenital glaucoma",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Retinoblastoma and leucocoria",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Congenital nasolacrimal duct obstruction",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Paediatric refraction and prescribing",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Anterior uveitis: causes and work-up",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Intermediate and posterior uveitis",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Uveitis associated with systemic disease: sarcoidosis, HLA-B27, Behcet",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Sympathetic ophthalmia",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Steroid treatment and its ocular complications",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Choroidal naevus versus choroidal melanoma",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Retinoblastoma: referral pathway",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Conjunctival melanoma and ocular surface squamous neoplasia",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Lymphoma and metastatic disease of the eye",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Myopia and hypermetropia: definition, management and risks",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Astigmatism and anisometropia",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Presbyopia",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Retinoscopy and subjective refraction",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Refractive surgery: principles and counselling",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Low vision assessment and aids",
+      "Core",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Visual impairment registration and driving standards",
+      "Core",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Guiding a person with visual impairment",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Ophthalmic history: symptoms, timing, laterality, red flags",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Visual acuity: Snellen and logMAR, unaided and best corrected",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Pinhole acuity and basic refraction",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Pupil examination: reactions, RAPD and swinging flashlight test",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Extraocular movements and cover test",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Confrontation visual fields",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Direct ophthalmoscopy: red reflex, anterior segment and fundus",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Slit lamp examination of lids, conjunctiva, cornea, iris and lens",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Eversion of the upper lid",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Assessing the red reflex in a child",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Colour vision testing",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Amsler grid and macular function testing",
+      "Expanded",
+      "Performed under supervision",
+      "Single"
+    ],
+    [
+      "Measuring near vision and reading addition",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Instilling eye drops and ointment",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Fluorescein staining and interpretation",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Corneal foreign body removal under supervision",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Digital palpation of intraocular pressure",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Ocular first aid: irrigation after chemical injury",
+      "Core",
+      "Performed under supervision",
+      "Single"
+    ],
+    [
+      "Eye pad and shield application",
+      "Expanded",
+      "Performed under supervision",
+      "Single"
+    ],
+    [
+      "Ocular swabs and corneal scrapes",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Interpreting OCT, fundus photographs and visual fields",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Ocular ultrasound (B-scan) basics",
+      "Advanced",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Observing intravitreal injection",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Observing cataract surgery in theatre",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Observing strabismus or oculoplastic surgery",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Systemic work-up in ocular disease: blood pressure, glucose, inflammatory markers",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Prescribing and counselling on topical medication safety",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Routine, urgent and emergency eye referral pathways",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Consenting a patient for an ocular procedure",
+      "Expanded",
+      "Discussion",
+      "Single"
+    ],
+    [
+      "Infection control and safe practice in the eye clinic",
+      "Core",
+      "Discussion",
+      "Single"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "presentations",
+      "label": "Clinical Presentations",
+      "start": "Red eye: separating sight-threatening from self-limiting causes",
+      "end": "Conjunctivitis: viral, bacterial and allergic"
+    },
+    {
+      "id": "red-eye",
+      "label": "Red Eye & Ocular Surface",
+      "start": "Conjunctivitis: viral, bacterial and allergic",
+      "end": "Age-related cataract: assessment and counselling"
+    },
+    {
+      "id": "lens",
+      "label": "Lens & Cataract",
+      "start": "Age-related cataract: assessment and counselling",
+      "end": "Primary open-angle glaucoma: risk factors and diagnosis"
+    },
+    {
+      "id": "glaucoma",
+      "label": "Glaucoma",
+      "start": "Primary open-angle glaucoma: risk factors and diagnosis",
+      "end": "Dry age-related macular degeneration"
+    },
+    {
+      "id": "retina",
+      "label": "Retina & Vitreous",
+      "start": "Dry age-related macular degeneration",
+      "end": "Optic neuritis"
+    },
+    {
+      "id": "neuro",
+      "label": "Neuro-ophthalmology",
+      "start": "Optic neuritis",
+      "end": "Thyroid eye disease"
+    },
+    {
+      "id": "orbit",
+      "label": "Orbit, Oculoplastics & Lacrimal",
+      "start": "Thyroid eye disease",
+      "end": "Amblyopia: definition, causes and management"
+    },
+    {
+      "id": "paeds",
+      "label": "Paediatric Ophthalmology & Strabismus",
+      "start": "Amblyopia: definition, causes and management",
+      "end": "Intermediate and posterior uveitis"
+    },
+    {
+      "id": "uveitis",
+      "label": "Uveitis & Ocular Inflammation",
+      "start": "Intermediate and posterior uveitis",
+      "end": "Retinoblastoma: referral pathway"
+    },
+    {
+      "id": "oncology",
+      "label": "Ocular Oncology",
+      "start": "Retinoblastoma: referral pathway",
+      "end": "Astigmatism and anisometropia"
+    },
+    {
+      "id": "refraction",
+      "label": "Refraction, Optics & Low Vision",
+      "start": "Astigmatism and anisometropia",
+      "end": "Visual acuity: Snellen and logMAR, unaided and best corrected"
+    },
+    {
+      "id": "exam",
+      "label": "History & Examination Skills",
+      "start": "Visual acuity: Snellen and logMAR, unaided and best corrected",
+      "end": "Fluorescein staining and interpretation"
+    },
+    {
+      "id": "procedures",
+      "label": "Procedures, Investigations & Emergency Care",
+      "start": "Fluorescein staining and interpretation",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting symptom, history and urgency triage",
+    "Visual acuity and basic ophthalmic examination",
+    "Differential diagnosis and identification of red flags",
+    "Targeted investigation: slit lamp, fields, imaging",
+    "Discussion with the supervising ophthalmologist",
+    "Observing or assisting definitive treatment",
+    "Post-treatment review and follow-up planning",
+    "Patient education, adherence and safety-netting",
+    "Referral, low vision or rehabilitation support"
+  ],
+  "clinicalInterpretation": [
+    "Correlating acuity, pupil findings and fundoscopy with the likely site of disease",
+    "Recognising when a field defect or disc appearance changes urgency",
+    "Reading OCT and fundus imaging against the clinical picture",
+    "Deciding when systemic work-up or imaging is needed versus clinical follow-up",
+    "Understanding the limits of a single examination and the need for specialist review"
+  ],
+  "emergencyTemplates": {
+    "Acute Angle-Closure Glaucoma": {
+      "redFlags": [
+        "Severe eye or brow pain with nausea and vomiting",
+        "Halos around lights and blurred vision",
+        "Fixed mid-dilated pupil and hazy cornea",
+        "Hard eye on palpation with reduced acuity"
+      ],
+      "investigations": [
+        "Visual acuity and pupil reactions documented",
+        "Intraocular pressure measured if available",
+        "Anterior chamber depth assessed at the slit lamp",
+        "Same-day ophthalmology review arranged"
+      ],
+      "ddx": [
+        "Acute angle-closure glaucoma",
+        "Acute anterior uveitis",
+        "Bacterial keratitis",
+        "Scleritis",
+        "Migraine with ocular symptoms"
+      ]
+    },
+    "Chemical Eye Injury": {
+      "redFlags": [
+        "Alkali or acid exposure to the eye",
+        "Severe pain, blepharospasm and reduced vision",
+        "Corneal haze or blanching of the conjunctiva",
+        "Chemical still present in the conjunctival fornices"
+      ],
+      "investigations": [
+        "pH of the conjunctival fornix after irrigation",
+        "Visual acuity before and after irrigation",
+        "Fluorescein staining of the cornea",
+        "Documented irrigation volume and time"
+      ],
+      "ddx": [
+        "Chemical burn (alkali or acid)",
+        "Thermal burn",
+        "Corneal abrasion",
+        "Foreign body with secondary abrasion"
+      ]
+    },
+    "Penetrating Eye Injury": {
+      "redFlags": [
+        "Visible entry wound or prolapsed intraocular tissue",
+        "Peaked pupil or irregular anterior chamber depth",
+        "Hyphaema after high-velocity injury",
+        "Severe pain with reduced vision after trauma"
+      ],
+      "investigations": [
+        "Do not remove an impaled object; shield the eye",
+        "Visual acuity if it can be measured safely",
+        "Tetanus status recorded",
+        "Urgent ophthalmology and imaging as directed"
+      ],
+      "ddx": [
+        "Penetrating globe injury",
+        "Intraocular foreign body",
+        "Corneal perforation with sealed wound",
+        "Blunt trauma with hyphaema"
+      ]
+    },
+    "Central Retinal Artery Occlusion": {
+      "redFlags": [
+        "Sudden painless loss of vision in one eye",
+        "Cherry-red spot with pale retina",
+        "Relative afferent pupillary defect",
+        "History of transient visual loss or stroke risk factors"
+      ],
+      "investigations": [
+        "Visual acuity and pupil reactions",
+        "Fundoscopy documented",
+        "Blood pressure, glucose and lipids",
+        "Urgent stroke and cardiovascular assessment"
+      ],
+      "ddx": [
+        "Central retinal artery occlusion",
+        "Branch retinal artery occlusion",
+        "Anterior ischaemic optic neuropathy",
+        "Vitreous haemorrhage",
+        "Optic neuritis"
+      ]
+    },
+    "Giant Cell Arteritis with Visual Loss": {
+      "redFlags": [
+        "New headache, scalp tenderness or jaw claudication",
+        "Sudden visual loss or amaurosis fugax in an older patient",
+        "Pale swollen optic disc",
+        "Polymyalgia symptoms or weight loss"
+      ],
+      "investigations": [
+        "Urgent inflammatory markers and full blood count",
+        "Same-day ophthalmology and rheumatology review",
+        "Temporal artery biopsy arranged as directed",
+        "Visual acuity and field documented"
+      ],
+      "ddx": [
+        "Arteritic ischaemic optic neuropathy",
+        "Non-arteritic ischaemic optic neuropathy",
+        "Central retinal artery occlusion",
+        "Optic neuritis"
+      ]
+    },
+    "Orbital Cellulitis": {
+      "redFlags": [
+        "Swollen, red eyelid with pain and fever",
+        "Restricted eye movement or pain on movement",
+        "Proptosis or reduced colour vision",
+        "Recent sinus infection or eyelid injury"
+      ],
+      "investigations": [
+        "Visual acuity, pupils and colour vision",
+        "Eye movements and proptosis documented",
+        "Temperature, blood tests and blood cultures",
+        "Urgent imaging and ophthalmology review"
+      ],
+      "ddx": [
+        "Orbital cellulitis",
+        "Preseptal cellulitis",
+        "Orbital abscess",
+        "Thyroid eye disease",
+        "Allergic lid swelling"
+      ]
+    },
+    "Post-operative Endophthalmitis": {
+      "redFlags": [
+        "Pain and falling vision days after eye surgery",
+        "Red eye with hypopyon",
+        "Lid swelling and discharge after an injection",
+        "Reduced red reflex"
+      ],
+      "investigations": [
+        "Visual acuity and red reflex",
+        "Slit lamp examination for hypopyon",
+        "Urgent ophthalmology review the same day",
+        "Vitreous sampling as directed by the ophthalmologist"
+      ],
+      "ddx": [
+        "Post-operative endophthalmitis",
+        "Anterior uveitis",
+        "Corneal wound leak",
+        "Retained lens material"
+      ]
+    },
+    "Rhegmatogenous Retinal Detachment": {
+      "redFlags": [
+        "Sudden flashes and new floaters",
+        "Curtain or shadow across the visual field",
+        "Reduced vision with an afferent pupillary defect",
+        "High myopia or previous eye surgery"
+      ],
+      "investigations": [
+        "Visual acuity and pupil reactions",
+        "Confrontation visual fields",
+        "Dilated fundus examination by an ophthalmologist",
+        "Same-day referral for surgical assessment"
+      ],
+      "ddx": [
+        "Rhegmatogenous retinal detachment",
+        "Posterior vitreous detachment",
+        "Vitreous haemorrhage",
+        "Retinal tear without detachment"
+      ]
+    }
+  }
+}

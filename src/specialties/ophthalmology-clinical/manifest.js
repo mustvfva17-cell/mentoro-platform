@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "ophthalmology-clinical",
+  name: "Ophthalmology (Clinical)",
+  sourceLabel: "Ophthalmology (clinical curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/ophthalmology-clinical/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/ophthalmology-clinical/",
+  sourceArchive: "RCOphth 2020 Curriculum for Undergraduates and Foundation Doctors (ophthalmology) and the ICO Residency Curriculum section list",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from those published curricula; an ophthalmologist must review tiers, depth, frequency, examination technique and emergency prompts before assignment",
+});
