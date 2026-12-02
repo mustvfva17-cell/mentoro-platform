@@ -1,0 +1,82 @@
+name: Deploy changed logbooks
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-hooks-main
+  cancel-in-progress: false
+
+jobs:
+  hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Trigger only the changed projects
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          H_PLATFORM: ${{ secrets.VERCEL_HOOK_MENTORO_PLATFORM }}
+          H_GENERAL_SURGERY: ${{ secrets.VERCEL_HOOK_GENERAL_SURGERY }}
+          H_CARDIOLOGY: ${{ secrets.VERCEL_HOOK_CARDIOLOGY }}
+          H_OBGYN: ${{ secrets.VERCEL_HOOK_OBGYN }}
+          H_ORTHOPEDICS: ${{ secrets.VERCEL_HOOK_ORTHOPEDICS }}
+          H_PEDIATRICS: ${{ secrets.VERCEL_HOOK_PEDIATRICS }}
+          H_NEUROLOGY: ${{ secrets.VERCEL_HOOK_NEUROLOGY }}
+          H_GASTRO: ${{ secrets.VERCEL_HOOK_GASTRO }}
+          H_ONCOLOGY: ${{ secrets.VERCEL_HOOK_ONCOLOGY }}
+          H_ANESTHESIA: ${{ secrets.VERCEL_HOOK_ANESTHESIA }}
+        run: |
+          set -euo pipefail
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BASE=$(git rev-list --max-parents=0 "$AFTER")
+            RANGE="$BASE..$AFTER"
+          else
+            RANGE="$BEFORE..$AFTER"
+          fi
+          echo "comparing $RANGE"
+
+          fire() {
+            label=$1
+            url=$2
+            if [ -z "$url" ]; then
+              echo "::warning::$label has no deploy hook secret"
+              return 0
+            fi
+            echo "::add-mask::$url"
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$url")
+            echo "$label -> HTTP $code"
+            case "$code" in
+              200|201) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
+          while IFS='|' read -r label path url; do
+            [ -z "$label" ] && continue
+            if git diff --quiet "$RANGE" -- "$path"; then
+              echo "skip $label"
+            else
+              fire "$label" "$url"
+            fi
+          done <<TABLE
+          general-surgery|vercel-logbooks/general-surgery|${H_GENERAL_SURGERY}
+          cardiology|vercel-logbooks/cardiology|${H_CARDIOLOGY}
+          obgyn|vercel-logbooks/obgyn|${H_OBGYN}
+          orthopedics|vercel-logbooks/orthopedics|${H_ORTHOPEDICS}
+          pediatrics|vercel-logbooks/pediatrics|${H_PEDIATRICS}
+          neurology|vercel-logbooks/neurology|${H_NEUROLOGY}
+          gastro|vercel-logbooks/gastroenterology|${H_GASTRO}
+          oncology|vercel-logbooks/medical-oncology|${H_ONCOLOGY}
+          anesthesia|vercel-logbooks/anesthesia-icu|${H_ANESTHESIA}
+          TABLE
+
+          if git diff --quiet "$RANGE" -- . ':(exclude)vercel-logbooks'; then
+            echo "skip mentoro-platform"
+          else
+            fire mentoro-platform "$H_PLATFORM"
+          fi
