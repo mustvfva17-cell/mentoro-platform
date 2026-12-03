@@ -523,6 +523,24 @@ async function renderHome() {
   if (cardFile) cardFile.addEventListener('change', () => uploadCard(cardFile.files && cardFile.files[0]));
 }
 
+// Tell the reviewer a request is waiting. Best effort: the request itself already
+// succeeded, and the server route re-checks the row with the trainee's own token.
+async function notifyReviewer(accessId) {
+  if (!accessId) return;
+  try {
+    const { data } = await supabase.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) return;
+    await fetch('/api/notifications/admin-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ accessId })
+    });
+  } catch {
+    /* the request stands even when the ping does not land */
+  }
+}
+
 const CARD_MAX_BYTES = 8 * 1024 * 1024;
 const CARD_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
 
@@ -554,8 +572,9 @@ async function requestAccess(specialtyId, button) {
   button.disabled = true;
   try {
     if (demo) { notice(t('msg.requestSent'), 'ok'); return renderHome(); }
-    const { error } = await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
+    const { data: accessId, error } = await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
     if (error) throw error;
+    notifyReviewer(accessId);
     notice(t('msg.requestSent'), 'ok');
     await loadTraineeData();
     await renderHome();
