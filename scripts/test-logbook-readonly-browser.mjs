@@ -70,6 +70,7 @@ try {
     { template: 'obgyn', path: '/logbooks/obgyn/index.html' },
     { template: 'ent', path: '/logbooks/ent/index.html' },
     { template: 'ophthalmology-clinical', path: '/logbooks/ophthalmology-clinical/index.html' },
+    { template: 'infectious-diseases', path: '/logbooks/infectious-diseases/index.html' },
     { template: 'hematology', path: '/logbooks/hematology/index.html' },
     { template: 'rheumatology', path: '/logbooks/rheumatology/index.html' },
     { template: 'endocrinology-and-diabetes', path: '/logbooks/endocrinology-and-diabetes/index.html' },
@@ -125,7 +126,7 @@ try {
           Boolean(banner && !banner.hidden);
         return Boolean(readOnly && mentorPanel && !mentorPanel.hidden);
       }, null, { timeout: 3000 });
-      const guardedButtonSelector = ['cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-clinical', 'pediatric-surgery',', 'dermatology',', 'urology',', 'psychiatry',', 'radiology',', 'nephrology',', 'pulmonology',', 'endocrinology-and-diabetes',', 'rheumatology',', 'hematology'].includes(testCase.template)
+      const guardedButtonSelector = ['cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-clinical', 'pediatric-surgery',', 'dermatology',', 'urology',', 'psychiatry',', 'radiology',', 'nephrology',', 'pulmonology',', 'endocrinology-and-diabetes',', 'rheumatology',', 'hematology',', 'infectious-diseases'].includes(testCase.template)
         ? '[data-road-toggle], [data-theory-toggle], [data-edit], [data-remove], [data-emergency-template], [data-add]'
         : 'button[title="Read-only logbook"]';
       const result = await logbook.evaluate((selector) => {

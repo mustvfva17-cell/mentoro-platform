@@ -12,7 +12,8 @@ const multiFile = ['anesthesia-icu', 'cardiology', 'neurology', 'ophthalmology',
   'pulmonology',
   'endocrinology-and-diabetes',
   'rheumatology',
-  'hematology'];
+  'hematology',
+  'infectious-diseases'];
 const singleFile = ['general-surgery', 'medical-oncology', 'pediatrics'];
 const read = (path) => readFileSync(path, 'utf8');
 const failures = [];

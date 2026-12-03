@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "infectious-diseases",
+  name: "Infectious Diseases",
+  sourceLabel: "Infectious diseases (UK training curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/infectious-diseases/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/infectious-diseases/",
+  sourceArchive: "UK Infectious Diseases specialty training curriculum and the Tropical Medicine curriculum (2021), scope of practice and capabilities in practice",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published UK infectious diseases and tropical medicine curricula; a consultant in infectious diseases must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});
