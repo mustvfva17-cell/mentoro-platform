@@ -25,6 +25,7 @@
     const obgyn = params.get('template') === 'obgyn';
     const ent = params.get('template') === 'ent';
     const ophthalmologyClinical = params.get('template') === 'ophthalmology-clinical';
+    const nephrology = params.get('template') === 'nephrology';
     const radiology = params.get('template') === 'radiology';
     const psychiatry = params.get('template') === 'psychiatry';
     const urology = params.get('template') === 'urology';
@@ -56,6 +57,8 @@
               ? '/logbooks/psychiatry/index.html'
             : radiology
               ? '/logbooks/radiology/index.html'
+            : nephrology
+              ? '/logbooks/nephrology/index.html'
             : ophthalmologyClinical
               ? '/logbooks/ophthalmology-clinical/index.html'
             : ophthalmology
