@@ -20,7 +20,8 @@ const multi = ["anesthesia-icu", "cardiology", "neurology", "ophthalmology", "or
   "radiology",
   "nephrology",
   "pulmonology",
-  "endocrinology-and-diabetes"];
+  "endocrinology-and-diabetes",
+  "rheumatology"];
 const single = ["general-surgery", "medical-oncology", "pediatrics"];
 const problems = [];
 const START = "<!--mentoro-flow:start-->";

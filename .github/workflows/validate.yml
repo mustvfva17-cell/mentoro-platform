@@ -68,6 +68,8 @@ jobs:
         run: node scripts/test-logbook-bridge-reload.mjs ophthalmology
       - name: Verify the Ophthalmology (clinical curriculum) logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs ophthalmology-clinical
+      - name: Verify the Rheumatology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs rheumatology
       - name: Verify the Endocrinology & Diabetes logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs endocrinology-and-diabetes
       - name: Verify the Pulmonology logbook keeps unsynced edits after a workspace reload in Chromium
