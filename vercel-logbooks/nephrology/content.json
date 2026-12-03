@@ -1,0 +1,866 @@
+{
+  "specialty": "nephrology",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-nephrology-logbook-draft-v1 (authored by MENTORO engineering from the JRCPTB Curriculum for Renal Medicine Training; clinical review pending)",
+  "roadmap": [
+    [
+      "AKI staging and the KDIGO definition",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "AKI: prerenal, renal and postrenal causes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urine output, fluid balance and daily weight review",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Drug-induced AKI and nephrotoxin review",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sepsis-associated AKI and fluid resuscitation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "AKI in the community versus hospital-acquired AKI",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal replacement therapy initiation in AKI",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal recovery and follow-up after AKI",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hepatorenal syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cardiorenal syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "CKD staging by eGFR and albuminuria",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Progression risk and the kidney failure risk equation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Blood pressure targets in CKD",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "ACE inhibitor and ARB use in CKD",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "SGLT2 inhibitors and modern CKD protection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anaemia of CKD and iron studies",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "CKD-mineral bone disorder and phosphate control",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Metabolic acidosis in CKD",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Uraemic symptoms and conservative kidney management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Referral timing to specialist renal services",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vaccination and infection prevention in CKD",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nephrotic syndrome: presentation and complications",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nephritic syndrome and rapidly progressive glomerulonephritis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "IgA nephropathy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Minimal change disease and focal segmental glomerulosclerosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Membranous nephropathy and anti-PLA2R",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "ANCA-associated vasculitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anti-GBM disease and pulmonary renal syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Lupus nephritis classification",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal biopsy: indications, consent and complications",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Immunosuppression in glomerular disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Monoclonal gammopathy of renal significance",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute interstitial nephritis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chronic interstitial nephritis and analgesic nephropathy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Obstructive uropathy and relief of obstruction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Reflux nephropathy and recurrent infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Polycystic kidney disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nephronophthisis and ciliopathies",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recovery of function after relief of obstruction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hyponatraemia: assessment of volume status and tonicity",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypernatraemia and water balance",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hyperkalaemia: ECG changes and emergency treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypokalaemia and potassium replacement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Metabolic acidosis: anion gap and compensation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Metabolic alkalosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Calcium, phosphate and magnesium disorders",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tumour lysis syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Rhabdomyolysis and pigment nephropathy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypertension assessment and secondary causes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renovascular disease and renal artery stenosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Malignant hypertension and hypertensive emergency",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Resistant hypertension and drug combinations",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Atherosclerotic renal disease and cholesterol emboli",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thrombotic microangiopathy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Scleroderma renal crisis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Haemodialysis: prescription, adequacy and complications",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vascular access: fistula, graft and tunnelled line",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Peritoneal dialysis: prescription and peritonitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dialysis disequilibrium and intradialytic hypotension",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fluid removal and dry weight assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Home haemodialysis and patient selection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Palliative withdrawal of dialysis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infection control in the dialysis unit",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Transplant assessment and workup",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Immunosuppression regimens and monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute rejection: recognition and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chronic allograft dysfunction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Post-transplant infection and prophylaxis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Post-transplant malignancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recurrent disease in the allograft",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Living kidney donation assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal stone disease: metabolic assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recurrent stone formers and dietary advice",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Primary hyperoxaluria and cystinuria",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Alport syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fabry disease renal involvement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tuberous sclerosis renal manifestations",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Drug dosing in reduced kidney function",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nephrotoxic drugs and contrast nephropathy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diuretic use and resistance",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Drug removal by dialysis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Analgesia in advanced kidney disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Adherence and polypharmacy in CKD",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pregnancy and renal disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pre-eclampsia and renal involvement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal disease in older adults and frailty",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Transition from paediatric to adult renal care",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Palliative and end of life care in kidney failure",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Shared decision making about dialysis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Supporting families and carers",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urinalysis and urine microscopy",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "24-hour urine protein and protein-creatinine ratio",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal ultrasound interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Temporary and tunnelled dialysis catheter insertion",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Renal biopsy observation and aftercare",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Arteriovenous fistula assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Peritoneal dialysis exchange",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Fluid balance and dialysis prescription review",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Immunology and complement interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "aki",
+      "label": "Acute Kidney Injury",
+      "start": "AKI staging and the KDIGO definition",
+      "end": "CKD staging by eGFR and albuminuria"
+    },
+    {
+      "id": "ckd",
+      "label": "Chronic Kidney Disease",
+      "start": "CKD staging by eGFR and albuminuria",
+      "end": "Nephrotic syndrome: presentation and complications"
+    },
+    {
+      "id": "glomerular",
+      "label": "Glomerular Disease",
+      "start": "Nephrotic syndrome: presentation and complications",
+      "end": "Acute interstitial nephritis"
+    },
+    {
+      "id": "tubulo",
+      "label": "Tubulointerstitial & Obstructive Disease",
+      "start": "Acute interstitial nephritis",
+      "end": "Hyponatraemia: assessment of volume status and tonicity"
+    },
+    {
+      "id": "electrolytes",
+      "label": "Electrolytes & Acid-Base",
+      "start": "Hyponatraemia: assessment of volume status and tonicity",
+      "end": "Hypertension assessment and secondary causes"
+    },
+    {
+      "id": "hypertension",
+      "label": "Hypertension & Vascular Disease",
+      "start": "Hypertension assessment and secondary causes",
+      "end": "Haemodialysis: prescription, adequacy and complications"
+    },
+    {
+      "id": "dialysis",
+      "label": "Dialysis",
+      "start": "Haemodialysis: prescription, adequacy and complications",
+      "end": "Transplant assessment and workup"
+    },
+    {
+      "id": "transplant",
+      "label": "Kidney Transplantation",
+      "start": "Transplant assessment and workup",
+      "end": "Renal stone disease: metabolic assessment"
+    },
+    {
+      "id": "stones-inherited",
+      "label": "Stones & Inherited Disease",
+      "start": "Renal stone disease: metabolic assessment",
+      "end": "Drug dosing in reduced kidney function"
+    },
+    {
+      "id": "pharmacology",
+      "label": "Prescribing in Renal Disease",
+      "start": "Drug dosing in reduced kidney function",
+      "end": "Pregnancy and renal disease"
+    },
+    {
+      "id": "special-situations",
+      "label": "Special Situations & Palliative Care",
+      "start": "Pregnancy and renal disease",
+      "end": "Urinalysis and urine microscopy"
+    },
+    {
+      "id": "procedures",
+      "label": "Procedures & Investigations",
+      "start": "Urinalysis and urine microscopy",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, referral source and urgency triage",
+    "History including fluid intake, urine output, drugs and family history",
+    "Volume status and blood pressure assessment",
+    "Urinalysis and urine microscopy",
+    "Bloods: renal function, electrolytes, acid-base and bone profile",
+    "Imaging selection and interpretation",
+    "Differential diagnosis and the need for renal biopsy",
+    "Management plan including drug review and dialysis planning",
+    "Communication with the patient, family and the multi-disciplinary team"
+  ],
+  "clinicalInterpretation": [
+    "Interpreting an arterial blood gas in a patient with renal failure",
+    "Reading a renal biopsy report and linking it to the clinical syndrome",
+    "Interpreting iron studies and erythropoietin response in CKD anaemia",
+    "Recognising the ECG changes of hyperkalaemia",
+    "Interpreting complement levels in suspected glomerulonephritis"
+  ],
+  "emergencyTemplates": {
+    "Hyperkalaemia": {
+      "redFlags": [
+        "Potassium above 6.5 mmol/L",
+        "Peaked T waves, widened QRS or sine wave pattern",
+        "Arrhythmia or cardiac arrest",
+        "Rising potassium with AKI or rhabdomyolysis"
+      ],
+      "investigations": [
+        "Immediate ECG",
+        "Repeat potassium with a non-haemolysed sample",
+        "Urea, creatinine, glucose and blood gas",
+        "Review of potassium-raising drugs"
+      ],
+      "ddx": [
+        "AKI",
+        "Rhabdomyolysis",
+        "Tumour lysis syndrome",
+        "Adrenal insufficiency",
+        "Metabolic acidosis",
+        "Sample haemolysis"
+      ]
+    },
+    "Pulmonary Oedema in Kidney Failure": {
+      "redFlags": [
+        "Breathlessness with orthopnoea in a dialysis patient",
+        "Hypoxia with bibasal crepitations",
+        "Fluid overload with weight gain",
+        "Failure of diuretics"
+      ],
+      "investigations": [
+        "Chest radiograph",
+        "Blood gas and BNP",
+        "Daily weight and fluid balance",
+        "Urgent dialysis planning"
+      ],
+      "ddx": [
+        "Fluid overload from renal failure",
+        "Cardiac failure",
+        "Pneumonia",
+        "Acute respiratory distress syndrome",
+        "Valve disease"
+      ]
+    },
+    "AKI with Obstruction": {
+      "redFlags": [
+        "Anuria or sudden oliguria",
+        "Fever with an obstructed system",
+        "Rising creatinine with hydronephrosis",
+        "Solitary or transplanted kidney"
+      ],
+      "investigations": [
+        "Renal ultrasound",
+        "Urea, creatinine and electrolytes",
+        "Urine culture and blood cultures",
+        "Urology discussion for decompression"
+      ],
+      "ddx": [
+        "Obstructive uropathy",
+        "Acute tubular necrosis",
+        "Glomerulonephritis",
+        "Contrast nephropathy",
+        "Hepatorenal syndrome"
+      ]
+    },
+    "Dialysis Emergency": {
+      "redFlags": [
+        "Hypotension during dialysis",
+        "Air embolism or line disconnection",
+        "Severe cramping or disequilibrium",
+        "Chest pain with a blocked dialyser"
+      ],
+      "investigations": [
+        "Stop ultrafiltration and reassess",
+        "Observations and blood gas",
+        "Check dialysis circuit and access",
+        "ECG if chest pain or arrhythmia"
+      ],
+      "ddx": [
+        "Intradialytic hypotension",
+        "Dialysis disequilibrium",
+        "Air embolism",
+        "Haemolysis",
+        "Access infection"
+      ]
+    },
+    "Transplant Rejection": {
+      "redFlags": [
+        "Rising creatinine in a transplant recipient",
+        "Reduced urine output with graft tenderness",
+        "Fever with graft pain",
+        "Non-adherence to immunosuppression"
+      ],
+      "investigations": [
+        "Creatinine trend and urinalysis",
+        "Tacrolimus or ciclosporin levels",
+        "Ultrasound of the graft",
+        "Graft biopsy"
+      ],
+      "ddx": [
+        "Acute cellular rejection",
+        "Antibody-mediated rejection",
+        "Calcineurin inhibitor toxicity",
+        "Urinary obstruction",
+        "BK virus nephropathy",
+        "Recurrent glomerulonephritis"
+      ]
+    },
+    "Hyponatraemia": {
+      "redFlags": [
+        "Sodium below 120 mmol/L",
+        "Confusion, seizures or reduced consciousness",
+        "Rapid onset over less than 48 hours",
+        "Post-operative or thiazide-associated"
+      ],
+      "investigations": [
+        "Serum osmolality and urine osmolality",
+        "Urine sodium",
+        "Volume status assessment",
+        "Thyroid and adrenal function"
+      ],
+      "ddx": [
+        "SIADH",
+        "Hypovolaemia",
+        "Cardiac failure",
+        "Thiazide effect",
+        "Adrenal insufficiency",
+        "Pseudohyponatraemia"
+      ]
+    },
+    "Malignant Hypertension": {
+      "redFlags": [
+        "Blood pressure above 180/120 with organ damage",
+        "Headache, visual disturbance or confusion",
+        "Retinal haemorrhage or papilloedema",
+        "Rising creatinine with thrombotic microangiopathy"
+      ],
+      "investigations": [
+        "Urgent blood pressure control with intravenous therapy",
+        "Urinalysis and renal function",
+        "Fundoscopy",
+        "ECG and troponin"
+      ],
+      "ddx": [
+        "Hypertensive emergency",
+        "Thrombotic microangiopathy",
+        "Scleroderma renal crisis",
+        "Phaeochromocytoma",
+        "Renal artery stenosis"
+      ]
+    },
+    "Rhabdomyolysis": {
+      "redFlags": [
+        "Muscle pain and dark urine",
+        "Creatine kinase above 5000",
+        "AKI with hyperkalaemia",
+        "Compartment syndrome or crush injury"
+      ],
+      "investigations": [
+        "Creatine kinase, urea, creatinine, potassium, calcium, phosphate",
+        "Urinalysis for blood without red cells",
+        "Fluid resuscitation plan",
+        "ECG for hyperkalaemia"
+      ],
+      "ddx": [
+        "Rhabdomyolysis",
+        "Haemolysis",
+        "Myoglobinuria from another cause",
+        "Glomerulonephritis with haematuria",
+        "Drug-induced myopathy"
+      ]
+    }
+  }
+}
