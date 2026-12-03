@@ -39,6 +39,7 @@ const standaloneProjects = [
   'pediatric-surgery',
   'pediatrics',
   'dermatology',
+  'emergency-medicine',
   'urology',
   'psychiatry',
   'radiology',

@@ -122,7 +122,8 @@ const ADAPTERS = {
   'endocrinology-and-diabetes': cardiologyAdapter,
   'rheumatology': cardiologyAdapter,
   'hematology': cardiologyAdapter,
-  'infectious-diseases': cardiologyAdapter
+  'infectious-diseases': cardiologyAdapter,
+  'emergency-medicine': cardiologyAdapter
 };
 const adapter = ADAPTERS[SLUG];
 if (!adapter) throw new Error(`no bridge-reload adapter for "${SLUG}" (known: ${Object.keys(ADAPTERS).join(', ')})`);

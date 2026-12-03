@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "emergency-medicine",
+  name: "Emergency Medicine",
+  sourceLabel: "Emergency Medicine (sourced curriculum, generation 2)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/emergency-medicine/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/emergency-medicine/",
+  sourceArchive: "Sourced emergency medicine curriculum, generation 2 (144 items in 17 groups; per-item provenance kept in content.json)",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from a sourced curriculum with per-item provenance; a consultant in emergency medicine must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});
