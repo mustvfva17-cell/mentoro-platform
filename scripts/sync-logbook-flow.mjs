@@ -16,7 +16,8 @@ const trees = ["public/logbooks", "vercel-logbooks"];
 const multi = ["anesthesia-icu", "cardiology", "neurology", "ophthalmology", "orthopedics", "gastroenterology", "obgyn", "ent", "ophthalmology-clinical", "pediatric-surgery",
   "dermatology",
   "urology",
-  "psychiatry"];
+  "psychiatry",
+  "radiology"];
 const single = ["general-surgery", "medical-oncology", "pediatrics"];
 const problems = [];
 const START = "<!--mentoro-flow:start-->";

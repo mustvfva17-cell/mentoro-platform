@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 
 // Every standalone logbook (except General Surgery, which has its own test) must be installable and open offline after one visit.
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const all = ['anesthesia-icu', 'cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-clinical', 'psychiatry', 'urology', 'dermatology', 'pediatric-surgery', 'pediatrics', 'medical-oncology', 'general-surgery'];
+const all = ['anesthesia-icu', 'cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-clinical', 'radiology', 'psychiatry', 'urology', 'dermatology', 'pediatric-surgery', 'pediatrics', 'medical-oncology', 'general-surgery'];
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : all;
 const shotDir = process.env.PWA_SHOT_DIR;
 if (shotDir) mkdirSync(shotDir, { recursive: true });
