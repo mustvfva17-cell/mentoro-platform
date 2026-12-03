@@ -57,6 +57,15 @@ const STRINGS = {
     'admin.university': 'الجامعة', 'admin.faculty': 'الكلية', 'admin.year': 'السنة',
     'admin.email': 'البريد', 'admin.notProvided': 'غير مذكورة',
     'admin.noDocs': 'لا توجد مستندات جامعة مرفوعة على الحساب.',
+    'card.title': 'بطاقة الجامعة',
+    'card.lede': 'ارفع صورة بطاقة الكلية أو إيصال القيد. الملف خاص، ويشاهده فريق المراجعة فقط.',
+    'card.choose': 'اختر صورة أو ملف PDF',
+    'card.hint': 'JPG أو PNG أو PDF · 8 ميجابايت كحد أقصى',
+    'card.uploading': 'جارٍ الرفع…',
+    'card.uploaded': 'تم رفع البطاقة، وهي في انتظار المراجعة.',
+    'card.badType': 'الملف يجب أن يكون صورة أو PDF.',
+    'card.badSize': 'الملف أكبر من 8 ميجابايت.',
+    'card.failed': 'تعذّر رفع الملف. جرّب مرة أخرى.',
     'admin.incomplete': 'بيانات الجامعة غير مكتملة',
     'admin.emptyQueue': 'لا توجد طلبات جديدة الآن.', 'admin.emptyTrainees': 'لا يوجد متدربون معتمدون بعد.',
     'admin.revoke': 'إلغاء الوصول',
@@ -127,6 +136,15 @@ const STRINGS = {
     'admin.university': 'University', 'admin.faculty': 'Faculty', 'admin.year': 'Year',
     'admin.email': 'Email', 'admin.notProvided': 'Not provided',
     'admin.noDocs': 'No university documents uploaded on this account.',
+    'card.title': 'University card',
+    'card.lede': 'Upload a photo of your faculty card or enrolment letter. The file stays private and only the review team sees it.',
+    'card.choose': 'Choose an image or PDF',
+    'card.hint': 'JPG, PNG or PDF · 8 MB maximum',
+    'card.uploading': 'Uploading…',
+    'card.uploaded': 'Card uploaded and waiting for review.',
+    'card.badType': 'The file must be an image or a PDF.',
+    'card.badSize': 'The file is larger than 8 MB.',
+    'card.failed': 'The upload failed. Try again.',
     'admin.incomplete': 'University details incomplete',
     'admin.emptyQueue': 'No new requests right now.', 'admin.emptyTrainees': 'No approved trainees yet.',
     'admin.revoke': 'Revoke access',
@@ -165,6 +183,7 @@ const state = {
   access: [],
   trainings: [],
   queue: [],
+  documents: [],
   adminTab: 'queue',
   notice: null
 };
@@ -449,6 +468,19 @@ async function renderHome() {
       </div>
     </section>` : ''}
 
+    <section class="card" style="margin-top:18px">
+      <h2>${esc(t('card.title'))}</h2>
+      <p class="sub">${esc(t('card.lede'))}</p>
+      ${state.documents.length
+        ? `<ul class="doc-list">${state.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span></li>`).join('')}</ul>`
+        : ''}
+      <div class="actions">
+        <label class="btn btn-ghost btn-sm" for="card-file">${esc(t('card.choose'))}</label>
+        <input id="card-file" type="file" accept="image/jpeg,image/png,application/pdf" hidden />
+      </div>
+      <p class="hint">${esc(t('card.hint'))}</p>
+    </section>
+
     <div class="section-head"><h2>${esc(t('home.specialties'))}</h2><span>${esc(t('home.available', { n: num(state.specialties.length) }))}</span></div>
     <div class="list">
       ${state.specialties.map((specialty) => {
@@ -487,6 +519,35 @@ async function renderHome() {
   document.querySelectorAll('[data-request]').forEach((button) => {
     button.addEventListener('click', () => requestAccess(button.dataset.request, button));
   });
+  const cardFile = document.querySelector('#card-file');
+  if (cardFile) cardFile.addEventListener('change', () => uploadCard(cardFile.files && cardFile.files[0]));
+}
+
+const CARD_MAX_BYTES = 8 * 1024 * 1024;
+const CARD_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
+
+// Upload the university card into the private bucket, in the trainee's own folder,
+// then register it. The row lands PENDING; only an admin decides.
+async function uploadCard(file) {
+  if (!file) return;
+  const extension = CARD_TYPES[file.type];
+  if (!extension) { notice(t('card.badType'), 'error'); return renderHome(); }
+  if (file.size > CARD_MAX_BYTES) { notice(t('card.badSize'), 'error'); return renderHome(); }
+  if (demo) { notice(t('card.uploading'), 'info'); return renderHome(); }
+  notice(t('card.uploading'), 'info');
+  try {
+    const path = `${state.user.id}/${Date.now()}-university-id.${extension}`;
+    const upload = await supabase.storage.from('trainee-verification').upload(path, file, { contentType: file.type, upsert: false });
+    if (upload.error) throw upload.error;
+    const registered = await supabase.rpc('register_my_verification_document', { p_object_path: path, p_document_type: 'UNIVERSITY_ID' });
+    if (registered.error) throw registered.error;
+    notice(t('card.uploaded'), 'ok');
+    await loadTraineeData();
+    await renderHome();
+  } catch (error) {
+    notice(error?.message || t('card.failed'), 'error');
+    await renderHome();
+  }
 }
 
 async function requestAccess(specialtyId, button) {
@@ -783,13 +844,15 @@ async function loadTraineeData() {
     }];
     return;
   }
-  const [accessResult, trainingResult, traineeResult] = await Promise.all([
+  const [accessResult, trainingResult, traineeResult, documentResult] = await Promise.all([
     supabase.from('trainee_specialty_access').select('id,status,specialty_id,requested_at,decision_note,enrollment_id,specialties(name_ar,name_en)').order('requested_at', { ascending: false }),
     supabase.from('training_enrollments').select('id,status,kind,specialty_id,starts_at,specialties(name_ar,name_en),logbook_instances(id,status,logbook_template_versions(template_definition))').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false }),
-    supabase.from('trainee_profiles').select('university_name,faculty_name,year_of_study').eq('profile_id', state.user.id).maybeSingle()
+    supabase.from('trainee_profiles').select('university_name,faculty_name,year_of_study').eq('profile_id', state.user.id).maybeSingle(),
+    supabase.from('verification_documents').select('id,document_type,status,object_path,created_at').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false })
   ]);
   state.access = accessResult.data || [];
   state.trainings = trainingResult.data || [];
+  state.documents = documentResult.data || [];
   if (traineeResult.data) state.profile = { ...state.profile, ...traineeResult.data };
 }
 
