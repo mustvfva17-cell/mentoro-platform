@@ -9,30 +9,154 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 
-const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-}[char]));
-// Latin digits: Egyptian medical users read 68 and 5.5 clearly, while Arabic-Indic
-// five and zero are visually indistinguishable at 11px.
-const arabicNumber = (value) => new Intl.NumberFormat('en-US').format(Number(value) || 0);
-const relativeTime = (iso) => {
-  if (!iso) return '';
-  const diff = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
-  if (diff < 60) return 'الآن';
-  if (diff < 3600) return `من ${arabicNumber(Math.round(diff / 60))} دقيقة`;
-  if (diff < 86400) return `من ${arabicNumber(Math.round(diff / 3600))} ساعة`;
-  return `من ${arabicNumber(Math.round(diff / 86400))} يوم`;
-};
-const initial = (name = '') => {
-  const trimmed = String(name).trim();
-  const withoutArticle = trimmed.replace(/^ال/, '');
-  return (withoutArticle[0] || trimmed[0] || 'م');
+/* ------------------------------------------------------------------ copy */
+
+const STRINGS = {
+  ar: {
+    'nav.home': 'الرئيسية', 'nav.logbooks': 'اللوجبوك', 'nav.specialties': 'التخصصات',
+    'nav.admin': 'الإدارة', 'nav.account': 'حسابي', 'nav.lang': 'English',
+    'auth.tagline': 'إرشاد سريري في مصر',
+    'auth.signupTitle': 'ابدأ تدريبك',
+    'auth.signupLede': 'سجّل بياناتك، وطلبك بيروح لفريق mentoro للمراجعة، وبعد الموافقة لوجبوك تخصصك بيفتح ليك.',
+    'auth.loginTitle': 'أهلاً بيك تاني',
+    'auth.loginLede': 'سجّل دخولك تكمل من المكان اللي وقفت فيه.',
+    'field.name': 'الاسم بالكامل', 'field.namePh': 'الاسم زي ما هو في الكلية',
+    'field.email': 'البريد الإلكتروني', 'field.phone': 'رقم الموبايل (واتساب)',
+    'field.phoneHint': 'هنستخدمه في التنبيهات بس.', 'field.password': 'كلمة السر',
+    'field.passwordPh': '8 حروف على الأقل', 'field.university': 'الجامعة والكلية',
+    'field.universityPh': 'طب المنصورة', 'field.year': 'السنة الدراسية',
+    'field.specialty': 'التخصص اللي عايز تبدأ بيه', 'field.specialtyPh': 'اختار التخصص',
+    'field.specialtyHint': 'تقدر تطلب تخصص تاني بعدين من غير حساب جديد.',
+    'year.4': 'سنة رابعة', 'year.5': 'سنة خامسة', 'year.6': 'سنة سادسة', 'year.7': 'امتياز',
+    'consent': 'أوافق على إن مفيش أي بيانات مرضى تتكتب في اللوجبوك — من غير أسماء أو أرقام ملفات أو صور توضّح هوية المريض.',
+    'auth.submitSignup': 'ابعت الطلب', 'auth.submitLogin': 'دخول',
+    'auth.signupNote': 'هيوصلك إيميل أول ما يتم قبولك.',
+    'auth.haveAccount': 'عندك حساب؟', 'auth.signIn': 'سجّل دخول',
+    'auth.noAccount': 'محتاج حساب؟', 'auth.createAccount': 'أنشئ حساب متدرب',
+    'home.eyebrow': 'لوحتك التدريبية', 'home.hello': 'أهلاً يا {name}',
+    'home.ledeOpen': 'عندك {n} لوحة مفتوحة', 'home.ledePending': '، و{n} طلب لسه مستني المراجعة',
+    'home.ledeOpen1': 'عندك لوحة واحدة مفتوحة', 'home.ledePending1': '، وطلب واحد مستني المراجعة',
+    'admin.yearLine': 'سنة {n}',
+    'home.ledeAwaiting': 'طلبك وصل ومستني المراجعة.',
+    'home.ledeEmpty': 'لسه مفيش لوحة مفتوحة — اختار تخصص من تحت واطلب وصول.',
+    'home.leadTitle': 'لوحة {specialty}', 'home.leadDirect': 'تدريب فردي · متابعة فريق mentoro',
+    'home.leadMentored': 'تدريب مع مرشد',
+    'home.meter': '{done} بند في خطة المنهج · {sessions} تسجيل',
+    'home.open': 'افتح اللوجبوك', 'home.specialties': 'التخصصات',
+    'home.available': '{n} متاحة', 'home.rowOpen': 'مفتوحة · {n} تدريب',
+    'home.rowPending': 'طلبك عند فريق mentoro', 'home.rowLocked': 'محتاج موافقة عشان تفتح',
+    'home.request': 'اطلب وصول', 'home.caption': '{university} · سنة {year}',
+    'chip.approved': 'معتمد', 'chip.open': 'مفتوح', 'chip.review': 'قيد المراجعة',
+    'admin.eyebrow': 'لوحة الإدارة', 'admin.title': 'الطلبات',
+    'admin.lede': 'كل واحد هنا مستني قرارك. الموافقة بتفتح لوجبوك التخصص على طول.',
+    'admin.tabRequests': 'الطلبات · {n}', 'admin.tabTrainees': 'المتدربون · {n}',
+    'admin.approve': 'موافقة وفتح اللوجبوك', 'admin.reject': 'رفض',
+    'admin.reviewCard': 'راجع بطاقة الجامعة', 'admin.closeCard': 'اقفل بطاقة الجامعة',
+    'admin.university': 'الجامعة', 'admin.faculty': 'الكلية', 'admin.year': 'السنة',
+    'admin.email': 'البريد', 'admin.notProvided': 'مش مذكورة',
+    'admin.noDocs': 'مفيش مستندات جامعة مرفوعة على الحساب.',
+    'admin.incomplete': 'بيانات الجامعة مش مكتملة',
+    'admin.emptyQueue': 'مفيش طلبات جديدة دلوقتي.', 'admin.emptyTrainees': 'لسه مفيش متدربين معتمدين.',
+    'admin.revoke': 'إلغاء الوصول',
+    'admin.revokeConfirm': 'إلغاء وصول المتدرب؟ بياناته هتفضل محفوظة واللوجبوك هيبقى للقراءة فقط.',
+    'admin.approved': 'تمت الموافقة، واللوجبوك فتح للمتدرب.', 'admin.rejected': 'تم الرفض.',
+    'admin.revoked': 'تم إلغاء الوصول.', 'admin.decideError': 'القرار مش نزل، جرّب تاني.',
+    'admin.revokeError': 'مش قادر ألغي الوصول دلوقتي.',
+    'admin.afterSpecialty': '{specialty} · {when}',
+    'time.now': 'الآن', 'time.minutes': 'من {n} دقيقة', 'time.hours': 'من {n} ساعة', 'time.days': 'من {n} يوم',
+    'msg.requestSent': 'طلبك اتبعت لفريق mentoro. أول ما يتم قبولك، اللوجبوك يفتح هنا.',
+    'msg.signupDone': 'طلبك وصل. أول ما يتم قبولك، اللوجبوك بتاع تخصصك يفتح ليك هنا.',
+    'msg.confirmEmail': 'بعتنالك إيميل تأكيد. افتحه وبعدها سجّل دخولك.',
+    'msg.signupError': 'حصلت مشكلة، جرّب تاني.',
+    'msg.loginError': 'البريد أو كلمة السر مش مظبوطين.',
+    'msg.requestError': 'مش قادر أبعت الطلب دلوقتي.',
+    'msg.connection': 'إعدادات الاتصال بالسيرفر مش موجودة.',
+    'msg.popup': 'المتصفح منع فتح النافذة. اسمح بالنوافذ المنبثقة وجرّب تاني.',
+    'msg.notWired': 'اللوجبوك ده لسه مش مربوط بتشغيل.',
+    'msg.saveFailed': 'الحفظ فشل.', 'msg.saveConflict': 'اللوجبوك اتغيّر في تاب تاني. اقفل التاب وافتحه من جديد.',
+    'msg.loadFailed': 'مش قادر أحمّل اللوجبوك.',
+    'doc.UNIVERSITY_ID': 'بطاقة جامعية', 'doc.STUDENT_CARD': 'كارنيه الكلية', 'doc.TRANSCRIPT': 'بيان درجات',
+    'doc.ENROLLMENT_PROOF': 'إثبات قيد', 'doc.NATIONAL_ID': 'بطاقة رقم قومي', 'doc.OTHER': 'مستند آخر',
+    'docStatus.PENDING': 'قيد المراجعة', 'docStatus.APPROVED': 'مقبول', 'docStatus.REJECTED': 'مرفوض',
+    'doc.default': 'مستند', 'docStatus.default': 'قيد المراجعة'
+  },
+  en: {
+    'nav.home': 'Home', 'nav.logbooks': 'Logbooks', 'nav.specialties': 'Specialties',
+    'nav.admin': 'Admin', 'nav.account': 'Account', 'nav.lang': 'العربية',
+    'auth.tagline': 'Clinical mentorship in Egypt',
+    'auth.signupTitle': 'Start your training',
+    'auth.signupLede': 'Register your details. The mentoro team reviews your request, and your specialty logbook opens once you are approved.',
+    'auth.loginTitle': 'Welcome back',
+    'auth.loginLede': 'Sign in to pick up where you left off.',
+    'field.name': 'Full name', 'field.namePh': 'As it appears at your faculty',
+    'field.email': 'Email', 'field.phone': 'Mobile (WhatsApp)',
+    'field.phoneHint': 'Used for notifications only.', 'field.password': 'Password',
+    'field.passwordPh': 'At least 8 characters', 'field.university': 'University and faculty',
+    'field.universityPh': 'Mansoura Medicine', 'field.year': 'Year of study',
+    'field.specialty': 'Specialty to start with', 'field.specialtyPh': 'Choose a specialty',
+    'field.specialtyHint': 'You can request another specialty later without a new account.',
+    'year.4': 'Fourth year', 'year.5': 'Fifth year', 'year.6': 'Sixth year', 'year.7': 'Intern',
+    'consent': 'I agree that no patient data goes into the logbook: no names, file numbers, or identifying photos.',
+    'auth.submitSignup': 'Send request', 'auth.submitLogin': 'Sign in',
+    'auth.signupNote': 'You will get an email once you are approved.',
+    'auth.haveAccount': 'Already have an account?', 'auth.signIn': 'Sign in',
+    'auth.noAccount': 'Need an account?', 'auth.createAccount': 'Create a trainee account',
+    'home.eyebrow': 'Your training board', 'home.hello': 'Hello, {name}',
+    'home.ledeOpen': 'You have {n} open logbooks', 'home.ledePending': ', and {n} requests awaiting review',
+    'home.ledeOpen1': 'You have 1 open logbook', 'home.ledePending1': ', and 1 request awaiting review',
+    'admin.yearLine': 'year {n}',
+    'home.ledeAwaiting': 'Your request is in and awaiting review.',
+    'home.ledeEmpty': 'No open logbook yet. Pick a specialty below and request access.',
+    'home.leadTitle': '{specialty} logbook', 'home.leadDirect': 'Individual training · mentoro follow-up',
+    'home.leadMentored': 'Training with a mentor',
+    'home.meter': '{done} curriculum items · {sessions} entries',
+    'home.open': 'Open the logbook', 'home.specialties': 'Specialties',
+    'home.available': '{n} available', 'home.rowOpen': 'Open · {n} training',
+    'home.rowPending': 'Your request is with the mentoro team', 'home.rowLocked': 'Needs approval to open',
+    'home.request': 'Request access', 'home.caption': '{university} · year {year}',
+    'chip.approved': 'Approved', 'chip.open': 'Open', 'chip.review': 'Under review',
+    'admin.eyebrow': 'Admin', 'admin.title': 'Requests',
+    'admin.lede': 'Everyone here is waiting on your decision. Approval opens the specialty logbook immediately.',
+    'admin.tabRequests': 'Requests · {n}', 'admin.tabTrainees': 'Trainees · {n}',
+    'admin.approve': 'Approve and open the logbook', 'admin.reject': 'Reject',
+    'admin.reviewCard': 'Review university card', 'admin.closeCard': 'Close university card',
+    'admin.university': 'University', 'admin.faculty': 'Faculty', 'admin.year': 'Year',
+    'admin.email': 'Email', 'admin.notProvided': 'Not provided',
+    'admin.noDocs': 'No university documents uploaded on this account.',
+    'admin.incomplete': 'University details incomplete',
+    'admin.emptyQueue': 'No new requests right now.', 'admin.emptyTrainees': 'No approved trainees yet.',
+    'admin.revoke': 'Revoke access',
+    'admin.revokeConfirm': 'Revoke this trainee? Their data is kept and the logbook becomes read-only.',
+    'admin.approved': 'Approved. The logbook opened for the trainee.', 'admin.rejected': 'Rejected.',
+    'admin.revoked': 'Access revoked.', 'admin.decideError': 'The decision did not save. Try again.',
+    'admin.revokeError': 'Could not revoke access right now.',
+    'admin.afterSpecialty': '{specialty} · {when}',
+    'time.now': 'just now', 'time.minutes': '{n} min ago', 'time.hours': '{n} h ago', 'time.days': '{n} d ago',
+    'msg.requestSent': 'Your request went to the mentoro team. The logbook opens here once you are approved.',
+    'msg.signupDone': 'Your request is in. Your specialty logbook opens here once you are approved.',
+    'msg.confirmEmail': 'We sent a confirmation email. Open it, then sign in.',
+    'msg.signupError': 'Something went wrong. Try again.',
+    'msg.loginError': 'That email or password is not right.',
+    'msg.requestError': 'Could not send the request right now.',
+    'msg.connection': 'Server connection settings are missing.',
+    'msg.popup': 'The browser blocked the window. Allow pop-ups and try again.',
+    'msg.notWired': 'This logbook is not wired to a runtime yet.',
+    'msg.saveFailed': 'Saving failed.', 'msg.saveConflict': 'The logbook changed in another tab. Close it and open it again.',
+    'msg.loadFailed': 'Could not load the logbook.',
+    'doc.UNIVERSITY_ID': 'University ID', 'doc.STUDENT_CARD': 'Student card', 'doc.TRANSCRIPT': 'Transcript',
+    'doc.ENROLLMENT_PROOF': 'Enrollment proof', 'doc.NATIONAL_ID': 'National ID', 'doc.OTHER': 'Other document',
+    'docStatus.PENDING': 'Under review', 'docStatus.APPROVED': 'Accepted', 'docStatus.REJECTED': 'Rejected',
+    'doc.default': 'Document', 'docStatus.default': 'Under review'
+  }
 };
 
+const LANG_KEY = 'mentoro.portal.lang';
 const state = {
+  lang: 'ar',
   user: null,
   profile: null,
   isAdmin: false,
+  route: 'signup',
   specialties: [],
   access: [],
   trainings: [],
@@ -41,12 +165,44 @@ const state = {
   notice: null
 };
 
-function notice(text, kind = 'info') {
-  state.notice = text ? { text, kind } : null;
+function t(key, vars) {
+  const table = STRINGS[state.lang] || STRINGS.ar;
+  let text = table[key] ?? STRINGS.ar[key] ?? key;
+  if (vars) text = text.replace(/\{(\w+)\}/g, (match, name) => (vars[name] ?? match));
+  return text;
 }
+
+const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[char]));
+// Latin digits in both languages: Arabic-Indic five and zero are hard to tell apart at 11px.
+const num = (value) => new Intl.NumberFormat('en-US').format(Number(value) || 0);
+const relativeTime = (iso) => {
+  if (!iso) return '';
+  const diff = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
+  if (diff < 60) return t('time.now');
+  if (diff < 3600) return t('time.minutes', { n: num(Math.round(diff / 60)) });
+  if (diff < 86400) return t('time.hours', { n: num(Math.round(diff / 3600)) });
+  return t('time.days', { n: num(Math.round(diff / 86400)) });
+};
+const initial = (name = '') => {
+  const trimmed = String(name).trim();
+  return trimmed.replace(/^ال/, '')[0] || trimmed[0] || 'م';
+};
+
+function applyLang() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+}
+function setLang(lang) {
+  state.lang = lang === 'en' ? 'en' : 'ar';
+  try { localStorage.setItem(LANG_KEY, state.lang); } catch (error) { /* private mode */ }
+  applyLang();
+  render();
+}
+function notice(text, kind = 'info') { state.notice = text ? { text, kind } : null; }
 function noticeMarkup() {
-  if (!state.notice) return '';
-  return `<p class="notice notice--${state.notice.kind}">${esc(state.notice.text)}</p>`;
+  return state.notice ? `<p class="notice notice--${state.notice.kind}">${esc(state.notice.text)}</p>` : '';
 }
 
 function shell(body, { tabbar = null } = {}) {
@@ -55,83 +211,96 @@ function shell(body, { tabbar = null } = {}) {
       <header class="topbar">
         <div class="topbar-in">
           <a class="brand" href="./portal.html" aria-label="mentoro"><img src="/mentoro_lockup.png" alt="mentoro"></a>
-          <div class="topbar-right">${state.user ? `<span class="avatar">${esc(initial(state.profile?.full_name || state.user.email))}</span>` : ''}</div>
+          <div class="topbar-right">
+            <button class="lang-btn" type="button" id="lang-toggle" aria-label="${esc(t('nav.lang'))}">${esc(t('nav.lang'))}</button>
+            ${state.user ? `<span class="avatar">${esc(initial(state.profile?.full_name || state.user.email))}</span>` : ''}
+          </div>
         </div>
       </header>
       <main>${body}</main>
       ${tabbar || ''}
     </div>`;
+  document.querySelector('#lang-toggle')?.addEventListener('click', () => {
+    setLang(state.lang === 'ar' ? 'en' : 'ar');
+  });
 }
 
-/* ------------------------------------------------------------------ sign-up */
+function render() {
+  applyLang();
+  if (state.route === 'signup') return renderSignup('signup');
+  if (state.route === 'login') return renderSignup('login');
+  if (state.route === 'admin') return renderAdmin();
+  return renderHome();
+}
+
+/* --------------------------------------------------------------- auth */
 
 function renderSignup(mode = 'signup') {
+  state.route = mode === 'login' ? 'login' : 'signup';
   const isSignup = mode === 'signup';
   shell(`
     <div class="auth-head">
-      <p class="eyebrow">إرشاد سريري في مصر</p>
-      <h1>${isSignup ? 'ابدأ تدريبك' : 'أهلاً بيك تاني'}</h1>
-      <p>${isSignup
-        ? 'سجّل بياناتك، وطلبك بيروح لد. مصطفى للموافقة، وبعدها اللوجبوك بتاع تخصصك بيفتح ليك.'
-        : 'سجّل دخولك تكمل من المكان اللي وقفت فيه.'}</p>
+      <p class="eyebrow">${esc(t('auth.tagline'))}</p>
+      <h1>${esc(isSignup ? t('auth.signupTitle') : t('auth.loginTitle'))}</h1>
+      <p>${esc(isSignup ? t('auth.signupLede') : t('auth.loginLede'))}</p>
     </div>
 
     <div class="auth-body">
       <form class="form" id="auth-form">
         ${isSignup ? `
         <div class="field">
-          <label for="full-name">الاسم بالكامل</label>
-          <input id="full-name" name="fullName" type="text" autocomplete="name" required placeholder="الاسم زي ما هو في الكلية">
+          <label for="full-name">${esc(t('field.name'))}</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name" required placeholder="${esc(t('field.namePh'))}">
         </div>` : ''}
         <div class="field">
-          <label for="email">البريد الإلكتروني</label>
+          <label for="email">${esc(t('field.email'))}</label>
           <input id="email" name="email" type="email" dir="ltr" autocomplete="email" required placeholder="name@gmail.com">
         </div>
         ${isSignup ? `
         <div class="field">
-          <label for="phone">رقم الموبايل (واتساب)</label>
+          <label for="phone">${esc(t('field.phone'))}</label>
           <input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
-          <span class="hint">هنستخدمه في التنبيهات بس.</span>
+          <span class="hint">${esc(t('field.phoneHint'))}</span>
         </div>` : ''}
         <div class="field">
-          <label for="password">كلمة السر</label>
-          <input id="password" name="password" type="password" dir="ltr" autocomplete="${isSignup ? 'new-password' : 'current-password'}" required minlength="8" placeholder="8 حروف على الأقل">
+          <label for="password">${esc(t('field.password'))}</label>
+          <input id="password" name="password" type="password" dir="ltr" autocomplete="${isSignup ? 'new-password' : 'current-password'}" required minlength="8" placeholder="${esc(t('field.passwordPh'))}">
         </div>
         ${isSignup ? `
         <div class="field">
-          <label for="university">الجامعة والكلية</label>
-          <input id="university" name="university" type="text" required placeholder="طب المنصورة">
+          <label for="university">${esc(t('field.university'))}</label>
+          <input id="university" name="university" type="text" required placeholder="${esc(t('field.universityPh'))}">
         </div>
         <div class="field">
-          <label for="year">السنة الدراسية</label>
+          <label for="year">${esc(t('field.year'))}</label>
           <select id="year" name="year">
-            <option value="4">سنة رابعة</option>
-            <option value="5" selected>سنة خامسة</option>
-            <option value="6">سنة سادسة</option>
-            <option value="7">امتياز</option>
+            <option value="4">${esc(t('year.4'))}</option>
+            <option value="5" selected>${esc(t('year.5'))}</option>
+            <option value="6">${esc(t('year.6'))}</option>
+            <option value="7">${esc(t('year.7'))}</option>
           </select>
         </div>
         <div class="field">
-          <label for="specialty">التخصص اللي عايز تبدأ بيه</label>
+          <label for="specialty">${esc(t('field.specialty'))}</label>
           <select id="specialty" name="specialty" required>
-            <option value="">اختار التخصص</option>
-            ${state.specialties.map((item) => `<option value="${esc(item.id)}">${esc(item.name_ar || item.name_en)}</option>`).join('')}
+            <option value="">${esc(t('field.specialtyPh'))}</option>
+            ${state.specialties.map((item) => `<option value="${esc(item.id)}">${esc(specialtyName(item))}</option>`).join('')}
           </select>
-          <span class="hint">تقدر تطلب تخصص تاني بعدين من غير حساب جديد.</span>
+          <span class="hint">${esc(t('field.specialtyHint'))}</span>
         </div>
         <label class="check">
           <input type="checkbox" required checked>
-          <span>أوافق على إن مفيش أي بيانات مرضى تتكتب في اللوجبوك — من غير أسماء أو أرقام ملفات أو صور توضّح هوية المريض.</span>
+          <span>${esc(t('consent'))}</span>
         </label>` : ''}
-        <button class="btn btn-primary btn-block" type="submit">${isSignup ? 'ابعت الطلب' : 'دخول'}</button>
-        <p class="form-note">${isSignup ? 'هيوصلك إيميل أول ما يتم قبولك.' : ''}</p>
+        <button class="btn btn-primary btn-block" type="submit">${esc(isSignup ? t('auth.submitSignup') : t('auth.submitLogin'))}</button>
+        <p class="form-note">${esc(isSignup ? t('auth.signupNote') : '')}</p>
       </form>
       ${noticeMarkup()}
     </div>
 
     <p class="auth-foot">${isSignup
-      ? 'عندك حساب؟ <button type="button" id="to-login">سجّل دخول</button>'
-      : 'محتاج حساب؟ <button type="button" id="to-signup">أنشئ حساب متدرب</button>'}</p>
+      ? `${esc(t('auth.haveAccount'))} <button type="button" id="to-login">${esc(t('auth.signIn'))}</button>`
+      : `${esc(t('auth.noAccount'))} <button type="button" id="to-signup">${esc(t('auth.createAccount'))}</button>`}</p>
   `);
 
   document.querySelector('#to-login')?.addEventListener('click', () => renderSignup('login'));
@@ -152,14 +321,14 @@ async function handleSignup(form) {
   button.disabled = true;
   notice(null);
   try {
-    if (demo) { notice('الطلب اتسجل (وضع معاينة محلي).', 'ok'); renderSignup(); return; }
-    if (!supabase) throw new Error('إعدادات الاتصال مش موجودة على السيرفر.');
+    if (demo) { notice(t('msg.signupDone'), 'ok'); renderSignup('signup'); return; }
+    if (!supabase) throw new Error(t('msg.connection'));
     const { data: created, error } = await supabase.auth.signUp({
       email, password, options: { data: { full_name: fullName } }
     });
     if (error) throw error;
     if (!created.session) {
-      notice('بعتنالك إيميل تأكيد. افتحه وبعدها سجّل دخولك.', 'ok');
+      notice(t('msg.confirmEmail'), 'ok');
       renderSignup('login');
       return;
     }
@@ -170,10 +339,10 @@ async function handleSignup(form) {
       year_of_study: Number(data.get('year') || 0) || null
     });
     if (specialtyId) await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
-    notice('طلبك وصل. أول ما د. مصطفى يوافق، اللوجبوك بتاع تخصصك يفتح ليك هنا.', 'ok');
+    notice(t('msg.signupDone'), 'ok');
     await boot();
   } catch (error) {
-    notice(error.message || 'حصلت مشكلة، جرّب تاني.', 'error');
+    notice(error.message || t('msg.signupError'), 'error');
   } finally {
     button.disabled = false;
   }
@@ -186,7 +355,7 @@ async function handleLogin(form) {
   notice(null);
   try {
     if (demo) { await boot(); return; }
-    if (!supabase) throw new Error('إعدادات الاتصال مش موجودة على السيرفر.');
+    if (!supabase) throw new Error(t('msg.connection'));
     const { error } = await supabase.auth.signInWithPassword({
       email: String(data.get('email') || '').trim(),
       password: String(data.get('password') || '')
@@ -194,40 +363,36 @@ async function handleLogin(form) {
     if (error) throw error;
     await boot();
   } catch (error) {
-    notice(error.message || 'البريد أو كلمة السر مش مظبوطين.', 'error');
+    notice(error.message || t('msg.loginError'), 'error');
   } finally {
     button.disabled = false;
   }
 }
 
-/* --------------------------------------------------------------- trainee home */
+/* --------------------------------------------------------------- trainee */
+
+const specialtyName = (item) => (state.lang === 'en'
+  ? (item.name_en || item.name_ar || '')
+  : (item.name_ar || item.name_en || ''));
 
 function tabbar(active) {
-  const first = state.isAdmin
-    ? { key: 'admin', label: 'الإدارة', icon: '▦' }
-    : { key: 'home', label: 'الرئيسية', icon: '◉' };
-  const items = [first,
-    { key: 'logbooks', label: 'اللوجبوك', icon: '▤' },
-    { key: 'specialties', label: 'التخصصات', icon: '◈' }];
+  const items = [
+    state.isAdmin ? { key: 'admin', label: t('nav.admin'), icon: '▦' } : { key: 'home', label: t('nav.home'), icon: '◉' },
+    { key: 'logbooks', label: t('nav.logbooks'), icon: '▤' },
+    { key: 'specialties', label: t('nav.specialties'), icon: '◈' }
+  ];
   return `<nav class="tabbar">
-    ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}"><span class="ic">${item.icon}</span>${item.label}</a>`).join('')}
-    <button type="button" id="sign-out"><span class="ic">☰</span>حسابي</button>
+    ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}"><span class="ic">${item.icon}</span>${esc(item.label)}</a>`).join('')}
+    <button type="button" id="sign-out"><span class="ic">☰</span>${esc(t('nav.account'))}</button>
   </nav>`;
 }
 
-function accessFor(specialtyId) {
-  return state.access.find((item) => item.specialty_id === specialtyId) || null;
-}
-
-function trainingFor(specialtyId) {
-  return state.trainings.find((item) => item.specialty_id === specialtyId && ['CONFIRMED', 'ACTIVE'].includes(item.status)) || null;
-}
-
+const accessFor = (specialtyId) => state.access.find((item) => item.specialty_id === specialtyId) || null;
+const trainingFor = (specialtyId) => state.trainings.find((item) => item.specialty_id === specialtyId && ['CONFIRMED', 'ACTIVE'].includes(item.status)) || null;
 function instanceOf(training) {
   const relation = training?.logbook_instances;
   return Array.isArray(relation) ? relation[0] : relation;
 }
-
 function htmlPathOf(training) {
   const versionRelation = instanceOf(training)?.logbook_template_versions;
   const version = Array.isArray(versionRelation) ? versionRelation[0] : versionRelation;
@@ -235,6 +400,7 @@ function htmlPathOf(training) {
 }
 
 async function renderHome() {
+  state.route = 'home';
   const openTrainings = state.trainings.filter((item) => ['CONFIRMED', 'ACTIVE'].includes(item.status));
   const pending = state.access.filter((item) => item.status === 'REQUESTED');
   const lead = openTrainings[0] || null;
@@ -247,67 +413,67 @@ async function renderHome() {
       if (data) summaries[instance.id] = data;
     }));
   }
-
   const leadSpecialty = lead ? (lead.specialties || {}) : null;
-  const leadSummary = lead ? summaries[instanceOf(lead)?.id] || { roadmap_done: 0, sessions: 0, cases: 0, procedures: 0 } : null;
+  const leadSummary = lead ? summaries[instanceOf(lead)?.id] || { roadmap_done: 0, sessions: 0 } : null;
   const leadPercent = leadSummary ? Math.min(100, Math.round(((leadSummary.roadmap_done || 0) / 68) * 100)) : 0;
+  const firstName = (state.profile?.full_name || '').split(' ')[0] || (state.lang === 'ar' ? 'دكتور' : 'doctor');
 
   shell(`
-    <p class="eyebrow">لوحتك التدريبية</p>
-    <h1 class="page">أهلاً يا ${esc((state.profile?.full_name || '').split(' ')[0] || 'دكتور')}</h1>
+    <p class="eyebrow">${esc(t('home.eyebrow'))}</p>
+    <h1 class="page">${esc(t('home.hello', { name: firstName }))}</h1>
     <p class="lede">${openTrainings.length
-      ? `عندك ${arabicNumber(openTrainings.length)} لوحة مفتوحة${pending.length ? `، و${arabicNumber(pending.length)} طلب لسه مستني الموافقة` : ''}.`
-      : (pending.length ? 'طلبك وصل ومستني موافقة د. مصطفى.' : 'لسه مفيش لوحة مفتوحة — اختار تخصص من تحت واطلب وصول.')}</p>
+      ? `${esc(t(openTrainings.length === 1 ? 'home.ledeOpen1' : 'home.ledeOpen', { n: num(openTrainings.length) }))}${pending.length ? esc(t(pending.length === 1 ? 'home.ledePending1' : 'home.ledePending', { n: num(pending.length) })) : ''}.`
+      : esc(pending.length ? t('home.ledeAwaiting') : t('home.ledeEmpty'))}</p>
 
     ${lead ? `
     <section class="card card--lead" style="margin-top:18px">
       <div class="row">
-        <span class="chip chip--ok"><i class="dot"></i>معتمد</span>
+        <span class="chip chip--ok"><i class="dot"></i>${esc(t('chip.approved'))}</span>
         <span class="sub">${esc(relativeTime(leadSummary.updated_at || lead.starts_at))}</span>
       </div>
-      <h2 style="margin-top:12px">لوحة ${esc(leadSpecialty?.name_ar || leadSpecialty?.name_en || 'التخصص')}</h2>
-      <p class="sub">${lead.kind === 'DIRECT' ? 'تدريب فردي · متابعة د. مصطفى' : 'تدريب مع مرشد'}</p>
+      <h2 style="margin-top:12px">${esc(t('home.leadTitle', { specialty: specialtyName(leadSpecialty) }))}</h2>
+      <p class="sub">${esc(lead.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
       <div class="progress">
         <div class="track"><i style="width:${leadPercent}%"></i></div>
         <div class="meter-meta">
-          <span>${arabicNumber(leadSummary.roadmap_done || 0)} بند في خطة المنهج · ${arabicNumber(leadSummary.sessions || 0)} تسجيل</span>
-          <b>${arabicNumber(leadPercent)}٪</b>
+          <span>${esc(t('home.meter', { done: num(leadSummary.roadmap_done || 0), sessions: num(leadSummary.sessions || 0) }))}</span>
+          <b>${num(leadPercent)}%</b>
         </div>
       </div>
       <div class="actions">
-        <button class="btn btn-primary btn-block" type="button" data-open="${esc(instanceOf(lead)?.id || '')}">افتح اللوجبوك</button>
+        <button class="btn btn-primary btn-block" type="button" data-open="${esc(instanceOf(lead)?.id || '')}">${esc(t('home.open'))}</button>
       </div>
     </section>` : ''}
 
-    <div class="section-head"><h2>التخصصات</h2><span>${arabicNumber(state.specialties.length)} متاحة</span></div>
+    <div class="section-head"><h2>${esc(t('home.specialties'))}</h2><span>${esc(t('home.available', { n: num(state.specialties.length) }))}</span></div>
     <div class="list">
       ${state.specialties.map((specialty) => {
         const training = trainingFor(specialty.id);
         const access = accessFor(specialty.id);
-        const name = specialty.name_ar || specialty.name_en;
+        const name = specialtyName(specialty);
         if (training) {
           return `<div class="list-row">
             <div class="mark">${esc(initial(name))}</div>
-            <div class="body"><b>${esc(name)}</b><span>مفتوحة · ${esc(arabicNumber(state.trainings.filter((t) => t.specialty_id === specialty.id).length))} تدريب</span></div>
-            <span class="chip chip--ok">مفتوح</span>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowOpen', { n: num(state.trainings.filter((row) => row.specialty_id === specialty.id).length) }))}</span></div>
+            <span class="chip chip--ok">${esc(t('chip.open'))}</span>
           </div>`;
         }
         if (access?.status === 'REQUESTED') {
           return `<div class="list-row">
             <div class="mark">${esc(initial(name))}</div>
-            <div class="body"><b>${esc(name)}</b><span>طلبك عند د. مصطفى</span></div>
-            <span class="chip chip--red">قيد المراجعة</span>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowPending'))}</span></div>
+            <span class="chip chip--red">${esc(t('chip.review'))}</span>
           </div>`;
         }
         return `<div class="list-row">
           <div class="mark mark--locked">${esc(initial(name))}</div>
-          <div class="body"><b>${esc(name)}</b><span>محتاج موافقة عشان تفتح</span></div>
-          <button class="btn btn-ghost btn-sm" type="button" data-request="${esc(specialty.id)}">اطلب وصول</button>
+          <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowLocked'))}</span></div>
+          <button class="btn btn-ghost btn-sm" type="button" data-request="${esc(specialty.id)}">${esc(t('home.request'))}</button>
         </div>`;
       }).join('')}
     </div>
     ${noticeMarkup()}
-    <p class="caption">${esc(state.profile?.university_name ? `${state.profile.university_name} · سنة ${arabicNumber(state.profile.year_of_study || '')}` : '')}</p>
+    <p class="caption">${esc(state.profile?.university_name ? t('home.caption', { university: state.profile.university_name, year: num(state.profile.year_of_study || '') }) : '')}</p>
   `, { tabbar: tabbar('home') });
 
   bindCommon();
@@ -322,21 +488,21 @@ async function renderHome() {
 async function requestAccess(specialtyId, button) {
   button.disabled = true;
   try {
-    if (demo) { notice('الطلب اتبعت (وضع معاينة).', 'ok'); return renderHome(); }
+    if (demo) { notice(t('msg.requestSent'), 'ok'); return renderHome(); }
     const { error } = await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
     if (error) throw error;
-    notice('طلبك اتبعت لد. مصطفى. أول ما يوافق، اللوجبوك يفتح هنا.', 'ok');
+    notice(t('msg.requestSent'), 'ok');
     await loadTraineeData();
     await renderHome();
   } catch (error) {
-    notice(error.message || 'مش قادر أبعت الطلب دلوقتي.', 'error');
+    notice(error.message || t('msg.requestError'), 'error');
     await renderHome();
   } finally {
     button.disabled = false;
   }
 }
 
-/* ------------------------------------------------------------------- logbook */
+/* --------------------------------------------------------------- logbook */
 
 const openWindows = new Map();
 const syncState = new Map();
@@ -345,11 +511,11 @@ function openLogbook(instanceId) {
   if (!instanceId) return;
   const training = state.trainings.find((item) => instanceOf(item)?.id === instanceId);
   const path = htmlPathOf(training);
-  if (!path) { notice('اللوجبوك ده لسه مش مربوط بتشغيل.', 'error'); renderHome(); return; }
+  if (!path) { notice(t('msg.notWired'), 'error'); return renderHome(); }
   const existing = openWindows.get(instanceId);
   if (existing && !existing.closed) { existing.focus(); return; }
   const child = window.open(`${path}?instance=${instanceId}`, '_blank');
-  if (!child) { notice('المتصفح منع فتح النافذة. اسمح بالنوافذ المنبثقة وجرّب تاني.', 'error'); renderHome(); return; }
+  if (!child) { notice(t('msg.popup'), 'error'); return renderHome(); }
   openWindows.set(instanceId, child);
   syncState.set(instanceId, { revision: null, loaded: false, saving: false, state: null, timer: null });
 }
@@ -377,7 +543,7 @@ async function loadStateIntoChild(instanceId) {
     const { data: reviews } = await supabase.rpc('get_my_logbook_html_item_reviews', { p_instance_id: instanceId });
     postToChild(instanceId, { type: 'MENTORO_LOGBOOK_LOAD_REVIEWS', reviews: Array.isArray(reviews) ? reviews : [], error: null });
   } catch (error) {
-    postToChild(instanceId, { type: 'MENTORO_LOGBOOK_LOAD_ERROR', error: error?.message || 'مش قادر أحمّل اللوجبوك.' });
+    postToChild(instanceId, { type: 'MENTORO_LOGBOOK_LOAD_ERROR', error: error?.message || t('msg.loadFailed') });
   }
 }
 
@@ -397,9 +563,7 @@ async function flushState(instanceId) {
   } catch (error) {
     postToChild(instanceId, {
       type: 'MENTORO_LOGBOOK_SAVE_RESULT', ok: false,
-      error: String(error?.message || '').includes('LOGBOOK_STATE_CONFLICT')
-        ? 'اللوجبوك اتغيّر في تاب تاني. اقفل التاب وافتحه من جديد.'
-        : (error?.message || 'الحفظ فشل.')
+      error: String(error?.message || '').includes('LOGBOOK_STATE_CONFLICT') ? t('msg.saveConflict') : (error?.message || t('msg.saveFailed'))
     });
   } finally {
     sync.saving = false;
@@ -422,25 +586,26 @@ window.addEventListener('message', async (event) => {
   }
 });
 
-/* --------------------------------------------------------------------- admin */
+/* ----------------------------------------------------------------- admin */
 
 async function renderAdmin() {
+  state.route = 'admin';
   const queue = state.queue.filter((item) => item.status === 'REQUESTED');
   const approved = state.queue.filter((item) => item.status === 'APPROVED');
   const list = state.adminTab === 'queue' ? queue : approved;
 
   shell(`
-    <p class="eyebrow">لوحة الإدارة</p>
-    <h1 class="page">الطلبات</h1>
-    <p class="lede">كل واحد هنا مستني قرارك. الموافقة بتفتح لوجبوك التخصص على طول.</p>
+    <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
+    <h1 class="page">${esc(t('admin.title'))}</h1>
+    <p class="lede">${esc(t('admin.lede'))}</p>
 
     <div class="tabs">
-      <button class="tab ${state.adminTab === 'queue' ? 'is-active' : ''}" type="button" data-tab="queue">الطلبات · ${arabicNumber(queue.length)}</button>
-      <button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">المتدربون · ${arabicNumber(approved.length)}</button>
+      <button class="tab ${state.adminTab === 'queue' ? 'is-active' : ''}" type="button" data-tab="queue">${esc(t('admin.tabRequests', { n: num(queue.length) }))}</button>
+      <button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>
     </div>
 
-    ${list.length ? list.map((item) => state.adminTab === 'queue' ? requestCard(item) : traineeCard(item)).join('')
-      : `<div class="empty">${state.adminTab === 'queue' ? 'مفيش طلبات جديدة دلوقتي.' : 'لسه مفيش متدربين معتمدين.'}</div>`}
+    ${list.length ? list.map((item) => (state.adminTab === 'queue' ? requestCard(item) : traineeCard(item))).join('')
+      : `<div class="empty">${esc(state.adminTab === 'queue' ? t('admin.emptyQueue') : t('admin.emptyTrainees'))}</div>`}
     ${noticeMarkup()}
   `, { tabbar: tabbar('admin') });
 
@@ -464,60 +629,47 @@ async function renderAdmin() {
       const open = panel.hasAttribute('hidden');
       panel.toggleAttribute('hidden', !open);
       button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? 'اقفل بطاقة الجامعة' : 'راجع بطاقة الجامعة';
+      button.textContent = open ? t('admin.closeCard') : t('admin.reviewCard');
     });
   });
   if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
 }
 
-const DOCUMENT_LABELS = {
-  UNIVERSITY_ID: 'بطاقة جامعية',
-  STUDENT_CARD: 'كارنيه الكلية',
-  TRANSCRIPT: 'بيان درجات',
-  ENROLLMENT_PROOF: 'إثبات قيد',
-  NATIONAL_ID: 'بطاقة رقم قومي',
-  OTHER: 'مستند آخر'
-};
-const DOC_STATUS_LABELS = {
-  PENDING: 'قيد المراجعة',
-  APPROVED: 'مقبول',
-  REJECTED: 'مرفوض'
-};
-
 function requestCard(item) {
   const specialty = item.specialties || {};
   const profile = item.profiles || {};
   const trainee = item.trainee_profiles || {};
-  const name = profile.full_name || profile.email || 'متدرب';
+  const name = profile.full_name || profile.email || '';
+  const meta = [trainee.university_name, trainee.year_of_study ? t('admin.yearLine', { n: num(trainee.year_of_study) }) : ''].filter(Boolean).join(' · ');
   return `<article class="card">
     <div class="req-top">
       <span class="avatar avatar--soft">${esc(initial(name))}</span>
       <div class="who">
         <b>${esc(name)}</b>
-        <span>${esc([trainee.university_name, trainee.year_of_study ? `سنة ${arabicNumber(trainee.year_of_study)}` : ''].filter(Boolean).join(' · ') || 'بيانات الجامعة مش مكتملة')}</span>
+        <span>${esc(meta || t('admin.incomplete'))}</span>
       </div>
       <span class="chip chip--soft">${esc(relativeTime(item.requested_at))}</span>
     </div>
     <div class="req-meta">
-      <span class="chip chip--red">${esc(specialty.name_ar || specialty.name_en || 'تخصص')}</span>
+      <span class="chip chip--red">${esc(specialtyName(specialty))}</span>
       ${profile.email ? `<span class="chip chip--soft" dir="ltr">${esc(profile.email)}</span>` : ''}
     </div>
     ${item.request_note ? `<p class="sub">${esc(item.request_note)}</p>` : ''}
     <div class="req-actions">
-      <button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">موافقة وفتح اللوجبوك</button>
-      <button class="btn btn-ghost btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">رفض</button>
+      <button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>
+      <button class="btn btn-ghost btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
     </div>
-    <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="false">راجع بطاقة الجامعة</button>
+    <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="false">${esc(t('admin.reviewCard'))}</button>
     <div class="id-card" id="id-card-${esc(item.id)}" hidden>
       <dl>
-        <div><dt>الجامعة</dt><dd>${esc(trainee.university_name || 'مش مذكورة')}</dd></div>
-        <div><dt>الكلية</dt><dd>${esc(trainee.faculty_name || 'مش مذكورة')}</dd></div>
-        <div><dt>السنة</dt><dd>${esc(trainee.year_of_study ? `سنة ${arabicNumber(trainee.year_of_study)}` : 'مش مذكورة')}</dd></div>
-        <div><dt>البريد</dt><dd dir="ltr">${esc(profile.email || '—')}</dd></div>
+        <div><dt>${esc(t('admin.university'))}</dt><dd>${esc(trainee.university_name || t('admin.notProvided'))}</dd></div>
+        <div><dt>${esc(t('admin.faculty'))}</dt><dd>${esc(trainee.faculty_name || t('admin.notProvided'))}</dd></div>
+        <div><dt>${esc(t('admin.year'))}</dt><dd>${esc(trainee.year_of_study ? num(trainee.year_of_study) : t('admin.notProvided'))}</dd></div>
+        <div><dt>${esc(t('admin.email'))}</dt><dd dir="ltr">${esc(profile.email || '—')}</dd></div>
       </dl>
       ${(item.documents || []).length
-        ? `<ul class="doc-list">${item.documents.map((doc) => `<li><span>${esc(DOCUMENT_LABELS[doc.document_type] || 'مستند')}</span><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(DOC_STATUS_LABELS[doc.status] || 'قيد المراجعة')}</span></li>`).join('')}</ul>`
-        : '<p class="sub">مفيش مستندات جامعة مرفوعة على الحساب.</p>'}
+        ? `<ul class="doc-list">${item.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span></li>`).join('')}</ul>`
+        : `<p class="sub">${esc(t('admin.noDocs'))}</p>`}
     </div>
   </article>`;
 }
@@ -525,30 +677,27 @@ function requestCard(item) {
 function traineeCard(item) {
   const specialty = item.specialties || {};
   const profile = item.profiles || {};
-  const name = profile.full_name || profile.email || 'متدرب';
+  const name = profile.full_name || profile.email || '';
   return `<div class="list-row">
     <div class="mark">${esc(initial(name))}</div>
-    <div class="body"><b>${esc(name)}</b><span>${esc(specialty.name_ar || specialty.name_en || 'تخصص')} · ${esc(relativeTime(item.decided_at))}</span></div>
-    <button class="link-quiet" type="button" data-revoke="${esc(item.id)}">إلغاء الوصول</button>
+    <div class="body"><b>${esc(name)}</b><span>${esc(t('admin.afterSpecialty', { specialty: specialtyName(specialty), when: relativeTime(item.decided_at) }))}</span></div>
+    <button class="link-quiet" type="button" data-revoke="${esc(item.id)}">${esc(t('admin.revoke'))}</button>
   </div>`;
 }
 
 async function decide(accessId, decision, button) {
   button.disabled = true;
   try {
-    if (demo) { notice(decision === 'APPROVE' ? 'تمت الموافقة (وضع معاينة).' : 'تم الرفض (وضع معاينة).', 'ok'); return; }
+    if (demo) { notice(decision === 'APPROVE' ? t('admin.approved') : t('admin.rejected'), 'ok'); return; }
     const { error } = await supabase.rpc('admin_decide_specialty_access', {
-      p_access_id: accessId,
-      p_decision: decision,
-      p_note: null,
-      p_request_id: crypto.randomUUID()
+      p_access_id: accessId, p_decision: decision, p_note: null, p_request_id: crypto.randomUUID()
     });
     if (error) throw error;
-    notice(decision === 'APPROVE' ? 'تمت الموافقة، واللوجبوك فتح للمتدرب.' : 'تم الرفض.', 'ok');
+    notice(decision === 'APPROVE' ? t('admin.approved') : t('admin.rejected'), 'ok');
     await loadAdminData();
     await renderAdmin();
   } catch (error) {
-    notice(error.message || 'القرار مش نزل، جرّب تاني.', 'error');
+    notice(error.message || t('admin.decideError'), 'error');
     await renderAdmin();
   } finally {
     button.disabled = false;
@@ -556,30 +705,31 @@ async function decide(accessId, decision, button) {
 }
 
 async function revoke(accessId, button) {
-  if (!window.confirm('إلغاء وصول المتدرب؟ بياناته هتفضل محفوظة واللوجبوك هيبقى للقراءة فقط.')) return;
+  if (!window.confirm(t('admin.revokeConfirm'))) return;
   button.disabled = true;
   try {
-    if (demo) { notice('تم إلغاء الوصول (وضع معاينة).', 'ok'); return; }
+    if (demo) { notice(t('admin.revoked'), 'ok'); return; }
     const { error } = await supabase.rpc('admin_revoke_specialty_access', { p_access_id: accessId, p_reason: null });
     if (error) throw error;
-    notice('تم إلغاء الوصول.', 'ok');
+    notice(t('admin.revoked'), 'ok');
     await loadAdminData();
     await renderAdmin();
   } catch (error) {
-    notice(error.message || 'مش قادر ألغي الوصول دلوقتي.', 'error');
+    notice(error.message || t('admin.revokeError'), 'error');
     await renderAdmin();
   } finally {
     button.disabled = false;
   }
 }
 
-/* ---------------------------------------------------------------------- boot */
+/* ------------------------------------------------------------------ boot */
 
 function bindCommon() {
   document.querySelector('#sign-out')?.addEventListener('click', async () => {
-    if (demo) { renderSignup(); return; }
+    if (demo) { state.route = 'signup'; return renderSignup(); }
     await supabase.auth.signOut();
     state.user = null;
+    state.route = 'signup';
     renderSignup();
   });
 }
@@ -590,7 +740,7 @@ async function loadSpecialties() {
       { id: 'demo-gs', name_ar: 'الجراحة العامة', name_en: 'General Surgery' },
       { id: 'demo-cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology' },
       { id: 'demo-obgyn', name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' },
-      { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Radiology' }
+      { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology' }
     ];
     return;
   }
@@ -621,8 +771,8 @@ async function loadTraineeData() {
 async function loadAdminData() {
   if (demo) {
     state.queue = [
-      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ document_type: 'UNIVERSITY_ID', status: 'APPROVED' }] },
-      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com' }, trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] }
+      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ document_type: 'UNIVERSITY_ID', status: 'APPROVED' }] },
+      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com' }, trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] }
     ];
     return;
   }
@@ -639,7 +789,7 @@ async function loadAdminData() {
     traineeMap = Object.fromEntries((trainees || []).map((row) => [row.profile_id, row]));
   }
   const { data: documents } = ids.length
-    ? await supabase.from('verification_documents').select('trainee_profile_id,document_type,status,review_note,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false })
+    ? await supabase.from('verification_documents').select('trainee_profile_id,document_type,status,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false })
     : { data: [] };
   state.queue = rows.map((row) => ({
     ...row,
@@ -651,20 +801,21 @@ async function loadAdminData() {
 async function boot() {
   await loadSpecialties();
   if (demo) {
-    if (params.get('as') === 'signup') return renderSignup();
+    if (params.get('as') === 'signup') { state.route = 'signup'; return renderSignup(); }
     state.user = { id: 'demo', email: 'demo@mentoro' };
     state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', year_of_study: 5 };
     state.isAdmin = params.get('as') === 'admin';
-    if (state.isAdmin) { await loadAdminData(); return renderAdmin(); }
+    if (state.isAdmin) { await loadAdminData(); state.route = 'admin'; return renderAdmin(); }
     await loadTraineeData();
+    state.route = 'home';
     return renderHome();
   }
   if (!supabase) {
-    shell('<div class="empty">إعدادات الاتصال بالسيرفر مش موجودة.</div>');
+    shell(`<div class="empty">${esc(t('msg.connection'))}</div>`);
     return;
   }
   const { data: session } = await supabase.auth.getSession();
-  if (!session?.session) return renderSignup();
+  if (!session?.session) { state.route = 'signup'; return renderSignup(); }
 
   state.user = session.session.user;
   const [{ data: profile }, { data: roles }] = await Promise.all([
@@ -674,9 +825,15 @@ async function boot() {
   state.profile = profile || { full_name: state.user.email };
   state.isAdmin = (roles || []).some((row) => ['ADMIN', 'SUPER_ADMIN'].includes(row.role));
 
-  if (state.isAdmin) { await loadAdminData(); return renderAdmin(); }
+  if (state.isAdmin) { await loadAdminData(); state.route = 'admin'; return renderAdmin(); }
   await loadTraineeData();
+  state.route = 'home';
   return renderHome();
 }
 
+try { state.lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ar'; } catch (error) { state.lang = 'ar'; }
+// ?lang=en renders the English surface for review without touching the stored choice.
+const langParam = params.get('lang');
+if (langParam === 'en' || langParam === 'ar') state.lang = langParam;
+applyLang();
 boot();
