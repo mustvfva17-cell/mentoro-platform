@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "pulmonology",
+  name: "Pulmonology",
+  sourceLabel: "Respiratory medicine (JRCPTB curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/pulmonology/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/pulmonology/",
+  sourceArchive: "JRCPTB Curriculum for Respiratory Medicine Specialist Training (2022), scope of practice and capabilities in practice",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published JRCPTB respiratory medicine curriculum; a consultant respiratory physician must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});

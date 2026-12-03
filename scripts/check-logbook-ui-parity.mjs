@@ -8,7 +8,8 @@ const multiFile = ['anesthesia-icu', 'cardiology', 'neurology', 'ophthalmology',
   'urology',
   'psychiatry',
   'radiology',
-  'nephrology'];
+  'nephrology',
+  'pulmonology'];
 const singleFile = ['general-surgery', 'medical-oncology', 'pediatrics'];
 const read = (path) => readFileSync(path, 'utf8');
 const failures = [];
