@@ -52,6 +52,8 @@ const STRINGS = {
     'admin.tabRequests': 'الطلبات · {n}', 'admin.tabTrainees': 'المتدربون · {n}',
     'admin.approve': 'موافقة وفتح اللوجبوك', 'admin.reject': 'رفض',
     'admin.reviewCard': 'راجع بطاقة الجامعة', 'admin.closeCard': 'اقفل بطاقة الجامعة',
+    'admin.viewImage': 'اعرض الصورة', 'admin.imageError': 'مش قادر أفتح الصورة دلوقتي.',
+    'admin.imageHint': 'الرابط بيصلح 60 ثانية بس ومش بيتخزن.',
     'admin.university': 'الجامعة', 'admin.faculty': 'الكلية', 'admin.year': 'السنة',
     'admin.email': 'البريد', 'admin.notProvided': 'مش مذكورة',
     'admin.noDocs': 'مفيش مستندات جامعة مرفوعة على الحساب.',
@@ -120,6 +122,8 @@ const STRINGS = {
     'admin.tabRequests': 'Requests · {n}', 'admin.tabTrainees': 'Trainees · {n}',
     'admin.approve': 'Approve and open the logbook', 'admin.reject': 'Reject',
     'admin.reviewCard': 'Review university card', 'admin.closeCard': 'Close university card',
+    'admin.viewImage': 'View image', 'admin.imageError': 'Could not open the image right now.',
+    'admin.imageHint': 'The link is valid for 60 seconds and is never stored.',
     'admin.university': 'University', 'admin.faculty': 'Faculty', 'admin.year': 'Year',
     'admin.email': 'Email', 'admin.notProvided': 'Not provided',
     'admin.noDocs': 'No university documents uploaded on this account.',
@@ -632,7 +636,28 @@ async function renderAdmin() {
       button.textContent = open ? t('admin.closeCard') : t('admin.reviewCard');
     });
   });
+  document.querySelectorAll('[data-view-doc]').forEach((button) => {
+    button.addEventListener('click', () => openVerificationImage(button.dataset.viewDoc, button));
+  });
   if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
+}
+
+// Ask Storage for a 60-second signed URL and open it in a new tab. The URL is never
+// put in the DOM, kept in state, or written to a log: only the object path lives here.
+async function openVerificationImage(objectPath, button) {
+  if (!objectPath) return;
+  button.disabled = true;
+  try {
+    if (demo) { notice(t('admin.imageHint'), 'info'); return; }
+    const { data, error } = await supabase.storage.from('trainee-verification').createSignedUrl(objectPath, 60);
+    if (error) throw error;
+    const opened = window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) notice(t('msg.popup'), 'error');
+  } catch (error) {
+    notice(t('admin.imageError'), 'error');
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function requestCard(item) {
@@ -668,7 +693,7 @@ function requestCard(item) {
         <div><dt>${esc(t('admin.email'))}</dt><dd dir="ltr">${esc(profile.email || '—')}</dd></div>
       </dl>
       ${(item.documents || []).length
-        ? `<ul class="doc-list">${item.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span></li>`).join('')}</ul>`
+        ? `<ul class="doc-list">${item.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="doc-actions"><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span>${doc.object_path ? `<button class="link-quiet" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.viewImage'))}</button>` : ''}</span></li>`).join('')}</ul><p class="hint">${esc(t('admin.imageHint'))}</p>`
         : `<p class="sub">${esc(t('admin.noDocs'))}</p>`}
     </div>
   </article>`;
@@ -771,7 +796,7 @@ async function loadTraineeData() {
 async function loadAdminData() {
   if (demo) {
     state.queue = [
-      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ document_type: 'UNIVERSITY_ID', status: 'APPROVED' }] },
+      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ document_type: 'UNIVERSITY_ID', status: 'APPROVED', object_path: 'demo-trainee/university-id.png' }] },
       { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com' }, trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] }
     ];
     return;
@@ -789,7 +814,7 @@ async function loadAdminData() {
     traineeMap = Object.fromEntries((trainees || []).map((row) => [row.profile_id, row]));
   }
   const { data: documents } = ids.length
-    ? await supabase.from('verification_documents').select('trainee_profile_id,document_type,status,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false })
+    ? await supabase.from('verification_documents').select('trainee_profile_id,document_type,status,object_path,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false })
     : { data: [] };
   state.queue = rows.map((row) => ({
     ...row,

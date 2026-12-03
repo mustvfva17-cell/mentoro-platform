@@ -54,6 +54,7 @@ BEGIN
   PERFORM set_config('test.admin', v_admin::text, false);
   PERFORM set_config('test.trainee', v_trainee::text, false);
   PERFORM set_config('test.other', v_other::text, false);
+  PERFORM set_config('test.path', v_path, false);
 END
 $fixture$;
 
@@ -113,6 +114,33 @@ SELECT pg_temp.probe_card('authenticated', current_setting('test.other'), 'unrel
 
 -- 4. A signed-out client reads neither.
 SELECT pg_temp.probe_card('anon', NULL, 'signed-out client reads nothing', 0, 0);
+
+-- 3b. Storage signs a URL only for a caller that can read the object row, so the
+-- object's visibility is the prerequisite the viewer depends on.
+CREATE FUNCTION pg_temp.probe_object(
+  p_role text, p_sub text, p_case text, p_expect int
+) RETURNS void
+LANGUAGE plpgsql
+AS $probe_object$
+DECLARE
+  v_count int;
+BEGIN
+  EXECUTE format('SET LOCAL ROLE %I', p_role);
+  PERFORM set_config('request.jwt.claim.sub', coalesce(p_sub, ''), true);
+  PERFORM set_config('request.jwt.claim.role', p_role, true);
+  EXECUTE 'SELECT count(*) FROM storage.objects WHERE name = current_setting(''test.path'')' INTO v_count;
+  EXECUTE 'RESET ROLE';
+  INSERT INTO privacy_results VALUES (
+    p_case,
+    p_expect || ' signable object row',
+    v_count || ' signable object row',
+    v_count = p_expect
+  );
+END
+$probe_object$;
+
+SELECT pg_temp.probe_object('authenticated', current_setting('test.admin'), 'admin can sign a URL for the card image', 1);
+SELECT pg_temp.probe_object('authenticated', current_setting('test.other'), 'unrelated student cannot sign a URL for another user image', 0);
 
 -- 5. The bucket itself stays non-public, and the objects table enforces row security.
 DO $bucket$

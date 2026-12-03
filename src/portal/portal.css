@@ -155,3 +155,6 @@ h1.page { font-size: 26px; margin-bottom: 6px; }
 [dir="ltr"] .field select { background-position: right 14px center; padding-left: 12px; padding-right: 38px; }
 [dir="ltr"] .card--lead::before { margin-left: 0; }
 [dir="ltr"] .req-actions { grid-template-columns: 1fr auto; }
+
+.doc-actions { display: inline-flex; align-items: center; gap: 10px; }
+.id-card .hint { font-size: 11px; color: var(--muted); }
