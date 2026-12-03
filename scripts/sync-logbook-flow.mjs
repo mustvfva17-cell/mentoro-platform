@@ -15,6 +15,7 @@ const js = fs.readFileSync(path.join(root, "shared/logbook-flow/flow.js"), "utf8
 const trees = ["public/logbooks", "vercel-logbooks"];
 const multi = ["anesthesia-icu", "cardiology", "neurology", "ophthalmology", "orthopedics", "gastroenterology", "obgyn", "ent", "ophthalmology-clinical", "pediatric-surgery",
   "dermatology",
+  "emergency-medicine",
   "urology",
   "psychiatry",
   "radiology",

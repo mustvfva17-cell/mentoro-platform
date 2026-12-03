@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 
 const multiFile = ['anesthesia-icu', 'cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-clinical', 'pediatric-surgery',
   'dermatology',
+  'emergency-medicine',
   'urology',
   'psychiatry',
   'radiology',
