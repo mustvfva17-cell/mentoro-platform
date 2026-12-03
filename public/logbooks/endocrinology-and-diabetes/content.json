@@ -1,0 +1,762 @@
+{
+  "specialty": "endocrinology-and-diabetes",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-endocrinology-logbook-draft-v1 (authored by MENTORO engineering from the JRCPTB Curriculum for Endocrinology and Diabetes Training 2022; clinical review pending)",
+  "roadmap": [
+    [
+      "Type 1 diabetes diagnosis and antibody testing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Basal-bolus insulin regimen and dose adjustment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Carbohydrate counting and structured education",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sick day rules and ketone monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypoglycaemia unawareness",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diabetes in adolescence and transition",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Exercise and insulin adjustment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Insulin regimens in hospital and perioperative care",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Type 2 diabetes diagnosis and initial therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Metformin and cardiovascular risk reduction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "SGLT2 inhibitors and GLP-1 receptor agonists",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Insulin initiation in type 2 diabetes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diabetic retinopathy screening and referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diabetic kidney disease and albuminuria",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diabetic foot assessment and multidisciplinary care",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diabetic neuropathy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Erectile dysfunction in diabetes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Weight management and remission of type 2 diabetes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Deprescribing and individualised targets in frailty",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Continuous glucose monitoring interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Flash glucose monitoring and time in range",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Insulin pump therapy and site problems",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Closed-loop systems",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Downloading and reviewing device data",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Blood glucose meter accuracy and technique",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thyroid function test interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypothyroidism: diagnosis and levothyroxine titration",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hyperthyroidism: antithyroid drugs and definitive treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Graves disease and thyroid eye disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thyroid nodules and thyroid cancer follow-up",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thyroid disease in pregnancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Amiodarone-induced thyroid dysfunction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sick euthyroid syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Adrenal incidentaloma assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cushing syndrome: investigation and management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Primary aldosteronism screening",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Adrenal insufficiency and steroid replacement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sick day rules and steroid emergency card",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Phaeochromocytoma and paroxysmal hypertension",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Congenital adrenal hyperplasia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pituitary adenoma assessment and visual field testing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Prolactinoma and dopamine agonist therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acromegaly screening and follow-up",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypopituitarism and hormone replacement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diabetes insipidus and cranial diabetes insipidus",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pituitary surgery and post-operative monitoring",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Craniopharyngioma and hypothalamic disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypercalcaemia: differential and emergency management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Primary hyperparathyroidism",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypocalcaemia and vitamin D deficiency",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Osteoporosis assessment and DEXA interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fracture risk assessment and bisphosphonate therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Osteomalacia and renal osteodystrophy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Paget disease of bone",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Male hypogonadism assessment and testosterone therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Polycystic ovary syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hirsutism and androgen excess",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Turner and Klinefelter syndromes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Disorders of sex development",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fertility referral in endocrine disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Menopause and hormone replacement therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Obesity assessment and comorbidity screening",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tiered weight management and pharmacotherapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bariatric surgery referral and follow-up",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Familial hypercholesterolaemia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Lipid profile interpretation and statin therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Statin intolerance and alternative agents",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Obesity hypoventilation and sleep apnoea liaison",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Multiple endocrine neoplasia syndromes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neuroendocrine tumours and carcinoid syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "MEN screening of family members",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Genetic testing and counselling in endocrine disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Insulinoma and hypoglycaemia investigation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Endocrine paraneoplastic syndromes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Short synacthen test",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Oral glucose tolerance test",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Dexamethasone suppression testing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Insulin tolerance test",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Water deprivation test",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Fine needle aspiration of the thyroid",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Insulin initiation and titration",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Continuous glucose monitor and pump setup",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Foot examination and ulcer risk assessment",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "t1dm",
+      "label": "Type 1 Diabetes",
+      "start": "Type 1 diabetes diagnosis and antibody testing",
+      "end": "Type 2 diabetes diagnosis and initial therapy"
+    },
+    {
+      "id": "t2dm",
+      "label": "Type 2 Diabetes & Complications",
+      "start": "Type 2 diabetes diagnosis and initial therapy",
+      "end": "Continuous glucose monitoring interpretation"
+    },
+    {
+      "id": "technology",
+      "label": "Diabetes Technology & Monitoring",
+      "start": "Continuous glucose monitoring interpretation",
+      "end": "Thyroid function test interpretation"
+    },
+    {
+      "id": "thyroid",
+      "label": "Thyroid Disease",
+      "start": "Thyroid function test interpretation",
+      "end": "Adrenal incidentaloma assessment"
+    },
+    {
+      "id": "adrenal",
+      "label": "Adrenal Disease",
+      "start": "Adrenal incidentaloma assessment",
+      "end": "Pituitary adenoma assessment and visual field testing"
+    },
+    {
+      "id": "pituitary",
+      "label": "Pituitary Disease",
+      "start": "Pituitary adenoma assessment and visual field testing",
+      "end": "Hypercalcaemia: differential and emergency management"
+    },
+    {
+      "id": "calcium-bone",
+      "label": "Calcium, Bone & Parathyroid",
+      "start": "Hypercalcaemia: differential and emergency management",
+      "end": "Male hypogonadism assessment and testosterone therapy"
+    },
+    {
+      "id": "reproductive",
+      "label": "Gonadal & Reproductive Endocrinology",
+      "start": "Male hypogonadism assessment and testosterone therapy",
+      "end": "Obesity assessment and comorbidity screening"
+    },
+    {
+      "id": "obesity-lipids",
+      "label": "Obesity & Lipid Disorders",
+      "start": "Obesity assessment and comorbidity screening",
+      "end": "Multiple endocrine neoplasia syndromes"
+    },
+    {
+      "id": "neuroendocrine",
+      "label": "Neuroendocrine & Inherited Disease",
+      "start": "Multiple endocrine neoplasia syndromes",
+      "end": "Short synacthen test"
+    },
+    {
+      "id": "procedures",
+      "label": "Procedures & Dynamic Testing",
+      "start": "Short synacthen test",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, referral source and urgency triage",
+    "History including weight, appetite, thirst, polyuria and family history",
+    "Medication and insulin history with adherence review",
+    "Examination including blood pressure, weight, feet and injection sites",
+    "Biochemistry and hormone profile interpretation",
+    "Dynamic testing selection and interpretation",
+    "Differential diagnosis and the management plan",
+    "Patient education, self-management and safety advice",
+    "Follow-up, complication screening and multi-disciplinary referral"
+  ],
+  "clinicalInterpretation": [
+    "Interpreting a thyroid function pattern with a low TSH and normal free T4",
+    "Recognising the biochemistry of diabetic ketoacidosis on a blood gas",
+    "Interpreting a short synacthen test response",
+    "Reading a DEXA scan with fracture risk in mind",
+    "Interpreting an oral glucose tolerance test in pregnancy"
+  ],
+  "emergencyTemplates": {
+    "Diabetic Ketoacidosis": {
+      "redFlags": [
+        "Ketones above 3 mmol/L with acidosis",
+        "Vomiting and inability to keep fluids down",
+        "Kussmaul breathing with ketotic breath",
+        "Reduced consciousness or hypotension"
+      ],
+      "investigations": [
+        "Blood gas, capillary ketones and glucose",
+        "Urea, creatinine and electrolytes with potassium",
+        "Infection screen and ECG",
+        "Fixed-rate insulin infusion protocol"
+      ],
+      "ddx": [
+        "Diabetic ketoacidosis",
+        "Hyperosmolar hyperglycaemic state",
+        "Starvation ketosis",
+        "Alcoholic ketoacidosis",
+        "Lactic acidosis",
+        "Sepsis"
+      ]
+    },
+    "Hyperosmolar Hyperglycaemic State": {
+      "redFlags": [
+        "Glucose above 30 mmol/L with high osmolality",
+        "Profound dehydration with hypotension",
+        "Reduced consciousness",
+        "Older patient with infection or stroke"
+      ],
+      "investigations": [
+        "Serum osmolality and glucose",
+        "Urea, creatinine and electrolytes",
+        "Infection screen",
+        "Cautious fluid replacement protocol"
+      ],
+      "ddx": [
+        "Hyperosmolar hyperglycaemic state",
+        "Diabetic ketoacidosis",
+        "Stroke",
+        "Sepsis",
+        "Renal failure"
+      ]
+    },
+    "Severe Hypoglycaemia": {
+      "redFlags": [
+        "Reduced consciousness or seizure",
+        "Glucose below 3 mmol/L with neuroglycopenia",
+        "Recurrent hypoglycaemia with unawareness",
+        "Sulfonylurea or insulin overdose"
+      ],
+      "investigations": [
+        "Immediate intravenous glucose or intramuscular glucagon",
+        "Repeat glucose after 10 minutes",
+        "Review of insulin and sulfonylurea doses",
+        "Consider sulfonylurea toxicity requiring prolonged infusion"
+      ],
+      "ddx": [
+        "Insulin-induced hypoglycaemia",
+        "Sulfonylurea toxicity",
+        "Adrenal insufficiency",
+        "Sepsis with impaired gluconeogenesis",
+        "Alcohol-related hypoglycaemia"
+      ]
+    },
+    "Thyroid Storm": {
+      "redFlags": [
+        "Fever with tachycardia and agitation",
+        "Known thyrotoxicosis with a precipitating illness",
+        "Heart failure or atrial fibrillation",
+        "Delirium or coma"
+      ],
+      "investigations": [
+        "Free T4, T3 and TSH",
+        "Full blood count, liver function, calcium",
+        "ECG and infection screen",
+        "Beta blockade, thionamide and iodine therapy"
+      ],
+      "ddx": [
+        "Thyroid storm",
+        "Sepsis",
+        "Malignant hyperthermia",
+        "Neuroleptic malignant syndrome",
+        "Phaeochromocytoma crisis"
+      ]
+    },
+    "Myxoedema Coma": {
+      "redFlags": [
+        "Hypothermia with reduced consciousness",
+        "Bradycardia and hypotension",
+        "Known hypothyroidism with a precipitating illness",
+        "Hypoventilation with hyponatraemia"
+      ],
+      "investigations": [
+        "Free T4 and TSH",
+        "Urea, electrolytes, glucose and cortisol",
+        "Blood gas and ECG",
+        "Intravenous levothyroxine with hydrocortisone cover"
+      ],
+      "ddx": [
+        "Myxoedema coma",
+        "Adrenal crisis",
+        "Sepsis",
+        "Stroke",
+        "Sedative toxicity"
+      ]
+    },
+    "Adrenal Crisis": {
+      "redFlags": [
+        "Hypotension unresponsive to fluids",
+        "Known adrenal insufficiency with intercurrent illness",
+        "Hyponatraemia with hyperkalaemia",
+        "Abdominal pain and vomiting with pigmentation"
+      ],
+      "investigations": [
+        "Immediate intramuscular hydrocortisone",
+        "Urea, electrolytes, glucose and cortisol",
+        "Blood cultures and infection screen",
+        "Fluid resuscitation with sodium chloride"
+      ],
+      "ddx": [
+        "Adrenal crisis",
+        "Septic shock",
+        "Hypovolaemia",
+        "Hypothyroidism",
+        "Pituitary apoplexy"
+      ]
+    },
+    "Hypercalcaemic Crisis": {
+      "redFlags": [
+        "Corrected calcium above 3.5 mmol/L",
+        "Confusion, drowsiness or reduced consciousness",
+        "Polyuria with dehydration",
+        "Malignancy with bone pain"
+      ],
+      "investigations": [
+        "Corrected calcium, phosphate, albumin and PTH",
+        "Urea, creatinine and electrolytes",
+        "ECG for shortened QT",
+        "Intravenous fluids and bisphosphonate planning"
+      ],
+      "ddx": [
+        "Primary hyperparathyroidism",
+        "Malignancy-associated hypercalcaemia",
+        "Vitamin D toxicity",
+        "Sarcoidosis",
+        "Thyrotoxicosis"
+      ]
+    },
+    "Pituitary Apoplexy": {
+      "redFlags": [
+        "Sudden severe headache with visual loss",
+        "Ophthalmoplegia with a known pituitary adenoma",
+        "Reduced consciousness and hypotension",
+        "Acute adrenal insufficiency"
+      ],
+      "investigations": [
+        "Urgent pituitary MRI",
+        "Cortisol and pituitary hormone profile",
+        "Visual field assessment",
+        "Immediate hydrocortisone and neurosurgical discussion"
+      ],
+      "ddx": [
+        "Pituitary apoplexy",
+        "Subarachnoid haemorrhage",
+        "Meningitis",
+        "Migraine with visual aura",
+        "Cavernous sinus thrombosis"
+      ]
+    }
+  }
+}
