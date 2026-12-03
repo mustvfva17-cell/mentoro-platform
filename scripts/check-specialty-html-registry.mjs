@@ -3,7 +3,7 @@ import { listSpecialtyModules } from '../src/logbooks/module-registry.js';
 
 const modules = listSpecialtyModules();
 const ids = modules.map((module) => module.id);
-assert.equal(modules.length, 12, 'The central registry must contain twelve specialty modules.');
+assert.equal(modules.length, 14, 'The central registry must contain fourteen specialty modules.');
 assert.equal(new Set(ids).size, ids.length, 'Specialty IDs must be unique.');
 
 const htmlModules = modules.filter((module) => module.renderer === 'HTML');
@@ -24,7 +24,9 @@ assert.deepEqual(
     '/logbooks/gastroenterology/index.html',
     '/logbooks/obgyn/index.html',
     '/logbooks/ent/index.html',
-    '/logbooks/ophthalmology-student/index.html'
+    '/logbooks/ophthalmology-student/index.html',
+    '/logbooks/ophthalmology-clinical/index.html',
+    '/logbooks/pediatric-surgery/index.html'
   ]),
   'Only currently integrated HTML runtime pages may be registered.'
 );
@@ -46,6 +48,7 @@ const obgyn = modules.find((module) => module.id === 'obgyn');
 const ent = modules.find((module) => module.id === 'ent');
 const ophthalmologyStudent = modules.find((module) => module.id === 'ophthalmology-student');
 const ophthalmology = modules.find((module) => module.id === 'ophthalmology');
+const ophthalmologyClinical = modules.find((module) => module.id === 'ophthalmology-clinical');
 assert.ok(anesthesia, 'Anesthesia & Critical Care must be registered.');
 assert.equal(anesthesia.lifecycle, 'draft',
   'Anesthesia & Critical Care must remain draft pending clinical review.');
@@ -57,6 +60,13 @@ assert.equal(ophthalmology.renderer, 'HTML');
 assert.equal(ophthalmology.htmlPath, '/logbooks/ophthalmology/index.html');
 assert.equal(ophthalmology.supportsMentorReview, true);
 assert.equal(ophthalmology.readOnlyMentorReview, true);
+
+assert.ok(ophthalmologyClinical, 'Ophthalmology (clinical curriculum) must be registered.');
+assert.equal(ophthalmologyClinical.lifecycle, 'draft', 'Ophthalmology (clinical curriculum) must remain draft pending clinical review.');
+assert.equal(ophthalmologyClinical.renderer, 'HTML');
+assert.equal(ophthalmologyClinical.htmlPath, '/logbooks/ophthalmology-clinical/index.html');
+assert.equal(ophthalmologyClinical.supportsMentorReview, true);
+assert.equal(ophthalmologyClinical.readOnlyMentorReview, true);
 
 assert.ok(orthopedics, 'Orthopedics must be registered.');
 assert.ok(gastroenterology, 'Gastroenterology must be registered.');
@@ -95,4 +105,4 @@ for (const module of modules.filter((candidate) => candidate.renderer !== 'HTML'
     `${module.id} must not claim an HTML runtime before one is ported.`);
 }
 
-console.log('Specialty registry contract passed: twelve modules, twelve registered HTML runtimes.');
+console.log('Specialty registry contract passed: fourteen modules, fourteen registered HTML runtimes.');

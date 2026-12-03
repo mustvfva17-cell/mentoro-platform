@@ -36,6 +36,8 @@ const standaloneProjects = [
   'obgyn',
   'ent',
   'ophthalmology-student',
+  'ophthalmology-clinical',
+  'pediatric-surgery',
   'pediatrics'
 ];
 
@@ -52,6 +54,8 @@ assertIdentical(
     'vercel-logbooks/obgyn/shared/license-runtime.js',
     'vercel-logbooks/ent/shared/license-runtime.js',
     'vercel-logbooks/ophthalmology-student/shared/license-runtime.js',
+    'vercel-logbooks/ophthalmology-clinical/shared/license-runtime.js',
+    'vercel-logbooks/pediatric-surgery/shared/license-runtime.js',
     'public/logbooks/shared/license-runtime.js',
     'public/logbooks/anesthesia-icu/license-runtime.js'
   ],
@@ -70,6 +74,8 @@ assertIdentical(
     'vercel-logbooks/obgyn/shared/license.css',
     'vercel-logbooks/ent/shared/license.css',
     'vercel-logbooks/ophthalmology-student/shared/license.css',
+    'vercel-logbooks/ophthalmology-clinical/shared/license.css',
+    'vercel-logbooks/pediatric-surgery/shared/license.css',
     'public/logbooks/shared/license.css',
     'public/logbooks/anesthesia-icu/license.css'
   ],

@@ -111,6 +111,8 @@ const ADAPTERS = {
   gastroenterology: cardiologyAdapter,
   obgyn: cardiologyAdapter,
   ent: cardiologyAdapter,
+  'ophthalmology-clinical': cardiologyAdapter,
+  'pediatric-surgery': cardiologyAdapter,
   'ophthalmology-student': cardiologyAdapter
 };
 const adapter = ADAPTERS[SLUG];
