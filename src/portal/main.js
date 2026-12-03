@@ -109,7 +109,7 @@ const STRINGS = {
     'year.4': 'Fourth year', 'year.5': 'Fifth year', 'year.6': 'Sixth year', 'year.7': 'Intern',
     'consent': 'I agree that no patient data goes into the logbook: no names, file numbers, or identifying photos.',
     'auth.submitSignup': 'Send request', 'auth.submitLogin': 'Sign in',
-    'auth.signupNote': 'You will get an email once you are approved.',
+    'auth.signupNote': 'You will get a notification once you are approved.',
     'auth.haveAccount': 'Already have an account?', 'auth.signIn': 'Sign in',
     'auth.noAccount': 'Need an account?', 'auth.createAccount': 'Create a trainee account',
     'home.eyebrow': 'Your training board', 'home.hello': 'Hello, {name}',
