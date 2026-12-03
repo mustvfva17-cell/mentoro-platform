@@ -39,7 +39,8 @@ const standaloneProjects = [
   'pediatric-surgery',
   'pediatrics',
   'dermatology',
-  'urology'
+  'urology',
+  'psychiatry'
 ];
 
 // 1. Licensing runtime (activation, device binding, offline grace). The standalone copies carry the
@@ -59,7 +60,8 @@ assertIdentical(
     'public/logbooks/shared/license-runtime.js',
     'public/logbooks/anesthesia-icu/license-runtime.js',
     'vercel-logbooks/dermatology/shared/license-runtime.js',
-    'vercel-logbooks/urology/shared/license-runtime.js'
+    'vercel-logbooks/urology/shared/license-runtime.js',
+    'vercel-logbooks/psychiatry/shared/license-runtime.js'
   ],
   'Licensing runtime'
 );
@@ -80,7 +82,8 @@ assertIdentical(
     'public/logbooks/shared/license.css',
     'public/logbooks/anesthesia-icu/license.css',
     'vercel-logbooks/dermatology/shared/license.css',
-    'vercel-logbooks/urology/shared/license.css'
+    'vercel-logbooks/urology/shared/license.css',
+    'vercel-logbooks/psychiatry/shared/license.css'
   ],
   'Licensing stylesheet'
 );

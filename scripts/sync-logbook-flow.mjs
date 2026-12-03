@@ -15,7 +15,8 @@ const js = fs.readFileSync(path.join(root, "shared/logbook-flow/flow.js"), "utf8
 const trees = ["public/logbooks", "vercel-logbooks"];
 const multi = ["anesthesia-icu", "cardiology", "neurology", "ophthalmology", "orthopedics", "gastroenterology", "obgyn", "ent", "ophthalmology-clinical", "pediatric-surgery",
   "dermatology",
-  "urology"];
+  "urology",
+  "psychiatry"];
 const single = ["general-surgery", "medical-oncology", "pediatrics"];
 const problems = [];
 const START = "<!--mentoro-flow:start-->";
