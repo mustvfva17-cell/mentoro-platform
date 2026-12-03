@@ -3,7 +3,7 @@ import { listSpecialtyModules } from '../src/logbooks/module-registry.js';
 
 const modules = listSpecialtyModules();
 const ids = modules.map((module) => module.id);
-assert.equal(modules.length, 20, 'The central registry must contain twenty specialty modules.');
+assert.equal(modules.length, 21, 'The central registry must contain twenty-one specialty modules.');
 assert.equal(new Set(ids).size, ids.length, 'Specialty IDs must be unique.');
 
 const htmlModules = modules.filter((module) => module.renderer === 'HTML');
@@ -32,7 +32,8 @@ assert.deepEqual(
     '/logbooks/radiology/index.html',
     '/logbooks/nephrology/index.html',
     '/logbooks/pulmonology/index.html',
-    '/logbooks/endocrinology-and-diabetes/index.html'
+    '/logbooks/endocrinology-and-diabetes/index.html',
+    '/logbooks/rheumatology/index.html'
   ]),
   'Only currently integrated HTML runtime pages may be registered.'
 );
