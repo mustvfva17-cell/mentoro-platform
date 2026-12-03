@@ -1,0 +1,941 @@
+{
+  "specialty": "radiology",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-radiology-logbook-draft-v1 (authored by MENTORO engineering from the Royal College of Radiologists Clinical Radiology Curriculum, update 15 May 2023; clinical review pending)",
+  "roadmap": [
+    [
+      "Chest radiograph interpretation: a systematic approach",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute chest pain: aortic dissection, pulmonary embolism and pneumothorax",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Consolidation, collapse and pleural effusion on imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pulmonary nodule assessment and Fleischner follow-up",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Staging lung cancer on CT and PET-CT",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Interstitial lung disease patterns on high-resolution CT",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mediastinal and hilar masses",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pneumothorax: recognition and pleural drain planning",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chest radiograph reporting in the acutely unwell patient",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cardiac CT: calcium scoring and coronary angiography",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cardiac MRI: function, viability and cardiomyopathy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute chest pain pathways and triple rule-out imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cardiac masses and thrombus",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Congenital heart disease imaging in adults",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cardiac device artefact and safety screening",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Coronary artery disease reporting and CAD-RADS",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pericardial disease and effusion on imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Aortic valve assessment before TAVI",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cardiac sarcoidosis and infiltrative disease on MRI",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute abdominal pain: CT interpretation and the surgical differential",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bowel obstruction and ischaemia on CT",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Abdominal mass characterisation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pancreatico-biliary disease: CT, MRCP and ultrasound",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Oesophageal disease and swallowing assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Liver lesion characterisation and LI-RADS",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Inflammatory bowel disease imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Post-operative abdomen and anastomotic leak",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fluoroscopic contrast studies: indications and technique",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal mass characterisation and Bosniak classification",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Haematuria imaging pathway",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urinary tract obstruction and stone disease on CT",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Prostate MRI and PI-RADS reporting",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Gynaecological imaging: pelvic pain and masses",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Congenital uterine anomalies",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cervical and endometrial cancer staging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal transplant imaging and complications",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Adrenal lesion assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Testicular ultrasound and the acute scrotum",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urothelial tumour imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Head CT in acute stroke and haemorrhage",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Head and spine trauma imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Brain tumour imaging and post-contrast assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Demyelination and white matter disease on MRI",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Spine: disc disease, canal stenosis and cauda equina",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infection of the brain and spine",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dementia imaging and atrophy patterns",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neurovascular imaging: aneurysm and vascular malformation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neck lump assessment and ultrasound-guided biopsy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Head, neck and skull base tumours",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thyroid and salivary gland imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Orbital and sinonasal disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Head and neck cancer staging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Temporal bone and hearing loss imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dental and jaw lesions on imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cervical lymph node assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Post-treatment neck imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Plain film interpretation in trauma",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bone pain and suspected fracture: when to image further",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bone tumour and metastasis assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Joint disease: arthritis patterns on imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Soft tissue injury and ultrasound of the musculoskeletal system",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Paediatric fracture and non-accidental injury imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bone infection and osteomyelitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Spinal imaging in back pain and red flags",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sports injury imaging of the knee and shoulder",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Metabolic bone disease and DEXA",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Post-operative orthopaedic imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Breast lump assessment: triple assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mammography interpretation and BI-RADS",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Breast ultrasound and guided biopsy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Breast pain and nipple discharge",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Breast cancer staging and screening abnormalities",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Male breast disease and gynaecomastia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Screening mammography: recall and assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Breast implant imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Axillary node assessment in breast cancer",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Post-operative and reconstructed breast imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Paediatric abdominal pain: intussusception and appendicitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neonatal and childhood chest imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Paediatric skeletal survey and safeguarding imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Radiation protection and dose reduction in children",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Congenital anomalies on antenatal and postnatal imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Ultrasound of the paediatric hip and urinary tract",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Paediatric trauma imaging and dose",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Abdominal ultrasound in the vomiting infant",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Suspected non-accidental injury imaging pathway",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Aortic aneurysm and dissection on CT angiography",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Peripheral vascular disease imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pulmonary embolism imaging and reporting",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Image-guided biopsy and drainage",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Vascular access: line insertion and complications",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Interventional oncology: ablation and embolisation",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Consent, sedation and aftercare for interventional procedures",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Radiation dose in interventional work",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "PET-CT in oncology: indications and reporting",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bone scan interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Ventilation-perfusion imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Radioiodine therapy and radiation safety advice",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Radionuclide renal imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sentinel node imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Myocardial perfusion imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infection and inflammation imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thyroid imaging and uptake studies",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Requesting imaging appropriately and justifying radiation exposure",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Ionising radiation regulations and dose optimisation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Contrast media: indications, allergy and renal risk",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "MRI safety: implants, pregnancy and claustrophobia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Structured reporting and communication of critical findings",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "MDT presentation and discrepancy meeting",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Ultrasound scanning technique",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Ultrasound-guided biopsy and drainage technique",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "On-call radiology: prioritising the acute list",
+      "Core",
+      "Observed",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "thoracic",
+      "label": "Thoracic Radiology",
+      "start": "Chest radiograph interpretation: a systematic approach",
+      "end": "Cardiac CT: calcium scoring and coronary angiography"
+    },
+    {
+      "id": "cardiac",
+      "label": "Cardiac Radiology",
+      "start": "Cardiac CT: calcium scoring and coronary angiography",
+      "end": "Acute abdominal pain: CT interpretation and the surgical differential"
+    },
+    {
+      "id": "gi",
+      "label": "Gastrointestinal Radiology",
+      "start": "Acute abdominal pain: CT interpretation and the surgical differential",
+      "end": "Renal mass characterisation and Bosniak classification"
+    },
+    {
+      "id": "gu",
+      "label": "Genitourinary Radiology",
+      "start": "Renal mass characterisation and Bosniak classification",
+      "end": "Head CT in acute stroke and haemorrhage"
+    },
+    {
+      "id": "neuro",
+      "label": "Neuroradiology",
+      "start": "Head CT in acute stroke and haemorrhage",
+      "end": "Neck lump assessment and ultrasound-guided biopsy"
+    },
+    {
+      "id": "head-neck",
+      "label": "Head & Neck Radiology",
+      "start": "Neck lump assessment and ultrasound-guided biopsy",
+      "end": "Plain film interpretation in trauma"
+    },
+    {
+      "id": "msk",
+      "label": "Musculoskeletal Radiology",
+      "start": "Plain film interpretation in trauma",
+      "end": "Breast lump assessment: triple assessment"
+    },
+    {
+      "id": "breast",
+      "label": "Breast Radiology",
+      "start": "Breast lump assessment: triple assessment",
+      "end": "Paediatric abdominal pain: intussusception and appendicitis"
+    },
+    {
+      "id": "paediatric",
+      "label": "Paediatric Radiology",
+      "start": "Paediatric abdominal pain: intussusception and appendicitis",
+      "end": "Aortic aneurysm and dissection on CT angiography"
+    },
+    {
+      "id": "vascular-interventional",
+      "label": "Vascular & Interventional Radiology",
+      "start": "Aortic aneurysm and dissection on CT angiography",
+      "end": "PET-CT in oncology: indications and reporting"
+    },
+    {
+      "id": "nuclear-molecular",
+      "label": "Nuclear Medicine & Molecular Imaging",
+      "start": "PET-CT in oncology: indications and reporting",
+      "end": "Requesting imaging appropriately and justifying radiation exposure"
+    },
+    {
+      "id": "procedures",
+      "label": "Imaging Procedures, Safety & Reporting",
+      "start": "Requesting imaging appropriately and justifying radiation exposure",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Referral and clinical question, with urgency triage",
+    "Review of previous imaging and the report",
+    "Protocol selection and justification of radiation dose",
+    "Patient preparation, consent and safety checklist",
+    "Image acquisition and quality check",
+    "Systematic image review and findings",
+    "Differential diagnosis and the recommendation",
+    "Structured report with a clear answer to the clinical question",
+    "Communication of critical findings and MDT discussion"
+  ],
+  "clinicalInterpretation": [
+    "Recognising a pneumothorax on a supine chest radiograph",
+    "Distinguishing bowel obstruction from ileus on abdominal CT",
+    "Applying Bosniak criteria to a cystic renal lesion",
+    "Interpreting PI-RADS categories on multiparametric prostate MRI",
+    "Recognising the CT signs of aortic dissection"
+  ],
+  "emergencyTemplates": {
+    "Acute Aortic Dissection": {
+      "redFlags": [
+        "Tearing chest or back pain with a pulse deficit",
+        "Widened mediastinum on chest radiograph",
+        "Hypotension with unequal arm blood pressures",
+        "New aortic regurgitation murmur"
+      ],
+      "investigations": [
+        "Immediate CT angiography of the aorta",
+        "Cross-match and baseline bloods",
+        "ECG and troponin to exclude myocardial infarction",
+        "Urgent cardiothoracic and vascular discussion"
+      ],
+      "ddx": [
+        "Acute coronary syndrome",
+        "Pulmonary embolism",
+        "Aortic aneurysm rupture",
+        "Pericarditis",
+        "Musculoskeletal chest pain"
+      ]
+    },
+    "Tension Pneumothorax": {
+      "redFlags": [
+        "Hypoxia with unilateral absent breath sounds",
+        "Tracheal deviation away from the affected side",
+        "Hypotension with distended neck veins",
+        "Rapid deterioration after chest trauma"
+      ],
+      "investigations": [
+        "Clinical diagnosis: decompress without waiting for imaging",
+        "Chest radiograph after decompression",
+        "Observations and arterial blood gas",
+        "Chest drain insertion and repeat imaging"
+      ],
+      "ddx": [
+        "Massive pleural effusion",
+        "Pneumonia with consolidation",
+        "Pulmonary embolism",
+        "Flail chest",
+        "Diaphragmatic rupture"
+      ]
+    },
+    "Pulmonary Embolism on CT": {
+      "redFlags": [
+        "Sudden breathlessness with pleuritic pain",
+        "Hypoxia with a clear chest radiograph",
+        "Right heart strain on CT",
+        "Recent surgery, immobility or malignancy"
+      ],
+      "investigations": [
+        "CT pulmonary angiography",
+        "D-dimer where pretest probability is low",
+        "ECG and troponin for right heart strain",
+        "Lower limb ultrasound if DVT is suspected"
+      ],
+      "ddx": [
+        "Pneumonia",
+        "Pneumothorax",
+        "Acute coronary syndrome",
+        "Aortic dissection",
+        "Pleurisy from other cause"
+      ]
+    },
+    "Bowel Obstruction on CT": {
+      "redFlags": [
+        "Vomiting with distension and absolute constipation",
+        "Closed loop or volvulus pattern",
+        "Free air or ischaemia",
+        "Strangulation with pain out of proportion"
+      ],
+      "investigations": [
+        "CT abdomen and pelvis with contrast",
+        "Erect chest radiograph for free air",
+        "Full blood count, urea and electrolytes, lactate",
+        "Surgical review for operative planning"
+      ],
+      "ddx": [
+        "Adhesional obstruction",
+        "Malignant obstruction",
+        "Volvulus",
+        "Ileus",
+        "Hernia with incarceration"
+      ]
+    },
+    "Acute Intracranial Haemorrhage": {
+      "redFlags": [
+        "Sudden severe headache with vomiting",
+        "Focal neurology or reduced consciousness",
+        "Anticoagulant use with head injury",
+        "Warfarin with any head trauma"
+      ],
+      "investigations": [
+        "Immediate non-contrast CT head",
+        "Coagulation screen and reversal planning",
+        "CT angiography if subarachnoid haemorrhage is seen",
+        "Neurosurgical discussion"
+      ],
+      "ddx": [
+        "Extradural haematoma",
+        "Subdural haematoma",
+        "Subarachnoid haemorrhage",
+        "Intracerebral haemorrhage",
+        "Ischaemic stroke with haemorrhagic transformation"
+      ]
+    },
+    "Cauda Equina Syndrome on MRI": {
+      "redFlags": [
+        "Bilateral leg pain with saddle anaesthesia",
+        "Bladder or bowel dysfunction",
+        "Progressive motor weakness",
+        "Red flags in back pain history"
+      ],
+      "investigations": [
+        "Emergency MRI of the whole spine",
+        "Post-void residual volume",
+        "Urgent neurosurgical or spinal referral",
+        "Documented neurological examination"
+      ],
+      "ddx": [
+        "Disc prolapse with cauda equina compression",
+        "Spinal metastasis",
+        "Epidural abscess",
+        "Spinal haematoma",
+        "Severe canal stenosis"
+      ]
+    },
+    "Contrast Reaction": {
+      "redFlags": [
+        "Urticaria with bronchospasm after contrast",
+        "Hypotension or airway swelling",
+        "Previous moderate or severe contrast reaction",
+        "Renal impairment with iodinated contrast"
+      ],
+      "investigations": [
+        "Stop the injection and assess airway, breathing, circulation",
+        "Treat anaphylaxis with intramuscular adrenaline",
+        "Record the reaction and the agent used",
+        "Document allergy and premedication plan for future studies"
+      ],
+      "ddx": [
+        "Anaphylaxis to contrast",
+        "Vasovagal reaction",
+        "Anxiety with hyperventilation",
+        "Extravasation injury",
+        "Acute pulmonary oedema"
+      ]
+    },
+    "Critical Finding Communication": {
+      "redFlags": [
+        "Free air under the diaphragm",
+        "Malpositioned line or tube",
+        "Missed fracture on a discharged patient",
+        "Unexpected malignancy on an inpatient study"
+      ],
+      "investigations": [
+        "Telephone the referring clinician and record the time",
+        "Document the finding and who was told",
+        "Escalate to the consultant radiologist",
+        "Arrange repeat or additional imaging if needed"
+      ],
+      "ddx": [
+        "Pneumoperitoneum",
+        "Tube misplacement",
+        "Occult fracture",
+        "Incidental malignancy",
+        "Retained foreign body"
+      ]
+    }
+  }
+}
