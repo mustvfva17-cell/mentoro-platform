@@ -163,6 +163,90 @@ BEGIN
 END
 $bucket$;
 
+-- 6. Uploads: a trainee can put a file in their own folder, and nobody can put a
+-- file in someone else's folder, whatever the file is called.
+DO $upload$
+DECLARE
+  v_own int := 0;
+  v_other_allowed boolean := true;
+BEGIN
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  PERFORM set_config('request.jwt.claim.sub', current_setting('test.trainee'), true);
+  PERFORM set_config('request.jwt.claim.role', 'authenticated', true);
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', current_setting('test.trainee'), 'role', 'authenticated')::text, true);
+  BEGIN
+    INSERT INTO storage.objects (bucket_id, name, owner)
+    VALUES ('trainee-verification', current_setting('test.trainee') || '/second-upload.png',
+            current_setting('test.trainee')::uuid);
+    GET DIAGNOSTICS v_own = ROW_COUNT;
+  EXCEPTION WHEN insufficient_privilege THEN
+    v_own := 0;
+  END;
+  EXECUTE 'RESET ROLE';
+
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  PERFORM set_config('request.jwt.claim.sub', current_setting('test.other'), true);
+  PERFORM set_config('request.jwt.claim.role', 'authenticated', true);
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', current_setting('test.other'), 'role', 'authenticated')::text, true);
+  BEGIN
+    INSERT INTO storage.objects (bucket_id, name, owner)
+    VALUES ('trainee-verification', current_setting('test.trainee') || '/stolen.png',
+            current_setting('test.other')::uuid);
+  EXCEPTION WHEN insufficient_privilege THEN
+    v_other_allowed := false;
+  END;
+  EXECUTE 'RESET ROLE';
+
+  INSERT INTO privacy_results VALUES (
+    'trainee uploads into own folder only',
+    'own 1 / other denied',
+    'own ' || v_own || ' / other ' || CASE WHEN v_other_allowed THEN 'allowed' ELSE 'denied' END,
+    v_own = 1 AND NOT v_other_allowed
+  );
+END
+$upload$;
+
+-- 7. Registering the uploaded card: the caller's own object becomes a PENDING row,
+-- and another trainee cannot register a path in someone else's folder.
+DO $register$
+DECLARE
+  v_own_id uuid;
+  v_own_status text;
+  v_stolen_denied boolean := false;
+BEGIN
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  PERFORM set_config('request.jwt.claim.sub', current_setting('test.trainee'), true);
+  PERFORM set_config('request.jwt.claim.role', 'authenticated', true);
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', current_setting('test.trainee'), 'role', 'authenticated')::text, true);
+  v_own_id := public.register_my_verification_document(
+    current_setting('test.trainee') || '/second-upload.png', 'UNIVERSITY_ID');
+  SELECT d.status INTO v_own_status FROM public.verification_documents d WHERE d.id = v_own_id;
+  EXECUTE 'RESET ROLE';
+
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  PERFORM set_config('request.jwt.claim.sub', current_setting('test.other'), true);
+  PERFORM set_config('request.jwt.claim.role', 'authenticated', true);
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', current_setting('test.other'), 'role', 'authenticated')::text, true);
+  BEGIN
+    PERFORM public.register_my_verification_document(current_setting('test.path'), 'UNIVERSITY_ID');
+  EXCEPTION WHEN insufficient_privilege OR no_data_found THEN
+    v_stolen_denied := true;
+  END;
+  EXECUTE 'RESET ROLE';
+
+  INSERT INTO privacy_results VALUES (
+    'trainee registers own upload as PENDING only',
+    'own PENDING / other denied',
+    'own ' || coalesce(v_own_status, 'missing') || ' / other ' || CASE WHEN v_stolen_denied THEN 'denied' ELSE 'allowed' END,
+    v_own_status = 'PENDING' AND v_stolen_denied
+  );
+END
+$register$;
+
 SELECT case_name, expected, actual, CASE WHEN ok THEN 'PASS' ELSE 'FAIL' END AS result
 FROM privacy_results
 ORDER BY case_name;
