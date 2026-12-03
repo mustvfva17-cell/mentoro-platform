@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "psychiatry",
+  name: "Psychiatry",
+  sourceLabel: "Psychiatry (RCPsych core curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/psychiatry/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/psychiatry/",
+  sourceArchive: "Royal College of Psychiatrists Core Psychiatry Training Curriculum (CT1-CT3), version 1.0, August 2022",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published RCPsych core psychiatry curriculum; a consultant psychiatrist must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});
