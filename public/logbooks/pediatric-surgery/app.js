@@ -816,9 +816,9 @@ async function initialize() {
     const response = await fetch("./content.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Pediatric Surgery clinical catalogue could not be loaded.");
     content = await response.json();
-    if (!Array.isArray(content.roadmap) || content.roadmap.length !== 140) throw new Error("Ophthalmology roadmap catalogue is incomplete.");
-    if (!content.emergencyTemplates || Object.keys(content.emergencyTemplates).length !== 8) throw new Error("Ophthalmology emergency catalogue is incomplete.");
-    if (!Array.isArray(content.groups) || content.groups.length !== 12) throw new Error("Ophthalmology roadmap groups are incomplete.");
+    if (!Array.isArray(content.roadmap) || content.roadmap.length !== 140) throw new Error("Pediatric Surgery roadmap catalogue is incomplete.");
+    if (!content.emergencyTemplates || Object.keys(content.emergencyTemplates).length !== 8) throw new Error("Pediatric Surgery emergency catalogue is incomplete.");
+    if (!Array.isArray(content.groups) || content.groups.length !== 12) throw new Error("Pediatric Surgery roadmap groups are incomplete.");
     roadmapItems = buildRoadmap();
     fillRoadGroups();
     bindEvents();
@@ -826,7 +826,7 @@ async function initialize() {
       setCloudLoading(true);
       const licensed = await window.MentoroLicenseRuntime.start({
         specialtySlug: "ophthalmology-clinical",
-        specialtyName: "Ophthalmology",
+        specialtyName: "Pediatric Surgery",
         normalizeState,
         emptyState
       });
@@ -842,8 +842,8 @@ async function initialize() {
     if (readOnlyMode) setStatus("Read-only review mode");
     document.getElementById("themeButton").textContent = document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode";
   } catch (error) {
-    setStatus(error.message || "Ophthalmology logbook could not start", true);
-    document.getElementById("workspace").innerHTML = '<div class="empty-state" role="alert">' + esc(error.message || "Ophthalmology logbook could not start") + "</div>";
+    setStatus(error.message || "Pediatric Surgery logbook could not start", true);
+    document.getElementById("workspace").innerHTML = '<div class="empty-state" role="alert">' + esc(error.message || "Pediatric Surgery logbook could not start") + "</div>";
   }
 }
 initialize();
