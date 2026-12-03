@@ -30,7 +30,7 @@ const STRINGS = {
     'year.4': 'سنة رابعة', 'year.5': 'سنة خامسة', 'year.6': 'سنة سادسة', 'year.7': 'امتياز',
     'consent': 'أوافق على عدم كتابة أي بيانات مرضى في اللوجبوك: بلا أسماء أو أرقام ملفات أو صور تكشف هوية المريض.',
     'auth.submitSignup': 'أرسل الطلب', 'auth.submitLogin': 'دخول',
-    'auth.signupNote': 'سيصلك بريد إلكتروني عند قبولك.',
+    'auth.signupNote': 'سيصلك إشعار عند قبولك.',
     'auth.haveAccount': 'هل لديك حساب؟', 'auth.signIn': 'سجّل دخول',
     'auth.noAccount': 'تحتاج حسابًا؟', 'auth.createAccount': 'أنشئ حساب متدرب',
     'home.eyebrow': 'لوحتك التدريبية', 'home.hello': 'أهلًا، {name}',
