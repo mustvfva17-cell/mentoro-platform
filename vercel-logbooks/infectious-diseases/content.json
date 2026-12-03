@@ -1,0 +1,816 @@
+{
+  "specialty": "infectious-diseases",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-infectious-diseases-logbook-draft-v1 (authored by MENTORO engineering from the UK Infectious Diseases and Tropical Medicine curricula 2021; clinical review pending)",
+  "roadmap": [
+    [
+      "Sepsis recognition and the sepsis six bundle",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Septic shock: resuscitation and source control",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Blood culture technique and interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Staphylococcus aureus bacteraemia and its workup",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Gram-negative bacteraemia and resistance patterns",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Candidaemia and antifungal therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infection source identification and imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antimicrobial de-escalation after cultures",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "HIV testing, counselling and confidentiality",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "HIV diagnosis and baseline assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antiretroviral therapy initiation and regimens",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Adherence and virological failure",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Opportunistic infection prophylaxis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Immune reconstitution inflammatory syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "HIV and pregnancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Post-exposure prophylaxis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pre-exposure prophylaxis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pulmonary tuberculosis: diagnosis and isolation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Smear-negative and extrapulmonary tuberculosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tuberculous meningitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Drug-resistant tuberculosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tuberculosis treatment and hepatotoxicity monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Contact tracing and screening",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Latent tuberculosis treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tuberculosis in the immunocompromised host",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hepatitis B serology interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chronic hepatitis B treatment and monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hepatitis C treatment and cure",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute viral hepatitis and its differential",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hepatitis in pregnancy and vertical transmission",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Liver abscess and pyogenic infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Needle-stick injury and blood-borne virus risk",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infective endocarditis: Duke criteria and blood cultures",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Echocardiography in suspected endocarditis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Prosthetic valve endocarditis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Endocarditis surgery indications",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infected intravascular devices and line infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vascular graft infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mycotic aneurysm",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bacterial meningitis: immediate management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Meningococcal disease and public health notification",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Viral encephalitis and HSV treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Lumbar puncture interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Brain abscess and subdural empyema",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neurosurgical device infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tetanus and botulism recognition",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Malaria: diagnosis and species identification",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Severe malaria management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Typhoid and enteric fever",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dengue and arboviral infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Leishmaniasis and trypanosomiasis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Helminth infection and eosinophilia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Traveller with fever: the returning traveller approach",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Rabies exposure and post-exposure prophylaxis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vaccination and travel advice",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Native joint septic arthritis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Prosthetic joint infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Osteomyelitis: diagnosis and long-term antibiotics",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vertebral osteomyelitis and discitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diabetic foot infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Necrotising soft tissue infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bite wounds and animal-related infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Clostridioides difficile infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Multi-drug resistant organism screening and isolation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Carbapenemase-producing enterobacterales",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antimicrobial stewardship principles",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Outpatient parenteral antibiotic therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Surgical prophylaxis and review",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infection prevention and control outbreak response",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vaccination of healthcare workers",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neutropenic sepsis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infection after solid organ transplant",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infection after stem cell transplant",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fungal infection in immunosuppression",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Viral reactivation: CMV, EBV and BK",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Biologic therapy and infection screening",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Asplenia and encapsulated organism risk",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sexually transmitted infection history and testing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Gonorrhoea and chlamydia management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Syphilis serology and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pelvic inflammatory disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Genital ulcer disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Partner notification and safeguarding",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Blood culture collection technique",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Lumbar puncture",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Malaria thick and thin film interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Serology and PCR interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antimicrobial prescribing and dosing",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Infection imaging selection: CT, MRI and ultrasound",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Wound swab and tissue culture technique",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Isolation and personal protective equipment practice",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "sepsis",
+      "label": "Sepsis & Bloodstream Infection",
+      "start": "Sepsis recognition and the sepsis six bundle",
+      "end": "HIV testing, counselling and confidentiality"
+    },
+    {
+      "id": "hiv",
+      "label": "HIV Medicine",
+      "start": "HIV testing, counselling and confidentiality",
+      "end": "Pulmonary tuberculosis: diagnosis and isolation"
+    },
+    {
+      "id": "tb",
+      "label": "Tuberculosis",
+      "start": "Pulmonary tuberculosis: diagnosis and isolation",
+      "end": "Hepatitis B serology interpretation"
+    },
+    {
+      "id": "hepatitis",
+      "label": "Viral Hepatitis & Liver Infection",
+      "start": "Hepatitis B serology interpretation",
+      "end": "Infective endocarditis: Duke criteria and blood cultures"
+    },
+    {
+      "id": "endocarditis",
+      "label": "Endocarditis & Intravascular Infection",
+      "start": "Infective endocarditis: Duke criteria and blood cultures",
+      "end": "Bacterial meningitis: immediate management"
+    },
+    {
+      "id": "cns",
+      "label": "Central Nervous System Infection",
+      "start": "Bacterial meningitis: immediate management",
+      "end": "Malaria: diagnosis and species identification"
+    },
+    {
+      "id": "tropical",
+      "label": "Tropical & Parasitic Infection",
+      "start": "Malaria: diagnosis and species identification",
+      "end": "Native joint septic arthritis"
+    },
+    {
+      "id": "bone-joint",
+      "label": "Bone, Joint & Soft Tissue Infection",
+      "start": "Native joint septic arthritis",
+      "end": "Clostridioides difficile infection"
+    },
+    {
+      "id": "hai-stewardship",
+      "label": "Healthcare-Associated Infection & Stewardship",
+      "start": "Clostridioides difficile infection",
+      "end": "Neutropenic sepsis"
+    },
+    {
+      "id": "immunocompromised",
+      "label": "The Immunocompromised Host",
+      "start": "Neutropenic sepsis",
+      "end": "Sexually transmitted infection history and testing"
+    },
+    {
+      "id": "sti",
+      "label": "Sexual Health & Genitourinary Infection",
+      "start": "Sexually transmitted infection history and testing",
+      "end": "Blood culture collection technique"
+    },
+    {
+      "id": "procedures",
+      "label": "Procedures & Diagnostics",
+      "start": "Blood culture collection technique",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, travel and exposure history",
+    "Referral source and urgency triage including isolation needs",
+    "History of fever pattern, contacts, animals and sexual history",
+    "Examination including rash, lymph nodes, abdomen and source signs",
+    "Microbiology, serology and imaging selection",
+    "Antimicrobial history and previous resistant organisms",
+    "Differential diagnosis including non-infective mimics",
+    "Treatment plan, source control and public health notification",
+    "Follow-up, contact tracing and infection prevention advice"
+  ],
+  "clinicalInterpretation": [
+    "Interpreting a malaria film and antigen test together",
+    "Reading hepatitis B serology to determine the disease stage",
+    "Interpreting cerebrospinal fluid findings in meningitis",
+    "Recognising the blood culture pattern in infective endocarditis",
+    "Interpreting HIV viral load and CD4 count together"
+  ],
+  "emergencyTemplates": {
+    "Septic Shock": {
+      "redFlags": [
+        "Hypotension not responding to fluids",
+        "Lactate above 4 mmol/L",
+        "Altered mental state with fever",
+        "Mottled skin with prolonged capillary refill"
+      ],
+      "investigations": [
+        "Blood cultures before antibiotics",
+        "Full blood count, urea and electrolytes, lactate",
+        "Source imaging and urine culture",
+        "Immediate broad-spectrum antibiotics and fluid resuscitation"
+      ],
+      "ddx": [
+        "Septic shock",
+        "Hypovolaemic shock",
+        "Cardiogenic shock",
+        "Adrenal crisis",
+        "Anaphylaxis",
+        "Pulmonary embolism"
+      ]
+    },
+    "Meningococcal Sepsis": {
+      "redFlags": [
+        "Non-blanching rash with fever",
+        "Rapid deterioration over hours",
+        "Cold hands with hypotension",
+        "Neck stiffness with photophobia"
+      ],
+      "investigations": [
+        "Immediate parenteral antibiotics",
+        "Blood cultures and meningococcal PCR",
+        "Full blood count, CRP, lactate and coagulation",
+        "Public health notification and contact prophylaxis"
+      ],
+      "ddx": [
+        "Meningococcal sepsis",
+        "Other bacterial sepsis",
+        "Viral exanthem",
+        "Henoch-Schonlein purpura",
+        "Thrombotic thrombocytopenic purpura"
+      ]
+    },
+    "Severe Malaria": {
+      "redFlags": [
+        "Impaired consciousness or seizures",
+        "Parasitaemia above 2 percent",
+        "Acute kidney injury or acidosis",
+        "Hypoglycaemia or severe anaemia"
+      ],
+      "investigations": [
+        "Thick and thin films with repeat testing",
+        "Rapid diagnostic test",
+        "Glucose, lactate, renal function and blood gas",
+        "Intravenous artesunate with specialist advice"
+      ],
+      "ddx": [
+        "Severe falciparum malaria",
+        "Bacterial sepsis",
+        "Dengue",
+        "Meningitis",
+        "Viral haemorrhagic fever"
+      ]
+    },
+    "Necrotising Soft Tissue Infection": {
+      "redFlags": [
+        "Pain out of proportion with rapid spread",
+        "Skin necrosis or bullae",
+        "Systemic toxicity with hypotension",
+        "Crepitus on examination"
+      ],
+      "investigations": [
+        "Immediate surgical review for debridement",
+        "Full blood count, lactate, creatine kinase",
+        "Blood cultures and tissue culture",
+        "Urgent broad-spectrum antibiotics with toxin suppression"
+      ],
+      "ddx": [
+        "Necrotising fasciitis",
+        "Severe cellulitis",
+        "Gas gangrene",
+        "Pyomyositis",
+        "Deep vein thrombosis"
+      ]
+    },
+    "Acute Bacterial Meningitis": {
+      "redFlags": [
+        "Fever with neck stiffness and photophobia",
+        "Reduced consciousness or seizures",
+        "Petechial rash",
+        "Immunosuppression or recent neurosurgery"
+      ],
+      "investigations": [
+        "Immediate antibiotics before lumbar puncture if needed",
+        "Blood cultures and meningococcal PCR",
+        "CT head if focal signs or reduced consciousness",
+        "Lumbar puncture when safe with CSF interpretation"
+      ],
+      "ddx": [
+        "Bacterial meningitis",
+        "Viral meningitis",
+        "Encephalitis",
+        "Subarachnoid haemorrhage",
+        "Brain abscess"
+      ]
+    },
+    "Infective Endocarditis with Heart Failure": {
+      "redFlags": [
+        "New murmur with fever",
+        "Heart failure with a regurgitant murmur",
+        "Embolic phenomena or splinter haemorrhages",
+        "Prosthetic valve with fever"
+      ],
+      "investigations": [
+        "Three sets of blood cultures before antibiotics",
+        "Urgent echocardiography",
+        "ECG for conduction disease",
+        "Early cardiac surgery discussion"
+      ],
+      "ddx": [
+        "Infective endocarditis",
+        "Rheumatic fever",
+        "Cardiac failure from other cause",
+        "Vasculitis",
+        "Malignancy with emboli"
+      ]
+    },
+    "Clostridioides Difficile Colitis": {
+      "redFlags": [
+        "Diarrhoea with abdominal distension",
+        "Raised white cell count or lactate",
+        "Recent antibiotic exposure",
+        "Toxic megacolon or hypotension"
+      ],
+      "investigations": [
+        "Stool testing for C difficile toxin or PCR",
+        "Full blood count, renal function and lactate",
+        "Abdominal imaging if severe",
+        "Oral vancomycin and infection control measures"
+      ],
+      "ddx": [
+        "C difficile infection",
+        "Inflammatory bowel disease flare",
+        "Ischaemic colitis",
+        "Infective gastroenteritis",
+        "Antibiotic-associated diarrhoea"
+      ]
+    },
+    "Needle-Stick Injury with Blood-Borne Virus Risk": {
+      "redFlags": [
+        "Deep injury with visible blood",
+        "Known hepatitis B, C or HIV source",
+        "High viral load source",
+        "Delay in reporting"
+      ],
+      "investigations": [
+        "Wash and report immediately",
+        "Baseline blood-borne virus serology for the exposed worker",
+        "Source patient testing with consent",
+        "Post-exposure prophylaxis within hours"
+      ],
+      "ddx": [
+        "Hepatitis B exposure",
+        "Hepatitis C exposure",
+        "HIV exposure",
+        "Other blood-borne pathogen",
+        "Anxiety reaction"
+      ]
+    }
+  }
+}
