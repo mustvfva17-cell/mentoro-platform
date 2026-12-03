@@ -70,6 +70,7 @@ try {
     { template: 'obgyn', path: '/logbooks/obgyn/index.html' },
     { template: 'ent', path: '/logbooks/ent/index.html' },
     { template: 'ophthalmology-clinical', path: '/logbooks/ophthalmology-clinical/index.html' },
+    { template: 'dermatology', path: '/logbooks/dermatology/index.html' },
     { template: 'pediatric-surgery', path: '/logbooks/pediatric-surgery/index.html' },
     { template: 'anesthesia-icu', path: '/logbooks/anesthesia-icu/index.html' }
   ];
@@ -116,7 +117,7 @@ try {
           Boolean(banner && !banner.hidden);
         return Boolean(readOnly && mentorPanel && !mentorPanel.hidden);
       }, null, { timeout: 3000 });
-      const guardedButtonSelector = ['cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-clinical', 'pediatric-surgery'].includes(testCase.template)
+      const guardedButtonSelector = ['cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-clinical', 'pediatric-surgery',', 'dermatology'].includes(testCase.template)
         ? '[data-road-toggle], [data-theory-toggle], [data-edit], [data-remove], [data-emergency-template], [data-add]'
         : 'button[title="Read-only logbook"]';
       const result = await logbook.evaluate((selector) => {

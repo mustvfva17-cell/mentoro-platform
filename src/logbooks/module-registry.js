@@ -15,6 +15,7 @@ import gastroenterology from "../specialties/gastroenterology/manifest.js";
 import obgyn from "../specialties/obgyn/manifest.js";
 import ent from "../specialties/ent/manifest.js";
 import ophthalmologyClinical from "../specialties/ophthalmology-clinical/manifest.js";
+import dermatology from "../specialties/dermatology/manifest.js";
 import pediatricSurgery from "../specialties/pediatric-surgery/manifest.js";
 
 const modules = [
@@ -31,6 +32,7 @@ const modules = [
   ent,
   ophthalmologyClinical,
   pediatricSurgery,
+  dermatology,
 ];
 
 const byId = new Map(modules.map((module) => [module.id, module]));
