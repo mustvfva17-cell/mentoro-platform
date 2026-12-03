@@ -366,7 +366,9 @@ function openEntryDialog(type, existing) {
       '<label>Emergency template<select name="template">' + Object.keys(content.emergencyTemplates).map((name) => '<option value="' + esc(name) + '" ' + (name === templateName ? "selected" : "") + ">" + esc(name) + "</option>").join("") + "</select></label>" +
       '<div class="field-grid"><div><strong>Red flags</strong><div class="check-grid">' + definition.redFlags.map((value) => '<label class="check-option"><input type="checkbox" name="redFlags" value="' + esc(value) + '" ' + ((existing && (existing.redFlags || []).includes(value)) ? "checked" : "") + ">" + esc(value) + "</label>").join("") + '</div></div>' +
       '<div><strong>Differential diagnosis</strong><div class="check-grid">' + definition.ddx.map((value) => '<label class="check-option"><input type="checkbox" name="ddx" value="' + esc(value) + '" ' + ((existing && (existing.ddx || []).includes(value)) ? "checked" : "") + ">" + esc(value) + "</label>").join("") + '</div></div></div>' +
+      '<div><strong>First steps</strong><div class="check-grid">' + ((definition.firstSteps || []).length ? definition.firstSteps.map((value) => '<label class="check-option"><input type="checkbox" name="firstSteps" value="' + esc(value) + '" ' + ((existing && (existing.firstSteps || []).includes(value)) ? "checked" : "") + ">" + esc(value) + "</label>").join("") : '<p class="muted">No first steps recorded for this template.</p>') + '</div></div>' +
       '<div><strong>Initial investigations</strong><div class="check-grid">' + definition.investigations.map((value) => '<label class="check-option"><input type="checkbox" name="investigations" value="' + esc(value) + '" ' + ((existing && (existing.investigations || []).includes(value)) ? "checked" : "") + ">" + esc(value) + "</label>").join("") + '</div></div>' +
+      ((definition.verify || []).length ? '<div><strong>Verify with a specialist</strong><ul class="verify-note">' + definition.verify.map((value) => '<li>' + esc(value) + '</li>').join("") + '</ul><p class="muted">Reference only. A named emergency physician must confirm these before this template is treated as approved.</p></div>' : '') +
       textarea("Key findings", "findings", existing && existing.findings || "") + select("Clinical decision", "decision", ["Observe", "Admit", "Urgent treatment / ICU", "Further evaluation", "Escalate"], existing && existing.decision || "") +
       textarea("Initial management / escalation discussed", "management", existing && existing.management || "") + textarea("Key learning point", "learning", existing && existing.learning || "") + input("Mentor", "mentor", existing && existing.mentor || "");
   }
@@ -391,12 +393,13 @@ function saveDialogEntry(event) {
   const fd = new FormData(form);
   const item = {};
   fd.forEach((value, key) => {
-    if (["redFlags", "ddx", "investigations"].includes(key)) return;
+    if (["redFlags", "ddx", "firstSteps", "investigations"].includes(key)) return;
     item[key] = String(value);
   });
   if (type === "emergency") {
     item.redFlags = fd.getAll("redFlags");
     item.ddx = fd.getAll("ddx");
+    item.firstSteps = fd.getAll("firstSteps");
     item.investigations = fd.getAll("investigations");
   }
   item.id = editId || newId();
