@@ -17,7 +17,8 @@ const multi = ["anesthesia-icu", "cardiology", "neurology", "ophthalmology", "or
   "dermatology",
   "urology",
   "psychiatry",
-  "radiology"];
+  "radiology",
+  "nephrology"];
 const single = ["general-surgery", "medical-oncology", "pediatrics"];
 const problems = [];
 const START = "<!--mentoro-flow:start-->";
