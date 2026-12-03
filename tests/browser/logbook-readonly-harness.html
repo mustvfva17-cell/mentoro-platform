@@ -25,6 +25,7 @@
     const obgyn = params.get('template') === 'obgyn';
     const ent = params.get('template') === 'ent';
     const ophthalmologyClinical = params.get('template') === 'ophthalmology-clinical';
+    const infectiousDiseases = params.get('template') === 'infectious-diseases';
     const hematology = params.get('template') === 'hematology';
     const rheumatology = params.get('template') === 'rheumatology';
     const endocrinologyAndDiabetes = params.get('template') === 'endocrinology-and-diabetes';
@@ -71,6 +72,8 @@
               ? '/logbooks/rheumatology/index.html'
             : hematology
               ? '/logbooks/hematology/index.html'
+            : infectiousDiseases
+              ? '/logbooks/infectious-diseases/index.html'
             : ophthalmologyClinical
               ? '/logbooks/ophthalmology-clinical/index.html'
             : ophthalmology
