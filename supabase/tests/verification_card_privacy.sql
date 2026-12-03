@@ -81,14 +81,18 @@ BEGIN
     true
   );
   -- A missing table privilege is also "no access": record it as denied, not as an error.
+  -- Counts are scoped to this run's synthetic card, so the check means the same thing
+  -- on an empty database and on one that already holds real verification documents.
   BEGIN
-    EXECUTE 'SELECT count(*) FROM public.verification_documents' INTO v_docs;
+    EXECUTE 'SELECT count(*) FROM public.verification_documents WHERE trainee_profile_id = $1'
+      INTO v_docs USING current_setting('test.trainee')::uuid;
   EXCEPTION WHEN insufficient_privilege THEN
     v_docs := 0;
     v_docs_label := 'denied';
   END;
   BEGIN
-    EXECUTE 'SELECT count(*) FROM storage.objects WHERE bucket_id = ''trainee-verification''' INTO v_objs;
+    EXECUTE 'SELECT count(*) FROM storage.objects WHERE name = $1'
+      INTO v_objs USING current_setting('test.path');
   EXCEPTION WHEN insufficient_privilege THEN
     v_objs := 0;
     v_objs_label := 'denied';
