@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "dermatology",
+  name: "Dermatology",
+  sourceLabel: "Dermatology (UK training curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/dermatology/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/dermatology/",
+  sourceArchive: "Dermatology Training Curriculum (UK, implementation August 2021; updated June 2024), sections 3.3-3.5",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published UK dermatology training curriculum; a consultant dermatologist must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});
