@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "urology",
+  name: "Urology",
+  sourceLabel: "Urology (ISCP curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/urology/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/urology/",
+  sourceArchive: "ISCP Urology Curriculum (August 2021, version 2 July 2023), appendix 2 syllabus and appendix 4 index procedures",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published ISCP urology curriculum; a consultant urologist must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});
