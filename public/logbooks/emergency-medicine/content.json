@@ -974,18 +974,12 @@
   ],
   "emergencyTemplates": {
     "Cardiac Arrest": {
+      "specialtyNote": "Reused unchanged from the anesthesia logbook (Cardiac Arrest), for the item: Recognise cardiac arrest, in and out of hospital.",
       "redFlags": [
         "Unresponsive, not breathing normally",
         "No pulse / shockable rhythm on monitor",
         "Reversible cause suspected (Hs and Ts)",
         "Arrest witnessed or monitored"
-      ],
-      "investigations": [
-        "Rhythm check",
-        "ABG",
-        "Potassium and electrolytes",
-        "Glucose",
-        "Bedside echo (if available)"
       ],
       "ddx": [
         "Ventricular fibrillation / pulseless VT",
@@ -995,9 +989,29 @@
         "Tension pneumothorax",
         "Electrolyte disturbance (K+)",
         "Pulmonary embolism"
+      ],
+      "firstSteps": [
+        "Confirm the arrest: unresponsive and not breathing normally",
+        "Call the arrest team and get the trolley and the defibrillator",
+        "Start chest compressions, hard and fast, with minimal pauses",
+        "Attach the defibrillator and follow the shockable or non-shockable pathway",
+        "Work through the reversible causes and record the times and the rhythms"
+      ],
+      "investigations": [
+        "Rhythm check",
+        "ABG",
+        "Potassium and electrolytes",
+        "Glucose",
+        "Bedside echo (if available)"
+      ],
+      "verify": [
+        "The arrest call number and the trolley locations used here",
+        "The current resuscitation algorithm and the drug sequence taught here",
+        "Who leads and who records on an arrest in this unit"
       ]
     },
     "Shock": {
+      "specialtyNote": "Reused unchanged from the surgery logbook (Shock), for the item: Shock.",
       "redFlags": [
         "Falling systolic pressure or a narrowing pulse pressure",
         "Tachycardia with cool peripheries and prolonged capillary refill",
@@ -1005,6 +1019,22 @@
         "Urine output falling",
         "Rising lactate",
         "Mottled skin"
+      ],
+      "ddx": [
+        "Hypovolaemic shock (bleeding, vomiting, third-space loss)",
+        "Septic shock",
+        "Cardiogenic shock",
+        "Obstructive shock (tension pneumothorax, tamponade)",
+        "Anaphylaxis",
+        "Neurogenic shock"
+      ],
+      "firstSteps": [
+        "Call for help and start airway, breathing and circulation with high-flow oxygen",
+        "Two large-bore cannulae and warmed crystalloid boluses, reassessing after each one",
+        "Control the source: direct pressure on bleeding, stop the drug, needle decompression for tension pneumothorax, theatre for ongoing bleeding",
+        "Catheterise to measure urine output",
+        "Escalate to theatre or intensive care",
+        "Vasopressors only after fluids and only as the senior directs"
       ],
       "investigations": [
         "Full blood count, urea and electrolytes, coagulation, group and cross-match",
@@ -1015,28 +1045,19 @@
         "Blood cultures if sepsis is suspected",
         "Troponin if a cardiac cause is possible"
       ],
-      "ddx": [
-        "Hypovolaemic shock (bleeding, vomiting, third-space loss)",
-        "Septic shock",
-        "Cardiogenic shock",
-        "Obstructive shock (tension pneumothorax, tamponade)",
-        "Anaphylaxis",
-        "Neurogenic shock"
+      "verify": [
+        "The fluid bolus volume used in this unit",
+        "Whether permissive hypotension is used in trauma here, and the target",
+        "The vasopressor threshold and route agreed with anaesthesia"
       ]
     },
     "Unstable Arrhythmia / Cardiac Arrest": {
+      "specialtyNote": "Reused unchanged from the cardiology logbook (Unstable Arrhythmia / Cardiac Arrest), for the item: Life-threatening arrhythmia: recognise and first actions.",
       "redFlags": [
         "No pulse or unresponsive",
         "Tachycardia with hypotension, chest pain or syncope",
         "Altered consciousness or acute heart failure",
         "Wide-complex tachycardia"
-      ],
-      "investigations": [
-        "12-lead ECG and rhythm strip",
-        "Potassium and magnesium",
-        "Blood gas",
-        "Troponin",
-        "Echocardiography after stabilisation"
       ],
       "ddx": [
         "Ventricular fibrillation / VT",
@@ -1045,21 +1066,35 @@
         "Torsades de pointes",
         "Hyperkalemia or other electrolyte cause",
         "Drug toxicity"
+      ],
+      "firstSteps": [
+        "Check the pulse, and start the arrest protocol if there is none",
+        "Attach the monitor and the pads, and defibrillate a shockable rhythm per the protocol",
+        "For a patient with a pulse who is unstable, use synchronised cardioversion per the protocol",
+        "Obtain access and correct the potassium, the magnesium and the oxygen",
+        "Call the senior and the anaesthetist",
+        "Record the rhythm, the shocks and the drugs with the times"
+      ],
+      "investigations": [
+        "12-lead ECG and rhythm strip",
+        "Potassium and magnesium",
+        "Blood gas",
+        "Troponin",
+        "Echocardiography after stabilisation"
+      ],
+      "verify": [
+        "The defibrillation and cardioversion energies used here",
+        "The drug sequence and intervals applied in this unit",
+        "The instability criteria used to decide on cardioversion here"
       ]
     },
     "Acute Coronary Syndrome": {
+      "specialtyNote": "Reused unchanged from the cardiology logbook (Acute Coronary Syndrome), for the item: Acute coronary syndromes and STEMI.",
       "redFlags": [
         "Ongoing chest pain for over 20 minutes",
         "ST elevation or new LBBB on ECG",
         "Hemodynamic instability or shock",
         "Arrhythmia, syncope or acute heart failure"
-      ],
-      "investigations": [
-        "12-lead ECG",
-        "Serial troponin",
-        "CBC, electrolytes and renal function",
-        "Chest X-ray",
-        "Bedside echocardiography"
       ],
       "ddx": [
         "STEMI",
@@ -1068,14 +1103,51 @@
         "Pulmonary embolism",
         "Pericarditis / myocarditis",
         "Non-cardiac chest pain"
+      ],
+      "firstSteps": [
+        "ECG within the time target, monitoring attached and the defibrillator at hand",
+        "Give aspirin and the second antiplatelet per the protocol, and take the bloods as access is obtained",
+        "Relieve the pain, and give oxygen only if the saturation is low",
+        "Call the senior and activate the reperfusion pathway for ST elevation",
+        "Record the time of pain onset, of first contact and of each treatment",
+        "Assess for shock, heart failure and arrhythmia, and treat per the protocol"
+      ],
+      "investigations": [
+        "12-lead ECG",
+        "Serial troponin",
+        "CBC, electrolytes and renal function",
+        "Chest X-ray",
+        "Bedside echocardiography"
+      ],
+      "verify": [
+        "The time targets from arrival to ECG and to reperfusion used here",
+        "The antiplatelet and anticoagulant protocol applied in this unit",
+        "The saturation threshold for giving oxygen here"
       ]
     },
     "Acute Heart Failure / Pulmonary Edema": {
+      "specialtyNote": "Reused unchanged from the cardiology logbook (Acute Heart Failure / Pulmonary Edema), for the item: Acute heart failure and pulmonary oedema.",
       "redFlags": [
         "Severe dyspnea, orthopnea, SpO2 below 90%",
         "Pink frothy sputum and bilateral crepitations",
         "Hypotension or cold peripheries",
         "New arrhythmia or chest pain"
+      ],
+      "ddx": [
+        "Acute decompensated heart failure",
+        "Acute coronary syndrome",
+        "Fast atrial fibrillation",
+        "Acute valvular lesion",
+        "Pulmonary embolism",
+        "Pneumonia / COPD exacerbation"
+      ],
+      "firstSteps": [
+        "Sit the patient up, give oxygen to the target, and attach monitoring",
+        "Give the diuretic and the vasodilator per the protocol if the blood pressure allows",
+        "Obtain access and take troponin, natriuretic peptide and the baseline bloods",
+        "Look for and treat the precipitant: ischaemia, arrhythmia, infection, uncontrolled pressure",
+        "Call the senior if the patient is hypotensive or the work of breathing is worsening",
+        "Record the fluid balance, the weight and the urine output"
       ],
       "investigations": [
         "ECG",
@@ -1085,28 +1157,19 @@
         "Renal function and electrolytes",
         "Bedside echo / lung ultrasound"
       ],
-      "ddx": [
-        "Acute decompensated heart failure",
-        "Acute coronary syndrome",
-        "Fast atrial fibrillation",
-        "Acute valvular lesion",
-        "Pulmonary embolism",
-        "Pneumonia / COPD exacerbation"
+      "verify": [
+        "The oxygen target and the non-invasive ventilation criteria used here",
+        "The diuretic and vasodilator protocol applied in this unit",
+        "The threshold for intensive care referral here"
       ]
     },
     "Acute Pulmonary Embolism": {
+      "specialtyNote": "Reused unchanged from the cardiology logbook (Acute Pulmonary Embolism), for the item: Pulmonary embolism.",
       "redFlags": [
         "Sudden dyspnea or pleuritic chest pain",
         "Hypoxia, tachycardia or hypotension",
         "Unilateral leg swelling (DVT)",
         "Syncope or signs of right heart strain"
-      ],
-      "investigations": [
-        "ECG",
-        "Troponin and D-dimer",
-        "CT pulmonary angiography",
-        "Echo (RV strain)",
-        "CBC and renal function"
       ],
       "ddx": [
         "Pulmonary embolism",
@@ -1115,14 +1178,49 @@
         "Heart failure",
         "Aortic dissection",
         "Pericarditis"
+      ],
+      "firstSteps": [
+        "Give oxygen to the target and attach monitoring",
+        "Assess the haemodynamics: a low pressure with a raised venous pressure means a high risk embolism",
+        "Obtain access and take blood for gas, troponin and the baseline tests",
+        "Start anticoagulation per the protocol when the diagnosis is likely and the bleeding risk allows",
+        "Call the senior for thrombolysis or embolectomy if the patient is unstable",
+        "Arrange the imaging the unit uses, without delaying treatment in an unstable patient"
+      ],
+      "investigations": [
+        "ECG",
+        "Troponin and D-dimer",
+        "CT pulmonary angiography",
+        "Echo (RV strain)",
+        "CBC and renal function"
+      ],
+      "verify": [
+        "The diagnostic pathway and the imaging used here",
+        "The anticoagulation and thrombolysis protocols applied in this unit",
+        "The risk stratification used to decide on early discharge here"
       ]
     },
     "Septic Shock": {
+      "specialtyNote": "Reused unchanged from the anesthesia logbook (Septic Shock), for the item: Sepsis.",
       "redFlags": [
         "Hypotension not responding to fluids",
         "A raised or rising lactate",
         "Altered mental state",
         "Mottled skin / prolonged capillary refill"
+      ],
+      "ddx": [
+        "Pneumonia",
+        "Intra-abdominal source",
+        "Urinary source",
+        "Line or wound infection",
+        "Meningitis / CNS"
+      ],
+      "firstSteps": [
+        "Call for senior help early and assess how unwell the patient is",
+        "Take blood cultures without delaying the antibiotics",
+        "Start the sepsis antibiotics per the local protocol",
+        "Begin balanced crystalloid resuscitation and reassess the response after each bolus",
+        "Escalate to vasopressors when the pressure does not respond to fluids"
       ],
       "investigations": [
         "Blood cultures before antibiotics",
@@ -1131,27 +1229,19 @@
         "Renal and liver function",
         "Source imaging (chest X-ray / CT)"
       ],
-      "ddx": [
-        "Pneumonia",
-        "Intra-abdominal source",
-        "Urinary source",
-        "Line or wound infection",
-        "Meningitis / CNS"
+      "verify": [
+        "The lactate threshold that defines a raised value here (the source wording used above 2 mmol/L)",
+        "The first-hour bundle and the antibiotic protocol used here",
+        "The fluid volume and the vasopressor thresholds used here"
       ]
     },
     "Acute Respiratory Failure": {
+      "specialtyNote": "Reused unchanged from the anesthesia logbook (Acute Respiratory Failure), for the item: Shortness of breath and difficulty in breathing.",
       "redFlags": [
         "Severe hypoxia or rising work of breathing",
         "Drowsiness or confusion (CO2 retention)",
         "Silent chest / exhaustion",
         "Hemodynamic instability"
-      ],
-      "investigations": [
-        "ABG",
-        "Chest X-ray",
-        "ECG",
-        "CBC and electrolytes",
-        "Lung ultrasound (if available)"
       ],
       "ddx": [
         "Pneumonia",
@@ -1160,19 +1250,33 @@
         "Pulmonary embolism",
         "Pneumothorax",
         "ARDS"
+      ],
+      "firstSteps": [
+        "Sit the patient up and give oxygen to a target saturation",
+        "Call for senior help and assess the airway, the breathing and the circulation",
+        "Classify the failure on the blood gas: oxygen failure or ventilatory failure",
+        "Treat the cause found and escalate the oxygen device when the target is not met",
+        "Escalate to non-invasive or invasive ventilation when the patient is failing"
+      ],
+      "investigations": [
+        "ABG",
+        "Chest X-ray",
+        "ECG",
+        "CBC and electrolytes",
+        "Lung ultrasound (if available)"
+      ],
+      "verify": [
+        "The oxygen targets for the acute and the chronic lung patient used here",
+        "The escalation ladder and the thresholds for ventilation support here",
+        "Who to call for a deteriorating respiratory patient in this unit"
       ]
     },
     "Acute Stroke": {
+      "specialtyNote": "Reused unchanged from the neurology logbook (Acute Stroke), for the item: Ischaemic stroke.",
       "redFlags": [
         "Sudden focal weakness, facial droop or speech disturbance",
         "Reduced consciousness or severe headache",
         "Very high blood pressure or abnormal glucose"
-      ],
-      "investigations": [
-        "Bedside glucose",
-        "Non-contrast CT head",
-        "ECG",
-        "CBC, coagulation and renal function"
       ],
       "ddx": [
         "Ischemic stroke",
@@ -1181,21 +1285,36 @@
         "Seizure with Todd paralysis",
         "Migraine aura",
         "Brain tumor"
+      ],
+      "firstSteps": [
+        "Establish and record the onset time, or the time the patient was last known well, and check it against the treatment window",
+        "Assess airway, breathing and circulation, check the glucose at the bedside and attach monitoring",
+        "Activate the stroke pathway, call the senior, and record the time of arrival and of each step",
+        "Do not lower the blood pressure unless the protocol says so for the treatment planned",
+        "Keep the patient nil by mouth until the swallow is assessed",
+        "Position and protect the airway, and treat fever and hypoxia",
+        "Score and record the deficit with the standard stroke scale"
+      ],
+      "investigations": [
+        "Bedside glucose",
+        "Non-contrast CT head",
+        "ECG",
+        "CBC, coagulation and renal function"
+      ],
+      "verify": [
+        "The treatment window used here, and how the onset time is defined for a wake-up stroke",
+        "The blood pressure threshold at which treatment is lowered here, and by how much",
+        "The time target from arrival to imaging",
+        "The glucose value that excludes a stroke mimic in this unit"
       ]
     },
     "Status Epilepticus": {
+      "specialtyNote": "Reused unchanged from the neurology logbook (Status Epilepticus), for the item: Seizure and status epilepticus.",
       "redFlags": [
         "Seizure lasting over 5 minutes or recurrent without recovery",
         "Airway compromise or hypoxia",
         "Fever or head trauma",
         "Known epilepsy with missed medication"
-      ],
-      "investigations": [
-        "Bedside glucose",
-        "Electrolytes (Na, Ca, Mg)",
-        "CBC and renal function",
-        "Drug levels and toxicology",
-        "CT head after stabilisation"
       ],
       "ddx": [
         "Known epilepsy with non-adherence",
@@ -1204,14 +1323,52 @@
         "Hypoglycemia or electrolyte disturbance",
         "Stroke or tumor",
         "Non-epileptic seizures"
+      ],
+      "firstSteps": [
+        "Call for help, protect the airway, give oxygen and position the patient safely",
+        "Note the time the seizure started and time every step from it",
+        "Check the glucose at the bedside and correct a low value",
+        "Give the first-line anticonvulsant per the protocol",
+        "Obtain access and take blood as access is gained",
+        "Look for and treat the cause: fever, trauma, withdrawal, a missed drug",
+        "Escalate to the second-line protocol and the intensive care team if the seizure continues"
+      ],
+      "investigations": [
+        "Bedside glucose",
+        "Electrolytes (Na, Ca, Mg)",
+        "CBC and renal function",
+        "Drug levels and toxicology",
+        "CT head after stabilisation"
+      ],
+      "verify": [
+        "The time targets for the first-line and second-line drugs used here",
+        "The first-line drug, dose and route in this unit",
+        "The point at which a continuing seizure is treated as status here"
       ]
     },
     "Meningitis / Encephalitis": {
+      "specialtyNote": "Reused unchanged from the neurology logbook (Meningitis / Encephalitis), for the item: Meningitis and encephalitis.",
       "redFlags": [
         "Fever with headache and neck stiffness",
         "Altered consciousness or seizures",
         "Non-blanching rash",
         "Hemodynamic instability"
+      ],
+      "ddx": [
+        "Bacterial meningitis",
+        "Viral meningitis / encephalitis",
+        "Tuberculous meningitis",
+        "Autoimmune encephalitis",
+        "Subarachnoid hemorrhage"
+      ],
+      "firstSteps": [
+        "Assess airway, breathing and circulation, start monitoring, and isolate if meningococcal disease is suspected",
+        "Start antibiotics per the protocol without waiting for the lumbar puncture or the imaging",
+        "Take blood cultures before the antibiotics where that does not delay them",
+        "Check the glucose, the clotting and the renal function",
+        "Assess for the signs that mean imaging before the lumbar puncture",
+        "Give the steroid per the protocol where it is indicated",
+        "Record the time of arrival, of the antibiotics and of each step"
       ],
       "investigations": [
         "Blood cultures before antibiotics",
@@ -1220,27 +1377,19 @@
         "CSF analysis and culture",
         "MRI brain"
       ],
-      "ddx": [
-        "Bacterial meningitis",
-        "Viral meningitis / encephalitis",
-        "Tuberculous meningitis",
-        "Autoimmune encephalitis",
-        "Subarachnoid hemorrhage"
+      "verify": [
+        "The antibiotic time target from arrival used here",
+        "The criteria for imaging before the lumbar puncture applied in this unit",
+        "The steroid indication and timing applied here"
       ]
     },
     "Acute Confusion / Coma": {
+      "specialtyNote": "Reused unchanged from the neurology logbook (Acute Confusion / Coma), for the item: Altered mental status.",
       "redFlags": [
         "GCS 8 or less / unable to protect airway",
         "Focal deficit or pupillary asymmetry",
         "Fever or neck stiffness",
         "Hypoglycemia or hypoxia"
-      ],
-      "investigations": [
-        "Bedside glucose",
-        "ABG",
-        "Electrolytes, renal and liver function",
-        "Toxicology screen",
-        "CT head, then EEG if unexplained"
       ],
       "ddx": [
         "Hypoglycemia / metabolic",
@@ -1249,9 +1398,31 @@
         "CNS infection",
         "Non-convulsive status epilepticus",
         "Hepatic or uremic encephalopathy"
+      ],
+      "firstSteps": [
+        "Assess airway, breathing and circulation and call for help, protecting the airway if the score is low",
+        "Check the glucose and the temperature at the bedside and correct a low glucose",
+        "Examine the pupils, the fundi, the neck and the limbs and record each",
+        "Look for the reversible causes: hypoxia, hypoglycemia, drugs, infection, stroke, non-convulsive status",
+        "Record the coma score by component and repeat it at the set interval",
+        "Reverse what is reversible per the protocol and treat the infection",
+        "Escalate to the intensive care team if the airway is at risk"
+      ],
+      "investigations": [
+        "Bedside glucose",
+        "ABG",
+        "Electrolytes, renal and liver function",
+        "Toxicology screen",
+        "CT head, then EEG if unexplained"
+      ],
+      "verify": [
+        "The coma score at which the airway is protected here",
+        "The reversal protocol and the antidotes used in this unit",
+        "The observation interval for the score applied here"
       ]
     },
     "Raised Intracranial Pressure": {
+      "specialtyNote": "Reused unchanged from the neurology logbook (Raised Intracranial Pressure), for the item: Head injury.",
       "redFlags": [
         "A falling conscious level with headache and vomiting",
         "A new focal deficit with a dilated pupil",
@@ -1259,13 +1430,6 @@
         "A rising blood pressure with a falling pulse",
         "A posturing response to pain",
         "A seizure with a deterioration afterwards"
-      ],
-      "investigations": [
-        "CT head",
-        "Blood gas, glucose, electrolytes and renal function",
-        "Coagulation profile",
-        "Chest X-ray",
-        "MRI or CT venography when the cause is not clear"
       ],
       "ddx": [
         "A space occupying lesion with oedema",
@@ -1275,21 +1439,38 @@
         "Cerebral venous sinus thrombosis",
         "Cerebral abscess",
         "A metabolic cause of a reduced conscious level"
+      ],
+      "firstSteps": [
+        "Call the senior and the neurosurgical team now",
+        "Sit the head up, keep the neck straight and give oxygen to the target",
+        "Protect the airway if the score is low",
+        "Give the osmotic treatment the senior directs and record the time",
+        "Do not perform a lumbar puncture",
+        "Treat fever, seizures and pain, and keep the blood pressure for the brain",
+        "Request the imaging and record the time of the request"
+      ],
+      "investigations": [
+        "CT head",
+        "Blood gas, glucose, electrolytes and renal function",
+        "Coagulation profile",
+        "Chest X-ray",
+        "MRI or CT venography when the cause is not clear"
+      ],
+      "verify": [
+        "The osmotic agent, dose and route used here",
+        "The head position and the carbon dioxide target applied in this unit",
+        "The blood pressure target kept for the brain here",
+        "The criteria for an urgent neurosurgical referral in this unit"
       ]
     },
     "Upper GI Bleeding": {
+      "specialtyNote": "Reused unchanged from the gastroenterology logbook (Upper GI Bleeding), for the item: Gastrointestinal bleeding. Its own note there: Shares its resuscitation steps with the surgery GI Bleeding template. This version adds the endoscopy plan and the variceal pathway.",
       "redFlags": [
         "Haematemesis or melaena",
         "Tachycardia, hypotension or postural drop",
         "Known cirrhosis, varices or liver disease",
         "NSAID, aspirin, anticoagulant or steroid use",
         "Haemoglobin falling or ongoing bleeding"
-      ],
-      "investigations": [
-        "Full blood count, urea, clotting, group and cross-match",
-        "Liver function tests and renal function",
-        "Blood gas and lactate if unstable",
-        "Urgent endoscopy"
       ],
       "ddx": [
         "Peptic ulcer bleed",
@@ -1298,22 +1479,37 @@
         "Erosive gastritis or oesophagitis",
         "Upper GI malignancy",
         "Angiodysplasia or Dieulafoy lesion"
+      ],
+      "firstSteps": [
+        "Call the senior and the endoscopy team, and monitor the vital signs",
+        "Assess airway, breathing and circulation, and protect the airway if the patient is vomiting blood",
+        "Obtain wide access, take the bloods with a crossmatch, and start the resuscitation per the protocol",
+        "Keep the patient nil by mouth",
+        "Calculate and record the risk score",
+        "Start the acid suppression, and for suspected varices the drugs the senior directs",
+        "Arrange the urgent endoscopy and record the times"
+      ],
+      "investigations": [
+        "Full blood count, urea, clotting, group and cross-match",
+        "Liver function tests and renal function",
+        "Blood gas and lactate if unstable",
+        "Urgent endoscopy"
+      ],
+      "verify": [
+        "The risk score and the threshold for admission and early scope used here",
+        "The fluid, transfusion and clotting targets applied in this unit",
+        "The drug and antibiotic regimen for suspected varices used here",
+        "The time target for endoscopy in this unit"
       ]
     },
     "Ectopic Pregnancy / Early Pregnancy Bleeding with Pain": {
+      "specialtyNote": "Reused unchanged from the obstetrics and gynaecology logbook (Ectopic Pregnancy / Early Pregnancy Bleeding with Pain), for the item: Ectopic pregnancy.",
       "redFlags": [
         "Pelvic or shoulder tip pain with amenorrhoea",
         "Collapse, hypotension or tachycardia",
         "Positive pregnancy test with no intrauterine pregnancy on scan",
         "Abdominal tenderness or guarding",
         "Previous ectopic pregnancy, PID or tubal surgery"
-      ],
-      "investigations": [
-        "Urine pregnancy test and serum hCG",
-        "Transvaginal ultrasound",
-        "Full blood count",
-        "Group and cross-match",
-        "Serum progesterone if used locally"
       ],
       "ddx": [
         "Ectopic pregnancy",
@@ -1322,9 +1518,30 @@
         "Ovarian torsion",
         "Molar pregnancy",
         "Appendicitis or pelvic inflammatory disease"
+      ],
+      "firstSteps": [
+        "Airway, breathing and circulation. Two large-bore cannulae and fluids if there is any sign of instability",
+        "Group and cross-match, and call the gynaecology senior and the theatre team immediately if she is unstable",
+        "Urine pregnancy test now. Do not wait for serum results to act on a shocked patient",
+        "Keep her nil by mouth and do not leave her alone until the senior has seen her",
+        "Anti-D if Rhesus-negative, per the local protocol",
+        "Record the last menstrual period, the onset of pain, and any shoulder tip pain"
+      ],
+      "investigations": [
+        "Urine pregnancy test and serum hCG",
+        "Transvaginal ultrasound",
+        "Full blood count",
+        "Group and cross-match",
+        "Serum progesterone if used locally"
+      ],
+      "verify": [
+        "The hCG level used as the discriminatory zone here",
+        "Whether anti-D is given in suspected ectopic pregnancy, and at what gestation",
+        "The criteria for methotrexate versus surgery in this unit"
       ]
     },
     "Burns": {
+      "specialtyNote": "Reused unchanged from the surgery logbook (Burns), for the item: Burns and smoke inhalation. The surgery template covers the first hour and referral to the burns unit.",
       "redFlags": [
         "Singed nasal hair, soot in the mouth, hoarseness or stridor",
         "Circumferential burn of a limb or the chest",
@@ -1332,14 +1549,6 @@
         "Chemical or electrical burn",
         "Burn with another injury or in a child or elderly patient",
         "Burn to the face, hands, feet, perineum or over a joint"
-      ],
-      "investigations": [
-        "Percentage total body surface area and depth, documented on a diagram",
-        "Blood gas and carboxyhaemoglobin if smoke exposure",
-        "ECG for electrical burns",
-        "Full blood count, urea and electrolytes",
-        "Group and save for a large burn",
-        "Urine output monitoring"
       ],
       "ddx": [
         "Thermal burn or scald",
@@ -1349,15 +1558,54 @@
         "Friction burn",
         "Non-accidental injury in a child",
         "A skin condition that mimics a burn"
+      ],
+      "firstSteps": [
+        "Stop the burning: remove clothing and jewellery that is not stuck to the skin",
+        "Assess the airway first and call for senior help early if inhalational injury is suspected",
+        "Cool with cool running water for the locally taught time, then cover with cling film or a clean dry sheet",
+        "Keep the patient warm; cooling can cause hypothermia",
+        "Intravenous access through unburned skin and fluids calculated from weight and area per the local protocol",
+        "Analgesia and tetanus prophylaxis",
+        "Record depth and area on a body diagram with the time of injury and the time of assessment"
+      ],
+      "investigations": [
+        "Percentage total body surface area and depth, documented on a diagram",
+        "Blood gas and carboxyhaemoglobin if smoke exposure",
+        "ECG for electrical burns",
+        "Full blood count, urea and electrolytes",
+        "Group and save for a large burn",
+        "Urine output monitoring"
+      ],
+      "verify": [
+        "The cooling time taught in this unit",
+        "The fluid resuscitation formula used here",
+        "The area and depth criteria for referral to a burns unit"
       ]
     },
     "Acute Limb Ischaemia": {
+      "specialtyNote": "Reused unchanged from the surgery logbook (Acute Limb Ischaemia), for the item: Acute limb ischaemia.",
       "redFlags": [
         "Pain with pallor and a cold limb",
         "Absent pulses compared with the other limb",
         "Paraesthesia or paralysis (a threatened limb)",
         "Fixed mottling or muscle rigidity (an irreversible limb)",
         "Sudden onset with atrial fibrillation"
+      ],
+      "ddx": [
+        "Arterial embolism",
+        "In-situ thrombosis on peripheral arterial disease",
+        "Acute compartment syndrome",
+        "Phlegmasia cerulea dolens (massive deep vein thrombosis)",
+        "Arterial injury after trauma",
+        "Aortic dissection with limb malperfusion"
+      ],
+      "firstSteps": [
+        "Call the vascular or surgical senior immediately; this does not wait for the next round",
+        "Airway, breathing and circulation, oxygen, monitoring and intravenous access",
+        "Analgesia and keep the limb dependent and warm; do not elevate it and do not apply heat",
+        "Anticoagulation per the vascular protocol, once the team agrees",
+        "Mark the level of sensory and motor change and record the time",
+        "Prepare the patient for theatre while imaging is arranged"
       ],
       "investigations": [
         "Hand-held Doppler of both limbs",
@@ -1368,27 +1616,20 @@
         "Creatine kinase",
         "Urea, electrolytes and group and save"
       ],
-      "ddx": [
-        "Arterial embolism",
-        "In-situ thrombosis on peripheral arterial disease",
-        "Acute compartment syndrome",
-        "Phlegmasia cerulea dolens (massive deep vein thrombosis)",
-        "Arterial injury after trauma",
-        "Aortic dissection with limb malperfusion"
+      "verify": [
+        "The anticoagulant, dose and timing used for acute limb ischaemia",
+        "Whether duplex or CT angiography is first line here",
+        "Whether the unit applies a six-hour revascularisation target"
       ]
     },
     "Polytrauma (ATLS)": {
+      "specialtyNote": "Reused unchanged from the orthopedics logbook (Polytrauma (ATLS)), for the item: Trauma primary survey (xABCDE). Its own note there: The shock management follows the surgery Shock template. In orthopedic trauma the bleeding often comes from the pelvis and the long bones, so the limb and pelvis steps are added here.",
       "redFlags": [
         "Airway compromise or reduced consciousness",
         "Unstable pelvis or major haemorrhage",
         "Signs of shock (tachycardia, hypotension)",
         "Suspected spinal injury",
         "Multiple long-bone fractures"
-      ],
-      "investigations": [
-        "Chest and pelvis X-ray, FAST scan",
-        "Bloods, cross-match, lactate and blood gas",
-        "CT trauma series when stable"
       ],
       "ddx": [
         "Hypovolaemic shock from fracture bleeding",
@@ -1397,6 +1638,25 @@
         "Head injury",
         "Spinal cord injury",
         "Pelvic ring disruption"
+      ],
+      "firstSteps": [
+        "Call the trauma team and take the role the leader gives you",
+        "Airway with cervical spine control, then breathing, circulation with bleeding control, disability and exposure, in that order",
+        "Control external bleeding with direct pressure, and apply the pelvic binder if the senior directs",
+        "Gain wide access, send the bloods with a crossmatch, and start the resuscitation per the trauma protocol",
+        "Splint the long bone fractures and check the neurovascular status of each limb",
+        "Keep the patient warm and log roll with the team",
+        "Record the times and the findings"
+      ],
+      "investigations": [
+        "Chest and pelvis X-ray, FAST scan",
+        "Bloods, cross-match, lactate and blood gas",
+        "CT trauma series when stable"
+      ],
+      "verify": [
+        "The trauma protocol and the transfusion triggers used in this unit",
+        "The binder application criteria applied here",
+        "The criteria for the trauma CT used in this unit"
       ]
     },
     "Hypoglycaemia": {
@@ -1407,13 +1667,6 @@
         "Low reading on the glucose meter",
         "Unwell with alcohol, liver disease or sepsis"
       ],
-      "investigations": [
-        "Bedside glucose",
-        "Laboratory glucose",
-        "Urea, electrolytes and liver function",
-        "Infection screen if unwell",
-        "ECG if the cause is unclear"
-      ],
       "ddx": [
         "Insulin or sulphonylurea effect",
         "Missed meal or poor intake",
@@ -1421,6 +1674,27 @@
         "Sepsis",
         "Liver or adrenal failure",
         "Insulin-producing tumour"
+      ],
+      "firstSteps": [
+        "Check the airway, breathing and circulation and call for help",
+        "Check the glucose on a meter at once, and do not wait for the laboratory",
+        "Give sugar by mouth if the patient is awake and can swallow",
+        "If the patient cannot swallow, give glucose by the route and in the form the protocol and the senior direct",
+        "Recheck the glucose after treatment and again later, and record the times",
+        "Look for the cause and do not discharge until the senior has agreed the plan"
+      ],
+      "investigations": [
+        "Bedside glucose",
+        "Laboratory glucose",
+        "Urea, electrolytes and liver function",
+        "Infection screen if unwell",
+        "ECG if the cause is unclear"
+      ],
+      "verify": [
+        "The glucose level that defines hypoglycaemia in this unit",
+        "The glucose form, route and dose in the protocol used here",
+        "The recheck interval and the discharge criteria applied here",
+        "Whether glucagon is used by this unit and by whom"
       ]
     },
     "Diabetic Ketoacidosis (Adult)": {
@@ -1431,6 +1705,22 @@
         "Signs of dehydration or shock",
         "A trigger such as infection or missed insulin"
       ],
+      "ddx": [
+        "Diabetic ketoacidosis",
+        "Hyperosmolar hyperglycaemic state",
+        "Sepsis as the trigger",
+        "Alcoholic or starvation ketosis",
+        "Other cause of acidosis",
+        "Acute abdomen"
+      ],
+      "firstSteps": [
+        "Call the senior and monitor the airway, breathing and circulation",
+        "Gain access and send the bloods, with a blood gas and ketones",
+        "Start the fluids per the protocol and the senior, and reassess often",
+        "Start the insulin and the potassium plan only as the protocol and the senior direct",
+        "Look for and treat the trigger, such as infection",
+        "Chart the fluids, glucose, ketones and potassium on one sheet, and keep the patient on a monitor"
+      ],
       "investigations": [
         "Capillary and laboratory glucose",
         "Blood or urine ketones",
@@ -1440,13 +1730,11 @@
         "ECG",
         "Chest X-ray if infection is suspected"
       ],
-      "ddx": [
-        "Diabetic ketoacidosis",
-        "Hyperosmolar hyperglycaemic state",
-        "Sepsis as the trigger",
-        "Alcoholic or starvation ketosis",
-        "Other cause of acidosis",
-        "Acute abdomen"
+      "verify": [
+        "The diagnostic thresholds for ketoacidosis used in this unit",
+        "The fluid plan and the insulin protocol used here",
+        "The potassium thresholds for starting and holding insulin",
+        "When the patient moves to intensive care or the high dependency unit"
       ]
     },
     "Hyperkalaemia": {
@@ -1457,6 +1745,23 @@
         "Drugs that raise potassium",
         "Collapse or cardiac arrest"
       ],
+      "ddx": [
+        "Acute or chronic kidney injury",
+        "Drug effect",
+        "Tissue breakdown such as crush or burns",
+        "Acidosis such as ketoacidosis",
+        "Haemolysed sample",
+        "Adrenal insufficiency"
+      ],
+      "firstSteps": [
+        "Put the patient on a monitor and get an ECG at once",
+        "Call the senior and treat ECG changes as an emergency",
+        "Protect the heart with the treatment the senior directs",
+        "Shift the potassium into the cells and remove it from the body as the protocol directs",
+        "Stop drugs that raise potassium",
+        "Recheck the potassium and the ECG, and record the times",
+        "Ask about the kidneys and dialysis early"
+      ],
       "investigations": [
         "ECG",
         "Repeat potassium on a blood gas or a laboratory sample",
@@ -1465,13 +1770,11 @@
         "Glucose",
         "Creatine kinase if muscle injury is suspected"
       ],
-      "ddx": [
-        "Acute or chronic kidney injury",
-        "Drug effect",
-        "Tissue breakdown such as crush or burns",
-        "Acidosis such as ketoacidosis",
-        "Haemolysed sample",
-        "Adrenal insufficiency"
+      "verify": [
+        "The potassium thresholds for mild, moderate and severe in this unit",
+        "The heart protection drug and the shifting treatments used here",
+        "The ECG changes that trigger immediate treatment here",
+        "The criteria for dialysis referral applied here"
       ]
     },
     "Acute Severe Asthma (Adult)": {
@@ -1483,13 +1786,6 @@
         "Fast pulse or a very low peak flow",
         "Previous intensive care admission for asthma"
       ],
-      "investigations": [
-        "Peak flow if the patient can do it",
-        "Pulse oximetry",
-        "Blood gas in a severe attack",
-        "Chest X-ray if a pneumothorax or pneumonia is possible",
-        "ECG"
-      ],
       "ddx": [
         "Acute severe asthma",
         "COPD exacerbation",
@@ -1498,6 +1794,28 @@
         "Anaphylaxis",
         "Foreign body or upper airway obstruction",
         "Pulmonary embolism"
+      ],
+      "firstSteps": [
+        "Call the senior early and sit the patient up",
+        "Give oxygen to the target and put on a monitor",
+        "Start the inhaled bronchodilator by nebuliser per the protocol",
+        "Give the steroid the protocol directs and record the time",
+        "Reassess the breathing, the saturation and the ability to talk after each treatment",
+        "Call intensive care early if the patient tires, becomes drowsy or does not improve",
+        "Look for a pneumothorax or other cause if the patient worsens"
+      ],
+      "investigations": [
+        "Peak flow if the patient can do it",
+        "Pulse oximetry",
+        "Blood gas in a severe attack",
+        "Chest X-ray if a pneumothorax or pneumonia is possible",
+        "ECG"
+      ],
+      "verify": [
+        "The severity criteria and thresholds for acute severe and life-threatening asthma",
+        "The oxygen target used in this unit",
+        "The bronchodilator and steroid doses and the second-line drugs",
+        "The criteria for intensive care referral and for discharge"
       ]
     },
     "Tension Pneumothorax and Chest Trauma": {
@@ -1508,6 +1826,23 @@
         "A sucking wound or a flail segment",
         "Rising pulse and falling oxygen saturation"
       ],
+      "ddx": [
+        "Tension pneumothorax",
+        "Massive haemothorax",
+        "Cardiac tamponade",
+        "Flail chest and pulmonary contusion",
+        "Open pneumothorax",
+        "Ruptured diaphragm or major vessel injury"
+      ],
+      "firstSteps": [
+        "Call the trauma team and give high-flow oxygen",
+        "Recognise tension pneumothorax on the clinical signs, and do not wait for an X-ray",
+        "Needle or finger decompression only by the person trained and as the senior directs",
+        "Cover an open chest wound with a three-sided dressing",
+        "Control external bleeding and gain wide access",
+        "Prepare for the chest drain and keep the patient on a monitor",
+        "Record the times and the response to each step"
+      ],
       "investigations": [
         "Clinical examination",
         "Focused ultrasound if available",
@@ -1516,13 +1851,10 @@
         "Group and crossmatch",
         "ECG"
       ],
-      "ddx": [
-        "Tension pneumothorax",
-        "Massive haemothorax",
-        "Cardiac tamponade",
-        "Flail chest and pulmonary contusion",
-        "Open pneumothorax",
-        "Ruptured diaphragm or major vessel injury"
+      "verify": [
+        "The site and the device for needle decompression taught here",
+        "The criteria for chest drain and for theatre in this unit",
+        "How the dressing for an open chest wound is taught here"
       ]
     },
     "Poisoning and Opioid Overdose (Adult)": {
@@ -1533,14 +1865,6 @@
         "Deliberate self-harm",
         "Agitation with a high temperature and a fast pulse"
       ],
-      "investigations": [
-        "Bedside glucose",
-        "ECG",
-        "Blood gas",
-        "Paracetamol and other drug levels as the poisons service advises",
-        "Urea, electrolytes and liver function",
-        "Pregnancy test where relevant"
-      ],
       "ddx": [
         "Opioid toxicity",
         "Sedative or alcohol poisoning",
@@ -1549,6 +1873,30 @@
         "Organophosphate poisoning",
         "Carbon monoxide",
         "Hypoglycaemia and other metabolic causes"
+      ],
+      "firstSteps": [
+        "Call for help and protect the airway, breathing and circulation",
+        "Give oxygen and support the breathing with a bag and mask if needed",
+        "Give naloxone only as the protocol and the senior direct if opioid poisoning is likely",
+        "Check the glucose and treat low sugar",
+        "Find out what, how much and when, and keep the packets",
+        "Call the poisons centre or the local service for advice",
+        "Do not induce vomiting, and keep the patient under observation",
+        "Assess the risk of self-harm and do not leave the patient alone"
+      ],
+      "investigations": [
+        "Bedside glucose",
+        "ECG",
+        "Blood gas",
+        "Paracetamol and other drug levels as the poisons service advises",
+        "Urea, electrolytes and liver function",
+        "Pregnancy test where relevant"
+      ],
+      "verify": [
+        "The naloxone dose, route and repeat plan used in this unit",
+        "The poisons information service and its contact number",
+        "The times and levels used to decide on antidotes",
+        "The observation period and the psychiatric review before discharge"
       ]
     },
     "Envenomation: Snake Bite and Scorpion Sting": {
@@ -1559,6 +1907,23 @@
         "Child or small patient with a sting",
         "Fast or abnormal heart rhythm, sweating or agitation"
       ],
+      "ddx": [
+        "Venomous snake bite",
+        "Scorpion sting",
+        "Dry bite",
+        "Spider or insect sting",
+        "Anaphylaxis",
+        "Wound infection"
+      ],
+      "firstSteps": [
+        "Move the patient away from the animal and keep calm and still",
+        "Check the airway, breathing and circulation and call for help",
+        "Remove rings and tight items and keep the limb at rest",
+        "Do not cut, suck or tie a tight band, and do not apply ice",
+        "Mark the swelling edge with the time and record the signs",
+        "Arrange transfer to a centre with antivenom and give pain relief as the protocol directs",
+        "Observe for delayed signs even if the patient looks well"
+      ],
       "investigations": [
         "Clotting profile",
         "Full blood count",
@@ -1567,13 +1932,11 @@
         "ECG",
         "Blood group"
       ],
-      "ddx": [
-        "Venomous snake bite",
-        "Scorpion sting",
-        "Dry bite",
-        "Spider or insect sting",
-        "Anaphylaxis",
-        "Wound infection"
+      "verify": [
+        "The local venomous species and the antivenom held here",
+        "The indications for antivenom and who authorises it",
+        "The first aid method taught for local snakes",
+        "The observation period after a bite or sting in this unit"
       ]
     },
     "Hyperthermia and Hypothermia": {
@@ -1584,6 +1947,23 @@
         "Seizure, arrhythmia or cardiac arrest",
         "Extremes of age, alcohol or drugs"
       ],
+      "ddx": [
+        "Heat stroke",
+        "Sepsis",
+        "Drug-induced hyperthermia",
+        "Thyroid storm",
+        "Exposure hypothermia",
+        "Myxoedema or sepsis with low temperature"
+      ],
+      "firstSteps": [
+        "Call for help and check the airway, breathing and circulation",
+        "Measure the core temperature with the right device",
+        "For heat: remove from the heat, strip and cool actively as the protocol directs",
+        "For cold: remove wet clothes, insulate and rewarm gently, handling the patient carefully",
+        "Check the glucose and put on a monitor",
+        "Treat the cause and look for infection",
+        "Continue resuscitation longer in severe cold and call the senior"
+      ],
       "investigations": [
         "Core temperature",
         "Glucose",
@@ -1592,13 +1972,11 @@
         "ECG",
         "Cultures and infection screen"
       ],
-      "ddx": [
-        "Heat stroke",
-        "Sepsis",
-        "Drug-induced hyperthermia",
-        "Thyroid storm",
-        "Exposure hypothermia",
-        "Myxoedema or sepsis with low temperature"
+      "verify": [
+        "The core temperature thresholds used to define each condition",
+        "The active cooling and rewarming methods used in this unit",
+        "The criteria for stopping cooling or rewarming",
+        "How long resuscitation continues in severe hypothermia"
       ]
     },
     "Suicidal Patient": {
@@ -1610,12 +1988,6 @@
         "Previous attempts or a recent loss",
         "Refusing to stay or to be assessed"
       ],
-      "investigations": [
-        "Bedside glucose",
-        "Blood tests and drug levels if an overdose is suspected",
-        "ECG if the drugs taken may affect the heart",
-        "Pregnancy test where relevant"
-      ],
       "ddx": [
         "Depression",
         "Substance-related crisis",
@@ -1623,6 +1995,26 @@
         "Personality-related crisis",
         "Medical illness or delirium",
         "Overdose needing medical treatment first"
+      ],
+      "firstSteps": [
+        "Treat any medical emergency first, such as an overdose",
+        "Keep the patient safe and in sight, and tell the senior",
+        "Remove means of harm from the area",
+        "Speak calmly and listen, and ask directly about thoughts of suicide and a plan",
+        "Arrange the psychiatric or the mental health assessment per the pathway",
+        "Record the risk assessment and what was said",
+        "Do not allow the patient to leave until the senior has decided on the safe plan"
+      ],
+      "investigations": [
+        "Bedside glucose",
+        "Blood tests and drug levels if an overdose is suspected",
+        "ECG if the drugs taken may affect the heart",
+        "Pregnancy test where relevant"
+      ],
+      "verify": [
+        "The risk assessment tool and the thresholds used in this unit",
+        "The legal rules on holding a patient who wants to leave",
+        "The psychiatric referral pathway and times applied here"
       ]
     },
     "Anaphylaxis (Adult)": {
@@ -1634,13 +2026,6 @@
         "Widespread rash, flushing or itch after a drug, food or sting",
         "Vomiting or abdominal pain soon after a trigger"
       ],
-      "investigations": [
-        "Pulse oximetry and continuous monitoring",
-        "Blood pressure and ECG",
-        "Blood glucose",
-        "Mast cell tryptase timed per the local protocol",
-        "No test should delay the adrenaline"
-      ],
       "ddx": [
         "Anaphylaxis",
         "Acute severe asthma",
@@ -1648,6 +2033,28 @@
         "Septic or other shock",
         "Angioedema from another cause",
         "Foreign body in the airway"
+      ],
+      "firstSteps": [
+        "Call for help and stop or remove the trigger if it can be done safely",
+        "Give intramuscular adrenaline into the outer thigh without delay, as the protocol and the senior direct",
+        "Lay the patient flat with the legs raised, or sitting up if breathing is worse, and do not stand them up",
+        "Give high-flow oxygen and put the patient on a monitor",
+        "Gain access and give fluids for low blood pressure as the protocol directs",
+        "Repeat the adrenaline if there is no response, as the protocol directs, and record every time",
+        "Observe for a return of symptoms and arrange referral before discharge"
+      ],
+      "investigations": [
+        "Pulse oximetry and continuous monitoring",
+        "Blood pressure and ECG",
+        "Blood glucose",
+        "Mast cell tryptase timed per the local protocol",
+        "No test should delay the adrenaline"
+      ],
+      "verify": [
+        "The adrenaline dose, route, site and repeat interval used in this unit",
+        "The fluid choice and volume for low blood pressure in adults here",
+        "The observation period after adrenaline and the criteria for discharge",
+        "The tryptase sampling times and the allergy referral pathway applied here"
       ]
     }
   },

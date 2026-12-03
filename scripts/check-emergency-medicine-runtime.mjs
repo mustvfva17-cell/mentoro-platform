@@ -68,11 +68,25 @@ assert.ok(Array.isArray(content.clinicalInterpretation), "Clinical-interpretatio
 
 assert.equal(Object.keys(content.emergencyTemplates).length, 28,
   "All 28 emergency templates must be preserved.");
+let reused = 0;
 for (const [name, template] of Object.entries(content.emergencyTemplates)) {
   assert.ok(template.redFlags.length >= 3, `${name}: red flags must be present.`);
   assert.ok(template.ddx.length >= 3, `${name}: differentials must be present.`);
   assert.ok(template.investigations.length >= 3, `${name}: investigations must be present.`);
+  // firstSteps and verify are the fields the integration notes require the app to show.
+  assert.ok(Array.isArray(template.firstSteps) && template.firstSteps.length >= 1,
+    `${name}: first steps must be present.`);
+  assert.ok(Array.isArray(template.verify) && template.verify.length >= 1,
+    `${name}: specialist verification statements must be present.`);
+  if (template.specialtyNote) reused += 1;
 }
+assert.equal(reused, 18, "The 18 reused templates must keep the specialty note naming their source logbook.");
+assert.match(app, /name="firstSteps"/,
+  "The emergency form must render first steps as a tick list.");
+assert.match(app, /Verify with a specialist/,
+  "The emergency form must show the specialist verification statements as a read-only note.");
+assert.match(app, /item\.firstSteps = fd\.getAll\("firstSteps"\)/,
+  "First steps must be saved with the emergency record.");
 
 for (const messageType of [
   "MENTORO_LOGBOOK_READY",
