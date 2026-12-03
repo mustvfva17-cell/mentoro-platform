@@ -203,10 +203,14 @@ async function handleLogin(form) {
 /* --------------------------------------------------------------- trainee home */
 
 function tabbar(active) {
+  const first = state.isAdmin
+    ? { key: 'admin', label: 'الإدارة', icon: '▦' }
+    : { key: 'home', label: 'الرئيسية', icon: '◉' };
+  const items = [first,
+    { key: 'logbooks', label: 'اللوجبوك', icon: '▤' },
+    { key: 'specialties', label: 'التخصصات', icon: '◈' }];
   return `<nav class="tabbar">
-    <a class="${active === 'home' ? 'is-active' : ''}" href="#"><span class="ic">◉</span>الرئيسية</a>
-    <a class="${active === 'logbooks' ? 'is-active' : ''}" href="#logbooks"><span class="ic">▤</span>اللوجبوك</a>
-    <a class="${active === 'specialties' ? 'is-active' : ''}" href="#specialties"><span class="ic">◈</span>التخصصات</a>
+    ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}"><span class="ic">${item.icon}</span>${item.label}</a>`).join('')}
     <button type="button" id="sign-out"><span class="ic">☰</span>حسابي</button>
   </nav>`;
 }
@@ -438,7 +442,7 @@ async function renderAdmin() {
     ${list.length ? list.map((item) => state.adminTab === 'queue' ? requestCard(item) : traineeCard(item)).join('')
       : `<div class="empty">${state.adminTab === 'queue' ? 'مفيش طلبات جديدة دلوقتي.' : 'لسه مفيش متدربين معتمدين.'}</div>`}
     ${noticeMarkup()}
-  `, { tabbar: tabbar('home') });
+  `, { tabbar: tabbar('admin') });
 
   bindCommon();
   document.querySelectorAll('[data-tab]').forEach((button) => {
@@ -453,7 +457,32 @@ async function renderAdmin() {
   document.querySelectorAll('[data-revoke]').forEach((button) => {
     button.addEventListener('click', () => revoke(button.dataset.revoke, button));
   });
+  document.querySelectorAll('[data-id-card]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const panel = document.querySelector(`#id-card-${button.dataset.idCard}`);
+      if (!panel) return;
+      const open = panel.hasAttribute('hidden');
+      panel.toggleAttribute('hidden', !open);
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'اقفل بطاقة الجامعة' : 'راجع بطاقة الجامعة';
+    });
+  });
+  if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
 }
+
+const DOCUMENT_LABELS = {
+  UNIVERSITY_ID: 'بطاقة جامعية',
+  STUDENT_CARD: 'كارنيه الكلية',
+  TRANSCRIPT: 'بيان درجات',
+  ENROLLMENT_PROOF: 'إثبات قيد',
+  NATIONAL_ID: 'بطاقة رقم قومي',
+  OTHER: 'مستند آخر'
+};
+const DOC_STATUS_LABELS = {
+  PENDING: 'قيد المراجعة',
+  APPROVED: 'مقبول',
+  REJECTED: 'مرفوض'
+};
 
 function requestCard(item) {
   const specialty = item.specialties || {};
@@ -477,6 +506,18 @@ function requestCard(item) {
     <div class="req-actions">
       <button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">موافقة وفتح اللوجبوك</button>
       <button class="btn btn-ghost btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">رفض</button>
+    </div>
+    <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="false">راجع بطاقة الجامعة</button>
+    <div class="id-card" id="id-card-${esc(item.id)}" hidden>
+      <dl>
+        <div><dt>الجامعة</dt><dd>${esc(trainee.university_name || 'مش مذكورة')}</dd></div>
+        <div><dt>الكلية</dt><dd>${esc(trainee.faculty_name || 'مش مذكورة')}</dd></div>
+        <div><dt>السنة</dt><dd>${esc(trainee.year_of_study ? `سنة ${arabicNumber(trainee.year_of_study)}` : 'مش مذكورة')}</dd></div>
+        <div><dt>البريد</dt><dd dir="ltr">${esc(profile.email || '—')}</dd></div>
+      </dl>
+      ${(item.documents || []).length
+        ? `<ul class="doc-list">${item.documents.map((doc) => `<li><span>${esc(DOCUMENT_LABELS[doc.document_type] || 'مستند')}</span><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(DOC_STATUS_LABELS[doc.status] || 'قيد المراجعة')}</span></li>`).join('')}</ul>`
+        : '<p class="sub">مفيش مستندات جامعة مرفوعة على الحساب.</p>'}
     </div>
   </article>`;
 }
@@ -580,8 +621,8 @@ async function loadTraineeData() {
 async function loadAdminData() {
   if (demo) {
     state.queue = [
-      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5 } },
-      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com' }, trainee_profiles: { university_name: 'طب طنطا', year_of_study: 7 } }
+      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ document_type: 'UNIVERSITY_ID', status: 'APPROVED' }] },
+      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com' }, trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] }
     ];
     return;
   }
@@ -594,10 +635,17 @@ async function loadAdminData() {
   const ids = [...new Set(rows.map((row) => row.trainee_profile_id).filter(Boolean))];
   let traineeMap = {};
   if (ids.length) {
-    const { data: trainees } = await supabase.from('trainee_profiles').select('profile_id,university_name,year_of_study').in('profile_id', ids);
+    const { data: trainees } = await supabase.from('trainee_profiles').select('profile_id,university_name,faculty_name,year_of_study').in('profile_id', ids);
     traineeMap = Object.fromEntries((trainees || []).map((row) => [row.profile_id, row]));
   }
-  state.queue = rows.map((row) => ({ ...row, trainee_profiles: traineeMap[row.trainee_profile_id] || null }));
+  const { data: documents } = ids.length
+    ? await supabase.from('verification_documents').select('trainee_profile_id,document_type,status,review_note,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false })
+    : { data: [] };
+  state.queue = rows.map((row) => ({
+    ...row,
+    trainee_profiles: traineeMap[row.trainee_profile_id] || null,
+    documents: (documents || []).filter((doc) => doc.trainee_profile_id === row.trainee_profile_id)
+  }));
 }
 
 async function boot() {

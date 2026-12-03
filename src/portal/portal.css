@@ -137,3 +137,11 @@ h1.page { font-size: 26px; margin-bottom: 6px; }
 .notice--error { border-color: #EFC7CD; background: var(--warn-bg); color: #8F1E2A; }
 .notice--ok { border-color: #CBE3D5; background: var(--ok-bg); color: var(--ok); }
 .empty { padding: 22px 16px; text-align: center; color: var(--muted); font-size: 13px; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
+
+.id-card { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: #FCFBF8; padding: 12px 13px; display: grid; gap: 10px; }
+.id-card dl { display: grid; gap: 8px; margin: 0; }
+.id-card dl div { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; }
+.id-card dt { color: var(--muted); }
+.id-card dd { margin: 0; font-weight: 600; }
+.id-card .doc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.id-card .doc-list li { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-soft); }
