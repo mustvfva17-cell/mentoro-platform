@@ -411,7 +411,8 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
       gastroenterology: 'https://mentoro-gastroenterology.vercel.app/',
       obgyn: 'https://mentoro-obgyn.vercel.app/',
       'ophthalmology-clinical': 'https://mentoro-ophthalmology-clinical.vercel.app/',
-      ent: 'https://mentoro-ent.vercel.app/'
+      ent: 'https://mentoro-ent.vercel.app/',
+      'pediatric-surgery': 'https://mentoro-pediatric-surgery.vercel.app/'
     });
 
     async function callLicenseAdmin(action, payload = {}) {
