@@ -15,6 +15,7 @@ import gastroenterology from "../specialties/gastroenterology/manifest.js";
 import obgyn from "../specialties/obgyn/manifest.js";
 import ent from "../specialties/ent/manifest.js";
 import ophthalmologyClinical from "../specialties/ophthalmology-clinical/manifest.js";
+import rheumatology from "../specialties/rheumatology/manifest.js";
 import endocrinologyAndDiabetes from "../specialties/endocrinology-and-diabetes/manifest.js";
 import pulmonology from "../specialties/pulmonology/manifest.js";
 import nephrology from "../specialties/nephrology/manifest.js";
@@ -45,6 +46,7 @@ const modules = [
   nephrology,
   pulmonology,
   endocrinologyAndDiabetes,
+  rheumatology,
 ];
 
 const byId = new Map(modules.map((module) => [module.id, module]));
