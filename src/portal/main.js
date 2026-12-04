@@ -1264,8 +1264,19 @@ window.addEventListener('message', async (event) => {
   if (event.origin !== window.location.origin || !event.data || typeof event.data !== 'object') return;
   const { type, instanceId } = event.data;
   if (!/^[0-9a-f-]{36}$/i.test(instanceId || '')) return;
-  const child = openWindows.get(instanceId);
-  if (!child || child.closed || event.source !== child) return;
+  let child = openWindows.get(instanceId);
+  if (child && (child.closed || event.source !== child)) return;
+  if (!child) {
+    // Re-attach: the portal reloaded, or the logbook was opened before this tab knew about it.
+    // The message is same-origin and carries a valid instance id, so adopt the window instead of
+    // dropping it and leaving the logbook stuck on "connecting" forever.
+    if (!event.source || typeof event.source.postMessage !== 'function') return;
+    child = event.source;
+    openWindows.set(instanceId, child);
+    if (!syncState.has(instanceId)) {
+      syncState.set(instanceId, { revision: null, loaded: false, saving: false, state: null, timer: null });
+    }
+  }
   if (type === 'MENTORO_LOGBOOK_READY') { await loadStateIntoChild(instanceId); return; }
   if (type === 'MENTORO_LOGBOOK_STATE_CHANGED' && event.data.state && typeof event.data.state === 'object') {
     const sync = syncState.get(instanceId);

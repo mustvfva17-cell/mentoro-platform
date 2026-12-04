@@ -809,6 +809,13 @@ function startCloudBridge() {
   setCloudLoading(true);
   setStatus("Connecting to assigned Ear, Nose & Throat logbook…");
   window.opener.postMessage({ type: "MENTORO_LOGBOOK_READY", instanceId: instanceId }, window.location.origin);
+  [400, 1200, 2500].forEach(function (delay) {
+    setTimeout(function () {
+      if (!cloudReady && window.opener && !window.opener.closed) {
+        window.opener.postMessage({ type: "MENTORO_LOGBOOK_READY", instanceId: instanceId }, window.location.origin);
+      }
+    }, delay);
+  });
   setTimeout(function () {
     if (!cloudReady && window.opener) {
       setStatus("Could not connect to the portal · reopen the logbook from the portal", true);

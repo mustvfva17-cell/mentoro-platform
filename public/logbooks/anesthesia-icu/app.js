@@ -504,6 +504,7 @@ function startCloudBridge(){
  setCloudLoading(true);syncStatus('Connecting to assigned Anesthesia & Critical Care logbook…');
  window.addEventListener('message',receiveParentMessage);
  window.opener.postMessage({type:'MENTORO_LOGBOOK_READY',instanceId},window.location.origin);
+ [400,1200,2500].forEach(function(d){setTimeout(function(){if(!cloudReady&&window.opener&&!window.opener.closed){window.opener.postMessage({type:'MENTORO_LOGBOOK_READY',instanceId},window.location.origin);}},d);});
  setTimeout(function(){if(!cloudReady&&window.opener){syncStatus('Could not connect to the portal · reopen the logbook from the portal',true);}},4000);
  window.addEventListener('pagehide',()=>{if(cloudDirty)postCloudState(true);});
 }
