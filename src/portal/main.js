@@ -168,6 +168,13 @@ const STRINGS = {
     'msg.requestSent': 'أُرسل طلبك إلى فريق mentoro. بعد قبولك يُفتح اللوجبوك هنا.',
     'msg.signupDone': 'وصل طلبك. بعد قبولك يُفتح هنا لوجبوك تخصصك.',
     'msg.confirmEmail': 'أرسلنا إليك بريد تأكيد. افتحه ثم سجّل دخولك.',
+    'confirm.title': 'تأكيد بريدك الإلكتروني',
+    'confirm.lede': 'أرسلنا رابط التأكيد إلى هذا البريد. افتح الرسالة واضغط الرابط، وبعدها سجّل دخولك. لو لم تجدها راجع مجلد الرسائل غير المرغوبة (Spam).',
+    'confirm.wrong': 'هل البريد مكتوب بشكل خاطئ؟ ارجع وسجّل ببريد صحيح.',
+    'confirm.resend': 'أعد إرسال الرابط',
+    'confirm.resent': 'أرسلنا الرابط مرة أخرى.',
+    'confirm.back': 'تسجيل الدخول',
+    'confirm.resendNeedsEmail': 'اكتب بريدك أولًا ثم اضغط إعادة الإرسال.',
     'msg.signupError': 'حدثت مشكلة، حاول مرة أخرى.',
     'msg.loginError': 'البريد الإلكتروني أو كلمة المرور غير صحيح.',
     'msg.requestError': 'تعذّر إرسال الطلب الآن.',
@@ -399,6 +406,13 @@ const STRINGS = {
     'msg.requestSent': 'Your request went to the mentoro team. The logbook opens here once you are approved.',
     'msg.signupDone': 'Your request is in. Your specialty logbook opens here once you are approved.',
     'msg.confirmEmail': 'We sent a confirmation email. Open it, then sign in.',
+    'confirm.title': 'Confirm your email',
+    'confirm.lede': 'We sent a confirmation link to this address. Open the message, tap the link, then sign in. If you cannot find it, check your spam folder.',
+    'confirm.wrong': 'Typed the address wrong? Go back and sign up with the right one.',
+    'confirm.resend': 'Resend the link',
+    'confirm.resent': 'We sent the link again.',
+    'confirm.back': 'Sign in',
+    'confirm.resendNeedsEmail': 'Enter your email first, then tap resend.',
     'msg.signupError': 'Something went wrong. Try again.',
     'msg.loginError': 'That email or password is not right.',
     'msg.requestError': 'Could not send the request right now.',
@@ -879,12 +893,11 @@ async function handleSignup(form) {
       specialty_id: specialtyId || null
     };
     const { data: created, error } = await supabase.auth.signUp({
-      email, password, options: { data: { full_name: fullName, pending_signup: pendingSignup } }
+      email, password, options: { data: { full_name: fullName, pending_signup: pendingSignup }, emailRedirectTo: `${location.origin}${location.pathname}` }
     });
     if (error) throw error;
     if (!created.session) {
-      notice(t('msg.confirmEmail'), 'ok');
-      renderSignup('login');
+      renderCheckEmail(email);
       return;
     }
     const provisioned = await supabase.rpc('provision_current_trainee', { p_full_name: fullName });
@@ -921,6 +934,41 @@ async function handleSignup(form) {
   } finally {
     button.disabled = false;
   }
+}
+
+// Signup no longer signs the trainee in: the account stays unconfirmed until the link in the
+// mail is opened. This screen says so, shows the address that was typed (a typo is the usual
+// reason the mail never comes), and lets them resend or go back.
+let resendBusy = false;
+function renderCheckEmail(email) {
+  state.route = 'check-email';
+  shell(`
+    <div class="auth-head">
+      <h1>${esc(t('confirm.title'))}</h1>
+      <p>${esc(t('confirm.lede'))}</p>
+    </div>
+    <div class="auth-body">
+      <p dir="ltr" style="font-weight:700;text-align:center;word-break:break-all;margin:8px 0 18px">${esc(email)}</p>
+      <button class="btn btn-primary btn-block" type="button" id="resend-confirm">${esc(t('confirm.resend'))}</button>
+      <button class="link-quiet" type="button" id="confirm-back-signup" style="margin-top:14px">${esc(t('confirm.wrong'))}</button>
+      <button class="link-quiet" type="button" id="confirm-back-login">${esc(t('confirm.back'))}</button>
+    </div>
+  `);
+  document.querySelector('#confirm-back-signup')?.addEventListener('click', () => renderSignup('signup'));
+  document.querySelector('#confirm-back-login')?.addEventListener('click', () => renderSignup('login'));
+  document.querySelector('#resend-confirm')?.addEventListener('click', async () => {
+    if (resendBusy || !supabase) return;
+    resendBusy = true;
+    try {
+      const { error } = await supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${location.origin}${location.pathname}` } });
+      if (error) throw error;
+      notice(t('confirm.resent'), 'ok');
+    } catch (error) {
+      notice(friendlyError(error, 'msg.network'), 'error');
+    } finally {
+      setTimeout(() => { resendBusy = false; }, 5000);
+    }
+  });
 }
 
 async function handleLogin(form) {
