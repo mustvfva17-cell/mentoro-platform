@@ -89,7 +89,29 @@ const STRINGS = {
     'doc.UNIVERSITY_ID': 'بطاقة جامعية', 'doc.STUDENT_CARD': 'كارنيه الكلية', 'doc.TRANSCRIPT': 'بيان درجات',
     'doc.ENROLLMENT_PROOF': 'إثبات قيد', 'doc.NATIONAL_ID': 'بطاقة رقم قومي', 'doc.OTHER': 'مستند آخر',
     'docStatus.PENDING': 'قيد المراجعة', 'docStatus.APPROVED': 'مقبول', 'docStatus.REJECTED': 'مرفوض',
-    'doc.default': 'مستند', 'docStatus.default': 'قيد المراجعة'
+    'doc.default': 'مستند', 'docStatus.default': 'قيد المراجعة',
+    'field.faculty': 'الكلية', 'field.facultyPh': 'كلية الطب',
+    'field.phonePh': '01xxxxxxxxx', 'field.phoneInvalid': 'اكتب رقم موبايل مصري صحيح، مثل 01012345678.',
+    'msg.emailTaken': 'هذا البريد مسجل بالفعل. سجّل الدخول بدل إنشاء حساب جديد.',
+    'msg.network': 'تعذّر الوصول إلى الخادم. تحقق من الاتصال وحاول مرة أخرى.',
+    'msg.notTrainee': 'الحساب غير مهيأ كحساب متدرب بعد. سجّل الخروج ثم الدخول مرة أخرى.',
+    'msg.alreadyHasAccess': 'لديك وصول إلى هذا التخصص بالفعل.',
+    'msg.specialtyUnavailable': 'هذا التخصص غير متاح الآن. اختر تخصصًا آخر أو حاول لاحقًا.',
+    'msg.profileIncomplete': 'أكمل اسمك وجامعتك وكليتك وسنتك الدراسية.',
+    'msg.profileNotSaved': 'أُنشئ حسابك، لكن بيانات الجامعة لم تُحفظ. أرسلها لفريق mentoro على واتساب.',
+    'msg.uploadFailed': 'تعذّر رفع الملف. جرّب صورة أصغر أو صيغة أخرى.',
+    'admin.noTemplate': 'لوجبوك هذا التخصص لم يُنشر بعد، فلا يمكن فتحه للمتدرب. انشر نسخة المنهج أولًا.',
+    'admin.alreadyDecided': 'هذا الطلب تمت معالجته بالفعل. حدّث الصفحة.',
+    'admin.reRequest': 'طلب متكرر — رُفض سابقًا',
+    'admin.phone': 'واتساب',
+    'home.rowRejected': 'رُفض طلبك',
+    'home.reRequest': 'اطلب مرة أخرى',
+    'home.reRequestConfirm': 'رُفض طلبك سابقًا في هذا التخصص. إرسال طلب جديد؟',
+    'home.rejectedNote': 'سبب الرفض: {note}',
+    'home.rejectedNoNote': 'لم يُذكر سبب.',
+    'home.meter': '{done} في خطة المنهج · {sessions}',
+    'home.rowOpen': 'مفتوحة · {n}',
+    'home.available': '{n}'
   },
   en: {
     'nav.home': 'Home', 'nav.logbooks': 'Logbooks', 'nav.specialties': 'Specialties',
@@ -168,7 +190,29 @@ const STRINGS = {
     'doc.UNIVERSITY_ID': 'University ID', 'doc.STUDENT_CARD': 'Student card', 'doc.TRANSCRIPT': 'Transcript',
     'doc.ENROLLMENT_PROOF': 'Enrollment proof', 'doc.NATIONAL_ID': 'National ID', 'doc.OTHER': 'Other document',
     'docStatus.PENDING': 'Under review', 'docStatus.APPROVED': 'Accepted', 'docStatus.REJECTED': 'Rejected',
-    'doc.default': 'Document', 'docStatus.default': 'Under review'
+    'doc.default': 'Document', 'docStatus.default': 'Under review',
+    'field.faculty': 'Faculty', 'field.facultyPh': 'Faculty of Medicine',
+    'field.phonePh': '01xxxxxxxxx', 'field.phoneInvalid': 'Enter a valid Egyptian mobile number, like 01012345678.',
+    'msg.emailTaken': 'That email already has an account. Sign in instead.',
+    'msg.network': 'Could not reach the server. Check your connection and try again.',
+    'msg.notTrainee': 'This account is not set up as a trainee yet. Sign out and sign in again.',
+    'msg.alreadyHasAccess': 'You already have access to this specialty.',
+    'msg.specialtyUnavailable': 'This specialty is not available right now. Pick another or try later.',
+    'msg.profileIncomplete': 'Complete your name, university, faculty and year of study.',
+    'msg.profileNotSaved': 'Your account was created, but your university details were not saved. Send them to the mentoro team on WhatsApp.',
+    'msg.uploadFailed': 'The upload failed. Try a smaller image or another format.',
+    'admin.noTemplate': 'This specialty has no published logbook yet, so it cannot be opened for the trainee. Publish its template version first.',
+    'admin.alreadyDecided': 'This request was already handled. Refresh the page.',
+    'admin.reRequest': 'Repeat request - refused before',
+    'admin.phone': 'WhatsApp',
+    'home.rowRejected': 'Your request was refused',
+    'home.reRequest': 'Request again',
+    'home.reRequestConfirm': 'Your earlier request for this specialty was refused. Send a new one?',
+    'home.rejectedNote': 'Reason: {note}',
+    'home.rejectedNoNote': 'No reason was given.',
+    'home.meter': '{done} curriculum · {sessions}',
+    'home.rowOpen': 'Open · {n}',
+    'home.available': '{n}'
   }
 };
 
@@ -204,9 +248,9 @@ const relativeTime = (iso) => {
   if (!iso) return '';
   const diff = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
   if (diff < 60) return t('time.now');
-  if (diff < 3600) return t('time.minutes', { n: num(Math.round(diff / 60)) });
-  if (diff < 86400) return t('time.hours', { n: num(Math.round(diff / 3600)) });
-  return t('time.days', { n: num(Math.round(diff / 86400)) });
+  if (diff < 3600) return countPhrase('minutes', Math.round(diff / 60));
+  if (diff < 86400) return countPhrase('hours', Math.round(diff / 3600));
+  return countPhrase('days', Math.round(diff / 86400));
 };
 const initial = (name = '') => {
   const trimmed = String(name).trim();
@@ -223,9 +267,80 @@ function setLang(lang) {
   applyLang();
   render();
 }
-function notice(text, kind = 'info') { state.notice = text ? { text, kind } : null; }
-function noticeMarkup() {
-  return state.notice ? `<p class="notice notice--${state.notice.kind}">${esc(state.notice.text)}</p>` : '';
+// The notice lives in a fixed slot above the tab bar, so a message is always where the
+// thumb is - never 300px below the button that produced it. Every failure paints here.
+let noticeToken = 0;
+function notice(text, kind = 'info') {
+  state.notice = text ? { text, kind } : null;
+  paintNotice();
+}
+function paintNotice() {
+  const slot = document.querySelector('#toast');
+  if (!slot) return;
+  slot.innerHTML = state.notice
+    ? `<p class="notice notice--${state.notice.kind}" role="status">${esc(state.notice.text)}</p>`
+    : '';
+  const token = ++noticeToken;
+  if (state.notice && state.notice.kind === 'ok') {
+    setTimeout(() => {
+      if (token !== noticeToken) return;
+      state.notice = null;
+      paintNotice();
+    }, 6000);
+  }
+}
+// Kept so the auth and home screens read the same as before; the toast slot renders it.
+function noticeMarkup() { return ''; }
+
+// Arabic and English counts are not "number + noun". 0, 1, 2, 3-10 and 11+ each take a
+// different form, so every count the portal prints goes through here.
+const COUNT_FORMS = {
+  ar: {
+    logbooks: ['لا توجد لوحات مفتوحة', 'لوحة واحدة مفتوحة', 'لوحتان مفتوحتان', '{n} لوحات مفتوحة', '{n} لوحة مفتوحة'],
+    requests: ['لا طلبات قيد المراجعة', 'طلب واحد قيد المراجعة', 'طلبان قيد المراجعة', '{n} طلبات قيد المراجعة', '{n} طلبًا قيد المراجعة'],
+    entries: ['لا تسجيلات', 'تسجيل واحد', 'تسجيلان', '{n} تسجيلات', '{n} تسجيلًا'],
+    items: ['لا بنود', 'بند واحد', 'بندان', '{n} بنود', '{n} بندًا'],
+    trainings: ['لا تدريبات', 'تدريب واحد', 'تدريبان', '{n} تدريبات', '{n} تدريبًا'],
+    specialties: ['لا تخصصات', 'تخصص واحد', 'تخصصان', '{n} تخصصات', '{n} تخصصًا'],
+    minutes: ['الآن', 'من دقيقة', 'من دقيقتين', 'من {n} دقائق', 'من {n} دقيقة'],
+    hours: ['الآن', 'من ساعة', 'من ساعتين', 'من {n} ساعات', 'من {n} ساعة'],
+    days: ['الآن', 'من يوم', 'من يومين', 'من {n} أيام', 'من {n} يوم']
+  },
+  en: {
+    logbooks: ['no open logbooks', '1 open logbook', '2 open logbooks', '{n} open logbooks', '{n} open logbooks'],
+    requests: ['no requests awaiting review', '1 request awaiting review', '2 requests awaiting review', '{n} requests awaiting review', '{n} requests awaiting review'],
+    entries: ['0 entries', '1 entry', '2 entries', '{n} entries', '{n} entries'],
+    items: ['0 curriculum items', '1 curriculum item', '2 curriculum items', '{n} curriculum items', '{n} curriculum items'],
+    trainings: ['0 trainings', '1 training', '2 trainings', '{n} trainings', '{n} trainings'],
+    specialties: ['0 specialties', '1 specialty', '2 specialties', '{n} specialties', '{n} specialties'],
+    minutes: ['just now', '1 min ago', '2 min ago', '{n} min ago', '{n} min ago'],
+    hours: ['just now', '1 h ago', '2 h ago', '{n} h ago', '{n} h ago'],
+    days: ['just now', '1 d ago', '2 d ago', '{n} d ago', '{n} d ago']
+  }
+};
+function countPhrase(kind, value) {
+  const n = Number(value) || 0;
+  const forms = (COUNT_FORMS[state.lang] || COUNT_FORMS.ar)[kind] || COUNT_FORMS.ar[kind];
+  const index = n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 10 ? 3 : 4;
+  return String(forms[index]).replace('{n}', num(n));
+}
+
+// One place that turns a provider failure into Arabic the user can act on. Raw strings
+// such as "Invalid login credentials", "Failed to fetch" or an RPC's English refusal
+// never reach the screen; the class of failure decides the sentence.
+function friendlyError(error, fallbackKey) {
+  const message = String((error && error.message) || '');
+  const code = String((error && (error.code || error.status)) || '');
+  if (/user_already_exists|already registered|already been registered/i.test(message) || code === '422') return t('msg.emailTaken');
+  if (/invalid login credentials|invalid_grant|invalid email or password/i.test(message)) return t('msg.loginError');
+  if (/failed to fetch|networkerror|load failed|network request failed|aborted/i.test(message)) return t('msg.network');
+  if (/no published logbook/i.test(message)) return t('admin.noTemplate');
+  if (/already been decided/i.test(message)) return t('admin.alreadyDecided');
+  if (/already have access/i.test(message)) return t('msg.alreadyHasAccess');
+  if (/only an active trainee|active trainee session required/i.test(message)) return t('msg.notTrainee');
+  if (/not available|no longer available/i.test(message)) return t('msg.specialtyUnavailable');
+  if (/complete your name/i.test(message)) return t('msg.profileIncomplete');
+  return t(fallbackKey);
 }
 
 function shell(body, { tabbar = null } = {}) {
@@ -242,10 +357,12 @@ function shell(body, { tabbar = null } = {}) {
       </header>
       <main>${body}</main>
       ${tabbar || ''}
+      <div class="toast-slot" id="toast" aria-live="polite"></div>
     </div>`;
   document.querySelector('#lang-toggle')?.addEventListener('click', () => {
     setLang(state.lang === 'ar' ? 'en' : 'ar');
   });
+  paintNotice();
 }
 
 function render() {
