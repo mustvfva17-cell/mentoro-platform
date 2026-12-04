@@ -42,6 +42,7 @@ const STRINGS = {
     'home.leadTitle': 'لوحة {specialty}', 'home.leadDirect': 'تدريب فردي · متابعة فريق mentoro',
     'home.leadMentored': 'تدريب مع مرشد',
     'home.meter': '{done} بند في خطة المنهج · {sessions} تسجيل',
+    'home.meterTotal': '{done} من {total} بندًا في خطة المنهج · {sessions}',
     'home.open': 'افتح اللوجبوك', 'home.specialties': 'التخصصات',
     'home.available': '{n} متاحة', 'home.rowOpen': 'مفتوحة · {n} تدريب',
     'home.rowPending': 'طلبك لدى فريق mentoro', 'home.rowLocked': 'يحتاج موافقة للفتح',
@@ -148,6 +149,7 @@ const STRINGS = {
     'home.leadTitle': '{specialty} logbook', 'home.leadDirect': 'Individual training · mentoro follow-up',
     'home.leadMentored': 'Training with a mentor',
     'home.meter': '{done} curriculum items · {sessions} entries',
+    'home.meterTotal': '{done} of {total} curriculum items · {sessions}',
     'home.open': 'Open the logbook', 'home.specialties': 'Specialties',
     'home.available': '{n} available', 'home.rowOpen': 'Open · {n} training',
     'home.rowPending': 'Your request is with the mentoro team', 'home.rowLocked': 'Needs approval to open',
@@ -629,7 +631,9 @@ async function renderHome() {
       <div class="progress">
         <div class="track"><i style="width:${leadPercent === null ? 0 : leadPercent}%"></i></div>
         <div class="meter-meta">
-          <span>${esc(t('home.meter', { done: countPhrase('items', leadSummary.roadmap_done || 0), sessions: countPhrase('entries', leadSummary.sessions || 0) }))}</span>
+          <span>${esc(leadTotal
+            ? t('home.meterTotal', { done: num(leadSummary.roadmap_done || 0), total: num(leadTotal), sessions: countPhrase('entries', leadSummary.sessions || 0) })
+            : t('home.meter', { done: countPhrase('items', leadSummary.roadmap_done || 0), sessions: countPhrase('entries', leadSummary.sessions || 0) }))}</span>
           ${leadPercent === null ? '' : `<b>${num(leadPercent)}%</b>`}
         </div>
       </div>
