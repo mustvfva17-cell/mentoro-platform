@@ -73,6 +73,8 @@ const STRINGS = {
     'admin.approved': 'تمت الموافقة، وفُتح اللوجبوك للمتدرب.', 'admin.rejected': 'تم الرفض.',
     'admin.revoked': 'تم إلغاء الوصول.', 'admin.decideError': 'لم يُحفظ القرار، حاول مرة أخرى.',
     'admin.revokeError': 'تعذّر إلغاء الوصول الآن.',
+    'admin.rejectReasonPrompt': 'سبب الرفض (سيظهر للمتدرب):',
+    'admin.rejectReasonRequired': 'اكتب سبب الرفض أولًا حتى يراه المتدرب.',
     'admin.afterSpecialty': '{specialty} · {when}',
     'time.now': 'الآن', 'time.minutes': 'من {n} دقيقة', 'time.hours': 'من {n} ساعة', 'time.days': 'من {n} يوم',
     'msg.requestSent': 'أُرسل طلبك إلى فريق mentoro. بعد قبولك يُفتح اللوجبوك هنا.',
@@ -176,6 +178,8 @@ const STRINGS = {
     'admin.approved': 'Approved. The logbook opened for the trainee.', 'admin.rejected': 'Rejected.',
     'admin.revoked': 'Access revoked.', 'admin.decideError': 'The decision did not save. Try again.',
     'admin.revokeError': 'Could not revoke access right now.',
+    'admin.rejectReasonPrompt': 'Reason for rejection (the trainee will see it):',
+    'admin.rejectReasonRequired': 'Write a reason first so the trainee sees it.',
     'admin.afterSpecialty': '{specialty} · {when}',
     'time.now': 'just now', 'time.minutes': '{n} min ago', 'time.hours': '{n} h ago', 'time.days': '{n} d ago',
     'msg.requestSent': 'Your request went to the mentoro team. The logbook opens here once you are approved.',
@@ -970,11 +974,18 @@ function traineeCard(item) {
 }
 
 async function decide(accessId, decision, button) {
+  let note = null;
+  if (decision === 'REJECT') {
+    const answer = window.prompt(t('admin.rejectReasonPrompt'));
+    if (answer === null) return;
+    note = answer.trim();
+    if (!note) { notice(t('admin.rejectReasonRequired'), 'error'); return; }
+  }
   button.disabled = true;
   try {
     if (demo) { notice(decision === 'APPROVE' ? t('admin.approved') : t('admin.rejected'), 'ok'); return; }
     const { error } = await supabase.rpc('admin_decide_specialty_access', {
-      p_access_id: accessId, p_decision: decision, p_note: null, p_request_id: crypto.randomUUID()
+      p_access_id: accessId, p_decision: decision, p_note: note, p_request_id: crypto.randomUUID()
     });
     if (error) throw error;
     notice(decision === 'APPROVE' ? t('admin.approved') : t('admin.rejected'), 'ok');
