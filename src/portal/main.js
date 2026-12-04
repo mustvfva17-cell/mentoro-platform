@@ -532,7 +532,7 @@ function shell(body, { tabbar = null } = {}) {
     <div class="shell">
       <header class="topbar">
         <div class="topbar-in">
-          <a class="brand" href="./portal.html" aria-label="mentoro"><img src="/mentoro_lockup.png" alt="mentoro"></a>
+          <a class="brand" href="./" aria-label="mentoro"><img src="/mentoro_lockup.png" alt="mentoro"></a>
           <div class="topbar-right">
             <button class="lang-btn" type="button" id="lang-toggle" aria-label="${esc(t('nav.lang'))}">${esc(t('nav.lang'))}</button>
             ${state.user ? `<span class="avatar">${esc(initial(state.profile?.full_name || state.user.email))}</span>` : ''}

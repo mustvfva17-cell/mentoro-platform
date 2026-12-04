@@ -1,0 +1,6 @@
+# The portal is the front door at /. The original workspace keeps its old
+# entry point reachable under /workspace, and /portal.html (links already sent
+# in notifications and old bookmarks) lands on the portal.
+/workspace          /workspace.html   200
+/workspace/*        /workspace.html   200
+/portal             /                 301

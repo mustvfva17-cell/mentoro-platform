@@ -1,14 +1,18 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// Two entry points: the existing platform workspace (index.html) and the Arabic
-// trainee/admin portal (portal.html). Both ship in the same deployment.
+// Two entry points, both in the same deployment.
+//
+//   index.html     the Arabic trainee/admin portal — the front door at /
+//   workspace.html the original platform workspace, reached at /workspace
+//                  (rewritten by public/_redirects on Cloudflare Pages and by
+//                  vercel.json on Vercel, so its bookmarked URL still works)
 export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        portal: resolve(__dirname, 'portal.html')
+        portal: resolve(__dirname, 'index.html'),
+        workspace: resolve(__dirname, 'workspace.html')
       }
     }
   }
