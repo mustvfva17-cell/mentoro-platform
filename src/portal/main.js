@@ -133,6 +133,9 @@ const STRINGS = {
     'msg.signupError': 'حدثت مشكلة، حاول مرة أخرى.',
     'msg.loginError': 'البريد الإلكتروني أو كلمة المرور غير صحيح.',
     'msg.requestError': 'تعذّر إرسال الطلب الآن.',
+    'admin.loadFailed': 'تعذّر تحميل الطلبات الآن. لم يُفقد أي طلب — أعد المحاولة.',
+    'home.progressUnavailable': 'تعذّر تحميل تقدّمك الآن، والأرقام المعروضة ليست محدّثة.',
+    'admin.retry': 'إعادة المحاولة',
     'msg.connection': 'إعدادات الاتصال بالخادم غير موجودة.',
     'msg.popup': 'منع المتصفح فتح النافذة. اسمح بالنوافذ المنبثقة وحاول مرة أخرى.',
     'msg.notWired': 'هذا اللوجبوك غير مرتبط بتشغيل بعد.',
@@ -289,6 +292,9 @@ const STRINGS = {
     'msg.signupError': 'Something went wrong. Try again.',
     'msg.loginError': 'That email or password is not right.',
     'msg.requestError': 'Could not send the request right now.',
+    'admin.loadFailed': 'Could not load the queue. Nothing is lost — retry.',
+    'home.progressUnavailable': 'Could not load your progress. The numbers shown are not current.',
+    'admin.retry': 'Retry',
     'msg.connection': 'Server connection settings are missing.',
     'msg.popup': 'The browser blocked the window. Allow pop-ups and try again.',
     'msg.notWired': 'This logbook is not wired to a runtime yet.',
@@ -750,12 +756,15 @@ function meterBlock(summary, total) {
 async function loadSummaries(trainings) {
   const summaries = {};
   if (demo) return summaries;
+  let progressFailed = false;
   await Promise.all(trainings.map(async (training) => {
     const instance = instanceOf(training);
     if (!instance) return;
-    const { data } = await supabase.rpc('get_my_logbook_summary', { p_instance_id: instance.id });
+    const { data, error } = await supabase.rpc('get_my_logbook_summary', { p_instance_id: instance.id });
+    if (error) { progressFailed = true; return; }
     if (data) summaries[instance.id] = data;
   }));
+  if (progressFailed) notice(t('home.progressUnavailable'), 'error');
   return summaries;
 }
 
@@ -872,9 +881,11 @@ async function loadLogbookState(instanceId) {
   if (demo) return demoLogbookState();
   try {
     const { data, error } = await supabase.rpc('get_my_logbook_html_state', { p_instance_id: instanceId });
-    if (error || !data) return null;
+    if (error) { notice(t('home.progressUnavailable'), 'error'); return null; }
+    if (!data) return null;
     return data.state || null;
   } catch (error) {
+    notice(t('home.progressUnavailable'), 'error');
     return null;
   }
 }
@@ -1305,7 +1316,7 @@ async function renderAdmin() {
       <button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>
     </div>
 
-    ${list.length ? list.map((item) => (state.adminTab === 'queue' ? requestCard(item) : traineeCard(item))).join('')
+    ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : list.length ? list.map((item) => (state.adminTab === 'queue' ? requestCard(item) : traineeCard(item))).join('')
       : emptyState(state.adminTab === 'queue'
         ? {
             icon: ICON.inbox,
@@ -1326,6 +1337,13 @@ async function renderAdmin() {
   document.querySelectorAll('[data-tab]').forEach((button) => {
     button.addEventListener('click', async () => {
       state.adminTab = button.dataset.tab;
+      await renderAdmin();
+    });
+  });
+  document.querySelectorAll('[data-retry-admin]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      state.adminError = null;
+      await loadAdminData();
       await renderAdmin();
     });
   });
@@ -1611,27 +1629,42 @@ async function loadAdminData() {
   if (demo) {
     // Demo flags so every empty state can be reviewed on a phone without live rows.
     if (params.get('empty')) { state.queue = []; return; }
+    // ?fail=1 renders the failed-read state, so the "nothing is lost, retry" screen can be
+    // reviewed on a phone the same way the empty states are.
+    if (params.get('fail')) { state.adminError = t('admin.loadFailed'); state.queue = []; return; }
     state.queue = [
       { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ document_type: 'UNIVERSITY_ID', status: 'APPROVED', object_path: 'demo-trainee/university-id.png' }] },
       { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com' }, trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] }
     ];
     return;
   }
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('trainee_specialty_access')
     .select('id,status,requested_at,decided_at,request_note,specialty_id,trainee_profile_id,specialties(name_ar,name_en),profiles!trainee_specialty_access_trainee_profile_id_fkey(full_name,email)')
     .in('status', ['REQUESTED', 'APPROVED'])
     .order('requested_at', { ascending: true });
+  if (error) {
+    // A failed read must never render as an empty queue. An admin who sees "no requests"
+    // stops checking, so the failure has to be loud and the retry explicit.
+    state.adminError = t('admin.loadFailed');
+    state.queue = [];
+    return;
+  }
+  state.adminError = null;
   const rows = data || [];
   const ids = [...new Set(rows.map((row) => row.trainee_profile_id).filter(Boolean))];
   let traineeMap = {};
   if (ids.length) {
-    const { data: trainees } = await supabase.from('trainee_profiles').select('profile_id,university_name,faculty_name,year_of_study,contact_phone').in('profile_id', ids);
+    const { data: trainees, error: traineesError } = await supabase.from('trainee_profiles').select('profile_id,university_name,faculty_name,year_of_study,contact_phone').in('profile_id', ids);
+    if (traineesError) state.adminError = t('admin.loadFailed');
     traineeMap = Object.fromEntries((trainees || []).map((row) => [row.profile_id, row]));
   }
-  const { data: documents } = ids.length
-    ? await supabase.from('verification_documents').select('trainee_profile_id,document_type,status,object_path,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false })
-    : { data: [] };
+  let documents = [];
+  if (ids.length) {
+    const { data: documentRows, error: documentsError } = await supabase.from('verification_documents').select('trainee_profile_id,document_type,status,object_path,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false });
+    if (documentsError) state.adminError = t('admin.loadFailed');
+    documents = documentRows || [];
+  }
   state.publishable = await loadPublishableSpecialties();
   state.queue = rows.map((row) => ({
     ...row,
