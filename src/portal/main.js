@@ -217,6 +217,8 @@ const STRINGS = {
     'field.phonePh': '01xxxxxxxxx', 'field.phoneInvalid': 'اكتب رقم موبايل مصري صحيح، مثل 01012345678.',
     'msg.emailTaken': 'هذا البريد مسجل بالفعل. سجّل الدخول بدل إنشاء حساب جديد.',
     'msg.network': 'تعذّر الوصول إلى الخادم. تحقق من الاتصال وحاول مرة أخرى.',
+    'msg.rateLimitWait': 'أرسلنا لك رابطًا الآن. استنى {n} ثانية قبل ما تطلب رابطًا جديدًا، وافتح آخر رسالة وصلتك.',
+    'msg.rateLimit': 'طلبات كتير في وقت قصير. استنى شوية وحاول تاني.',
     'msg.notTrainee': 'الحساب غير مهيأ كحساب متدرب بعد. سجّل الخروج ثم الدخول مرة أخرى.',
     'msg.alreadyHasAccess': 'لديك وصول إلى هذا التخصص بالفعل.',
     'msg.specialtyUnavailable': 'هذا التخصص غير متاح الآن. اختر تخصصًا آخر أو حاول لاحقًا.',
@@ -436,6 +438,8 @@ const STRINGS = {
     'field.phonePh': '01xxxxxxxxx', 'field.phoneInvalid': 'Enter a valid Egyptian mobile number, like 01012345678.',
     'msg.emailTaken': 'That email already has an account. Sign in instead.',
     'msg.network': 'Could not reach the server. Check your connection and try again.',
+    'msg.rateLimitWait': 'We just sent you a link. Wait {n} seconds before asking for another, and open the newest email.',
+    'msg.rateLimit': 'Too many requests in a short time. Wait a little and try again.',
     'msg.notTrainee': 'This account is not set up as a trainee yet. Sign out and sign in again.',
     'msg.alreadyHasAccess': 'You already have access to this specialty.',
     'msg.specialtyUnavailable': 'This specialty is not available right now. Pick another or try later.',
@@ -580,6 +584,11 @@ function countPhrase(kind, value) {
 function friendlyError(error, fallbackKey) {
   const message = String((error && error.message) || '');
   const code = String((error && (error.code || error.status)) || '');
+  // A reset requested again too soon, or past the hourly email cap, is not a server outage.
+  if (code === 'over_email_send_rate_limit' || code === '429' || /only request this after|rate limit/i.test(message)) {
+    const wait = Number((message.match(/after (\d+) seconds?/i) || [])[1] || 0);
+    return wait ? t('msg.rateLimitWait').replace('{n}', String(wait)) : t('msg.rateLimit');
+  }
   if (/user_already_exists|already registered|already been registered/i.test(message) || code === '422') return t('msg.emailTaken');
   if (/email not confirmed|email_not_confirmed/i.test(message)) return t('msg.emailNotConfirmed');
   if (code === '401' || /jwt expired|invalid jwt|token has expired|refresh token/i.test(message)) return t('msg.sessionExpired');
@@ -757,9 +766,12 @@ async function handleGoogleSignIn() {
 
 // A student who forgets the password had no way back at all. Supabase sends the reset mail and
 // the link returns to this page, where the recovery session lets them set a new one.
+let forgotBusy = false;
 async function handleForgotPassword() {
+  if (forgotBusy) return; // a double tap sent two reset mails in the same second, and the newer one cancels the older link
   const email = String(document.querySelector('#email')?.value || '').trim();
   if (!email) { notice(t('auth.forgotNeedsEmail'), 'error'); return; }
+  forgotBusy = true;
   try {
     if (!supabase) throw new Error(t('msg.connection'));
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -769,6 +781,8 @@ async function handleForgotPassword() {
     notice(t('auth.forgotSent'), 'ok');
   } catch (error) {
     notice(friendlyError(error, 'msg.network'), 'error');
+  } finally {
+    setTimeout(() => { forgotBusy = false; }, 3000);
   }
 }
 
