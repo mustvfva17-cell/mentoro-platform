@@ -228,6 +228,9 @@ const STRINGS = {
     'msg.profileNotSaved': 'أُنشئ حسابك، لكن بيانات الجامعة لم تُحفظ. أرسلها لفريق mentoro على واتساب.',
     'msg.phoneNotSaved': 'تم إنشاء حسابك، لكن رقم الموبايل لم يُحفظ. أرسله لفريق mentoro على واتساب.',
     'msg.uploadFailed': 'تعذّر رفع الملف. جرّب صورة أصغر أو صيغة أخرى.',
+    'pick.title': 'اختر التخصص لإرسال طلبك', 'pick.lede': 'وصلت بطاقتك. اختر التخصص الذي تريد البدء به حتى يصل طلبك إلى فريق المراجعة.',
+    'pick.choose': 'اختر التخصص', 'pick.send': 'أرسل الطلب', 'pick.none': 'اختر التخصص أولًا.',
+    'admin.waitingTitle': 'رفعوا البطاقة ولم يختاروا تخصصًا', 'admin.waitingHint': 'ليس لهم طلب بعد. يظهر طلبهم في القائمة بعد أن يختاروا التخصص.', 'admin.waitingChip': 'ينتظر اختيار التخصص',
     'admin.noTemplate': 'لوجبوك هذا التخصص لم يُنشر بعد. انشر نسخة المنهج أولًا.',
     'admin.alreadyDecided': 'هذا الطلب تمت معالجته بالفعل. حدّث الصفحة.',
     'admin.reRequest': 'طلب متكرر — رُفض سابقًا',
@@ -451,6 +454,9 @@ const STRINGS = {
     'msg.profileNotSaved': 'Your account was created, but your university details were not saved. Send them to the mentoro team on WhatsApp.',
     'msg.phoneNotSaved': 'Your account was created, but your mobile number was not saved. Send it to the mentoro team on WhatsApp.',
     'msg.uploadFailed': 'The upload failed. Try a smaller image or another format.',
+    'pick.title': 'Pick a specialty to send your request', 'pick.lede': 'Your card is in. Choose the specialty you want to start with so your request reaches the review team.',
+    'pick.choose': 'Choose a specialty', 'pick.send': 'Send request', 'pick.none': 'Choose a specialty first.',
+    'admin.waitingTitle': 'Uploaded a card, no specialty chosen', 'admin.waitingHint': 'They have no request yet. It shows in the list once they pick a specialty.', 'admin.waitingChip': 'Waiting for a specialty',
     'admin.noTemplate': 'This specialty logbook is not published yet. Publish a curriculum version first.',
     'admin.alreadyDecided': 'This request was already handled. Refresh the page.',
     'admin.reRequest': 'Repeat request - refused before',
@@ -1078,7 +1084,14 @@ async function renderHome() {
   const leadTotal = lead ? totals[instanceOf(lead)?.id] || 0 : 0;
   const firstName = (state.profile?.full_name || '').split(' ')[0] || (state.lang === 'ar' ? 'دكتور' : 'doctor');
   const approved = openTrainings.length > 0;
+  const publishableSet = (!demo && !approved && !pending.length && state.documents.length > 0) ? await loadPublishableSpecialties() : null;
   const cardAccepted = state.documents.some((doc) => doc.status === 'APPROVED');
+  // A card with no open request goes nowhere: the review list only shows requests. Offer the
+  // specialty pick right here instead of leaving the trainee on a screen that looks finished.
+  const needsPick = !approved && !pending.length && state.documents.length > 0 && state.specialties.length > 0;
+  const pickable = needsPick
+    ? state.specialties.filter((item) => !trainingFor(item.id) && (!publishableSet || publishableSet.has(item.id)))
+    : [];
 
   shell(`
     <h1 class="page">${esc(t('home.hello', { name: firstName }))}</h1>
@@ -1087,6 +1100,20 @@ async function renderHome() {
       : esc(pending.length ? t('home.ledeAwaiting') : rejected.length ? t('home.ledeRefused') : t('home.ledeEmpty'))}</p>
     ${profileLine(state.profile) ? `<div class="who-line"><span class="chip chip--soft">${esc(profileLine(state.profile))}</span></div>` : ''}
     ${rejected.length ? `<div class="notice notice--error" style="margin-top:14px">${rejected.map((item) => `${esc(specialtyName(item.specialties || {}))}: ${esc(t('home.rowRejected'))}${item.decision_note ? ' — ' + esc(t('home.rejectedNote', { note: item.decision_note })) : ' — ' + esc(t('home.rejectedNoNote'))}`).join('<br>')}</div>` : ''}
+
+    ${pickable.length ? `<section class="card" id="pick-card" style="margin-top:18px">
+      <h2>${esc(t('pick.title'))}</h2>
+      <p class="sub">${esc(t('pick.lede'))}</p>
+      <div class="form" style="margin-top:12px">
+        <div class="field">
+          <select id="pick-specialty" aria-label="${esc(t('pick.choose'))}">
+            <option value="">${esc(t('pick.choose'))}</option>
+            ${pickable.map((item) => `<option value="${esc(item.id)}">${esc(specialtyName(item))}</option>`).join('')}
+          </select>
+        </div>
+        <div class="actions"><button class="btn btn-primary btn-block" type="button" id="pick-request">${esc(t('pick.send'))}</button></div>
+      </div>
+    </section>` : ''}
 
     ${pending.length ? `<section class="card" style="margin-top:18px">
       <div class="row"><span class="chip chip--wait"><i class="dot"></i>${esc(t('wait.chip'))}</span><span class="sub">${esc(relativeTime(pending[0].requested_at))}</span></div>
@@ -1140,6 +1167,11 @@ async function renderHome() {
 
   bindCommon();
   bindOpenButtons();
+  document.querySelector('#pick-request')?.addEventListener('click', (event) => {
+    const chosen = String(document.querySelector('#pick-specialty')?.value || '');
+    if (!chosen) { notice(t('pick.none'), 'error'); return renderHome(); }
+    requestAccess(chosen, event.currentTarget);
+  });
   const cardFile = document.querySelector('#card-file');
   if (cardFile) cardFile.addEventListener('change', () => uploadCard(cardFile.files && cardFile.files[0]));
 }
@@ -1884,6 +1916,7 @@ async function renderAdmin() {
             hint: t('empty.traineesHint'),
             action: `<button class="btn btn-ghost btn-sm" type="button" data-tab="queue">${esc(t('empty.traineesAction'))}</button>`
           })}
+    ${state.adminTab === 'queue' && !state.adminError ? waitingSection() : ''}
     ${noticeMarkup()}
   `, { tabbar: tabbar('admin') });
 
@@ -1972,6 +2005,24 @@ function profileLine(profile) {
   const parts = [profile.university_name].filter(Boolean);
   if (profile.year_of_study) parts.push(yearLabel(profile.year_of_study, profile.graduation_year));
   return parts.join(' · ');
+}
+
+// Trainees who uploaded a card but never picked a specialty have no request, so the list above
+// cannot show them. They get their own short list so a card never sits unseen.
+function waitingSection() {
+  const waiting = state.waiting || [];
+  if (!waiting.length) return '';
+  return `<section class="card" style="margin-top:18px" id="admin-waiting">
+    <h2>${esc(t('admin.waitingTitle'))}</h2>
+    <p class="sub">${esc(t('admin.waitingHint'))}</p>
+    <div class="list" style="margin-top:12px">
+      ${waiting.map((item) => `<div class="list-row">
+        <div class="mark">${esc(initial(item.profiles?.full_name || item.profiles?.email || '?'))}</div>
+        <div class="body"><b>${esc(item.profiles?.full_name || item.profiles?.email || '')}</b><span dir="auto">${esc([profileLine(item.trainee_profiles), item.profiles?.email].filter(Boolean).join(' · '))}</span></div>
+        <span class="chip chip--wait">${esc(t('admin.waitingChip'))}</span>
+      </div>`).join('')}
+    </div>
+  </section>`;
 }
 
 function requestCard(item) {
@@ -2269,7 +2320,7 @@ async function loadPublishableSpecialties() {
 async function loadAdminData() {
   if (demo) {
     // Demo flags so every empty state can be reviewed on a phone without live rows.
-    if (params.get('empty')) { state.queue = []; return; }
+    if (params.get('empty')) { state.queue = []; state.waiting = []; return; }
     // ?fail=1 renders the failed-read state, so the "nothing is lost, retry" screen can be
     // reviewed on a phone the same way the empty states are.
     if (params.get('fail')) { state.adminError = t('admin.loadFailed'); state.queue = []; return; }
@@ -2278,6 +2329,7 @@ async function loadAdminData() {
       { id: 'demo-cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology', path: '/logbooks/cardiology/index.html', versionId: 'v2', status: 'DRAFT', isAssignable: false, templateActive: false },
       { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology', path: '', versionId: null, status: null, isAssignable: false, templateActive: null }
     ];
+    state.waiting = [{ trainee_profile_id: 'demo-w1', trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5 }, profiles: { full_name: 'مصطفى محمد', email: 'mustvfva17@gmail.com' } }];
     state.queue = [
       { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-1', trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5 }, documents: [{ id: 'demo-doc-1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] },
       { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-2', trainee_profiles: { university_name: 'طب طنطا', year_of_study: 7 }, documents: [] },
@@ -2338,6 +2390,20 @@ async function loadAdminData() {
       templateActive: best ? best.template.is_active !== false : null
     };
   });
+  state.waiting = [];
+  const { data: pendingDocs, error: pendingDocsError } = await supabase.from('verification_documents').select('trainee_profile_id,created_at').eq('status', 'PENDING').order('created_at', { ascending: false });
+  if (pendingDocsError) state.adminError = t('admin.loadFailed');
+  const waitingIds = [...new Set((pendingDocs || []).map((doc) => doc.trainee_profile_id).filter((id) => id && !ids.includes(id)))];
+  if (waitingIds.length) {
+    const [waitTrainees, waitProfiles] = await Promise.all([
+      supabase.from('trainee_profiles').select('profile_id,university_name,year_of_study,graduation_year,contact_phone').in('profile_id', waitingIds),
+      supabase.from('profiles').select('id,full_name,email').in('id', waitingIds)
+    ]);
+    if (waitTrainees.error || waitProfiles.error) state.adminError = t('admin.loadFailed');
+    const traineeById = Object.fromEntries((waitTrainees.data || []).map((row) => [row.profile_id, row]));
+    const profileById = Object.fromEntries((waitProfiles.data || []).map((row) => [row.id, row]));
+    state.waiting = waitingIds.map((id) => ({ trainee_profile_id: id, trainee_profiles: traineeById[id] || null, profiles: profileById[id] || null }));
+  }
   state.publishable = await loadPublishableSpecialties();
   state.queue = rows.map((row) => ({
     ...row,
