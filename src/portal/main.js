@@ -111,7 +111,9 @@ const STRINGS = {
     'home.rejectedNoNote': 'لم يُذكر سبب.',
     'home.meter': '{done} في خطة المنهج · {sessions}',
     'home.rowOpen': 'مفتوحة · {n}',
-    'home.available': '{n}'
+    'home.available': '{n}',
+    'home.ledeRefused': 'طلبك لم يُقبل. السبب ظاهر أسفل الصفحة، ويمكنك إرسال طلب جديد.',
+    'msg.specialtiesUnavailable': 'تعذّر تحميل قائمة التخصصات. اسحب لأسفل لتحديث الصفحة.'
   },
   en: {
     'nav.home': 'Home', 'nav.logbooks': 'Logbooks', 'nav.specialties': 'Specialties',
@@ -212,7 +214,9 @@ const STRINGS = {
     'home.rejectedNoNote': 'No reason was given.',
     'home.meter': '{done} curriculum · {sessions}',
     'home.rowOpen': 'Open · {n}',
-    'home.available': '{n}'
+    'home.available': '{n}',
+    'home.ledeRefused': 'Your request was refused. The reason is shown below, and you can send a new one.',
+    'msg.specialtiesUnavailable': 'The specialty list did not load. Pull down to refresh the page.'
   }
 };
 
@@ -399,7 +403,7 @@ function renderSignup(mode = 'signup') {
         ${isSignup ? `
         <div class="field">
           <label for="phone">${esc(t('field.phone'))}</label>
-          <input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
+          <input id="phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="11" placeholder="${esc(t('field.phonePh'))}">
           <span class="hint">${esc(t('field.phoneHint'))}</span>
         </div>` : ''}
         <div class="field">
@@ -410,6 +414,10 @@ function renderSignup(mode = 'signup') {
         <div class="field">
           <label for="university">${esc(t('field.university'))}</label>
           <input id="university" name="university" type="text" required placeholder="${esc(t('field.universityPh'))}">
+        </div>
+        <div class="field">
+          <label for="faculty">${esc(t('field.faculty'))}</label>
+          <input id="faculty" name="faculty" type="text" required placeholder="${esc(t('field.facultyPh'))}">
         </div>
         <div class="field">
           <label for="year">${esc(t('field.year'))}</label>
@@ -456,13 +464,22 @@ async function handleSignup(form) {
   const data = new FormData(form);
   const fullName = String(data.get('fullName') || '').trim();
   const email = String(data.get('email') || '').trim();
+  const phone = String(data.get('phone') || '').trim();
   const password = String(data.get('password') || '');
+  const university = String(data.get('university') || '').trim();
+  const faculty = String(data.get('faculty') || '').trim();
+  const year = Number(data.get('year') || 0) || null;
   const specialtyId = String(data.get('specialty') || '');
   button.disabled = true;
   notice(null);
+  let profileSaved = true;
   try {
     if (demo) { notice(t('msg.signupDone'), 'ok'); renderSignup('signup'); return; }
     if (!supabase) throw new Error(t('msg.connection'));
+    if (phone && !/^01[0-9]{9}$/.test(phone)) {
+      notice(t('field.phoneInvalid'), 'error');
+      return;
+    }
     const { data: created, error } = await supabase.auth.signUp({
       email, password, options: { data: { full_name: fullName } }
     });
@@ -472,17 +489,34 @@ async function handleSignup(form) {
       renderSignup('login');
       return;
     }
-    await supabase.rpc('provision_current_trainee', { p_full_name: fullName });
-    await supabase.from('trainee_profiles').upsert({
-      profile_id: created.user.id,
-      university_name: String(data.get('university') || '').trim(),
-      year_of_study: Number(data.get('year') || 0) || null
+    const provisioned = await supabase.rpc('provision_current_trainee', { p_full_name: fullName });
+    if (provisioned.error) throw provisioned.error;
+    // The profile goes through the trainee RPC, which is the only supported write path:
+    // the table is read-only to the browser, so the old direct upsert failed with a 403
+    // and left university and year NULL without telling anybody.
+    const saved = await supabase.rpc('update_current_trainee_profile', {
+      p_full_name: fullName,
+      p_university_name: university,
+      p_faculty_name: faculty,
+      p_year_of_study: year
     });
-    if (specialtyId) await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
-    notice(t('msg.signupDone'), 'ok');
+    if (saved.error) {
+      profileSaved = false;
+      notice(t('msg.profileNotSaved'), 'error');
+    }
+    if (phone) {
+      // Optional: the number is only used by the review team to reach the trainee.
+      const contact = await supabase.rpc('set_my_contact_phone', { p_phone: phone });
+      if (contact.error) profileSaved = false;
+    }
+    if (specialtyId) {
+      const request = await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
+      if (request.error) notice(friendlyError(request.error, 'msg.requestError'), 'error');
+    }
+    if (profileSaved) notice(t('msg.signupDone'), 'ok');
     await boot();
   } catch (error) {
-    notice(error.message || t('msg.signupError'), 'error');
+    notice(friendlyError(error, 'msg.signupError'), 'error');
   } finally {
     button.disabled = false;
   }
@@ -503,7 +537,7 @@ async function handleLogin(form) {
     if (error) throw error;
     await boot();
   } catch (error) {
-    notice(error.message || t('msg.loginError'), 'error');
+    notice(friendlyError(error, 'msg.loginError'), 'error');
   } finally {
     button.disabled = false;
   }
@@ -543,6 +577,7 @@ async function renderHome() {
   state.route = 'home';
   const openTrainings = state.trainings.filter((item) => ['CONFIRMED', 'ACTIVE'].includes(item.status));
   const pending = state.access.filter((item) => item.status === 'REQUESTED');
+  const rejected = state.access.filter((item) => item.status === 'REJECTED');
   const lead = openTrainings[0] || null;
   const summaries = {};
   if (!demo) {
@@ -555,18 +590,21 @@ async function renderHome() {
   }
   const leadSpecialty = lead ? (lead.specialties || {}) : null;
   const leadSummary = lead ? summaries[instanceOf(lead)?.id] || { roadmap_done: 0, sessions: 0 } : null;
-  const leadPercent = leadSummary ? Math.min(100, Math.round(((leadSummary.roadmap_done || 0) / 68) * 100)) : 0;
+  const totals = demo ? {} : await loadRoadmapTotals(openTrainings);
+  const leadTotal = lead ? totals[instanceOf(lead)?.id] || 0 : 0;
+  const leadPercent = leadTotal ? Math.min(100, Math.round(((leadSummary.roadmap_done || 0) / leadTotal) * 100)) : null;
   const firstName = (state.profile?.full_name || '').split(' ')[0] || (state.lang === 'ar' ? 'دكتور' : 'doctor');
 
   shell(`
     <p class="eyebrow">${esc(t('home.eyebrow'))}</p>
     <h1 class="page">${esc(t('home.hello', { name: firstName }))}</h1>
     <p class="lede">${openTrainings.length
-      ? `${esc(t(openTrainings.length === 1 ? 'home.ledeOpen1' : 'home.ledeOpen', { n: num(openTrainings.length) }))}${pending.length ? esc(t(pending.length === 1 ? 'home.ledePending1' : 'home.ledePending', { n: num(pending.length) })) : ''}.`
-      : esc(pending.length ? t('home.ledeAwaiting') : t('home.ledeEmpty'))}</p>
+      ? `${esc(countPhrase('logbooks', openTrainings.length))}${pending.length ? '، و' + esc(countPhrase('requests', pending.length)) : ''}.`
+      : esc(pending.length ? t('home.ledeAwaiting') : rejected.length ? t('home.ledeRefused') : t('home.ledeEmpty'))}</p>
+    ${rejected.length ? `<div class="notice notice--error" style="margin-top:14px">${rejected.map((item) => `${esc(specialtyName(item.specialties || {}))}: ${esc(t('home.rowRejected'))} — ${item.decision_note ? esc(t('home.rejectedNote', { note: item.decision_note })) : esc(t('home.rejectedNoNote'))}`).join('<br>')}</div>` : ''}
 
     ${lead ? `
-    <section class="card card--lead" style="margin-top:18px">
+    <section class="card card--lead" id="section-logbooks" style="margin-top:18px">
       <div class="row">
         <span class="chip chip--ok"><i class="dot"></i>${esc(t('chip.approved'))}</span>
         <span class="sub">${esc(relativeTime(leadSummary.updated_at || lead.starts_at))}</span>
@@ -574,10 +612,10 @@ async function renderHome() {
       <h2 style="margin-top:12px">${esc(t('home.leadTitle', { specialty: specialtyName(leadSpecialty) }))}</h2>
       <p class="sub">${esc(lead.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
       <div class="progress">
-        <div class="track"><i style="width:${leadPercent}%"></i></div>
+        <div class="track"><i style="width:${leadPercent === null ? 0 : leadPercent}%"></i></div>
         <div class="meter-meta">
-          <span>${esc(t('home.meter', { done: num(leadSummary.roadmap_done || 0), sessions: num(leadSummary.sessions || 0) }))}</span>
-          <b>${num(leadPercent)}%</b>
+          <span>${esc(t('home.meter', { done: countPhrase('items', leadSummary.roadmap_done || 0), sessions: countPhrase('entries', leadSummary.sessions || 0) }))}</span>
+          ${leadPercent === null ? '' : `<b>${num(leadPercent)}%</b>`}
         </div>
       </div>
       <div class="actions">
@@ -598,7 +636,7 @@ async function renderHome() {
       <p class="hint">${esc(t('card.hint'))}</p>
     </section>
 
-    <div class="section-head"><h2>${esc(t('home.specialties'))}</h2><span>${esc(t('home.available', { n: num(state.specialties.length) }))}</span></div>
+    <div class="section-head" id="section-specialties"><h2>${esc(t('home.specialties'))}</h2><span>${esc(t('home.available', { n: countPhrase('specialties', state.specialties.length) }))}</span></div>
     <div class="list">
       ${state.specialties.map((specialty) => {
         const training = trainingFor(specialty.id);
@@ -607,15 +645,22 @@ async function renderHome() {
         if (training) {
           return `<div class="list-row">
             <div class="mark">${esc(initial(name))}</div>
-            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowOpen', { n: num(state.trainings.filter((row) => row.specialty_id === specialty.id).length) }))}</span></div>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowOpen', { n: countPhrase('trainings', state.trainings.filter((row) => row.specialty_id === specialty.id).length) }))}</span></div>
             <span class="chip chip--ok">${esc(t('chip.open'))}</span>
+          </div>`;
+        }
+        if (access?.status === 'REJECTED') {
+          return `<div class="list-row">
+            <div class="mark mark--locked">${esc(initial(name))}</div>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowRejected'))}${access.decision_note ? ' · ' + esc(access.decision_note) : ''}</span></div>
+            <button class="btn btn-ghost btn-sm" type="button" data-request="${esc(specialty.id)}" data-repeat="1">${esc(t('home.reRequest'))}</button>
           </div>`;
         }
         if (access?.status === 'REQUESTED') {
           return `<div class="list-row">
             <div class="mark">${esc(initial(name))}</div>
             <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowPending'))}</span></div>
-            <span class="chip chip--red">${esc(t('chip.review'))}</span>
+            <span class="chip chip--wait">${esc(t('chip.review'))}</span>
           </div>`;
         }
         return `<div class="list-row">
@@ -634,7 +679,7 @@ async function renderHome() {
     button.addEventListener('click', () => openLogbook(button.dataset.open));
   });
   document.querySelectorAll('[data-request]').forEach((button) => {
-    button.addEventListener('click', () => requestAccess(button.dataset.request, button));
+    button.addEventListener('click', () => requestAccess(button.dataset.request, button, { repeat: button.dataset.repeat === '1' }));
   });
   const cardFile = document.querySelector('#card-file');
   if (cardFile) cardFile.addEventListener('change', () => uploadCard(cardFile.files && cardFile.files[0]));
@@ -680,23 +725,30 @@ async function uploadCard(file) {
     await loadTraineeData();
     await renderHome();
   } catch (error) {
-    notice(error?.message || t('card.failed'), 'error');
+    notice(friendlyError(error, 'card.failed'), 'error');
     await renderHome();
   }
 }
 
-async function requestAccess(specialtyId, button) {
+async function requestAccess(specialtyId, button, { repeat = false } = {}) {
+  // A refused request must never quietly slide back into the admin queue: the trainee is
+  // told why it was refused, and a second attempt is an explicit, confirmed action that
+  // arrives at the reviewer marked as a repeat.
+  if (repeat && !window.confirm(t('home.reRequestConfirm'))) return;
   button.disabled = true;
   try {
     if (demo) { notice(t('msg.requestSent'), 'ok'); return renderHome(); }
-    const { data: accessId, error } = await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
+    const { data: accessId, error } = await supabase.rpc('request_specialty_access', {
+      p_specialty_id: specialtyId,
+      p_note: repeat ? 'REPEAT_REQUEST' : null
+    });
     if (error) throw error;
     notifyReviewer(accessId);
     notice(t('msg.requestSent'), 'ok');
     await loadTraineeData();
     await renderHome();
   } catch (error) {
-    notice(error.message || t('msg.requestError'), 'error');
+    notice(friendlyError(error, 'msg.requestError'), 'error');
     await renderHome();
   } finally {
     button.disabled = false;
@@ -851,7 +903,7 @@ async function openVerificationImage(objectPath, button) {
     const opened = window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
     if (!opened) notice(t('msg.popup'), 'error');
   } catch (error) {
-    notice(t('admin.imageError'), 'error');
+    notice(friendlyError(error, 'admin.imageError'), 'error');
   } finally {
     button.disabled = false;
   }
@@ -919,7 +971,7 @@ async function decide(accessId, decision, button) {
     await loadAdminData();
     await renderAdmin();
   } catch (error) {
-    notice(error.message || t('admin.decideError'), 'error');
+    notice(friendlyError(error, 'admin.decideError'), 'error');
     await renderAdmin();
   } finally {
     button.disabled = false;
@@ -937,7 +989,7 @@ async function revoke(accessId, button) {
     await loadAdminData();
     await renderAdmin();
   } catch (error) {
-    notice(error.message || t('admin.revokeError'), 'error');
+    notice(friendlyError(error, 'admin.revokeError'), 'error');
     await renderAdmin();
   } finally {
     button.disabled = false;
@@ -986,10 +1038,36 @@ async function loadTraineeData() {
     supabase.from('trainee_profiles').select('university_name,faculty_name,year_of_study').eq('profile_id', state.user.id).maybeSingle(),
     supabase.from('verification_documents').select('id,document_type,status,object_path,created_at').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false })
   ]);
+  const failed = [accessResult, trainingResult, traineeResult, documentResult].find((result) => result.error);
+  if (failed) notice(friendlyError(failed.error, 'msg.network'), 'error');
   state.access = accessResult.data || [];
   state.trainings = trainingResult.data || [];
   state.documents = documentResult.data || [];
   if (traineeResult.data) state.profile = { ...state.profile, ...traineeResult.data };
+}
+
+// The roadmap total lives in each specialty's content.json next to its logbook. Without
+// it the portal had to divide by a hard-coded 68, which understated every specialty that
+// has a different number of items. When the file cannot be read the meter shows counts
+// only instead of a made-up percentage.
+async function loadRoadmapTotals(trainings) {
+  const totals = {};
+  await Promise.all(trainings.map(async (training) => {
+    const instance = instanceOf(training);
+    const path = htmlPathOf(training);
+    if (!instance || !path) return;
+    try {
+      const response = await fetch(path.replace(/[^/]+$/, 'content.json'), { cache: 'force-cache' });
+      if (!response.ok) return;
+      const content = await response.json();
+      if (!Array.isArray(content?.roadmap)) return;
+      const trackable = content.roadmap.filter((row) => Array.isArray(row) && row[1] && row[1] !== '—');
+      if (trackable.length) totals[instance.id] = trackable.length;
+    } catch (error) {
+      /* no total: the meter falls back to counts */
+    }
+  }));
+  return totals;
 }
 
 async function loadAdminData() {
