@@ -4,6 +4,8 @@ import { createClient } from '@supabase/supabase-js';
 const app = document.querySelector('#app');
 const params = new URLSearchParams(window.location.search);
 const demo = import.meta.env.DEV && params.has('demo');
+// Demo-only: compare a neutral primary action against the brand red on the same screen.
+if (demo && params.get('primary') === 'neutral') document.documentElement.dataset.primary = 'neutral';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -71,6 +73,39 @@ const STRINGS = {
     'logbooks.title': 'اللوجبوك',
     'logbooks.empty': 'لا توجد لوحة مفتوحة بعد. اطلب تخصصًا من صفحة التخصصات، ويُفتح لوجبوكه بعد الموافقة.',
     'logbooks.goSpecialties': 'اذهب إلى التخصصات',
+    'logbooks.back': 'كل اللوجبوكات',
+    'hub.progress': 'التقدم في خطة المنهج',
+    'hub.sections': 'أقسام اللوجبوك',
+    'hub.recent': 'آخر ما سجّلت',
+    'hub.noRecent': 'لم تسجّل شيئًا بعد. أول جلسة أو حالة تكتبها تظهر هنا.',
+    'hub.roadmap': 'الخطة السريرية',
+    'hub.sessions': 'الجلسات السريرية',
+    'hub.cases': 'الحالات السريرية',
+    'hub.procedures': 'الإجراءات والمناقشات',
+    'hub.emergency': 'الطوارئ',
+    'hub.reflection': 'التأمل',
+    'hub.open': 'افتح اللوجبوك',
+    'hub.lastActivity': 'آخر تحديث {when}',
+    'hub.ofTotal': '{done} من {total}',
+    'hub.typeSession': 'جلسة سريرية',
+    'hub.typeCase': 'حالة سريرية',
+    'hub.typeProcedure': 'إجراء',
+    'hub.typeDiscussion': 'مناقشة تعليمية',
+    'hub.typeEmergency': 'تعرض طارئ',
+    'hub.logged': 'مكتوب',
+    'hub.notYet': 'لم يُكتب بعد',
+    'empty.logbooksTitle': 'لا لوجبوك مفتوح بعد',
+    'empty.logbooksHint': 'اطلب تخصصًا، ويُفتح لوجبوكه بعد موافقة فريق mentoro.',
+    'empty.planTitle': 'خطة المنهج غير محمّلة',
+    'empty.planHint': 'لم يُعثر على ملف المنهج لهذا اللوجبوك، فلا يمكن حساب التقدم. افتح اللوجبوك وسجّل بنودك، وسيظهر العدد عند تحميل الخطة.',
+    'empty.queueTitle': 'لا طلبات جديدة الآن',
+    'empty.queueHint': 'كل طلب جديد يصل هنا فورًا. المتدربون المعتمدون في التبويب الثاني.',
+    'empty.queueAction': 'المتدربون المعتمدون',
+    'empty.traineesTitle': 'لا متدربين معتمدين بعد',
+    'empty.traineesHint': 'بعد أول موافقة يظهر المتدرب هنا، ويمكنك إلغاء وصوله في أي وقت.',
+    'empty.traineesAction': 'الطلبات',
+    'empty.specialtiesTitle': 'لا تخصصات متاحة الآن',
+    'empty.specialtiesHint': 'لم تُضف تخصصات إلى المنصة بعد. راجع فريق mentoro.',
     'specialties.title': 'التخصصات',
     'specialties.lede': 'كل تخصص وحالته: مفتوح، أو قيد المراجعة، أو يحتاج موافقة قبل فتح اللوجبوك.',
     'specialties.note': 'الموافقة تفتح لوجبوك التخصص كاملًا، ويمكنك طلب تخصص آخر في أي وقت.',
@@ -92,6 +127,7 @@ const STRINGS = {
     'admin.rejectReasonPrompt': 'سبب الرفض (سيظهر للمتدرب):',
     'admin.rejectReasonRequired': 'اكتب سبب الرفض أولًا حتى يراه المتدرب.',
     'admin.afterSpecialty': '{specialty} · {when}',
+    'common.busy': 'جارٍ…',
     'time.now': 'الآن', 'time.minutes': 'من {n} دقيقة', 'time.hours': 'من {n} ساعة', 'time.days': 'من {n} يوم',
     'msg.requestSent': 'أُرسل طلبك إلى فريق mentoro. بعد قبولك يُفتح اللوجبوك هنا.',
     'msg.signupDone': 'وصل طلبك. بعد قبولك يُفتح هنا لوجبوك تخصصك.',
@@ -193,6 +229,39 @@ const STRINGS = {
     'logbooks.title': 'Logbooks',
     'logbooks.empty': 'No logbook is open yet. Request a specialty from the Specialties page and its logbook opens once you are approved.',
     'logbooks.goSpecialties': 'Go to Specialties',
+    'logbooks.back': 'All logbooks',
+    'hub.progress': 'Progress through the curriculum',
+    'hub.sections': 'Logbook sections',
+    'hub.recent': 'What you logged last',
+    'hub.noRecent': 'Nothing logged yet. Your first session or case shows up here.',
+    'hub.roadmap': 'Clinical roadmap',
+    'hub.sessions': 'Clinical sessions',
+    'hub.cases': 'Clinical cases',
+    'hub.procedures': 'Procedures and discussions',
+    'hub.emergency': 'Emergency',
+    'hub.reflection': 'Reflection',
+    'hub.open': 'Open the logbook',
+    'hub.lastActivity': 'Last update {when}',
+    'hub.ofTotal': '{done} of {total}',
+    'hub.typeSession': 'Clinical session',
+    'hub.typeCase': 'Clinical case',
+    'hub.typeProcedure': 'Procedure',
+    'hub.typeDiscussion': 'Teaching discussion',
+    'hub.typeEmergency': 'Emergency exposure',
+    'hub.logged': 'Written',
+    'hub.notYet': 'Not written yet',
+    'empty.logbooksTitle': 'No logbook open yet',
+    'empty.logbooksHint': 'Request a specialty and its logbook opens once the mentoro team approves you.',
+    'empty.planTitle': 'The curriculum plan is not loaded',
+    'empty.planHint': 'No curriculum file was found for this logbook, so progress cannot be counted. Open the logbook and keep logging; the count appears once the plan loads.',
+    'empty.queueTitle': 'No new requests right now',
+    'empty.queueHint': 'Every new request lands here. Approved trainees are in the second tab.',
+    'empty.queueAction': 'Approved trainees',
+    'empty.traineesTitle': 'No approved trainees yet',
+    'empty.traineesHint': 'Once you approve someone they appear here, and you can revoke access at any time.',
+    'empty.traineesAction': 'Requests',
+    'empty.specialtiesTitle': 'No specialties available',
+    'empty.specialtiesHint': 'No specialties have been added to the platform yet. Check with the mentoro team.',
     'specialties.title': 'Specialties',
     'specialties.lede': 'Every specialty and where it stands: open, under review, or waiting for approval before its logbook opens.',
     'specialties.note': 'Approval opens the whole specialty logbook. You can request another specialty at any time.',
@@ -214,6 +283,7 @@ const STRINGS = {
     'admin.rejectReasonPrompt': 'Reason for rejection (the trainee will see it):',
     'admin.rejectReasonRequired': 'Write a reason first so the trainee sees it.',
     'admin.afterSpecialty': '{specialty} · {when}',
+    'common.busy': 'Working…',
     'time.now': 'just now', 'time.minutes': '{n} min ago', 'time.hours': '{n} h ago', 'time.days': '{n} d ago',
     'msg.requestSent': 'Your request went to the mentoro team. The logbook opens here once you are approved.',
     'msg.signupDone': 'Your request is in. Your specialty logbook opens here once you are approved.',
@@ -271,6 +341,7 @@ const state = {
   queue: [],
   documents: [],
   adminTab: 'queue',
+  hubInstance: null,
   publishable: null,
   notice: null
 };
@@ -347,7 +418,8 @@ const COUNT_FORMS = {
     specialties: ['لا تخصصات', 'تخصص واحد', 'تخصصان', '{n} تخصصات', '{n} تخصصًا'],
     minutes: ['الآن', 'من دقيقة', 'من دقيقتين', 'من {n} دقائق', 'من {n} دقيقة'],
     hours: ['الآن', 'من ساعة', 'من ساعتين', 'من {n} ساعات', 'من {n} ساعة'],
-    days: ['الآن', 'من يوم', 'من يومين', 'من {n} أيام', 'من {n} يوم']
+    days: ['الآن', 'من يوم', 'من يومين', 'من {n} أيام', 'من {n} يوم'],
+    docs: ['لا مستندات', 'مستند واحد', 'مستندان', '{n} مستندات', '{n} مستندًا']
   },
   en: {
     logbooks: ['no open logbooks', '1 open logbook', '2 open logbooks', '{n} open logbooks', '{n} open logbooks'],
@@ -358,7 +430,8 @@ const COUNT_FORMS = {
     specialties: ['0 specialties', '1 specialty', '2 specialties', '{n} specialties', '{n} specialties'],
     minutes: ['just now', '1 min ago', '2 min ago', '{n} min ago', '{n} min ago'],
     hours: ['just now', '1 h ago', '2 h ago', '{n} h ago', '{n} h ago'],
-    days: ['just now', '1 d ago', '2 d ago', '{n} d ago', '{n} d ago']
+    days: ['just now', '1 d ago', '2 d ago', '{n} d ago', '{n} d ago'],
+    docs: ['no documents', '1 document', '2 documents', '{n} documents', '{n} documents']
   }
 };
 function countPhrase(kind, value) {
@@ -605,7 +678,8 @@ const ICON = {
   admin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8"/><path d="M8 12.5h8"/><path d="M8 16.5h5"/></svg>',
   logbooks: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5H18a1.5 1.5 0 0 1 1.5 1.5v15H6.5A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 3.5Z"/><path d="M8.5 3.5v16"/><path d="M12 8h4.5"/><path d="M12 11.5h4.5"/></svg>',
   specialties: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>',
-  account: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>'
+  account: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>',
+  inbox: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 6.2 5.2A2 2 0 0 1 8.1 3.8h7.8a2 2 0 0 1 1.9 1.4L20 13.5"/><path d="M4 13.5h4l1.2 2.4h5.6L16 13.5h4v4.3a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 17.8Z"/></svg>'
 };
 
 function tabbar(active) {
@@ -648,6 +722,17 @@ function htmlPathOf(training) {
   const versionRelation = instanceOf(training)?.logbook_template_versions;
   const version = Array.isArray(versionRelation) ? versionRelation[0] : versionRelation;
   return version?.template_definition?.html_path || '';
+}
+
+// One empty state for every screen that can have nothing to show: a mark, what is
+// missing, what happens next, and the way on. A bare sentence left the reader stuck.
+function emptyState({ icon = ICON.inbox, title, hint, action = '' }) {
+  return `<section class="empty">
+      <span class="empty-mark">${icon}</span>
+      <b>${esc(title)}</b>
+      <p>${esc(hint)}</p>
+      ${action ? `<div class="empty-action">${action}</div>` : ''}
+    </section>`;
 }
 
 function meterBlock(summary, total) {
@@ -750,11 +835,150 @@ async function renderHome() {
   if (cardFile) cardFile.addEventListener('change', () => uploadCard(cardFile.files && cardFile.files[0]));
 }
 
-// The logbook tab is its own screen: every open logbook with its place in the curriculum.
-async function renderLogbooks() {
+// The hub is what one open logbook should land on: where the trainee is in the real
+// curriculum, what the logbook is made of, what they logged last, and the way in.
+const HUB_SECTION_KEYS = ['roadmap', 'sessions', 'cases', 'procedures', 'emergency', 'reflection'];
+
+function entryTitle(type, item) {
+  const first = (value) => (typeof value === 'string' && value.trim() ? value.trim() : '');
+  if (type === 'session') return first(item.focus) || first(item.setting) || t('hub.typeSession');
+  if (type === 'case') return first(item.presentation) || first(item.dx) || t('hub.typeCase');
+  if (type === 'procedure') return first(item.procedure) || first(item.topic) || t('hub.typeProcedure');
+  return first(item.complaint) || first(item.template) || t('hub.typeEmergency');
+}
+
+function entryTypeLabel(type, item) {
+  if (type === 'session') return t('hub.typeSession');
+  if (type === 'case') return t('hub.typeCase');
+  if (type === 'procedure') return item.role === 'Discussion' ? t('hub.typeDiscussion') : t('hub.typeProcedure');
+  return t('hub.typeEmergency');
+}
+
+// Every entry type the logbook writes, newest first, capped for the hub.
+function recentEntries(state_) {
+  const rows = [];
+  const push = (type, list) => (Array.isArray(list) ? list : []).forEach((item) => {
+    if (!item) return;
+    rows.push({ type, item, date: String(item.date || '') });
+  });
+  push('session', state_?.sessions);
+  push('case', state_?.cases);
+  push('procedure', state_?.procedures);
+  push('emergency', state_?.emergency);
+  return rows
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    .slice(0, 3);
+}
+
+async function loadLogbookState(instanceId) {
+  if (demo) return demoLogbookState();
+  try {
+    const { data, error } = await supabase.rpc('get_my_logbook_html_state', { p_instance_id: instanceId });
+    if (error || !data) return null;
+    return data.state || null;
+  } catch (error) {
+    return null;
+  }
+}
+
+// Demo data so the hub can be reviewed without a live logbook behind it.
+function demoLogbookState() {
+  return {
+    roadmap: { '1': 'done', '2': 'done', '3': 'done', '4': 'done' },
+    sessions: [
+      { date: '2026-12-02', setting: 'Ward', focus: 'اعتلال عضلة القلب' },
+      { date: '2026-11-27', setting: 'CCU', focus: 'قصور القلب الحاد' }
+    ],
+    cases: [{ date: '2026-12-01', presentation: 'ألم صدر عند الجهد' }],
+    procedures: [{ date: '2026-11-29', procedure: 'تخطيط القلب' }],
+    emergency: [{ date: '2026-11-20', complaint: 'خفقان' }],
+    reflection: { next: 'x' }
+  };
+}
+
+async function renderLogbookHub(instanceId) {
   if (state.isAdmin) return renderAdmin();
   state.route = 'logbooks';
   const openTrainings = openTrainingsOf();
+  const training = openTrainings.find((item) => instanceOf(item)?.id === instanceId) || null;
+  if (!training) return renderLogbookList(openTrainings);
+  const instance = instanceOf(training);
+  const summaries = await loadSummaries([training]);
+  const summary = summaries[instance?.id] || {};
+  const totals = demo ? {} : await loadRoadmapTotals([training]);
+  // Demo has no curriculum file behind it, so it carries its own denominator unless the
+  // screenshot needs the "no plan loaded" state.
+  const total = demo ? (params.get('noplan') ? 0 : 117) : totals[instance?.id] || 0;
+  const logbookState = await loadLogbookState(instance.id);
+  const done = summary.roadmap_done || (logbookState?.roadmap
+    ? Object.values(logbookState.roadmap).filter((value) => value === 'done').length
+    : 0);
+  const percent = total ? Math.min(100, Math.round((done / total) * 100)) : null;
+  const countOf = (key, fallback) => (Array.isArray(logbookState?.[key]) ? logbookState[key].length : fallback || 0);
+  const sections = [
+    { key: 'roadmap', name: t('hub.roadmap'), count: total ? t('hub.ofTotal', { done: num(done), total: num(total) }) : countPhrase('items', done) },
+    { key: 'sessions', name: t('hub.sessions'), count: countPhrase('entries', countOf('sessions', summary.sessions)) },
+    { key: 'cases', name: t('hub.cases'), count: countPhrase('entries', countOf('cases', summary.cases)) },
+    { key: 'procedures', name: t('hub.procedures'), count: countPhrase('entries', countOf('procedures', summary.procedures)) },
+    { key: 'emergency', name: t('hub.emergency'), count: countPhrase('entries', countOf('emergency', 0)) },
+    { key: 'reflection', name: t('hub.reflection'), count: logbookState?.reflection && Object.keys(logbookState.reflection).length ? t('hub.logged') : t('hub.notYet') }
+  ];
+  const recent = recentEntries(logbookState);
+  const specialty = specialtyName(training.specialties || {});
+
+  shell(`
+    ${openTrainings.length > 1 ? `<button class="link-quiet back-link" type="button" data-back-hub>&larr; ${esc(t('logbooks.back'))}</button>` : ''}
+    <h1 class="page">${esc(specialty)}</h1>
+    <p class="lede">${esc(training.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
+
+    ${total ? `<section class="card card--lead" style="margin-top:16px">
+      <div class="hub-progress">
+        <b>${num(percent)}%</b>
+        <span>${esc(t('hub.progress'))}</span>
+      </div>
+      <div class="progress">
+        <div class="track"><i style="width:${percent}%"></i></div>
+        <div class="meter-meta">
+          <span>${esc(t('hub.ofTotal', { done: num(done), total: num(total) }))}</span>
+          <span>${esc(summary.updated_at ? t('hub.lastActivity', { when: relativeTime(summary.updated_at) }) : '')}</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary btn-block" type="button" data-open="${esc(instance.id)}">${esc(t('hub.open'))}</button>
+      </div>
+    </section>` : `<div style="margin-top:16px">${emptyState({
+        icon: ICON.logbooks,
+        title: t('empty.planTitle'),
+        hint: t('empty.planHint'),
+        action: `<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(instance.id)}">${esc(t('hub.open'))}</button>`
+      })}</div>`}
+
+    <div class="section-head"><h2>${esc(t('hub.sections'))}</h2></div>
+    <div class="list hub-sections">
+      ${sections.map((section) => `<div class="hub-section">
+        <span class="name">${esc(section.name)}</span>
+        <span class="count">${esc(section.count)}</span>
+      </div>`).join('')}
+    </div>
+
+    <div class="section-head"><h2>${esc(t('hub.recent'))}</h2></div>
+    ${recent.length
+      ? `<div class="list">${recent.map((row) => `<div class="entry-row">
+          <span class="what">${esc(entryTypeLabel(row.type, row.item))} · ${esc(entryTitle(row.type, row.item))}</span>
+          <span class="when">${esc(row.date || '')}</span>
+        </div>`).join('')}</div>`
+      : `<p class="caption" style="text-align:start">${esc(t('hub.noRecent'))}</p>`}
+  `, { tabbar: tabbar('logbooks') });
+  bindCommon();
+  bindOpenButtons();
+  document.querySelector('[data-back-hub]')?.addEventListener('click', () => {
+    state.hubInstance = null;
+    renderLogbooks();
+  });
+}
+
+// The list is only for a trainee with more than one open logbook.
+async function renderLogbookList(openTrainings) {
   const summaries = await loadSummaries(openTrainings);
   const totals = demo ? {} : await loadRoadmapTotals(openTrainings);
   const rows = openTrainings.map((training) => {
@@ -769,20 +993,46 @@ async function renderLogbooks() {
       <p class="sub">${esc(training.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
       ${meterBlock(summary, total)}
       <div class="actions">
-        <button class="btn btn-primary btn-block" type="button" data-open="${esc(instance?.id || '')}">${esc(t('home.open'))}</button>
+        <button class="btn btn-primary btn-block" type="button" data-hub="${esc(instance?.id || '')}">${esc(t('home.open'))}</button>
       </div>
     </section>`;
   });
   shell(`
     <h1 class="page">${esc(t('logbooks.title'))}</h1>
     <p class="lede">${esc(countPhrase('logbooks', openTrainings.length))}.</p>
-    ${rows.join('') || `<section class="card" style="margin-top:14px">
-      <p class="sub">${esc(t('logbooks.empty'))}</p>
-      <div class="actions"><a class="btn btn-ghost btn-block" href="#specialties" data-go="specialties">${esc(t('logbooks.goSpecialties'))}</a></div>
-    </section>`}
+    ${rows.join('')}
   `, { tabbar: tabbar('logbooks') });
   bindCommon();
-  bindOpenButtons();
+  document.querySelectorAll('[data-hub]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.hubInstance = button.dataset.hub;
+      renderLogbooks();
+    });
+  });
+}
+
+async function renderLogbooks() {
+  if (state.isAdmin) return renderAdmin();
+  state.route = 'logbooks';
+  const openTrainings = openTrainingsOf();
+  if (!openTrainings.length) {
+    shell(`
+      <h1 class="page">${esc(t('logbooks.title'))}</h1>
+      <div style="margin-top:16px">${emptyState({
+        icon: ICON.logbooks,
+        title: t('empty.logbooksTitle'),
+        hint: t('empty.logbooksHint'),
+        action: `<a class="btn btn-ghost btn-sm" href="#specialties" data-go="specialties">${esc(t('logbooks.goSpecialties'))}</a>`
+      })}</div>
+    `, { tabbar: tabbar('logbooks') });
+    bindCommon();
+    return;
+  }
+  const target = state.hubInstance && openTrainings.some((item) => instanceOf(item)?.id === state.hubInstance)
+    ? state.hubInstance
+    : (openTrainings.length === 1 ? instanceOf(openTrainings[0])?.id : null);
+  if (target) return renderLogbookHub(target);
+  return renderLogbookList(openTrainings);
 }
 
 // The specialties tab is the catalogue: what is open, what is pending, what can be asked for.
@@ -793,7 +1043,8 @@ async function renderSpecialties() {
   shell(`
     <h1 class="page">${esc(t('specialties.title'))}</h1>
     <p class="lede">${esc(t('specialties.lede'))}</p>
-    <div class="list" style="margin-top:14px">
+    ${state.specialties.length ? '' : `<div style="margin-top:14px">${emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })}</div>`}
+    <div class="list" style="margin-top:14px" ${state.specialties.length ? '' : 'hidden'}>
       ${state.specialties.map((specialty) => {
         const training = trainingFor(specialty.id);
         const access = latest.get(specialty.id) || null;
@@ -826,7 +1077,7 @@ async function renderSpecialties() {
         </div>`;
       }).join('')}
     </div>
-    <p class="caption">${esc(t('specialties.note'))}</p>
+    ${state.specialties.length ? `<p class="caption">${esc(t('specialties.note'))}</p>` : ''}
   `, { tabbar: tabbar('specialties') });
   bindCommon();
   bindRequestButtons();
@@ -1037,7 +1288,19 @@ async function renderAdmin() {
     </div>
 
     ${list.length ? list.map((item) => (state.adminTab === 'queue' ? requestCard(item) : traineeCard(item))).join('')
-      : `<div class="empty">${esc(state.adminTab === 'queue' ? t('admin.emptyQueue') : t('admin.emptyTrainees'))}</div>`}
+      : emptyState(state.adminTab === 'queue'
+        ? {
+            icon: ICON.inbox,
+            title: t('empty.queueTitle'),
+            hint: t('empty.queueHint'),
+            action: `<button class="btn btn-ghost btn-sm" type="button" data-tab="approved">${esc(t('empty.queueAction'))}</button>`
+          }
+        : {
+            icon: ICON.account,
+            title: t('empty.traineesTitle'),
+            hint: t('empty.traineesHint'),
+            action: `<button class="btn btn-ghost btn-sm" type="button" data-tab="queue">${esc(t('empty.traineesAction'))}</button>`
+          })}
     ${noticeMarkup()}
   `, { tabbar: tabbar('admin') });
 
@@ -1104,20 +1367,14 @@ function requestCard(item) {
   const meta = profileLine(trainee);
   const canApprove = !state.publishable || state.publishable.has(item.specialty_id);
   const repeatRequest = item.request_note === 'REPEAT_REQUEST';
-  return `<article class="card">
-    <div class="req-top">
-      <span class="avatar avatar--soft">${esc(initial(name))}</span>
-      <div class="who">
-        <b>${esc(name)}</b>
-        <span>${esc(meta || t('admin.incomplete'))}</span>
-      </div>
-      <span class="chip chip--soft">${esc(relativeTime(item.requested_at))}</span>
-    </div>
-    <div class="req-meta">
+  return `<article class="card req-card">
+    <div class="req-head">
+      <b>${esc(name)}</b>
       <span class="chip chip--wait">${esc(specialtyName(specialty))}</span>
-      ${profile.email ? `<span class="chip chip--soft" dir="ltr">${esc(profile.email)}</span>` : ''}
-      ${repeatRequest ? `<span class="chip chip--red">${esc(t('admin.reRequest'))}</span>` : ''}
     </div>
+    <p class="sub">${esc(meta || t('admin.incomplete'))}</p>
+    ${repeatRequest ? `<div class="req-meta" style="margin-top:8px"><span class="chip chip--red">${esc(t('admin.reRequest'))}</span></div>` : ''}
+    <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="false">${esc(t('admin.reviewCard'))}${(item.documents || []).length ? ` · ${esc(countPhrase('docs', (item.documents || []).length))}` : ''}</button>
     <div class="req-actions">
       ${canApprove
         ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
@@ -1125,7 +1382,6 @@ function requestCard(item) {
       <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
     </div>
     ${canApprove ? '' : `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>`}
-    <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="false">${esc(t('admin.reviewCard'))}</button>
     <div class="id-card" id="id-card-${esc(item.id)}" hidden>
       <dl>
         <div><dt>${esc(t('admin.university'))}</dt><dd>${esc(trainee.university_name || t('admin.notProvided'))}</dd></div>
@@ -1161,6 +1417,10 @@ async function decide(accessId, decision, button) {
     if (!note) { notice(t('admin.rejectReasonRequired'), 'error'); return; }
   }
   button.disabled = true;
+  // A tap that takes a second with no change reads as a dead button, so the tapped
+  // button says what it is doing while the RPC is in flight.
+  const idleLabel = button.innerHTML;
+  button.textContent = t('common.busy');
   try {
     if (demo) { notice(decision === 'APPROVE' ? t('admin.approved') : t('admin.rejected'), 'ok'); return; }
     const { error } = await supabase.rpc('admin_decide_specialty_access', {
@@ -1175,12 +1435,15 @@ async function decide(accessId, decision, button) {
     await renderAdmin();
   } finally {
     button.disabled = false;
+    button.innerHTML = idleLabel;
   }
 }
 
 async function revoke(accessId, button) {
   if (!window.confirm(t('admin.revokeConfirm'))) return;
   button.disabled = true;
+  const idleLabel = button.innerHTML;
+  button.textContent = t('common.busy');
   try {
     if (demo) { notice(t('admin.revoked'), 'ok'); return; }
     const { error } = await supabase.rpc('admin_revoke_specialty_access', { p_access_id: accessId, p_reason: null });
@@ -1193,6 +1456,7 @@ async function revoke(accessId, button) {
     await renderAdmin();
   } finally {
     button.disabled = false;
+    button.innerHTML = idleLabel;
   }
 }
 
@@ -1206,8 +1470,8 @@ async function goToSection(section) {
     return renderAdmin();
   }
   if (section === 'admin') return goToSection('home');
-  if (section === 'logbooks') { await loadTraineeData(); state.route = 'logbooks'; return renderLogbooks(); }
-  if (section === 'specialties') { await loadTraineeData(); state.route = 'specialties'; return renderSpecialties(); }
+  if (section === 'logbooks') { await loadTraineeData(); state.hubInstance = null; state.route = 'logbooks'; return renderLogbooks(); }
+  if (section === 'specialties') { await loadTraineeData(); state.hubInstance = null; state.route = 'specialties'; return renderSpecialties(); }
   if (state.route !== 'home') await loadTraineeData();
   window.scrollTo({ top: 0 });
   state.route = 'home';
@@ -1235,6 +1499,7 @@ function bindCommon() {
 
 async function loadSpecialties() {
   if (demo) {
+    if (params.get('empty')) { state.specialties = []; return; }
     state.specialties = [
       { id: 'demo-gs', name_ar: 'الجراحة العامة', name_en: 'General Surgery' },
       { id: 'demo-cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology' },
@@ -1256,6 +1521,7 @@ async function loadSpecialties() {
 
 async function loadTraineeData() {
   if (demo) {
+    if (params.get('empty')) { state.trainings = []; state.access = []; return; }
     state.access = [{ id: 'a1', specialty_id: 'demo-obgyn', status: 'REQUESTED', requested_at: new Date().toISOString() }];
     state.trainings = [{
       id: 't1', status: 'ACTIVE', kind: 'DIRECT', specialty_id: 'demo-gs', starts_at: new Date().toISOString(),
@@ -1325,6 +1591,8 @@ async function loadPublishableSpecialties() {
 
 async function loadAdminData() {
   if (demo) {
+    // Demo flags so every empty state can be reviewed on a phone without live rows.
+    if (params.get('empty')) { state.queue = []; return; }
     state.queue = [
       { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ document_type: 'UNIVERSITY_ID', status: 'APPROVED', object_path: 'demo-trainee/university-id.png' }] },
       { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com' }, trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] }
