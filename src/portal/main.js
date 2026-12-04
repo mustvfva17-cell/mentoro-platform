@@ -208,6 +208,8 @@ const STRINGS = {
     'admin.retry': 'إعادة المحاولة',
     'msg.connection': 'إعدادات الاتصال بالخادم غير موجودة.',
     'msg.popup': 'منع المتصفح فتح النافذة. اسمح بالنوافذ المنبثقة وحاول مرة أخرى.',
+    'msg.logbookRevoked': 'تم إيقاف وصولك لهذا اللوجبوك. تواصل مع الأدمن.',
+    'msg.logbookNotAllowed': 'تعذر فتح اللوجبوك. حدّث الصفحة وحاول مرة أخرى.',
     'msg.notWired': 'هذا اللوجبوك غير مرتبط بتشغيل بعد.',
     'msg.saveFailed': 'تعذّر الحفظ.', 'msg.saveConflict': 'تغيّر اللوجبوك في نافذة أخرى. أغلق النافذة وافتحه من جديد.',
     'msg.loadFailed': 'تعذّر تحميل اللوجبوك.',
@@ -437,6 +439,8 @@ const STRINGS = {
     'admin.retry': 'Retry',
     'msg.connection': 'Server connection settings are missing.',
     'msg.popup': 'The browser blocked the window. Allow pop-ups and try again.',
+    'msg.logbookRevoked': 'Your access to this logbook was stopped. Contact the admin.',
+    'msg.logbookNotAllowed': 'The logbook could not be opened. Refresh the page and try again.',
     'msg.notWired': 'This logbook is not wired to a runtime yet.',
     'msg.saveFailed': 'Saving failed.', 'msg.saveConflict': 'The logbook changed in another tab. Close it and open it again.',
     'msg.loadFailed': 'Could not load the logbook.',
@@ -1745,7 +1749,32 @@ async function requestAccess(specialtyId, button, { repeat = false } = {}) {
 const openWindows = new Map();
 const syncState = new Map();
 
-function openLogbook(instanceId, view = '') {
+// Asks the license service for a one-use launch ticket. Resolves '' when the device gate is not
+// enforcing this specialty (open as before) or the service cannot be reached (fail open: the gate
+// itself also fails open then). Rejects only on an explicit refusal, which the trainee must see.
+async function launchTicket(instanceId) {
+  if (!supabase) return '';
+  try {
+    const { data, error } = await supabase.functions.invoke('mentoro-license', { body: { action: 'launch', instanceId } });
+    if (error) {
+      const status = error.context && error.context.status;
+      if (status === 403) {
+        let code = '';
+        try { code = (await error.context.json()).error || ''; } catch { /* keep empty */ }
+        const refusal = new Error(code || 'not_allowed');
+        refusal.refused = true;
+        throw refusal;
+      }
+      return '';
+    }
+    return data && data.gated && typeof data.ticket === 'string' ? data.ticket : '';
+  } catch (error) {
+    if (error && error.refused) throw error;
+    return '';
+  }
+}
+
+async function openLogbook(instanceId, view = '') {
   if (!instanceId) return;
   const training = state.trainings.find((item) => instanceOf(item)?.id === instanceId);
   const path = htmlPathOf(training);
@@ -1758,8 +1787,19 @@ function openLogbook(instanceId, view = '') {
     existing.focus();
     return;
   }
-  const child = window.open(url, '_blank');
+  // Open the window inside the tap so the browser allows it, then point it at the logbook once the
+  // launch ticket is back. Phones block a window opened after an await.
+  const child = window.open('', '_blank');
   if (!child) { notice(t('msg.popup'), 'error'); return renderHome(); }
+  let ticket = '';
+  try {
+    ticket = await launchTicket(instanceId);
+  } catch (error) {
+    child.close();
+    notice(t(error.message === 'access_revoked' ? 'msg.logbookRevoked' : 'msg.logbookNotAllowed'), 'error');
+    return;
+  }
+  child.location.href = ticket ? `${url}&t=${encodeURIComponent(ticket)}` : url;
   openWindows.set(instanceId, child);
   syncState.set(instanceId, { revision: null, loaded: false, saving: false, state: null, timer: null });
 }
