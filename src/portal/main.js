@@ -1963,6 +1963,9 @@ async function reviewDocument(documentId, traineeProfileId, decision, button) {
     await loadAdminData();
     await renderAdmin();
   } catch (error) {
+    // The user sees Arabic, but a failure nobody can read is a failure nobody can fix:
+    // the admin document review shipped with a missing id and the generic copy hid it.
+    console.error('document review failed', error);
     notice(friendlyError(error, 'admin.docFailed'), 'error');
     await renderAdmin();
   } finally {
@@ -2218,7 +2221,7 @@ async function loadAdminData() {
   }
   let documents = [];
   if (ids.length) {
-    const { data: documentRows, error: documentsError } = await supabase.from('verification_documents').select('trainee_profile_id,document_type,status,object_path,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false });
+    const { data: documentRows, error: documentsError } = await supabase.from('verification_documents').select('id,trainee_profile_id,document_type,status,object_path,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false });
     if (documentsError) state.adminError = t('admin.loadFailed');
     documents = documentRows || [];
   }
