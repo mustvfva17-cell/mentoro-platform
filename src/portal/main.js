@@ -4,8 +4,6 @@ import { createClient } from '@supabase/supabase-js';
 const app = document.querySelector('#app');
 const params = new URLSearchParams(window.location.search);
 const demo = import.meta.env.DEV && params.has('demo');
-// Demo-only: compare a neutral primary action against the brand red on the same screen.
-if (demo && params.get('primary') === 'neutral') document.documentElement.dataset.primary = 'neutral';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -916,12 +914,12 @@ async function renderLogbookHub(instanceId) {
   const percent = total ? Math.min(100, Math.round((done / total) * 100)) : null;
   const countOf = (key, fallback) => (Array.isArray(logbookState?.[key]) ? logbookState[key].length : fallback || 0);
   const sections = [
-    { key: 'roadmap', name: t('hub.roadmap'), count: total ? t('hub.ofTotal', { done: num(done), total: num(total) }) : countPhrase('items', done) },
-    { key: 'sessions', name: t('hub.sessions'), count: countPhrase('entries', countOf('sessions', summary.sessions)) },
-    { key: 'cases', name: t('hub.cases'), count: countPhrase('entries', countOf('cases', summary.cases)) },
-    { key: 'procedures', name: t('hub.procedures'), count: countPhrase('entries', countOf('procedures', summary.procedures)) },
-    { key: 'emergency', name: t('hub.emergency'), count: countPhrase('entries', countOf('emergency', 0)) },
-    { key: 'reflection', name: t('hub.reflection'), count: logbookState?.reflection && Object.keys(logbookState.reflection).length ? t('hub.logged') : t('hub.notYet') }
+    { view: 'roadmap', name: t('hub.roadmap'), count: total ? t('hub.ofTotal', { done: num(done), total: num(total) }) : countPhrase('items', done) },
+    { view: 'sessions', name: t('hub.sessions'), count: countPhrase('entries', countOf('sessions', summary.sessions)) },
+    { view: 'cases', name: t('hub.cases'), count: countPhrase('entries', countOf('cases', summary.cases)) },
+    { view: 'procedures', name: t('hub.procedures'), count: countPhrase('entries', countOf('procedures', summary.procedures)) },
+    { view: 'emergency', name: t('hub.emergency'), count: countPhrase('entries', countOf('emergency', 0)) },
+    { view: 'progress', name: t('hub.reflection'), count: logbookState?.reflection && Object.keys(logbookState.reflection).length ? t('hub.logged') : t('hub.notYet') }
   ];
   const recent = recentEntries(logbookState);
   const specialty = specialtyName(training.specialties || {});
@@ -955,10 +953,10 @@ async function renderLogbookHub(instanceId) {
 
     <div class="section-head"><h2>${esc(t('hub.sections'))}</h2></div>
     <div class="list hub-sections">
-      ${sections.map((section) => `<div class="hub-section">
+      ${sections.map((section) => `<button class="hub-section" type="button" data-open-view="${esc(section.view)}" data-instance="${esc(instance.id)}">
         <span class="name">${esc(section.name)}</span>
-        <span class="count">${esc(section.count)}</span>
-      </div>`).join('')}
+        <span class="count">${esc(section.count)}<span class="chev" aria-hidden="true">&lsaquo;</span></span>
+      </button>`).join('')}
     </div>
 
     <div class="section-head"><h2>${esc(t('hub.recent'))}</h2></div>
@@ -971,6 +969,9 @@ async function renderLogbookHub(instanceId) {
   `, { tabbar: tabbar('logbooks') });
   bindCommon();
   bindOpenButtons();
+  document.querySelectorAll('[data-open-view]').forEach((button) => {
+    button.addEventListener('click', () => openLogbook(button.dataset.instance, button.dataset.openView));
+  });
   document.querySelector('[data-back-hub]')?.addEventListener('click', () => {
     state.hubInstance = null;
     renderLogbooks();
@@ -1190,14 +1191,20 @@ async function requestAccess(specialtyId, button, { repeat = false } = {}) {
 const openWindows = new Map();
 const syncState = new Map();
 
-function openLogbook(instanceId) {
+function openLogbook(instanceId, view = '') {
   if (!instanceId) return;
   const training = state.trainings.find((item) => instanceOf(item)?.id === instanceId);
   const path = htmlPathOf(training);
   if (!path) { notice(t('msg.notWired'), 'error'); return renderHome(); }
+  const url = `${path}?instance=${instanceId}${view ? `&view=${encodeURIComponent(view)}` : ''}`;
   const existing = openWindows.get(instanceId);
-  if (existing && !existing.closed) { existing.focus(); return; }
-  const child = window.open(`${path}?instance=${instanceId}`, '_blank');
+  if (existing && !existing.closed) {
+    // A section tap on a logbook that is already open moves it instead of opening a second one.
+    if (view) existing.location.href = url;
+    existing.focus();
+    return;
+  }
+  const child = window.open(url, '_blank');
   if (!child) { notice(t('msg.popup'), 'error'); return renderHome(); }
   openWindows.set(instanceId, child);
   syncState.set(instanceId, { revision: null, loaded: false, saving: false, state: null, timer: null });

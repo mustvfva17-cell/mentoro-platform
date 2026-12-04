@@ -1748,6 +1748,20 @@ html[data-theme=dark]{--mp-surface:#1c2638;--mp-text:#eef2f8;--mp-muted:#9aa7b8;
   function label(b) { var l = $(".nav-label", b); var t = (l ? l.textContent : b.textContent) || ""; return t.replace(/\s+/g, " ").trim() || b.getAttribute("title") || b.getAttribute("data-view"); }
   function goView(v) { var b = viewBtn(v); if (b) b.click(); closeSheet(); window.scrollTo(0, 0); }
   function currentView() { var b = viewButtons().filter(function (x) { return x.classList.contains("active") || x.getAttribute("aria-current") === "page"; })[0]; return b ? b.getAttribute("data-view") : "dashboard"; }
+  // Deep link: ?view=<section> opens the logbook on that section. It clicks the nav button
+  // the app already has, so it needs no knowledge of the app internals and no per-logbook
+  // change. No parameter (or an unknown one) leaves the logbook exactly as it boots today.
+  function requestedView() {
+    var raw = "";
+    try { raw = (new URLSearchParams(window.location.search).get("view") || "").trim(); } catch (e) { raw = ""; }
+    return raw && viewBtn(raw) ? raw : "";
+  }
+  function openRequestedView() {
+    var view = requestedView();
+    if (!view || !viewBtn(view)) return;
+    if (currentView() === view) return;
+    goView(view);
+  }
   function primaryLog() {
     var c = $("#quickAddHero") || $$(".hero button, .hero-panel button").filter(function (b) { return /exposure|log/i.test(b.textContent); })[0] || $("#quickAddButton") || $$(".quick-add > button")[0];
     return c;
@@ -1858,6 +1872,10 @@ html[data-theme=dark]{--mp-surface:#1c2638;--mp-text:#eef2f8;--mp-muted:#9aa7b8;
     apply(); mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
     if (mq.addEventListener) mq.addEventListener("change", apply);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    // The app binds its own navigation and boots on its overview at a point this layer
+    // cannot see, so the deep link is retried a few times until the requested section is
+    // the active one. With no ?view= every attempt is a no-op and nothing changes.
+    [0, 120, 350, 800, 1500].forEach(function (delay) { window.setTimeout(openRequestedView, delay); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

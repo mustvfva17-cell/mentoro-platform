@@ -12,8 +12,8 @@
   /* The brand red and the primary action were the same token, so on the admin queue the
      approve button competed with the wordmark. --action is the one place a primary
      action takes its colour from; brand surfaces keep --red either way. */
-  --action: var(--red);
-  --action-dark: var(--red-dark);
+  --action: #1B2430;
+  --action-dark: #101E36;
   --muted: #5B6472;
   --line: #E6E3DC;
   --line-strong: #D3CFC5;
@@ -109,7 +109,6 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-4); font-weight: 600; min-height: 50px; padding: 0 16px; border-radius: var(--r-sm); border: 1px solid transparent; text-decoration: none; }
 .btn-primary { background: var(--action); color: #fff; }
 .btn-primary:disabled { opacity: .6; }
-:root[data-primary="neutral"] { --action: #1B2430; --action-dark: #101E36; }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .btn-block { width: 100%; }
 .btn-sm { min-height: 40px; font-size: var(--fs-3); padding: 0 12px; }
@@ -219,7 +218,9 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .hub-progress b { font-family: var(--font-display); font-size: var(--fs-6); font-weight: 700; }
 .hub-progress span { color: var(--muted); font-size: var(--fs-2); }
 .hub-sections { margin-top: 4px; }
-.hub-section { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+.hub-section { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: start; font-family: inherit; color: inherit; }
+.hub-section:active { background: #F6F3EC; }
+.hub-section .chev { margin-inline-start: 6px; color: var(--line-strong); font-size: var(--fs-5); }
 .hub-section:last-child { border-bottom: 0; }
 .hub-section .name { font-size: var(--fs-4); font-weight: 600; }
 .hub-section .count { font-size: var(--fs-3); color: var(--muted); font-variant-numeric: tabular-nums; }
