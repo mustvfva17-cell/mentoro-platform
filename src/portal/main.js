@@ -3,11 +3,19 @@ import { createClient } from '@supabase/supabase-js';
 
 const app = document.querySelector('#app');
 const params = new URLSearchParams(window.location.search);
+// supabase-js reads the auth hash while it initialises and then clears it, so boot() never
+// sees it again. Read it here first: a recovery link and a failed link both arrive in it.
+const linkHash = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+const linkIsRecovery = linkHash.get('type') === 'recovery' || params.get('recovery') === '1';
+const linkFailed = Boolean(linkHash.get('error') || linkHash.get('error_code') || params.get('error_code'));
 const demo = import.meta.env.DEV && params.has('demo');
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
+// The event is the second signal that a reset link was used, if the hash was already gone.
+let recoverySession = false;
+if (supabase) supabase.auth.onAuthStateChange((event) => { if (event === 'PASSWORD_RECOVERY') recoverySession = true; });
 
 /* ------------------------------------------------------------------ copy */
 
@@ -172,6 +180,7 @@ const STRINGS = {
     'auth.newPasswordTitle': 'كلمة سر جديدة',
     'auth.newPasswordLede': 'اختر كلمة سر جديدة لحسابك.',
     'auth.newPasswordSaved': 'تم تغيير كلمة السر.',
+    'auth.linkExpired': 'الرابط انتهت صلاحيته أو اتستخدم قبل كده. اكتب بريدك واضغط نسيت كلمة السر لنبعتلك رابط جديد.',
     'wait.chip': 'قيد المراجعة',
     'wait.title': 'طلبك وصل، وهو الآن عند فريق mentoro',
     'wait.body': 'تخصص {specialty} · أُرسل {when}.',
@@ -390,6 +399,7 @@ const STRINGS = {
     'auth.newPasswordTitle': 'New password',
     'auth.newPasswordLede': 'Choose a new password for your account.',
     'auth.newPasswordSaved': 'Your password was changed.',
+    'auth.linkExpired': 'This link has expired or was already used. Enter your email and tap forgot password for a new one.',
     'wait.chip': 'Awaiting review',
     'wait.title': 'Your request is in, and it is with the mentoro team',
     'wait.body': '{specialty} · sent {when}.',
@@ -2368,11 +2378,20 @@ async function boot() {
     return;
   }
   const { data: session } = await supabase.auth.getSession();
-  if (!session?.session) { state.route = 'signup'; return renderSignup(); }
+  if (!session?.session) {
+    state.route = 'signup';
+    // An expired or already used reset link used to land here with nothing said.
+    const brokenLink = linkFailed || linkIsRecovery;
+    renderSignup(brokenLink ? 'login' : 'signup');
+    if (brokenLink) {
+      notice(t('auth.linkExpired'), 'error');
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
+    }
+    return;
+  }
 
   state.user = session.session.user;
-  const hash = new URLSearchParams(String(location.hash || '').replace(/^#/, ''));
-  if (hash.get('type') === 'recovery' || params.get('recovery') === '1') return renderRecovery();
+  if (linkIsRecovery || recoverySession) return renderRecovery();
   const [{ data: profile }, { data: roles }] = await Promise.all([
     supabase.from('profiles').select('id,email,full_name,account_status').eq('id', state.user.id).maybeSingle(),
     supabase.from('profile_roles').select('role').eq('user_id', state.user.id).is('revoked_at', null)
