@@ -500,10 +500,11 @@ function receiveParentMessage(event){
  if(message.type==='MENTORO_LOGBOOK_LOAD_ERROR'){setCloudLoading(false);cloudReady=false;syncStatus(message.error||'Could not load cloud logbook',true);return;}
 }
 function startCloudBridge(){
- if(previewMode){cloudReady=true;syncStatus('Standalone preview · changes stay in this browser');return;}
+ if(previewMode){cloudReady=true;markSyncMeta(true);syncStatus('Opened without the portal · changes are saved on this device only',true);return;}
  setCloudLoading(true);syncStatus('Connecting to assigned Anesthesia & Critical Care logbook…');
  window.addEventListener('message',receiveParentMessage);
  window.opener.postMessage({type:'MENTORO_LOGBOOK_READY',instanceId},window.location.origin);
+ setTimeout(function(){if(!cloudReady&&window.opener){syncStatus('Could not connect to the portal · reopen the logbook from the portal',true);}},4000);
  window.addEventListener('pagehide',()=>{if(cloudDirty)postCloudState(true);});
 }
 document.getElementById('mentorReviewPanel')?.addEventListener('click',event=>{

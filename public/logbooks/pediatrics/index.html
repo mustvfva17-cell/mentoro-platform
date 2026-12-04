@@ -1195,7 +1195,7 @@ function postCloudState(flushNow=false){
     armAckTimer();
   }catch(_){syncStatus('Cloud connection unavailable',true);}
 }
-function save(options={}){if(readOnlyMode)return;if(licensedMode){if(!licenseStarted)return;void window.MentoroLicenseRuntime.saveState(currentCloudState()).then(()=>syncStatus('Saved on this device')).catch(error=>syncStatus(error?.message||'Local save failed. Export a backup and retry.',true));return;}const snapshot=JSON.stringify(currentCloudState());store.set('state',snapshot);if(instanceId&&!previewMode&&window.opener&&cloudReady){markSyncMeta(true);if(saveTimer)clearTimeout(saveTimer);if(options.flushNow)postCloudState(true);else saveTimer=setTimeout(()=>postCloudState(false),500);}else syncStatus('Saved in this browser only');}
+function save(options={}){if(readOnlyMode)return;if(licensedMode){if(!licenseStarted)return;void window.MentoroLicenseRuntime.saveState(currentCloudState()).then(()=>syncStatus('Saved on this device')).catch(error=>syncStatus(error?.message||'Local save failed. Export a backup and retry.',true));return;}const snapshot=JSON.stringify(currentCloudState());store.set('state',snapshot);if(instanceId&&!previewMode&&window.opener&&cloudReady){markSyncMeta(true);if(saveTimer)clearTimeout(saveTimer);if(options.flushNow)postCloudState(true);else saveTimer=setTimeout(()=>postCloudState(false),500);}else{markSyncMeta(true);syncStatus('Not connected to the portal · changes are saved on this device only',true);}}
 var activeGroup='presentations',activeTier='',activeStatus='',procTab='full',activePhase='04';
 var sessionQuery='',caseQuery='',procQuery='',discQuery='',emergencyQuery='';
 const phaseDefs = sourcePhaseDefs;
@@ -1391,10 +1391,11 @@ function receiveParentMessage(event){
  if(message.type==='MENTORO_LOGBOOK_LOAD_ERROR'){setCloudLoading(false);cloudReady=false;syncStatus(message.error||'Could not load cloud logbook',true);return;}
 }
 function startCloudBridge(){
- if(previewMode||!instanceId||!window.opener){syncStatus('Standalone preview · browser storage only');return;}
+ if(previewMode||!instanceId||!window.opener){markSyncMeta(true);syncStatus('Opened without the portal · changes are saved on this device only',true);return;}
  setCloudLoading(true);syncStatus('Connecting to assigned Pediatrics logbook…');
  window.addEventListener('message',receiveParentMessage);
  window.opener.postMessage({type:'MENTORO_LOGBOOK_READY',instanceId},window.location.origin);
+ setTimeout(function(){if(!cloudReady&&window.opener){syncStatus('Could not connect to the portal · reopen the logbook from the portal',true);}},4000);
  window.addEventListener('pagehide',()=>{if(cloudDirty)postCloudState(true);});
 }
 document.getElementById('mentorReviewPanel')?.addEventListener('click',event=>{
