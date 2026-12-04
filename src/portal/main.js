@@ -23,7 +23,7 @@ const STRINGS = {
     'field.name': 'الاسم بالكامل', 'field.namePh': 'الاسم كما هو في الكلية',
     'field.email': 'البريد الإلكتروني', 'field.phone': 'رقم الموبايل (واتساب)',
     'field.phoneHint': 'نستخدمه في التنبيهات فقط.', 'field.password': 'كلمة السر',
-    'field.passwordPh': '8 حروف على الأقل', 'field.university': 'الجامعة',
+    'field.passwordPh': '8 حروف على الأقل', 'field.passwordHint': '8 حروف على الأقل', 'field.university': 'الجامعة',
     'field.universityPh': 'طب المنصورة', 'field.year': 'السنة الدراسية',
     'field.specialty': 'التخصص الذي تريد البدء به', 'field.specialtyPh': 'اختر التخصص',
     'field.specialtyHint': 'يمكنك طلب تخصص آخر لاحقًا من دون حساب جديد.',
@@ -119,7 +119,7 @@ const STRINGS = {
     'msg.profileNotSaved': 'أُنشئ حسابك، لكن بيانات الجامعة لم تُحفظ. أرسلها لفريق mentoro على واتساب.',
     'msg.phoneNotSaved': 'تم إنشاء حسابك، لكن رقم الموبايل لم يُحفظ. أرسله لفريق mentoro على واتساب.',
     'msg.uploadFailed': 'تعذّر رفع الملف. جرّب صورة أصغر أو صيغة أخرى.',
-    'admin.noTemplate': 'لوجبوك هذا التخصص لم يُنشر بعد، فلا يمكن فتحه للمتدرب. انشر نسخة المنهج أولًا.',
+    'admin.noTemplate': 'لوجبوك هذا التخصص لم يُنشر بعد. انشر نسخة المنهج أولًا.',
     'admin.alreadyDecided': 'هذا الطلب تمت معالجته بالفعل. حدّث الصفحة.',
     'admin.reRequest': 'طلب متكرر — رُفض سابقًا',
     'admin.phone': 'واتساب',
@@ -145,7 +145,7 @@ const STRINGS = {
     'field.name': 'Full name', 'field.namePh': 'As it appears at your faculty',
     'field.email': 'Email', 'field.phone': 'Mobile (WhatsApp)',
     'field.phoneHint': 'Used for notifications only.', 'field.password': 'Password',
-    'field.passwordPh': 'At least 8 characters', 'field.university': 'University',
+    'field.passwordPh': 'At least 8 characters', 'field.passwordHint': 'At least 8 characters', 'field.university': 'University',
     'field.universityPh': 'Mansoura Medicine', 'field.year': 'Year of study',
     'field.specialty': 'Specialty to start with', 'field.specialtyPh': 'Choose a specialty',
     'field.specialtyHint': 'You can request another specialty later without a new account.',
@@ -241,7 +241,7 @@ const STRINGS = {
     'msg.profileNotSaved': 'Your account was created, but your university details were not saved. Send them to the mentoro team on WhatsApp.',
     'msg.phoneNotSaved': 'Your account was created, but your mobile number was not saved. Send it to the mentoro team on WhatsApp.',
     'msg.uploadFailed': 'The upload failed. Try a smaller image or another format.',
-    'admin.noTemplate': 'This specialty has no published logbook yet, so it cannot be opened for the trainee. Publish its template version first.',
+    'admin.noTemplate': 'This specialty logbook is not published yet. Publish a curriculum version first.',
     'admin.alreadyDecided': 'This request was already handled. Refresh the page.',
     'admin.reRequest': 'Repeat request - refused before',
     'admin.phone': 'WhatsApp',
@@ -454,7 +454,8 @@ function renderSignup(mode = 'signup') {
         </div>` : ''}
         <div class="field">
           <label for="password">${esc(t('field.password'))}</label>
-          <input id="password" name="password" type="password" dir="ltr" autocomplete="${isSignup ? 'new-password' : 'current-password'}" required minlength="8" placeholder="${esc(t('field.passwordPh'))}">
+          <input id="password" name="password" type="password" dir="ltr" autocomplete="${isSignup ? 'new-password' : 'current-password'}" required minlength="8" placeholder="••••••••">
+          ${isSignup ? `<span class="hint">${esc(t('field.passwordHint'))}</span>` : ''}
         </div>
         ${isSignup ? `
         <div class="field">
@@ -706,11 +707,11 @@ async function renderHome() {
   const cardAccepted = state.documents.some((doc) => doc.status === 'APPROVED');
 
   shell(`
-    <p class="eyebrow">${esc(t('home.eyebrow'))}</p>
     <h1 class="page">${esc(t('home.hello', { name: firstName }))}</h1>
     <p class="lede">${openTrainings.length
       ? `${esc(countPhrase('logbooks', openTrainings.length))}${pending.length ? '، و' + esc(countPhrase('requests', pending.length)) : ''}.`
       : esc(pending.length ? t('home.ledeAwaiting') : rejected.length ? t('home.ledeRefused') : t('home.ledeEmpty'))}</p>
+    ${profileLine(state.profile) ? `<div class="who-line"><span class="chip chip--soft">${esc(profileLine(state.profile))}</span></div>` : ''}
     ${rejected.length ? `<div class="notice notice--error" style="margin-top:14px">${rejected.map((item) => `${esc(specialtyName(item.specialties || {}))}: ${esc(t('home.rowRejected'))}${item.decision_note ? ' — ' + esc(t('home.rejectedNote', { note: item.decision_note })) : ' — ' + esc(t('home.rejectedNoNote'))}`).join('<br>')}</div>` : ''}
 
     ${lead ? `
@@ -741,8 +742,6 @@ async function renderHome() {
       </div>
       <p class="hint">${esc(t('card.hint'))}</p>
     </section>`}
-
-    <p class="caption">${esc(profileLine(state.profile))}</p>
   `, { tabbar: tabbar('home') });
 
   bindCommon();
@@ -775,7 +774,6 @@ async function renderLogbooks() {
     </section>`;
   });
   shell(`
-    <p class="eyebrow">${esc(t('nav.logbooks'))}</p>
     <h1 class="page">${esc(t('logbooks.title'))}</h1>
     <p class="lede">${esc(countPhrase('logbooks', openTrainings.length))}.</p>
     ${rows.join('') || `<section class="card" style="margin-top:14px">
@@ -793,7 +791,6 @@ async function renderSpecialties() {
   state.route = 'specialties';
   const latest = latestAccess();
   shell(`
-    <p class="eyebrow">${esc(t('nav.specialties'))}</p>
     <h1 class="page">${esc(t('specialties.title'))}</h1>
     <p class="lede">${esc(t('specialties.lede'))}</p>
     <div class="list" style="margin-top:14px">
@@ -843,7 +840,6 @@ async function renderAccount() {
   const role = state.isAdmin ? t('account.roleAdmin') : t('account.roleTrainee');
   const study = state.isAdmin ? '' : profileLine(state.profile);
   shell(`
-    <p class="eyebrow">${esc(t('nav.account'))}</p>
     <h1 class="page">${esc(t('account.title'))}</h1>
     <section class="card" style="margin-top:14px">
       <div style="display:flex;align-items:center;gap:12px">
@@ -1125,8 +1121,8 @@ function requestCard(item) {
     <div class="req-actions">
       ${canApprove
         ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
-        : `<button class="btn btn-primary btn-sm" type="button" disabled aria-disabled="true">${esc(t('admin.approve'))}</button>`}
-      <button class="btn btn-ghost btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
+        : `<button class="btn btn-blocked btn-sm" type="button" disabled aria-disabled="true">${esc(t('admin.approve'))}</button>`}
+      <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
     </div>
     ${canApprove ? '' : `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>`}
     <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="false">${esc(t('admin.reviewCard'))}</button>

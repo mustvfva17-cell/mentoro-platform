@@ -11,7 +11,19 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <!-- First paint. Replaced by the portal as soon as boot() resolves; without it the
+           phone showed a blank white screen for as long as the session took to load. -->
+      <div class="boot" aria-hidden="true">
+        <div class="boot-bar"><span class="skel skel--brand"></span></div>
+        <div class="boot-body">
+          <span class="skel skel--title"></span>
+          <span class="skel skel--line"></span>
+          <span class="skel skel--card"></span>
+          <span class="skel skel--card"></span>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/portal/main.js"></script>
   </body>
 </html>

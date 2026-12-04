@@ -29,7 +29,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.65;
+  font-family: var(--font-body); font-size: 15px; line-height: 1.72;
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -61,7 +61,7 @@ h1.page { font-size: 26px; margin-bottom: 6px; }
 .card--lead { border-radius: var(--r-lg); box-shadow: var(--shadow); }
 .card--lead::before { content: ""; display: block; width: 34px; height: 3px; border-radius: 99px; background: var(--red); margin-bottom: 14px; }
 .card h2 { font-size: 19px; margin-bottom: 4px; }
-.card .sub { color: var(--muted); font-size: 12.5px; }
+.card .sub { color: var(--muted); font-size: 13px; line-height: 1.65; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .stack { display: grid; gap: 10px; }
 
@@ -85,6 +85,9 @@ h1.page { font-size: 26px; margin-bottom: 6px; }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .btn-block { width: 100%; }
 .btn-sm { min-height: 40px; font-size: 13px; padding: 0 12px; }
+.btn-blocked { background: #F2EFE8; color: var(--muted); border-color: var(--line); }
+.btn-danger { color: var(--red); border-color: #E3C9CD; }
+.btn-danger:hover { background: #FBF3F4; }
 .btn-quiet { background: transparent; border: 0; color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 8px 4px; }
 .actions { display: grid; gap: 8px; margin-top: 16px; }
 
@@ -95,7 +98,7 @@ h1.page { font-size: 26px; margin-bottom: 6px; }
 .list-row .mark--locked { background: transparent; border: 1px dashed var(--line-strong); color: var(--muted); }
 .list-row .body { flex: 1; min-width: 0; }
 .list-row .body b { display: block; font-size: 13.5px; font-weight: 600; }
-.list-row .body span { display: block; font-size: 11.5px; color: var(--muted); }
+.list-row .body span { display: block; font-size: 12px; color: var(--muted); }
 
 .form { display: grid; gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 5px; }
@@ -123,10 +126,10 @@ h1.page { font-size: 26px; margin-bottom: 6px; }
 .link-quiet { background: transparent; border: 0; color: var(--ink-soft); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .tabbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(430px, 100%); z-index: 30; background: rgba(255,255,255,.97); backdrop-filter: saturate(140%) blur(10px); border-top: 1px solid var(--line); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 9px 6px calc(12px + env(safe-area-inset-bottom)); }
-.tabbar a, .tabbar button { display: grid; justify-items: center; gap: 3px; text-decoration: none; color: var(--muted); font-size: 10.5px; font-weight: 600; padding: 4px 0; background: transparent; border: 0; }
+.tabbar a, .tabbar button { display: grid; justify-items: center; gap: 3px; text-decoration: none; color: var(--muted); font-size: 11.5px; font-weight: 600; padding: 6px 0; background: transparent; border: 0; }
 .tabbar .is-active { color: var(--red); }
 .tabbar .ic { width: 22px; height: 22px; display: grid; place-items: center; font-size: 15px; }
-.tabbar .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar .ic svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tabbar .is-active .ic svg { stroke-width: 2.1; }
 
 .auth-head { padding: 30px 0 8px; display: grid; justify-items: center; gap: 14px; text-align: center; }
@@ -142,7 +145,7 @@ h1.page { font-size: 26px; margin-bottom: 6px; }
    below the fold of a long queue or a long specialty list. */
 .toast-slot { position: fixed; bottom: calc(84px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(430px, 100%); padding: 0 var(--pad); z-index: 40; pointer-events: none; }
 .toast-slot .notice { margin: 0; box-shadow: var(--shadow); pointer-events: auto; background: var(--surface); }
-.hint--warn { color: var(--red); }
+.hint--warn { color: var(--muted); border-inline-start: 2px solid var(--line-strong, #D9D2C6); padding-inline-start: 9px; }
 .notice--error { border-color: #EFC7CD; background: var(--warn-bg); color: #8F1E2A; }
 .notice--ok { border-color: #CBE3D5; background: var(--ok-bg); color: var(--ok); }
 .empty { padding: 22px 16px; text-align: center; color: var(--muted); font-size: 13px; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
@@ -167,3 +170,18 @@ h1.page { font-size: 26px; margin-bottom: 6px; }
 
 .doc-actions { display: inline-flex; align-items: center; gap: 10px; }
 .id-card .hint { font-size: 11px; color: var(--muted); }
+
+/* First-paint skeleton. Static enough to read as "loading", quiet enough not to flash. */
+.boot { min-height: 100vh; }
+.boot-bar { height: 58px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 var(--pad); }
+.boot-body { padding: 26px var(--pad); display: grid; gap: 14px; }
+.skel { display: block; background: linear-gradient(90deg, #EFEDE7 25%, #F6F4EF 37%, #EFEDE7 63%); background-size: 400% 100%; animation: skel 1.5s ease-in-out infinite; border-radius: var(--r-sm); }
+.skel--brand { width: 96px; height: 20px; }
+.skel--title { width: 52%; height: 30px; margin-top: 8px; }
+.skel--line { width: 76%; height: 13px; }
+.skel--card { height: 132px; border-radius: var(--r-md); }
+@keyframes skel { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+
+/* The study line belongs next to the greeting, not floating under the last card. */
+.who-line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
