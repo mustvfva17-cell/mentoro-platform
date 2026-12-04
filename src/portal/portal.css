@@ -246,3 +246,9 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 
 /* The study line belongs next to the greeting, not floating under the last card. */
 .who-line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* Password field: the show/hide control sits inside the field, not next to the label. */
+.pw-wrap { display: flex; gap: 8px; align-items: stretch; }
+.pw-wrap input { flex: 1 1 auto; min-width: 0; }
+.pw-toggle { flex: 0 0 auto; font-family: var(--font-body); font-size: var(--fs-2); color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 0 12px; min-height: 50px; cursor: pointer; }
+.wa-card { border: 1px solid var(--line-strong); }

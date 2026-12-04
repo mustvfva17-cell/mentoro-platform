@@ -136,6 +136,35 @@ const STRINGS = {
     'admin.loadFailed': 'تعذّر تحميل الطلبات الآن. لم يُفقد أي طلب — أعد المحاولة.',
     'home.progressUnavailable': 'تعذّر تحميل تقدّمك الآن، والأرقام المعروضة ليست محدّثة.',
     'msg.emailNotConfirmed': 'لم يُفعّل بريدك بعد. افتح رابط التأكيد الذي أرسلناه إلى بريدك ثم سجّل الدخول.',
+    'field.showPassword': 'إظهار',
+    'field.hidePassword': 'إخفاء',
+    'auth.forgot': 'نسيت كلمة السر؟',
+    'auth.forgotNeedsEmail': 'اكتب بريدك أولًا ثم اضغط نسيت كلمة السر.',
+    'auth.forgotSent': 'أرسلنا رابط إعادة التعيين إلى بريدك.',
+    'auth.newPasswordTitle': 'كلمة سر جديدة',
+    'auth.newPasswordLede': 'اختر كلمة سر جديدة لحسابك.',
+    'auth.newPasswordSaved': 'تم تغيير كلمة السر.',
+    'wait.chip': 'قيد المراجعة',
+    'wait.title': 'طلبك وصل، وهو الآن عند فريق mentoro',
+    'wait.body': 'تخصص {specialty} · أُرسل {when}.',
+    'wait.bodyNoSpecialty': 'أُرسل طلبك {when}.',
+    'wait.item1': 'نراجع بطاقة الجامعة وبياناتك، ثم نفتح لك اللوجبوك.',
+    'wait.item2': 'سنراسلك على واتساب على الرقم الذي أدخلته عند التسجيل.',
+    'week.title': 'أول أسبوع: من أين تبدأ',
+    'week.lede': 'لا تبدأ بالمنهج كله. ابدأ بتسجيل واحد هذا الأسبوع.',
+    'week.one': 'سجّل أول حالة شاهدتها، ولو كانت متابعة بسيطة.',
+    'week.two': 'التسجيل الواحد يأخذ دقيقتين: الحالة، وما فعلته، وما تعلّمته.',
+    'week.three': 'من يقرأه: فريق mentoro وملفك عند التقديم، ولا أحد غيرهم.',
+    'home.rowComing': 'هذا التخصص لم يُفتح بعد.',
+    'chip.coming': 'قريبًا',
+    'admin.waNudge': 'رسالة واتساب',
+    'admin.waSend': 'أرسل النتيجة على واتساب',
+    'admin.waHint': 'الرسالة جاهزة بالعربي — افتحها وأرسلها من رقمك.',
+    'admin.waNoPhone': 'لا يوجد رقم واتساب لهذا المتدرب.',
+    'admin.traineeFallback': 'دكتور',
+    'admin.waNudgeText': 'مرحبًا {name}، معك فريق mentoro. طلبك لتخصص {specialty} وصل ونحن نراجعه الآن. لو محتاج تعدّل أي بيانات، رد على الرسالة دي.',
+    'admin.waApprove': 'أهلًا {name}، تم قبول طلبك في تخصص {specialty} على mentoro. افتح اللوجبوك من هنا: {portal} — ابدأ بتسجيل واحد هذا الأسبوع، والتسجيل بياخد دقيقتين.',
+    'admin.waReject': 'مرحبًا {name}، راجعنا طلبك لتخصص {specialty} على mentoro.{note}',
     'msg.sessionExpired': 'انتهت الجلسة. سجّل الدخول من جديد.',
     'admin.retry': 'إعادة المحاولة',
     'msg.connection': 'إعدادات الاتصال بالخادم غير موجودة.',
@@ -297,6 +326,35 @@ const STRINGS = {
     'admin.loadFailed': 'Could not load the queue. Nothing is lost — retry.',
     'home.progressUnavailable': 'Could not load your progress. The numbers shown are not current.',
     'msg.emailNotConfirmed': 'Your email is not confirmed yet. Open the confirmation link we sent, then sign in.',
+    'field.showPassword': 'Show',
+    'field.hidePassword': 'Hide',
+    'auth.forgot': 'Forgot your password?',
+    'auth.forgotNeedsEmail': 'Enter your email first, then tap forgot password.',
+    'auth.forgotSent': 'We sent a reset link to your email.',
+    'auth.newPasswordTitle': 'New password',
+    'auth.newPasswordLede': 'Choose a new password for your account.',
+    'auth.newPasswordSaved': 'Your password was changed.',
+    'wait.chip': 'Awaiting review',
+    'wait.title': 'Your request is in, and it is with the mentoro team',
+    'wait.body': '{specialty} · sent {when}.',
+    'wait.bodyNoSpecialty': 'Your request was sent {when}.',
+    'wait.item1': 'We check your university card and details, then open your logbook.',
+    'wait.item2': 'We will message you on WhatsApp at the number you signed up with.',
+    'week.title': 'First week: where to start',
+    'week.lede': 'Do not start with the whole curriculum. Start with one entry this week.',
+    'week.one': 'Log the first case you saw, even a simple follow-up.',
+    'week.two': 'One entry takes two minutes: the case, what you did, what you learned.',
+    'week.three': 'Who reads it: the mentoro team and your application file. Nobody else.',
+    'home.rowComing': 'This specialty is not open yet.',
+    'chip.coming': 'Soon',
+    'admin.waNudge': 'WhatsApp message',
+    'admin.waSend': 'Send the outcome on WhatsApp',
+    'admin.waHint': 'The message is written for you — open it and send it from your own number.',
+    'admin.waNoPhone': 'No WhatsApp number on file for this trainee.',
+    'admin.traineeFallback': 'doctor',
+    'admin.waNudgeText': 'Hello {name}, this is the mentoro team. Your request for {specialty} is in and we are reviewing it now. Reply here if any of your details need changing.',
+    'admin.waApprove': 'Hello {name}, your request for {specialty} on mentoro is approved. Open your logbook here: {portal} — start with one entry this week; one entry takes about two minutes.',
+    'admin.waReject': 'Hello {name}, we reviewed your request for {specialty} on mentoro.{note}',
     'msg.sessionExpired': 'Your session expired. Please sign in again.',
     'admin.retry': 'Retry',
     'msg.connection': 'Server connection settings are missing.',
@@ -537,17 +595,16 @@ function renderSignup(mode = 'signup') {
         </div>` : ''}
         <div class="field">
           <label for="password">${esc(t('field.password'))}</label>
-          <input id="password" name="password" type="password" dir="ltr" autocomplete="${isSignup ? 'new-password' : 'current-password'}" required minlength="8" placeholder="••••••••">
-          ${isSignup ? `<span class="hint">${esc(t('field.passwordHint'))}</span>` : ''}
+          <span class="pw-wrap">
+            <input id="password" name="password" type="password" dir="ltr" autocomplete="${isSignup ? 'new-password' : 'current-password'}" required minlength="8" placeholder="••••••••">
+            <button class="pw-toggle" type="button" id="pw-toggle" aria-pressed="false">${esc(t('field.showPassword'))}</button>
+          </span>
+          ${isSignup ? `<span class="hint">${esc(t('field.passwordHint'))}</span>` : `<button class="link-quiet" type="button" id="forgot-password">${esc(t('auth.forgot'))}</button>`}
         </div>
         ${isSignup ? `
         <div class="field">
           <label for="university">${esc(t('field.university'))}</label>
           <input id="university" name="university" type="text" required placeholder="${esc(t('field.universityPh'))}">
-        </div>
-        <div class="field">
-          <label for="faculty">${esc(t('field.faculty'))}</label>
-          <input id="faculty" name="faculty" type="text" required placeholder="${esc(t('field.facultyPh'))}">
         </div>
         <div class="field">
           <label for="year">${esc(t('field.year'))}</label>
@@ -567,7 +624,7 @@ function renderSignup(mode = 'signup') {
           <span class="hint">${esc(t('field.specialtyHint'))}</span>
         </div>
         <label class="check">
-          <input type="checkbox" required checked>
+          <input type="checkbox" name="consent" required>
           <span>${esc(t('consent'))}</span>
         </label>` : ''}
         <button class="btn btn-primary btn-block" type="submit">${esc(isSignup ? t('auth.submitSignup') : t('auth.submitLogin'))}</button>
@@ -581,11 +638,73 @@ function renderSignup(mode = 'signup') {
       : `${esc(t('auth.noAccount'))} <button type="button" id="to-signup">${esc(t('auth.createAccount'))}</button>`}</p>
   `);
 
+  const pwToggle = document.querySelector('#pw-toggle');
+  pwToggle?.addEventListener('click', () => {
+    const input = document.querySelector('#password');
+    if (!input) return;
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    pwToggle.setAttribute('aria-pressed', String(!showing));
+    pwToggle.textContent = showing ? t('field.showPassword') : t('field.hidePassword');
+  });
+  document.querySelector('#forgot-password')?.addEventListener('click', () => handleForgotPassword());
   document.querySelector('#to-login')?.addEventListener('click', () => renderSignup('login'));
   document.querySelector('#to-signup')?.addEventListener('click', () => renderSignup('signup'));
   document.querySelector('#auth-form')?.addEventListener('submit', (event) => {
     event.preventDefault();
     isSignup ? handleSignup(event.target) : handleLogin(event.target);
+  });
+}
+
+// A student who forgets the password had no way back at all. Supabase sends the reset mail and
+// the link returns to this page, where the recovery session lets them set a new one.
+async function handleForgotPassword() {
+  const email = String(document.querySelector('#email')?.value || '').trim();
+  if (!email) { notice(t('auth.forgotNeedsEmail'), 'error'); return; }
+  try {
+    if (!supabase) throw new Error(t('msg.connection'));
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${location.origin}${location.pathname}`
+    });
+    if (error) throw error;
+    notice(t('auth.forgotSent'), 'ok');
+  } catch (error) {
+    notice(friendlyError(error, 'msg.network'), 'error');
+  }
+}
+
+// The reset link comes back with a recovery session, so the portal asks for the new password
+// once instead of dropping the trainee on the home screen with a password they cannot change.
+function renderRecovery() {
+  state.route = 'recovery';
+  shell(`
+    <div class="auth-head">
+      <h1>${esc(t('auth.newPasswordTitle'))}</h1>
+      <p>${esc(t('auth.newPasswordLede'))}</p>
+    </div>
+    <div class="auth-body">
+      <form class="form" id="recovery-form">
+        <div class="field">
+          <label for="new-password">${esc(t('field.password'))}</label>
+          <input id="new-password" name="password" type="password" dir="ltr" autocomplete="new-password" required minlength="8" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">${esc(t('auth.newPasswordTitle'))}</button>
+      </form>
+      ${noticeMarkup()}
+    </div>
+  `);
+  document.querySelector('#recovery-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const password = String(new FormData(event.target).get('password') || '');
+    try {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      notice(t('auth.newPasswordSaved'), 'ok');
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
+      await boot();
+    } catch (error) {
+      notice(friendlyError(error, 'msg.network'), 'error');
+    }
   });
 }
 
@@ -610,8 +729,18 @@ async function handleSignup(form) {
       notice(t('field.phoneInvalid'), 'error');
       return;
     }
+    // With email confirmation on (prod), signUp returns no session and this function returns
+    // before provisioning. The payload rides on the auth user's metadata so the first
+    // signed-in boot can finish the job instead of losing the trainee's details.
+    const pendingSignup = {
+      university_name: university || '',
+      faculty_name: faculty || '',
+      year_of_study: year || null,
+      contact_phone: phone || null,
+      specialty_id: specialtyId || null
+    };
     const { data: created, error } = await supabase.auth.signUp({
-      email, password, options: { data: { full_name: fullName } }
+      email, password, options: { data: { full_name: fullName, pending_signup: pendingSignup } }
     });
     if (error) throw error;
     if (!created.session) {
@@ -812,6 +941,16 @@ async function renderHome() {
     ${profileLine(state.profile) ? `<div class="who-line"><span class="chip chip--soft">${esc(profileLine(state.profile))}</span></div>` : ''}
     ${rejected.length ? `<div class="notice notice--error" style="margin-top:14px">${rejected.map((item) => `${esc(specialtyName(item.specialties || {}))}: ${esc(t('home.rowRejected'))}${item.decision_note ? ' — ' + esc(t('home.rejectedNote', { note: item.decision_note })) : ' — ' + esc(t('home.rejectedNoNote'))}`).join('<br>')}</div>` : ''}
 
+    ${pending.length ? `<section class="card" style="margin-top:18px">
+      <div class="row"><span class="chip chip--wait"><i class="dot"></i>${esc(t('wait.chip'))}</span><span class="sub">${esc(relativeTime(pending[0].requested_at))}</span></div>
+      <h2 style="margin-top:12px">${esc(t('wait.title'))}</h2>
+      <p class="sub">${esc(specialtyName(pending[0].specialties || {}) ? t('wait.body', { specialty: specialtyName(pending[0].specialties || {}), when: relativeTime(pending[0].requested_at) }) : t('wait.bodyNoSpecialty', { when: relativeTime(pending[0].requested_at) }))}</p>
+      <ul class="doc-list">
+        <li><span>${esc(t('wait.item1'))}</span></li>
+        <li><span>${esc(t('wait.item2'))}</span></li>
+      </ul>
+    </section>` : ''}
+
     ${lead ? `
     <section class="card card--lead" style="margin-top:18px">
       <div class="row">
@@ -824,6 +963,16 @@ async function renderHome() {
       <div class="actions">
         <button class="btn btn-primary btn-block" type="button" data-open="${esc(instanceOf(lead)?.id || '')}">${esc(t('home.open'))}</button>
       </div>
+    </section>` : ''}
+
+    ${approved ? `<section class="card" style="margin-top:18px">
+      <h2>${esc(t('week.title'))}</h2>
+      <p class="sub">${esc(t('week.lede'))}</p>
+      <ul class="doc-list">
+        <li><span>${esc(t('week.one'))}</span></li>
+        <li><span>${esc(t('week.two'))}</span></li>
+        <li><span>${esc(t('week.three'))}</span></li>
+      </ul>
     </section>` : ''}
 
     ${approved
@@ -1058,6 +1207,10 @@ async function renderSpecialties() {
   if (state.isAdmin) return renderAdmin();
   state.route = 'specialties';
   const latest = latestAccess();
+  // Only a specialty with a published, assignable HTML template can actually be approved, so
+  // the rest say "soon" instead of offering a request that would sit unapprovable in the queue.
+  // null means the answer is unknown (the read failed) and every row keeps its button.
+  const publishable = demo ? null : await loadPublishableSpecialties();
   shell(`
     <h1 class="page">${esc(t('specialties.title'))}</h1>
     <p class="lede">${esc(t('specialties.lede'))}</p>
@@ -1086,6 +1239,13 @@ async function renderSpecialties() {
             <div class="mark">${esc(initial(name))}</div>
             <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowPending'))}</span></div>
             <span class="chip chip--wait">${esc(t('chip.review'))}</span>
+          </div>`;
+        }
+        if (publishable && !publishable.has(specialty.id)) {
+          return `<div class="list-row">
+            <div class="mark mark--locked">${esc(initial(name))}</div>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowComing'))}</span></div>
+            <span class="chip chip--soft">${esc(t('chip.coming'))}</span>
           </div>`;
         }
         return `<div class="list-row">
@@ -1322,6 +1482,10 @@ async function renderAdmin() {
       <button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>
     </div>
 
+    ${state.waFollowUp ? `<a class="card wa-card" href="${esc(state.waFollowUp.href)}" target="_blank" rel="noopener noreferrer" style="margin-top:14px;display:block;text-decoration:none">
+      <b>${esc(t('admin.waSend'))}</b>
+      <span class="sub">${esc(t('admin.waHint'))}</span>
+    </a>` : ''}
     ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : list.length ? list.map((item) => (state.adminTab === 'queue' ? requestCard(item) : traineeCard(item))).join('')
       : emptyState(state.adminTab === 'queue'
         ? {
@@ -1393,6 +1557,25 @@ async function openVerificationImage(objectPath, button) {
   }
 }
 
+// The notification system this product actually needs: the admin taps once and WhatsApp opens
+// with the message written, sent from their own number. No outbox, no mail infrastructure.
+function waLink(phone, text) {
+  const digits = String(phone || '').replace(/[^0-9]/g, '');
+  if (!digits) return '';
+  // Local Egyptian numbers arrive as 01xxxxxxxxx; wa.me needs the country code.
+  const international = digits.startsWith('0') ? `20${digits.slice(1)}` : digits;
+  return `https://wa.me/${international}?text=${encodeURIComponent(text)}`;
+}
+
+function waText(kind, { name, specialty, note }) {
+  const portal = `${location.origin}${location.pathname}`;
+  const who = name || t('admin.traineeFallback');
+  const what = specialty || '';
+  if (kind === 'APPROVE') return t('admin.waApprove', { name: who, specialty: what, portal });
+  if (kind === 'REJECT') return t('admin.waReject', { name: who, specialty: what, note: note ? ` ${note}` : '' });
+  return t('admin.waNudgeText', { name: who, specialty: what });
+}
+
 // University, faculty and year travel together now that the sign-up asks for the faculty.
 function profileLine(profile) {
   if (!profile) return '';
@@ -1424,6 +1607,9 @@ function requestCard(item) {
       <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
     </div>
     ${canApprove ? '' : `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>`}
+    ${trainee.contact_phone
+      ? `<a class="link-quiet" href="${esc(waLink(trainee.contact_phone, waText('NUDGE', { name, specialty: specialtyName(specialty) })))}" target="_blank" rel="noopener noreferrer">${esc(t('admin.waNudge'))}</a>`
+      : `<p class="hint">${esc(t('admin.waNoPhone'))}</p>`}
     <div class="id-card" id="id-card-${esc(item.id)}" hidden>
       <dl>
         <div><dt>${esc(t('admin.university'))}</dt><dd>${esc(trainee.university_name || t('admin.notProvided'))}</dd></div>
@@ -1446,7 +1632,10 @@ function traineeCard(item) {
   return `<div class="list-row">
     <div class="mark">${esc(initial(name))}</div>
     <div class="body"><b>${esc(name)}</b><span>${esc(t('admin.afterSpecialty', { specialty: specialtyName(specialty), when: relativeTime(item.decided_at) }))}</span></div>
-    <button class="link-quiet" type="button" data-revoke="${esc(item.id)}">${esc(t('admin.revoke'))}</button>
+    <span class="doc-actions">
+      ${item.trainee_profiles?.contact_phone ? `<a class="link-quiet" href="${esc(waLink(item.trainee_profiles.contact_phone, waText('APPROVE', { name, specialty: specialtyName(specialty) })))}" target="_blank" rel="noopener noreferrer">${esc(t('admin.waNudge'))}</a>` : ''}
+      <button class="link-quiet" type="button" data-revoke="${esc(item.id)}">${esc(t('admin.revoke'))}</button>
+    </span>
   </div>`;
 }
 
@@ -1470,7 +1659,17 @@ async function decide(accessId, decision, button) {
     });
     if (error) throw error;
     notice(decision === 'APPROVE' ? t('admin.approved') : t('admin.rejected'), 'ok');
+    const row = state.queue.find((entry) => entry.id === accessId);
+    const phone = row?.trainee_profiles?.contact_phone;
+    const href = phone
+      ? waLink(phone, waText(decision, {
+        name: row?.profiles?.full_name || row?.profiles?.email,
+        specialty: specialtyName(row?.specialties || {}),
+        note
+      }))
+      : '';
     await loadAdminData();
+    state.waFollowUp = href ? { href } : null;
     await renderAdmin();
   } catch (error) {
     notice(friendlyError(error, 'admin.decideError'), 'error');
@@ -1679,6 +1878,37 @@ async function loadAdminData() {
   }));
 }
 
+// A confirmed signup lands on the portal with a session and nothing else. This applies the
+// payload the form stashed on the user's metadata, once, and leaves it in place if it fails so
+// the next boot can try again.
+async function finishPendingSignup() {
+  const meta = state.user?.user_metadata || {};
+  const pending = meta.pending_signup;
+  if (!pending || typeof pending !== 'object' || !supabase) return;
+  try {
+    await supabase.rpc('provision_current_trainee', { p_full_name: meta.full_name || '' });
+    const saved = await supabase.rpc('update_current_trainee_profile', {
+      p_full_name: meta.full_name || '',
+      p_university_name: pending.university_name || '',
+      p_faculty_name: pending.faculty_name || '',
+      p_year_of_study: pending.year_of_study || null
+    });
+    if (saved.error) throw saved.error;
+    if (pending.contact_phone) {
+      await supabase.rpc('set_my_contact_phone', { p_phone: pending.contact_phone });
+    }
+    if (pending.specialty_id) {
+      const request = await supabase.rpc('request_specialty_access', { p_specialty_id: pending.specialty_id, p_note: null });
+      // "already have access" is the good outcome for a retry, not a failure.
+      if (request.error && !/already have access/i.test(String(request.error.message || ''))) throw request.error;
+    }
+    await supabase.auth.updateUser({ data: { pending_signup: null } });
+    state.user = { ...state.user, user_metadata: { ...meta, pending_signup: null } };
+  } catch (error) {
+    notice(friendlyError(error, 'msg.profileNotSaved'), 'error');
+  }
+}
+
 async function boot() {
   await loadSpecialties();
   if (demo) {
@@ -1699,6 +1929,8 @@ async function boot() {
   if (!session?.session) { state.route = 'signup'; return renderSignup(); }
 
   state.user = session.session.user;
+  const hash = new URLSearchParams(String(location.hash || '').replace(/^#/, ''));
+  if (hash.get('type') === 'recovery' || params.get('recovery') === '1') return renderRecovery();
   const [{ data: profile }, { data: roles }] = await Promise.all([
     supabase.from('profiles').select('id,email,full_name,account_status').eq('id', state.user.id).maybeSingle(),
     supabase.from('profile_roles').select('role').eq('user_id', state.user.id).is('revoked_at', null)
@@ -1707,6 +1939,7 @@ async function boot() {
   state.isAdmin = (roles || []).some((row) => ['ADMIN', 'SUPER_ADMIN'].includes(row.role));
 
   if (state.isAdmin) { await loadAdminData(); state.route = 'admin'; return renderAdmin(); }
+  await finishPendingSignup();
   await loadTraineeData();
   state.route = 'home';
   return renderHome();
