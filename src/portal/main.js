@@ -30,6 +30,7 @@ const STRINGS = {
     'year.4': 'سنة رابعة', 'year.5': 'سنة خامسة', 'year.6': 'سنة سادسة', 'year.7': 'امتياز',
     'consent': 'أوافق على عدم كتابة أي بيانات مرضى في اللوجبوك: بلا أسماء أو أرقام ملفات أو صور تكشف هوية المريض.',
     'auth.submitSignup': 'أرسل الطلب', 'auth.submitLogin': 'دخول',
+    'auth.google': 'المتابعة بحساب Google', 'auth.or': 'أو',
     'auth.signupNote': 'سيصلك إشعار عند قبولك.',
     'auth.haveAccount': 'هل لديك حساب؟', 'auth.signIn': 'سجّل دخول',
     'auth.noAccount': 'تحتاج حسابًا؟', 'auth.createAccount': 'أنشئ حساب متدرب',
@@ -220,6 +221,7 @@ const STRINGS = {
     'year.4': 'Fourth year', 'year.5': 'Fifth year', 'year.6': 'Sixth year', 'year.7': 'Intern',
     'consent': 'I agree that no patient data goes into the logbook: no names, file numbers, or identifying photos.',
     'auth.submitSignup': 'Send request', 'auth.submitLogin': 'Sign in',
+    'auth.google': 'Continue with Google', 'auth.or': 'or',
     'auth.signupNote': 'You will get a notification once you are approved.',
     'auth.haveAccount': 'Already have an account?', 'auth.signIn': 'Sign in',
     'auth.noAccount': 'Need an account?', 'auth.createAccount': 'Create a trainee account',
@@ -628,6 +630,11 @@ function renderSignup(mode = 'signup') {
           <span>${esc(t('consent'))}</span>
         </label>` : ''}
         <button class="btn btn-primary btn-block" type="submit">${esc(isSignup ? t('auth.submitSignup') : t('auth.submitLogin'))}</button>
+        <div class="auth-or"><span>${esc(t('auth.or'))}</span></div>
+        <button class="btn btn-google btn-block" type="button" id="google-signin">
+          <svg class="g-mark" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33Z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58Z"/></svg>
+          <span>${esc(t('auth.google'))}</span>
+        </button>
         <p class="form-note">${esc(isSignup ? t('auth.signupNote') : '')}</p>
       </form>
       ${noticeMarkup()}
@@ -654,6 +661,29 @@ function renderSignup(mode = 'signup') {
     event.preventDefault();
     isSignup ? handleSignup(event.target) : handleLogin(event.target);
   });
+  document.querySelector('#google-signin')?.addEventListener('click', handleGoogleSignIn);
+}
+
+// A Google account is how a lot of these trainees already exist, and the old app let them in
+// that way. The redirect comes back to the page the person started on, so a trainee who opened a
+// deep link lands back on it instead of being dropped on the home screen.
+async function handleGoogleSignIn() {
+  const button = document.querySelector('#google-signin');
+  notice(null);
+  try {
+    if (demo) { notice(t('msg.connection'), 'error'); return; }
+    if (!supabase) throw new Error(t('msg.connection'));
+    if (button) button.disabled = true;
+    const back = `${location.origin}${location.pathname}${location.search}`;
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: back, queryParams: { prompt: 'select_account' } }
+    });
+    if (error) throw error;
+  } catch (error) {
+    notice(friendlyError(error, 'msg.loginError'), 'error');
+    if (button) button.disabled = false;
+  }
 }
 
 // A student who forgets the password had no way back at all. Supabase sends the reset mail and
@@ -1878,6 +1908,22 @@ async function loadAdminData() {
   }));
 }
 
+// Someone who signs in with Google never filled the form, so no pending payload exists and
+// nothing has created their trainee row. Without this the account signs in successfully and then
+// sits on a screen that says it has no profile.
+async function ensureTraineeProfile() {
+  if (!supabase || !state.user || state.isAdmin) return;
+  const { data, error } = await supabase
+    .from('trainee_profiles')
+    .select('profile_id')
+    .eq('profile_id', state.user.id)
+    .maybeSingle();
+  // A failed read is not proof the row is missing, so it must not trigger a second provision.
+  if (error || data) return;
+  const meta = state.user.user_metadata || {};
+  await supabase.rpc('provision_current_trainee', { p_full_name: meta.full_name || meta.name || '' });
+}
+
 // A confirmed signup lands on the portal with a session and nothing else. This applies the
 // payload the form stashed on the user's metadata, once, and leaves it in place if it fails so
 // the next boot can try again.
@@ -1939,6 +1985,7 @@ async function boot() {
   state.isAdmin = (roles || []).some((row) => ['ADMIN', 'SUPER_ADMIN'].includes(row.role));
 
   if (state.isAdmin) { await loadAdminData(); state.route = 'admin'; return renderAdmin(); }
+  await ensureTraineeProfile();
   await finishPendingSignup();
   await loadTraineeData();
   state.route = 'home';
