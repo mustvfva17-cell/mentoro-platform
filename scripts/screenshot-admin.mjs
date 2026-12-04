@@ -114,7 +114,7 @@ async function open(viewport, name) {
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(payload) });
   });
   const page = await context.newPage();
-  await page.goto(`http://127.0.0.1:${PORT}/`);
+  await page.goto(`http://127.0.0.1:${PORT}/workspace.html`);
   await page.waitForSelector('main.dashboard, .admin-layout', { timeout: 20000 });
   await page.waitForSelector('#admin-license-list .admin-license-card, #admin-license-list .empty-state', { timeout: 10000 }).catch(() => {});
   await page.waitForTimeout(500);
