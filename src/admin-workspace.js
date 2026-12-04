@@ -29,10 +29,10 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
       mentorRolesResult, mentorResult, specialtyResult, templateVersionResult, traineeProfileResult
     ] = await Promise.all([
       supabase.from('verification_documents')
-        .select('id,trainee_profile_id,object_path,document_type,status,created_at,review_note,trainee_profiles(university_name,faculty_name,year_of_study,profiles(full_name,email,account_status))')
+        .select('id,trainee_profile_id,object_path,document_type,status,created_at,review_note,trainee_profiles(university_name,year_of_study,graduation_year,profiles(full_name,email,account_status))')
         .eq('status', 'PENDING').order('created_at', { ascending: true }).limit(100),
       supabase.from('training_applications')
-        .select('id,status,created_at,applicant_note,trainee_profiles(university_name,faculty_name,year_of_study,profiles(full_name,email)),training_offerings(title,delivery_mode,mentor_profiles(display_name,professional_title),specialties(name_en)),training_slots(starts_at,ends_at,capacity)')
+        .select('id,status,created_at,applicant_note,trainee_profiles(university_name,year_of_study,graduation_year,profiles(full_name,email)),training_offerings(title,delivery_mode,mentor_profiles(display_name,professional_title),specialties(name_en)),training_slots(starts_at,ends_at,capacity)')
         .eq('status', 'MENTOR_APPROVED').order('created_at', { ascending: true }).limit(100),
       supabase.from('training_offerings')
         .select('id,title,status,delivery_mode,mentor_profile_id,template_version_id,mentor_profiles(display_name,professional_title),specialties(name_en),training_slots(id,starts_at,ends_at,status,capacity)')
@@ -50,7 +50,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
         .select('id,template_id,version_number,status,is_assignable,schema_definition,template_definition,source_notes,created_at,logbook_templates!inner(id,slug,title,description,specialty_id,is_active)')
         .order('version_number', { ascending: false }),
       supabase.from('trainee_profiles')
-        .select('profile_id,university_name,faculty_name,year_of_study,profiles!inner(full_name,email,account_status)')
+        .select('profile_id,university_name,year_of_study,graduation_year,profiles!inner(full_name,email,account_status)')
         .order('created_at', { ascending: false }).limit(500)
     ]);
     for (const result of [
@@ -187,7 +187,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
             const profile = trainee.profiles || {};
             return '<article class="activity-card admin-verification-card" data-verification-card>' +
               '<div class="activity-main"><span class="specialty-label">University ID · ' + escape(doc.document_type || 'DOCUMENT') + '</span><h3>' + escape(profile.full_name || profile.email || 'Trainee') + '</h3>' +
-              '<p>' + escape([trainee.university_name, trainee.faculty_name, trainee.year_of_study ? 'Year ' + trainee.year_of_study : null].filter(Boolean).join(' · ') || 'Trainee academic details not provided') + '</p>' +
+              '<p>' + escape([trainee.university_name, trainee.year_of_study ? (['First year', 'Second year', 'Third year', 'Fourth year', 'Fifth year', 'Internship, year one', 'Internship, year two', 'Graduate'][trainee.year_of_study - 1] || 'Year ' + trainee.year_of_study) + (trainee.year_of_study === 8 && trainee.graduation_year ? ' ' + trainee.graduation_year : '') : null].filter(Boolean).join(' · ') || 'Trainee academic details not provided') + '</p>' +
               '<small>Submitted ' + escape(formatDate(doc.created_at)) + '</small>' +
               (doc.documentPreviewUrl
                 ? '<p><a class="button button--secondary button--small admin-document-link" href="' + escape(doc.documentPreviewUrl) + '" target="_blank" rel="noopener noreferrer">Open private document · link expires in 5 min</a></p>'
