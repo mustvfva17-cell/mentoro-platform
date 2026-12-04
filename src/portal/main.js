@@ -23,7 +23,7 @@ const STRINGS = {
     'field.name': 'الاسم بالكامل', 'field.namePh': 'الاسم كما هو في الكلية',
     'field.email': 'البريد الإلكتروني', 'field.phone': 'رقم الموبايل (واتساب)',
     'field.phoneHint': 'نستخدمه في التنبيهات فقط.', 'field.password': 'كلمة السر',
-    'field.passwordPh': '8 حروف على الأقل', 'field.university': 'الجامعة والكلية',
+    'field.passwordPh': '8 حروف على الأقل', 'field.university': 'الجامعة',
     'field.universityPh': 'طب المنصورة', 'field.year': 'السنة الدراسية',
     'field.specialty': 'التخصص الذي تريد البدء به', 'field.specialtyPh': 'اختر التخصص',
     'field.specialtyHint': 'يمكنك طلب تخصص آخر لاحقًا من دون حساب جديد.',
@@ -101,6 +101,7 @@ const STRINGS = {
     'msg.specialtyUnavailable': 'هذا التخصص غير متاح الآن. اختر تخصصًا آخر أو حاول لاحقًا.',
     'msg.profileIncomplete': 'أكمل اسمك وجامعتك وكليتك وسنتك الدراسية.',
     'msg.profileNotSaved': 'أُنشئ حسابك، لكن بيانات الجامعة لم تُحفظ. أرسلها لفريق mentoro على واتساب.',
+    'msg.phoneNotSaved': 'تم إنشاء حسابك، لكن رقم الموبايل لم يُحفظ. أرسله لفريق mentoro على واتساب.',
     'msg.uploadFailed': 'تعذّر رفع الملف. جرّب صورة أصغر أو صيغة أخرى.',
     'admin.noTemplate': 'لوجبوك هذا التخصص لم يُنشر بعد، فلا يمكن فتحه للمتدرب. انشر نسخة المنهج أولًا.',
     'admin.alreadyDecided': 'هذا الطلب تمت معالجته بالفعل. حدّث الصفحة.',
@@ -128,7 +129,7 @@ const STRINGS = {
     'field.name': 'Full name', 'field.namePh': 'As it appears at your faculty',
     'field.email': 'Email', 'field.phone': 'Mobile (WhatsApp)',
     'field.phoneHint': 'Used for notifications only.', 'field.password': 'Password',
-    'field.passwordPh': 'At least 8 characters', 'field.university': 'University and faculty',
+    'field.passwordPh': 'At least 8 characters', 'field.university': 'University',
     'field.universityPh': 'Mansoura Medicine', 'field.year': 'Year of study',
     'field.specialty': 'Specialty to start with', 'field.specialtyPh': 'Choose a specialty',
     'field.specialtyHint': 'You can request another specialty later without a new account.',
@@ -206,6 +207,7 @@ const STRINGS = {
     'msg.specialtyUnavailable': 'This specialty is not available right now. Pick another or try later.',
     'msg.profileIncomplete': 'Complete your name, university, faculty and year of study.',
     'msg.profileNotSaved': 'Your account was created, but your university details were not saved. Send them to the mentoro team on WhatsApp.',
+    'msg.phoneNotSaved': 'Your account was created, but your mobile number was not saved. Send it to the mentoro team on WhatsApp.',
     'msg.uploadFailed': 'The upload failed. Try a smaller image or another format.',
     'admin.noTemplate': 'This specialty has no published logbook yet, so it cannot be opened for the trainee. Publish its template version first.',
     'admin.alreadyDecided': 'This request was already handled. Refresh the page.',
@@ -385,7 +387,9 @@ function render() {
 /* --------------------------------------------------------------- auth */
 
 function renderSignup(mode = 'signup') {
-  state.route = mode === 'login' ? 'login' : 'signup';
+  const nextRoute = mode === 'login' ? 'login' : 'signup';
+  if (state.route !== nextRoute) state.notice = null;
+  state.route = nextRoute;
   const isSignup = mode === 'signup';
   shell(`
     <div class="auth-head">
@@ -512,7 +516,10 @@ async function handleSignup(form) {
     if (phone) {
       // Optional: the number is only used by the review team to reach the trainee.
       const contact = await supabase.rpc('set_my_contact_phone', { p_phone: phone });
-      if (contact.error) profileSaved = false;
+      if (contact.error) {
+        profileSaved = false;
+        notice(friendlyError(contact.error, 'msg.phoneNotSaved'), 'error');
+      }
     }
     if (specialtyId) {
       const request = await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
@@ -679,7 +686,7 @@ async function renderHome() {
       }).join('')}
     </div>
     ${noticeMarkup()}
-    <p class="caption">${esc(state.profile?.university_name ? t('home.caption', { university: state.profile.university_name, year: num(state.profile.year_of_study || '') }) : '')}</p>
+    <p class="caption">${esc(profileLine(state.profile))}</p>
   `, { tabbar: tabbar('home') });
 
   bindCommon();
@@ -917,12 +924,20 @@ async function openVerificationImage(objectPath, button) {
   }
 }
 
+// University, faculty and year travel together now that the sign-up asks for the faculty.
+function profileLine(profile) {
+  if (!profile) return '';
+  const parts = [profile.university_name, profile.faculty_name].filter(Boolean);
+  if (profile.year_of_study) parts.push(t('admin.yearLine', { n: num(profile.year_of_study) }));
+  return parts.join(' · ');
+}
+
 function requestCard(item) {
   const specialty = item.specialties || {};
   const profile = item.profiles || {};
   const trainee = item.trainee_profiles || {};
   const name = profile.full_name || profile.email || '';
-  const meta = [trainee.university_name, trainee.year_of_study ? t('admin.yearLine', { n: num(trainee.year_of_study) }) : ''].filter(Boolean).join(' · ');
+  const meta = profileLine(trainee);
   const canApprove = !state.publishable || state.publishable.has(item.specialty_id);
   const repeatRequest = item.request_note === 'REPEAT_REQUEST';
   return `<article class="card">
@@ -953,7 +968,7 @@ function requestCard(item) {
         <div><dt>${esc(t('admin.faculty'))}</dt><dd>${esc(trainee.faculty_name || t('admin.notProvided'))}</dd></div>
         <div><dt>${esc(t('admin.year'))}</dt><dd>${esc(trainee.year_of_study ? num(trainee.year_of_study) : t('admin.notProvided'))}</dd></div>
         <div><dt>${esc(t('admin.email'))}</dt><dd dir="ltr">${esc(profile.email || '—')}</dd></div>
-        <div><dt>${esc(t('admin.phone'))}</dt><dd dir="ltr">${esc(trainee.contact_phone || t('admin.notProvided'))}</dd></div>
+        ${trainee.contact_phone ? `<div><dt>${esc(t('admin.phone'))}</dt><dd dir="ltr">${esc(trainee.contact_phone)}</dd></div>` : ''}
       </dl>
       ${(item.documents || []).length
         ? `<ul class="doc-list">${item.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="doc-actions"><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span>${doc.object_path ? `<button class="link-quiet" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.viewImage'))}</button>` : ''}</span></li>`).join('')}</ul><p class="hint">${esc(t('admin.imageHint'))}</p>`
