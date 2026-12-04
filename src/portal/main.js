@@ -64,6 +64,11 @@ const STRINGS = {
     'admin.university': 'الجامعة', 'admin.faculty': 'الكلية', 'admin.year': 'السنة',
     'admin.email': 'البريد', 'admin.notProvided': 'غير مذكورة',
     'admin.noDocs': 'لا توجد مستندات جامعة مرفوعة على الحساب.',
+    'admin.docApprove': 'اعتماد المستند', 'admin.docReject': 'رفض المستند',
+    'admin.docApproved': 'تم اعتماد المستند، وأصبح الحساب موثقًا.', 'admin.docRejected': 'تم رفض المستند.',
+    'admin.docFailed': 'لم يُحفظ قرار المستند، حاول مرة أخرى.',
+    'admin.docRejectPrompt': 'سبب رفض المستند (سيظهر للمتدرب):', 'admin.docRejectReason': 'اكتب سبب الرفض أولًا.',
+    'admin.docNotAwaiting': 'هذا الحساب لم يعد في انتظار التوثيق.', 'admin.docNotPending': 'هذا المستند لم يعد قيد المراجعة.',
     'card.title': 'بطاقة الجامعة',
     'card.lede': 'ارفع صورة بطاقة الكلية أو إيصال القيد. الملف خاص، ويشاهده فريق المراجعة فقط.',
     'card.choose': 'اختر صورة أو ملف PDF',
@@ -272,6 +277,11 @@ const STRINGS = {
     'admin.university': 'University', 'admin.faculty': 'Faculty', 'admin.year': 'Year',
     'admin.email': 'Email', 'admin.notProvided': 'Not provided',
     'admin.noDocs': 'No university documents uploaded on this account.',
+    'admin.docApprove': 'Approve doc', 'admin.docReject': 'Refuse doc',
+    'admin.docApproved': 'Document approved. The account is now verified.', 'admin.docRejected': 'Document refused.',
+    'admin.docFailed': 'The document decision was not saved. Try again.',
+    'admin.docRejectPrompt': 'Reason for refusing the document (the trainee sees it):', 'admin.docRejectReason': 'Write the reason first.',
+    'admin.docNotAwaiting': 'This account is no longer awaiting verification.', 'admin.docNotPending': 'This document is no longer under review.',
     'card.title': 'University card',
     'card.lede': 'Upload a photo of your faculty card or enrolment letter. The file stays private and only the review team sees it.',
     'card.choose': 'Choose an image or PDF',
@@ -561,6 +571,8 @@ function friendlyError(error, fallbackKey) {
   if (/only an active trainee|active trainee session required/i.test(message)) return t('msg.notTrainee');
   if (/not available|no longer available/i.test(message)) return t('msg.specialtyUnavailable');
   if (/valid egyptian mobile number/i.test(message)) return t('field.phoneInvalid');
+  if (/not awaiting identity verification/i.test(message)) return t('admin.docNotAwaiting');
+  if (/not pending review/i.test(message)) return t('admin.docNotPending');
   if (/complete your name/i.test(message)) return t('account.fillAll');
   if (/complete your name/i.test(message)) return t('msg.profileIncomplete');
   return t(fallbackKey);
@@ -1794,6 +1806,9 @@ async function renderAdmin() {
       await renderAdmin();
     });
   });
+  document.querySelectorAll('[data-review-doc]').forEach((button) => {
+    button.addEventListener('click', () => reviewDocument(button.dataset.reviewDoc, button.dataset.trainee, button.dataset.decision, button));
+  });
   document.querySelectorAll('[data-open-specialty]').forEach((button) => {
     button.addEventListener('click', () => openSpecialty(button.dataset.openSpecialty, button));
   });
@@ -1886,7 +1901,7 @@ function requestCard(item) {
     </div>
     <p class="sub">${esc(meta || t('admin.incomplete'))}</p>
     ${repeatRequest ? `<div class="req-meta" style="margin-top:8px"><span class="chip chip--red">${esc(t('admin.reRequest'))}</span></div>` : ''}
-    <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="false">${esc(t('admin.reviewCard'))}${(item.documents || []).length ? ` · ${esc(countPhrase('docs', (item.documents || []).length))}` : ''}</button>
+    <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="${state.demoExpand === item.id ? 'true' : 'false'}">${esc(t('admin.reviewCard'))}${(item.documents || []).length ? ` · ${esc(countPhrase('docs', (item.documents || []).length))}` : ''}</button>
     <div class="req-actions">
       ${canApprove
         ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
@@ -1897,7 +1912,7 @@ function requestCard(item) {
     ${trainee.contact_phone
       ? `<a class="link-quiet" href="${esc(waLink(trainee.contact_phone, waText('NUDGE', { name, specialty: specialtyName(specialty) })))}" target="_blank" rel="noopener noreferrer">${esc(t('admin.waNudge'))}</a>`
       : `<p class="hint">${esc(t('admin.waNoPhone'))}</p>`}
-    <div class="id-card" id="id-card-${esc(item.id)}" hidden>
+    <div class="id-card" id="id-card-${esc(item.id)}"${state.demoExpand === item.id ? '' : ' hidden'}>
       <dl>
         <div><dt>${esc(t('admin.university'))}</dt><dd>${esc(trainee.university_name || t('admin.notProvided'))}</dd></div>
         <div><dt>${esc(t('admin.faculty'))}</dt><dd>${esc(trainee.faculty_name || t('admin.notProvided'))}</dd></div>
@@ -1906,23 +1921,67 @@ function requestCard(item) {
         ${trainee.contact_phone ? `<div><dt>${esc(t('admin.phone'))}</dt><dd dir="ltr">${esc(trainee.contact_phone)}</dd></div>` : ''}
       </dl>
       ${(item.documents || []).length
-        ? `<ul class="doc-list">${item.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="doc-actions"><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span>${doc.object_path ? `<button class="link-quiet" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.viewImage'))}</button>` : ''}</span></li>`).join('')}</ul><p class="hint">${esc(t('admin.imageHint'))}</p>`
+        ? `<ul class="doc-list">${item.documents.map((doc) => documentRow(doc, item)).join('')}</ul><p class="hint">${esc(t('admin.imageHint'))}</p>`
         : `<p class="sub">${esc(t('admin.noDocs'))}</p>`}
     </div>
   </article>`;
+}
+
+// A verification document is its own decision, and it is the one that turns an account
+// from PENDING_VERIFICATION into VERIFIED. It used to be visible on the card and
+// undecidable anywhere, so a trainee could hold an open logbook and a card that said
+// قيد المراجعة forever.
+function documentRow(doc, item) {
+  const awaiting = ['PENDING_VERIFICATION', 'REJECTED'].includes((item.profiles || {}).account_status);
+  const chip = `<span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span>`;
+  const view = doc.object_path ? `<button class="link-quiet" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.viewImage'))}</button>` : '';
+  const decide = doc.status === 'PENDING' && awaiting
+    ? `<button class="btn btn-ghost btn-sm" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(item.trainee_profile_id)}" data-decision="APPROVE">${esc(t('admin.docApprove'))}</button><button class="btn btn-ghost btn-sm btn-danger" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(item.trainee_profile_id)}" data-decision="REJECT">${esc(t('admin.docReject'))}</button>`
+    : '';
+  return `<li class="doc-row"><span class="doc-name">${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="doc-actions">${chip}${view}</span>${decide ? `<span class="doc-buttons">${decide}</span>` : ''}</li>`;
+}
+
+async function reviewDocument(documentId, traineeProfileId, decision, button) {
+  let reason = null;
+  if (decision === 'REJECT') {
+    const answer = window.prompt(t('admin.docRejectPrompt'));
+    if (answer === null) return;
+    reason = answer.trim();
+    if (!reason) { notice(t('admin.docRejectReason'), 'error'); return; }
+  }
+  button.disabled = true;
+  try {
+    if (demo) { notice(decision === 'APPROVE' ? t('admin.docApproved') : t('admin.docRejected'), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_review_trainee_verification', {
+      p_trainee_profile_id: traineeProfileId,
+      p_document_id: documentId,
+      p_decision: decision,
+      p_reason: reason
+    });
+    if (error) throw error;
+    notice(decision === 'APPROVE' ? t('admin.docApproved') : t('admin.docRejected'), 'ok');
+    await loadAdminData();
+    await renderAdmin();
+  } catch (error) {
+    notice(friendlyError(error, 'admin.docFailed'), 'error');
+    await renderAdmin();
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function traineeCard(item) {
   const specialty = item.specialties || {};
   const profile = item.profiles || {};
   const name = profile.full_name || profile.email || '';
-  return `<div class="list-row">
+  return `<div class="list-row list-row--trainee${(item.documents || []).length ? ' list-row--docs' : ''}">
     <div class="mark">${esc(initial(name))}</div>
     <div class="body"><b>${esc(name)}</b><span>${esc(t('admin.afterSpecialty', { specialty: specialtyName(specialty), when: relativeTime(item.decided_at) }))}</span></div>
     <span class="doc-actions">
       ${item.trainee_profiles?.contact_phone ? `<a class="link-quiet" href="${esc(waLink(item.trainee_profiles.contact_phone, waText('APPROVE', { name, specialty: specialtyName(specialty) })))}" target="_blank" rel="noopener noreferrer">${esc(t('admin.waNudge'))}</a>` : ''}
       <button class="link-quiet" type="button" data-revoke="${esc(item.id)}">${esc(t('admin.revoke'))}</button>
     </span>
+    ${(item.documents || []).length ? `<ul class="doc-list">${item.documents.map((doc) => documentRow(doc, item)).join('')}</ul>` : ''}
   </div>`;
 }
 
@@ -2130,14 +2189,15 @@ async function loadAdminData() {
       { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology', path: '', versionId: null, status: null, isAssignable: false, templateActive: null }
     ];
     state.queue = [
-      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ document_type: 'UNIVERSITY_ID', status: 'APPROVED', object_path: 'demo-trainee/university-id.png' }] },
-      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com' }, trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] }
+      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-1', trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ id: 'demo-doc-1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] },
+      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-2', trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] },
+      { id: 'q3', status: 'APPROVED', requested_at: new Date(Date.now() - 30 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 26 * 3600e3).toISOString(), specialty_id: 'demo-ortho', specialties: { name_ar: 'جراحة العظام', name_en: 'Orthopedics' }, profiles: { full_name: 'أحمد سيد', email: 'a@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-3', trainee_profiles: { university_name: 'طب القاهرة', faculty_name: 'كلية الطب', year_of_study: 6, contact_phone: '+201000000000' }, documents: [{ id: 'demo-doc-3', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] }
     ];
     return;
   }
   const { data, error } = await supabase
     .from('trainee_specialty_access')
-    .select('id,status,requested_at,decided_at,request_note,specialty_id,trainee_profile_id,specialties(name_ar,name_en),profiles!trainee_specialty_access_trainee_profile_id_fkey(full_name,email)')
+    .select('id,status,requested_at,decided_at,request_note,specialty_id,trainee_profile_id,specialties(name_ar,name_en),profiles!trainee_specialty_access_trainee_profile_id_fkey(full_name,email,account_status)')
     .in('status', ['REQUESTED', 'APPROVED'])
     .order('requested_at', { ascending: true });
   if (error) {
@@ -2250,7 +2310,14 @@ async function boot() {
     state.user = { id: 'demo', email: 'demo@mentoro' };
     state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5, contact_phone: '01012345678' };
     state.isAdmin = params.get('as') === 'admin';
-    if (state.isAdmin) { await loadAdminData(); state.adminTab = params.get('tab') === 'catalogue' ? 'catalogue' : state.adminTab; state.route = 'admin'; return renderAdmin(); }
+    if (state.isAdmin) {
+      await loadAdminData();
+      const tab = params.get('tab');
+      state.adminTab = tab === 'catalogue' ? 'catalogue' : tab === 'trainees' ? 'approved' : state.adminTab;
+      state.demoExpand = params.get('expand') || '';
+      state.route = 'admin';
+      return renderAdmin();
+    }
     await loadTraineeData();
     if (params.get('as') === 'account') { state.route = 'account'; return renderAccount(); }
     state.route = 'home';

@@ -201,7 +201,23 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 [dir="ltr"] .card--lead::before { margin-left: 0; }
 [dir="ltr"] .req-actions { grid-template-columns: 1fr auto; }
 
-.doc-actions { display: inline-flex; align-items: center; gap: 10px; }
+.doc-actions { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+/* An approved trainee can still be holding an open university document, so the
+   document row has to sit under the name instead of squeezing beside it. In English
+   the two row links are wider than the Arabic ones and used to run over the name. */
+.list-row--trainee { flex-wrap: wrap; row-gap: 8px; }
+.list-row--trainee .body { flex: 1 1 140px; }
+.list-row--trainee .doc-actions { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; }
+.list-row--docs .doc-list { flex: 1 0 100%; }
+.list-row--docs .doc-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.list-row--docs .doc-list li { font-size: var(--fs-2); color: var(--ink-soft); }
+/* A document decision is two real taps, not two quiet links: the label and its
+   state read on one line, the buttons get their own row at thumb size. */
+.doc-list li.doc-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.doc-list li.doc-row .doc-name { font-size: var(--fs-2); color: var(--ink-soft); }
+.doc-list li.doc-row .doc-buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.doc-list li.doc-row .doc-buttons .btn { flex: 1 1 0; min-width: 0; }
+.doc-list li.doc-row .doc-actions { gap: 8px; }
 .id-card .hint { font-size: var(--fs-1); color: var(--muted); }
 
 /* A decision card: the name, the specialty, the study line, the card, two actions.
