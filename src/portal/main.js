@@ -135,6 +135,8 @@ const STRINGS = {
     'msg.requestError': 'تعذّر إرسال الطلب الآن.',
     'admin.loadFailed': 'تعذّر تحميل الطلبات الآن. لم يُفقد أي طلب — أعد المحاولة.',
     'home.progressUnavailable': 'تعذّر تحميل تقدّمك الآن، والأرقام المعروضة ليست محدّثة.',
+    'msg.emailNotConfirmed': 'لم يُفعّل بريدك بعد. افتح رابط التأكيد الذي أرسلناه إلى بريدك ثم سجّل الدخول.',
+    'msg.sessionExpired': 'انتهت الجلسة. سجّل الدخول من جديد.',
     'admin.retry': 'إعادة المحاولة',
     'msg.connection': 'إعدادات الاتصال بالخادم غير موجودة.',
     'msg.popup': 'منع المتصفح فتح النافذة. اسمح بالنوافذ المنبثقة وحاول مرة أخرى.',
@@ -294,6 +296,8 @@ const STRINGS = {
     'msg.requestError': 'Could not send the request right now.',
     'admin.loadFailed': 'Could not load the queue. Nothing is lost — retry.',
     'home.progressUnavailable': 'Could not load your progress. The numbers shown are not current.',
+    'msg.emailNotConfirmed': 'Your email is not confirmed yet. Open the confirmation link we sent, then sign in.',
+    'msg.sessionExpired': 'Your session expired. Please sign in again.',
     'admin.retry': 'Retry',
     'msg.connection': 'Server connection settings are missing.',
     'msg.popup': 'The browser blocked the window. Allow pop-ups and try again.',
@@ -452,6 +456,8 @@ function friendlyError(error, fallbackKey) {
   const message = String((error && error.message) || '');
   const code = String((error && (error.code || error.status)) || '');
   if (/user_already_exists|already registered|already been registered/i.test(message) || code === '422') return t('msg.emailTaken');
+  if (/email not confirmed|email_not_confirmed/i.test(message)) return t('msg.emailNotConfirmed');
+  if (code === '401' || /jwt expired|invalid jwt|token has expired|refresh token/i.test(message)) return t('msg.sessionExpired');
   if (/invalid login credentials|invalid_grant|invalid email or password/i.test(message)) return t('msg.loginError');
   if (/failed to fetch|networkerror|load failed|network request failed|aborted/i.test(message)) return t('msg.network');
   if (/no published logbook/i.test(message)) return t('admin.noTemplate');
