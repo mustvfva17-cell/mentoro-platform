@@ -94,6 +94,11 @@ const STRINGS = {
     'hub.emergency': 'الطوارئ',
     'hub.reflection': 'التأمل',
     'hub.open': 'افتح اللوجبوك',
+    'hub.record': 'شهادة السجل',
+    'record.issuing': 'جارٍ إصدار الشهادة…',
+    'record.none': 'لا توجد قيود بعد. سجّل أول جلسة أو حالة قبل إصدار الشهادة.',
+    'record.error': 'تعذّر إصدار الشهادة الآن. حاول مرة أخرى.',
+    'record.demo': 'الإصدار يقرأ سجلك المحفوظ. هذه معاينة بلا قاعدة بيانات.',
     'hub.lastActivity': 'آخر تحديث {when}',
     'hub.ofTotal': '{done} من {total}',
     'hub.typeSession': 'جلسة سريرية',
@@ -307,6 +312,11 @@ const STRINGS = {
     'hub.emergency': 'Emergency',
     'hub.reflection': 'Reflection',
     'hub.open': 'Open the logbook',
+    'hub.record': 'Training record',
+    'record.issuing': 'Issuing the record…',
+    'record.none': 'Nothing logged yet. Log a session or a case before issuing the record.',
+    'record.error': 'The record could not be issued. Try again.',
+    'record.demo': 'Issuing reads your stored logbook. This preview has no database behind it.',
     'hub.lastActivity': 'Last update {when}',
     'hub.ofTotal': '{done} of {total}',
     'hub.typeSession': 'Clinical session',
@@ -982,6 +992,30 @@ async function loadSummaries(trainings) {
   return summaries;
 }
 
+// The certificate is generated from stored rows by an RPC that takes only the instance
+// id. Nothing on this screen decides what the numbers say.
+async function issueRecord(instanceId, button) {
+  if (!instanceId || button.disabled) return;
+  if (!supabase) { notice(t('record.demo'), 'info'); return; }
+  button.disabled = true;
+  const label = button.textContent;
+  button.textContent = t('record.issuing');
+  const { data, error } = await supabase.rpc('issue_my_training_record', { p_instance_id: instanceId });
+  if (error || !data || !data.code) {
+    button.disabled = false;
+    button.textContent = label;
+    notice(/at least one logged entry/i.test(String((error && error.message) || '')) ? t('record.none') : friendlyError(error, 'record.error'), 'error');
+    return;
+  }
+  window.location.assign(`/verify/${encodeURIComponent(data.code)}`);
+}
+
+function bindRecordButtons() {
+  document.querySelectorAll('[data-record]').forEach((button) => {
+    button.addEventListener('click', () => issueRecord(button.dataset.record, button));
+  });
+}
+
 function bindOpenButtons() {
   document.querySelectorAll('[data-open]').forEach((button) => {
     button.addEventListener('click', () => openLogbook(button.dataset.open));
@@ -1188,12 +1222,14 @@ async function renderLogbookHub(instanceId) {
       </div>
       <div class="actions">
         <button class="btn btn-primary btn-block" type="button" data-open="${esc(instance.id)}">${esc(t('hub.open'))}</button>
+        <button class="btn btn-ghost btn-block" type="button" data-record="${esc(instance.id)}">${esc(t('hub.record'))}</button>
       </div>
     </section>` : `<div style="margin-top:16px">${emptyState({
         icon: ICON.logbooks,
         title: t('empty.planTitle'),
         hint: t('empty.planHint'),
-        action: `<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(instance.id)}">${esc(t('hub.open'))}</button>`
+        action: `<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(instance.id)}">${esc(t('hub.open'))}</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-record="${esc(instance.id)}">${esc(t('hub.record'))}</button>`
       })}</div>`}
 
     <div class="section-head"><h2>${esc(t('hub.sections'))}</h2></div>
@@ -1214,6 +1250,7 @@ async function renderLogbookHub(instanceId) {
   `, { tabbar: tabbar('logbooks') });
   bindCommon();
   bindOpenButtons();
+  bindRecordButtons();
   document.querySelectorAll('[data-open-view]').forEach((button) => {
     button.addEventListener('click', () => openLogbook(button.dataset.instance, button.dataset.openView));
   });
