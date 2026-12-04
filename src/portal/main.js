@@ -35,7 +35,9 @@ const STRINGS = {
     'field.universityPh': 'طب المنصورة', 'field.year': 'السنة الدراسية',
     'field.specialty': 'التخصص الذي تريد البدء به', 'field.specialtyPh': 'اختر التخصص',
     'field.specialtyHint': 'يمكنك طلب تخصص آخر لاحقًا من دون حساب جديد.',
-    'year.4': 'سنة رابعة', 'year.5': 'سنة خامسة', 'year.6': 'سنة سادسة', 'year.7': 'امتياز',
+    'year.1': 'سنة أولى', 'year.2': 'سنة ثانية', 'year.3': 'سنة ثالثة', 'year.4': 'سنة رابعة', 'year.5': 'سنة خامسة',
+    'year.6': 'امتياز سنة أولى', 'year.7': 'امتياز سنة ثانية', 'year.8': 'خريج',
+    'field.gradYear': 'سنة التخرج', 'field.gradYearPh': '2025', 'msg.gradYearNeeded': 'اكتب سنة التخرج بأربعة أرقام، مثل 2025.',
     'consent': 'أوافق على عدم كتابة أي بيانات مرضى في اللوجبوك: بلا أسماء أو أرقام ملفات أو صور تكشف هوية المريض.',
     'auth.submitSignup': 'أرسل الطلب', 'auth.submitLogin': 'دخول',
     'auth.google': 'المتابعة بحساب Google', 'auth.or': 'أو',
@@ -141,7 +143,7 @@ const STRINGS = {
     'account.signOutConfirm': 'تسجيل الخروج من هذا الجهاز؟',
     'account.details': 'بياناتي', 'account.edit': 'تعديل البيانات', 'account.save': 'حفظ', 'account.cancel': 'إلغاء',
     'account.saved': 'تم حفظ بياناتك.', 'account.saveFailed': 'لم تُحفظ البيانات، حاول مرة أخرى.',
-    'account.fillAll': 'اكتب الاسم والجامعة والكلية والسنة أولًا.', 'account.notProvided': 'غير مذكورة',
+    'account.fillAll': 'اكتب الاسم والجامعة والسنة أولًا.', 'account.notProvided': 'غير مذكورة',
     'account.phoneHint': 'رقم مصري للواتساب، 11 رقمًا يبدأ بـ 01. يمكن تغييره ولا يمكن حذفه.',
     'account.specialties': 'التخصصات', 'account.specialtiesEmpty': 'لم تطلب أي تخصص بعد. اطلبه من تبويب التخصصات.',
     'account.specialtiesNote': 'فتح التخصص أو سحبه قرار فريق المنصة. أنت تطلبه من تبويب التخصصات، والقرار يظهر هنا.',
@@ -222,7 +224,7 @@ const STRINGS = {
     'msg.notTrainee': 'الحساب غير مهيأ كحساب متدرب بعد. سجّل الخروج ثم الدخول مرة أخرى.',
     'msg.alreadyHasAccess': 'لديك وصول إلى هذا التخصص بالفعل.',
     'msg.specialtyUnavailable': 'هذا التخصص غير متاح الآن. اختر تخصصًا آخر أو حاول لاحقًا.',
-    'msg.profileIncomplete': 'أكمل اسمك وجامعتك وكليتك وسنتك الدراسية.',
+    'msg.profileIncomplete': 'أكمل اسمك وجامعتك وسنتك الدراسية.',
     'msg.profileNotSaved': 'أُنشئ حسابك، لكن بيانات الجامعة لم تُحفظ. أرسلها لفريق mentoro على واتساب.',
     'msg.phoneNotSaved': 'تم إنشاء حسابك، لكن رقم الموبايل لم يُحفظ. أرسله لفريق mentoro على واتساب.',
     'msg.uploadFailed': 'تعذّر رفع الملف. جرّب صورة أصغر أو صيغة أخرى.',
@@ -256,7 +258,9 @@ const STRINGS = {
     'field.universityPh': 'Mansoura Medicine', 'field.year': 'Year of study',
     'field.specialty': 'Specialty to start with', 'field.specialtyPh': 'Choose a specialty',
     'field.specialtyHint': 'You can request another specialty later without a new account.',
-    'year.4': 'Fourth year', 'year.5': 'Fifth year', 'year.6': 'Sixth year', 'year.7': 'Intern',
+    'year.1': 'First year', 'year.2': 'Second year', 'year.3': 'Third year', 'year.4': 'Fourth year', 'year.5': 'Fifth year',
+    'year.6': 'Internship, year one', 'year.7': 'Internship, year two', 'year.8': 'Graduate',
+    'field.gradYear': 'Graduation year', 'field.gradYearPh': '2025', 'msg.gradYearNeeded': 'Enter the graduation year with four digits, like 2025.',
     'consent': 'I agree that no patient data goes into the logbook: no names, file numbers, or identifying photos.',
     'auth.submitSignup': 'Send request', 'auth.submitLogin': 'Sign in',
     'auth.google': 'Continue with Google', 'auth.or': 'or',
@@ -362,7 +366,7 @@ const STRINGS = {
     'account.signOutConfirm': 'Sign out of this device?',
     'account.details': 'My details', 'account.edit': 'Edit details', 'account.save': 'Save', 'account.cancel': 'Cancel',
     'account.saved': 'Your details are saved.', 'account.saveFailed': 'The details were not saved. Try again.',
-    'account.fillAll': 'Fill in your name, university, faculty and year first.', 'account.notProvided': 'Not provided',
+    'account.fillAll': 'Fill in your name, university and year first.', 'account.notProvided': 'Not provided',
     'account.phoneHint': 'Egyptian WhatsApp number, 11 digits starting 01. It can be changed but not removed.',
     'account.specialties': 'Specialties', 'account.specialtiesEmpty': 'You have not requested a specialty yet. Request one from the Specialties tab.',
     'account.specialtiesNote': 'Opening or withdrawing a specialty is the platform team decision. You request it in the Specialties tab and the decision shows here.',
@@ -443,7 +447,7 @@ const STRINGS = {
     'msg.notTrainee': 'This account is not set up as a trainee yet. Sign out and sign in again.',
     'msg.alreadyHasAccess': 'You already have access to this specialty.',
     'msg.specialtyUnavailable': 'This specialty is not available right now. Pick another or try later.',
-    'msg.profileIncomplete': 'Complete your name, university, faculty and year of study.',
+    'msg.profileIncomplete': 'Complete your name, university and year of study.',
     'msg.profileNotSaved': 'Your account was created, but your university details were not saved. Send them to the mentoro team on WhatsApp.',
     'msg.phoneNotSaved': 'Your account was created, but your mobile number was not saved. Send it to the mentoro team on WhatsApp.',
     'msg.uploadFailed': 'The upload failed. Try a smaller image or another format.',
@@ -689,11 +693,12 @@ function renderSignup(mode = 'signup') {
         <div class="field">
           <label for="year">${esc(t('field.year'))}</label>
           <select id="year" name="year">
-            <option value="4">${esc(t('year.4'))}</option>
-            <option value="5" selected>${esc(t('year.5'))}</option>
-            <option value="6">${esc(t('year.6'))}</option>
-            <option value="7">${esc(t('year.7'))}</option>
+            ${[1, 2, 3, 4, 5, 6, 7, 8].map((code) => `<option value="${code}"${code === 5 ? ' selected' : ''}>${esc(t('year.' + code))}</option>`).join('')}
           </select>
+        </div>
+        <div class="field" id="grad-field" hidden>
+          <label for="grad-year">${esc(t('field.gradYear'))}</label>
+          <input id="grad-year" name="gradYear" type="text" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" placeholder="${esc(t('field.gradYearPh'))}">
         </div>
         <div class="field">
           <label for="specialty">${esc(t('field.specialty'))}</label>
@@ -734,6 +739,7 @@ function renderSignup(mode = 'signup') {
   });
   document.querySelector('#forgot-password')?.addEventListener('click', () => handleForgotPassword());
   document.querySelector('#to-login')?.addEventListener('click', () => renderSignup('login'));
+  bindGradToggle(document);
   document.querySelector('#to-signup')?.addEventListener('click', () => renderSignup('signup'));
   document.querySelector('#auth-form')?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -829,8 +835,8 @@ async function handleSignup(form) {
   const phone = String(data.get('phone') || '').trim();
   const password = String(data.get('password') || '');
   const university = String(data.get('university') || '').trim();
-  const faculty = String(data.get('faculty') || '').trim();
   const year = Number(data.get('year') || 0) || null;
+  const gradYear = year === GRAD_CODE ? Number(String(data.get('gradYear') || '').trim()) || null : null;
   const specialtyId = String(data.get('specialty') || '');
   button.disabled = true;
   notice(null);
@@ -842,13 +848,17 @@ async function handleSignup(form) {
       notice(t('field.phoneInvalid'), 'error');
       return;
     }
+    if (year === GRAD_CODE && !validGradYear(gradYear)) {
+      notice(t('msg.gradYearNeeded'), 'error');
+      return;
+    }
     // With email confirmation on (prod), signUp returns no session and this function returns
     // before provisioning. The payload rides on the auth user's metadata so the first
     // signed-in boot can finish the job instead of losing the trainee's details.
     const pendingSignup = {
       university_name: university || '',
-      faculty_name: faculty || '',
       year_of_study: year || null,
+      graduation_year: gradYear,
       contact_phone: phone || null,
       specialty_id: specialtyId || null
     };
@@ -869,8 +879,8 @@ async function handleSignup(form) {
     const saved = await supabase.rpc('update_current_trainee_profile', {
       p_full_name: fullName,
       p_university_name: university,
-      p_faculty_name: faculty,
-      p_year_of_study: year
+      p_year_of_study: year,
+      p_graduation_year: gradYear
     });
     if (saved.error) {
       profileSaved = false;
@@ -1418,7 +1428,7 @@ async function renderAccount() {
           <b style="text-align:end;min-width:0;word-break:break-word"${dir ? ` dir="${dir}"` : ''}>${body}</b>
         </div>`;
   const yearValue = Number(state.profile?.year_of_study || 0);
-  const yearShown = yearValue ? yearLabel(yearValue) : '';
+  const yearShown = yearValue ? yearLabel(yearValue, state.profile?.graduation_year) : '';
   const phone = state.profile?.contact_phone || '';
 
   const detailsCard = editing ? `
@@ -1434,14 +1444,14 @@ async function renderAccount() {
           <input id="acc-university" name="university" type="text" required value="${esc(state.profile?.university_name || '')}" placeholder="${esc(t('field.universityPh'))}">
         </div>
         <div class="field">
-          <label for="acc-faculty">${esc(t('field.faculty'))}</label>
-          <input id="acc-faculty" name="faculty" type="text" required value="${esc(state.profile?.faculty_name || '')}" placeholder="${esc(t('field.facultyPh'))}">
-        </div>
-        <div class="field">
           <label for="acc-year">${esc(t('field.year'))}</label>
           <select id="acc-year" name="year">
             ${yearOptions(yearValue).map((option) => `<option value="${option}"${option === yearValue ? ' selected' : ''}>${esc(yearLabel(option))}</option>`).join('')}
           </select>
+        </div>
+        <div class="field" id="grad-field"${yearValue === GRAD_CODE ? '' : ' hidden'}>
+          <label for="grad-year">${esc(t('field.gradYear'))}</label>
+          <input id="grad-year" name="gradYear" type="text" inputmode="numeric" dir="ltr" maxlength="4" autocomplete="off" value="${esc(state.profile?.graduation_year || '')}" placeholder="${esc(t('field.gradYearPh'))}">
         </div>
         <div class="field">
           <label for="acc-phone">${esc(t('field.phone'))}</label>
@@ -1459,7 +1469,6 @@ async function renderAccount() {
       <div style="display:grid;gap:10px;margin-top:12px">
         ${line(t('field.name'), shown(state.profile?.full_name || name))}
         ${line(t('field.university'), shown(state.profile?.university_name))}
-        ${line(t('field.faculty'), shown(state.profile?.faculty_name))}
         ${line(t('field.year'), shown(yearShown))}
         ${line(t('field.phone'), shown(phone), 'ltr')}
       </div>
@@ -1546,15 +1555,20 @@ async function renderAccount() {
     notice(null);
     renderAccount();
   });
+  bindGradToggle(document);
   document.querySelector('#account-form')?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const fullName = String(document.querySelector('#acc-name')?.value || '').trim();
     const university = String(document.querySelector('#acc-university')?.value || '').trim();
-    const faculty = String(document.querySelector('#acc-faculty')?.value || '').trim();
     const year = Number(document.querySelector('#acc-year')?.value || 0);
+    const gradYear = year === GRAD_CODE ? Number(String(document.querySelector('#grad-year')?.value || '').trim()) || null : null;
     const nextPhone = String(document.querySelector('#acc-phone')?.value || '').replace(/[^0-9]/g, '');
-    if (fullName.length < 2 || university.length < 2 || faculty.length < 2 || !year) {
+    if (fullName.length < 2 || university.length < 2 || !year) {
       notice(t('account.fillAll'), 'error');
+      return;
+    }
+    if (year === GRAD_CODE && !validGradYear(gradYear)) {
+      notice(t('msg.gradYearNeeded'), 'error');
       return;
     }
     if (nextPhone && !/^01[0-9]{9}$/.test(nextPhone)) {
@@ -1562,7 +1576,7 @@ async function renderAccount() {
       return;
     }
     if (demo) {
-      state.profile = { ...state.profile, full_name: fullName, university_name: university, faculty_name: faculty, year_of_study: year, contact_phone: nextPhone || state.profile?.contact_phone || '' };
+      state.profile = { ...state.profile, full_name: fullName, university_name: university, year_of_study: year, graduation_year: gradYear, contact_phone: nextPhone || state.profile?.contact_phone || '' };
       state.accountEdit = false;
       notice(t('account.saved'), 'ok');
       return renderAccount();
@@ -1570,8 +1584,8 @@ async function renderAccount() {
     const saved = await supabase.rpc('update_current_trainee_profile', {
       p_full_name: fullName,
       p_university_name: university,
-      p_faculty_name: faculty,
-      p_year_of_study: year
+      p_year_of_study: year,
+      p_graduation_year: gradYear
     });
     if (saved.error) {
       notice(friendlyError(saved.error, 'account.saveFailed'), 'error');
@@ -1591,18 +1605,31 @@ async function renderAccount() {
   });
 }
 
-// The usual medical years have names; anything else the profile can hold (1 to 12) falls
-// back to "year n" rather than inventing a name for it.
-function yearLabel(year) {
-  return ['4', '5', '6', '7'].includes(String(year)) ? t('year.' + year) : t('admin.yearLine', { n: year });
+// Year of study codes: 1 to 5 are the study years, 6 and 7 the two internship years, 8 a graduate.
+// A graduate also gives the year they graduated. Anything else the column can hold (it allows
+// 1 to 12) falls back to "year n" rather than inventing a name for it.
+const GRAD_CODE = 8;
+const YEAR_CODES = [1, 2, 3, 4, 5, 6, 7, 8];
+function validGradYear(value) {
+  return Number.isInteger(value) && value >= 1990 && value <= 2100;
 }
-
-// The year of study the profile can hold is 1 to 12; the picker offers the usual
-// medical years and always includes whatever the profile already says.
+function yearLabel(year, gradYear) {
+  const base = YEAR_CODES.includes(Number(year)) ? t('year.' + Number(year)) : t('admin.yearLine', { n: year });
+  return Number(year) === GRAD_CODE && gradYear ? `${base} ${gradYear}` : base;
+}
 function yearOptions(current) {
-  const usual = [4, 5, 6, 7];
+  const usual = YEAR_CODES.slice();
   if (current && !usual.includes(current)) usual.push(current);
   return usual.sort((a, b) => a - b);
+}
+// Show the graduation year box only while "graduate" is picked.
+function bindGradToggle(root) {
+  const select = root.querySelector('select[name="year"]');
+  const field = root.querySelector('#grad-field');
+  if (!select || !field) return;
+  const sync = () => { field.hidden = Number(select.value) !== GRAD_CODE; };
+  select.addEventListener('change', sync);
+  sync();
 }
 
 // Tell the reviewer a request is waiting. Best effort: the request itself already
@@ -1939,11 +1966,11 @@ function waText(kind, { name, specialty, note }) {
   return t('admin.waNudgeText', { name: who, specialty: what });
 }
 
-// University, faculty and year travel together now that the sign-up asks for the faculty.
+// University and year travel together; the faculty is no longer asked.
 function profileLine(profile) {
   if (!profile) return '';
-  const parts = [profile.university_name, profile.faculty_name].filter(Boolean);
-  if (profile.year_of_study) parts.push(t('admin.yearLine', { n: num(profile.year_of_study) }));
+  const parts = [profile.university_name].filter(Boolean);
+  if (profile.year_of_study) parts.push(yearLabel(profile.year_of_study, profile.graduation_year));
   return parts.join(' · ');
 }
 
@@ -1976,8 +2003,7 @@ function requestCard(item) {
     <div class="id-card" id="id-card-${esc(item.id)}"${state.demoExpand === item.id ? '' : ' hidden'}>
       <dl>
         <div><dt>${esc(t('admin.university'))}</dt><dd>${esc(trainee.university_name || t('admin.notProvided'))}</dd></div>
-        <div><dt>${esc(t('admin.faculty'))}</dt><dd>${esc(trainee.faculty_name || t('admin.notProvided'))}</dd></div>
-        <div><dt>${esc(t('admin.year'))}</dt><dd>${esc(trainee.year_of_study ? num(trainee.year_of_study) : t('admin.notProvided'))}</dd></div>
+        <div><dt>${esc(t('admin.year'))}</dt><dd>${esc(trainee.year_of_study ? yearLabel(trainee.year_of_study, trainee.graduation_year) : t('admin.notProvided'))}</dd></div>
         <div><dt>${esc(t('admin.email'))}</dt><dd dir="ltr">${esc(profile.email || '—')}</dd></div>
         ${trainee.contact_phone ? `<div><dt>${esc(t('admin.phone'))}</dt><dd dir="ltr">${esc(trainee.contact_phone)}</dd></div>` : ''}
       </dl>
@@ -2184,7 +2210,7 @@ async function loadTraineeData() {
   const [accessResult, trainingResult, traineeResult, documentResult] = await Promise.all([
     supabase.from('trainee_specialty_access').select('id,status,specialty_id,requested_at,decided_at,decision_note,enrollment_id,specialties(name_ar,name_en)').order('requested_at', { ascending: false }),
     supabase.from('training_enrollments').select('id,status,kind,specialty_id,starts_at,specialties(name_ar,name_en),logbook_instances(id,status,logbook_template_versions(template_definition))').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false }),
-    supabase.from('trainee_profiles').select('university_name,faculty_name,year_of_study,contact_phone').eq('profile_id', state.user.id).maybeSingle(),
+    supabase.from('trainee_profiles').select('university_name,year_of_study,graduation_year,contact_phone').eq('profile_id', state.user.id).maybeSingle(),
     supabase.from('verification_documents').select('id,document_type,status,object_path,created_at').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false })
   ]);
   const failed = [accessResult, trainingResult, traineeResult, documentResult].find((result) => result.error);
@@ -2253,9 +2279,9 @@ async function loadAdminData() {
       { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology', path: '', versionId: null, status: null, isAssignable: false, templateActive: null }
     ];
     state.queue = [
-      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-1', trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ id: 'demo-doc-1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] },
-      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-2', trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] },
-      { id: 'q3', status: 'APPROVED', requested_at: new Date(Date.now() - 30 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 26 * 3600e3).toISOString(), specialty_id: 'demo-ortho', specialties: { name_ar: 'جراحة العظام', name_en: 'Orthopedics' }, profiles: { full_name: 'أحمد سيد', email: 'a@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-3', trainee_profiles: { university_name: 'طب القاهرة', faculty_name: 'كلية الطب', year_of_study: 6, contact_phone: '+201000000000' }, documents: [{ id: 'demo-doc-3', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] }
+      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-1', trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5 }, documents: [{ id: 'demo-doc-1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] },
+      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-2', trainee_profiles: { university_name: 'طب طنطا', year_of_study: 7 }, documents: [] },
+      { id: 'q3', status: 'APPROVED', requested_at: new Date(Date.now() - 30 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 26 * 3600e3).toISOString(), specialty_id: 'demo-ortho', specialties: { name_ar: 'جراحة العظام', name_en: 'Orthopedics' }, profiles: { full_name: 'أحمد سيد', email: 'a@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-3', trainee_profiles: { university_name: 'طب القاهرة', year_of_study: 6, contact_phone: '+201000000000' }, documents: [{ id: 'demo-doc-3', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] }
     ];
     return;
   }
@@ -2276,7 +2302,7 @@ async function loadAdminData() {
   const ids = [...new Set(rows.map((row) => row.trainee_profile_id).filter(Boolean))];
   let traineeMap = {};
   if (ids.length) {
-    const { data: trainees, error: traineesError } = await supabase.from('trainee_profiles').select('profile_id,university_name,faculty_name,year_of_study,contact_phone').in('profile_id', ids);
+    const { data: trainees, error: traineesError } = await supabase.from('trainee_profiles').select('profile_id,university_name,year_of_study,graduation_year,contact_phone').in('profile_id', ids);
     if (traineesError) state.adminError = t('admin.loadFailed');
     traineeMap = Object.fromEntries((trainees || []).map((row) => [row.profile_id, row]));
   }
@@ -2348,8 +2374,8 @@ async function finishPendingSignup() {
     const saved = await supabase.rpc('update_current_trainee_profile', {
       p_full_name: meta.full_name || '',
       p_university_name: pending.university_name || '',
-      p_faculty_name: pending.faculty_name || '',
-      p_year_of_study: pending.year_of_study || null
+      p_year_of_study: pending.year_of_study || null,
+      p_graduation_year: pending.graduation_year || null
     });
     if (saved.error) throw saved.error;
     if (pending.contact_phone) {
@@ -2372,7 +2398,7 @@ async function boot() {
   if (demo) {
     if (params.get('as') === 'signup') { state.route = 'signup'; return renderSignup(); }
     state.user = { id: 'demo', email: 'demo@mentoro' };
-    state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5, contact_phone: '01012345678' };
+    state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', year_of_study: 5, contact_phone: '01012345678' };
     state.isAdmin = params.get('as') === 'admin';
     if (state.isAdmin) {
       await loadAdminData();
