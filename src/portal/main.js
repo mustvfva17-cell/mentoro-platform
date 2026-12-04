@@ -14,7 +14,7 @@ const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabase
 const STRINGS = {
   ar: {
     'nav.home': 'الرئيسية', 'nav.logbooks': 'اللوجبوك', 'nav.specialties': 'التخصصات',
-    'nav.admin': 'الإدارة', 'nav.account': 'خروج', 'nav.lang': 'English',
+    'nav.admin': 'الإدارة', 'nav.account': 'حسابي', 'nav.lang': 'English',
     'auth.tagline': 'إرشاد سريري في مصر',
     'auth.signupTitle': 'ابدأ تدريبك',
     'auth.signupLede': 'سجّل بياناتك، ويصل طلبك إلى فريق mentoro للمراجعة، وبعد الموافقة يُفتح لك لوجبوك تخصصك.',
@@ -67,6 +67,21 @@ const STRINGS = {
     'card.badType': 'الملف يجب أن يكون صورة أو PDF.',
     'card.badSize': 'الملف أكبر من 8 ميجابايت.',
     'card.failed': 'تعذّر رفع الملف. جرّب مرة أخرى.',
+    'card.verified': 'موثّقة',
+    'logbooks.title': 'اللوجبوك',
+    'logbooks.empty': 'لا توجد لوحة مفتوحة بعد. اطلب تخصصًا من صفحة التخصصات، ويُفتح لوجبوكه بعد الموافقة.',
+    'logbooks.goSpecialties': 'اذهب إلى التخصصات',
+    'specialties.title': 'التخصصات',
+    'specialties.lede': 'كل تخصص وحالته: مفتوح، أو قيد المراجعة، أو يحتاج موافقة قبل فتح اللوجبوك.',
+    'specialties.note': 'الموافقة تفتح لوجبوك التخصص كاملًا، ويمكنك طلب تخصص آخر في أي وقت.',
+    'account.title': 'حسابي',
+    'account.role': 'الدور',
+    'account.roleAdmin': 'مدير المنصة',
+    'account.roleTrainee': 'متدرب',
+    'account.study': 'الدراسة',
+    'account.signOutLede': 'تسجيل الخروج ينهي الجلسة على هذا الجهاز، ويحتاج تسجيل الدخول مرة أخرى.',
+    'account.signOut': 'تسجيل الخروج',
+    'account.signOutConfirm': 'تسجيل الخروج من هذا الجهاز؟',
     'admin.incomplete': 'بيانات الجامعة غير مكتملة',
     'admin.emptyQueue': 'لا توجد طلبات جديدة الآن.', 'admin.emptyTrainees': 'لا يوجد متدربون معتمدون بعد.',
     'admin.revoke': 'إلغاء الوصول',
@@ -121,7 +136,7 @@ const STRINGS = {
   },
   en: {
     'nav.home': 'Home', 'nav.logbooks': 'Logbooks', 'nav.specialties': 'Specialties',
-    'nav.admin': 'Admin', 'nav.account': 'Sign out', 'nav.lang': 'العربية',
+    'nav.admin': 'Admin', 'nav.account': 'Account', 'nav.lang': 'العربية',
     'auth.tagline': 'Clinical mentorship in Egypt',
     'auth.signupTitle': 'Start your training',
     'auth.signupLede': 'Register your details. The mentoro team reviews your request, and your specialty logbook opens once you are approved.',
@@ -174,6 +189,21 @@ const STRINGS = {
     'card.badType': 'The file must be an image or a PDF.',
     'card.badSize': 'The file is larger than 8 MB.',
     'card.failed': 'The upload failed. Try again.',
+    'card.verified': 'Verified',
+    'logbooks.title': 'Logbooks',
+    'logbooks.empty': 'No logbook is open yet. Request a specialty from the Specialties page and its logbook opens once you are approved.',
+    'logbooks.goSpecialties': 'Go to Specialties',
+    'specialties.title': 'Specialties',
+    'specialties.lede': 'Every specialty and where it stands: open, under review, or waiting for approval before its logbook opens.',
+    'specialties.note': 'Approval opens the whole specialty logbook. You can request another specialty at any time.',
+    'account.title': 'Account',
+    'account.role': 'Role',
+    'account.roleAdmin': 'Platform admin',
+    'account.roleTrainee': 'Trainee',
+    'account.study': 'Study',
+    'account.signOutLede': 'Signing out ends the session on this device, and you will have to sign in again.',
+    'account.signOut': 'Sign out',
+    'account.signOutConfirm': 'Sign out of this device?',
     'admin.incomplete': 'University details incomplete',
     'admin.emptyQueue': 'No new requests right now.', 'admin.emptyTrainees': 'No approved trainees yet.',
     'admin.revoke': 'Revoke access',
@@ -382,7 +412,12 @@ function render() {
   applyLang();
   if (state.route === 'signup') return renderSignup('signup');
   if (state.route === 'login') return renderSignup('login');
-  if (state.route === 'admin') return renderAdmin();
+  // An admin has no trainee dashboard: their own trainee rows are not what they came for.
+  if (state.isAdmin) return state.route === 'account' ? renderAccount() : renderAdmin();
+  if (state.route === 'logbooks') return renderLogbooks();
+  if (state.route === 'specialties') return renderSpecialties();
+  if (state.route === 'account') return renderAccount();
+  if (state.route === 'admin') return renderHome();
   return renderHome();
 }
 
@@ -563,22 +598,46 @@ const specialtyName = (item) => (state.lang === 'en'
   ? (item.name_en || item.name_ar || '')
   : (item.name_ar || item.name_en || ''));
 
+// Icons are drawn, not glyphs: at 24px a text character reads as a smudge.
+const ICON = {
+  home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.5l8.5 7.1"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5.2h4V20"/></svg>',
+  admin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8"/><path d="M8 12.5h8"/><path d="M8 16.5h5"/></svg>',
+  logbooks: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5H18a1.5 1.5 0 0 1 1.5 1.5v15H6.5A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 3.5Z"/><path d="M8.5 3.5v16"/><path d="M12 8h4.5"/><path d="M12 11.5h4.5"/></svg>',
+  specialties: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>',
+  account: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>'
+};
+
 function tabbar(active) {
-  // Every tab now has a destination. An admin keeps Home as well, so the person who
-  // reviews requests can still open their own trainee logbook.
-  const items = [
-    { key: 'home', label: t('nav.home'), icon: '◉' },
-    ...(state.isAdmin ? [{ key: 'admin', label: t('nav.admin'), icon: '▦' }] : []),
-    { key: 'logbooks', label: t('nav.logbooks'), icon: '▤' },
-    { key: 'specialties', label: t('nav.specialties'), icon: '◈' }
-  ];
+  const items = state.isAdmin
+    ? [
+        { key: 'admin', label: t('nav.admin'), icon: ICON.admin },
+        { key: 'account', label: t('nav.account'), icon: ICON.account }
+      ]
+    : [
+        { key: 'home', label: t('nav.home'), icon: ICON.home },
+        { key: 'logbooks', label: t('nav.logbooks'), icon: ICON.logbooks },
+        { key: 'specialties', label: t('nav.specialties'), icon: ICON.specialties },
+        { key: 'account', label: t('nav.account'), icon: ICON.account }
+      ];
   return `<nav class="tabbar">
     ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}" data-go="${item.key}"><span class="ic">${item.icon}</span>${esc(item.label)}</a>`).join('')}
-    <button type="button" id="sign-out"><span class="ic">⏻</span>${esc(t('nav.account'))}</button>
   </nav>`;
 }
 
-const accessFor = (specialtyId) => state.access.find((item) => item.specialty_id === specialtyId) || null;
+// The access table keeps every decision row, so a specialty asked for twice has two of
+// them. Every screen prints the newest row per specialty, which is also what makes a
+// stale rejection line disappear once the same specialty is pending or approved again.
+function latestAccess() {
+  const map = new Map();
+  const stamp = (row) => new Date(row.decided_at || row.requested_at || 0).getTime();
+  state.access.forEach((row) => {
+    const previous = map.get(row.specialty_id);
+    if (!previous || stamp(row) >= stamp(previous)) map.set(row.specialty_id, row);
+  });
+  return map;
+}
+
+const accessFor = (specialtyId) => latestAccess().get(specialtyId) || null;
 const trainingFor = (specialtyId) => state.trainings.find((item) => item.specialty_id === specialtyId && ['CONFIRMED', 'ACTIVE'].includes(item.status)) || null;
 function instanceOf(training) {
   const relation = training?.logbook_instances;
@@ -590,27 +649,61 @@ function htmlPathOf(training) {
   return version?.template_definition?.html_path || '';
 }
 
-async function renderHome() {
-  state.route = 'home';
-  const openTrainings = state.trainings.filter((item) => ['CONFIRMED', 'ACTIVE'].includes(item.status));
-  const pending = state.access.filter((item) => item.status === 'REQUESTED');
-  const rejected = state.access.filter((item) => item.status === 'REJECTED');
-  const lead = openTrainings[0] || null;
+function meterBlock(summary, total) {
+  const done = summary.roadmap_done || 0;
+  const percent = total ? Math.min(100, Math.round((done / total) * 100)) : null;
+  return `<div class="progress">
+        <div class="track"><i style="width:${percent === null ? 0 : percent}%"></i></div>
+        <div class="meter-meta">
+          <span>${esc(total
+            ? t('home.meterTotal', { done: num(done), total: num(total), sessions: countPhrase('entries', summary.sessions || 0) })
+            : t('home.meter', { done: countPhrase('items', done), sessions: countPhrase('entries', summary.sessions || 0) }))}</span>
+          ${percent === null ? '' : `<b>${num(percent)}%</b>`}
+        </div>
+      </div>`;
+}
+
+async function loadSummaries(trainings) {
   const summaries = {};
-  if (!demo) {
-    await Promise.all(openTrainings.map(async (training) => {
-      const instance = instanceOf(training);
-      if (!instance) return;
-      const { data } = await supabase.rpc('get_my_logbook_summary', { p_instance_id: instance.id });
-      if (data) summaries[instance.id] = data;
-    }));
-  }
-  const leadSpecialty = lead ? (lead.specialties || {}) : null;
+  if (demo) return summaries;
+  await Promise.all(trainings.map(async (training) => {
+    const instance = instanceOf(training);
+    if (!instance) return;
+    const { data } = await supabase.rpc('get_my_logbook_summary', { p_instance_id: instance.id });
+    if (data) summaries[instance.id] = data;
+  }));
+  return summaries;
+}
+
+function bindOpenButtons() {
+  document.querySelectorAll('[data-open]').forEach((button) => {
+    button.addEventListener('click', () => openLogbook(button.dataset.open));
+  });
+}
+
+function bindRequestButtons() {
+  document.querySelectorAll('[data-request]').forEach((button) => {
+    button.addEventListener('click', () => requestAccess(button.dataset.request, button, { repeat: button.dataset.repeat === '1' }));
+  });
+}
+
+const openTrainingsOf = () => state.trainings.filter((item) => ['CONFIRMED', 'ACTIVE'].includes(item.status));
+
+async function renderHome() {
+  if (state.isAdmin) return renderAdmin();
+  state.route = 'home';
+  const openTrainings = openTrainingsOf();
+  const latest = [...latestAccess().values()];
+  const pending = latest.filter((item) => item.status === 'REQUESTED');
+  const rejected = latest.filter((item) => item.status === 'REJECTED' && !trainingFor(item.specialty_id));
+  const lead = openTrainings[0] || null;
+  const summaries = await loadSummaries(lead ? [lead] : []);
+  const totals = lead && !demo ? await loadRoadmapTotals([lead]) : {};
   const leadSummary = lead ? summaries[instanceOf(lead)?.id] || { roadmap_done: 0, sessions: 0 } : null;
-  const totals = demo ? {} : await loadRoadmapTotals(openTrainings);
   const leadTotal = lead ? totals[instanceOf(lead)?.id] || 0 : 0;
-  const leadPercent = leadTotal ? Math.min(100, Math.round(((leadSummary.roadmap_done || 0) / leadTotal) * 100)) : null;
   const firstName = (state.profile?.full_name || '').split(' ')[0] || (state.lang === 'ar' ? 'دكتور' : 'doctor');
+  const approved = openTrainings.length > 0;
+  const cardAccepted = state.documents.some((doc) => doc.status === 'APPROVED');
 
   shell(`
     <p class="eyebrow">${esc(t('home.eyebrow'))}</p>
@@ -618,31 +711,25 @@ async function renderHome() {
     <p class="lede">${openTrainings.length
       ? `${esc(countPhrase('logbooks', openTrainings.length))}${pending.length ? '، و' + esc(countPhrase('requests', pending.length)) : ''}.`
       : esc(pending.length ? t('home.ledeAwaiting') : rejected.length ? t('home.ledeRefused') : t('home.ledeEmpty'))}</p>
-    ${rejected.length ? `<div class="notice notice--error" style="margin-top:14px">${rejected.map((item) => `${esc(specialtyName(item.specialties || {}))}: ${esc(t('home.rowRejected'))} — ${item.decision_note ? esc(t('home.rejectedNote', { note: item.decision_note })) : esc(t('home.rejectedNoNote'))}`).join('<br>')}</div>` : ''}
+    ${rejected.length ? `<div class="notice notice--error" style="margin-top:14px">${rejected.map((item) => `${esc(specialtyName(item.specialties || {}))}: ${esc(t('home.rowRejected'))}${item.decision_note ? ' — ' + esc(t('home.rejectedNote', { note: item.decision_note })) : ' — ' + esc(t('home.rejectedNoNote'))}`).join('<br>')}</div>` : ''}
 
     ${lead ? `
-    <section class="card card--lead" id="section-logbooks" style="margin-top:18px">
+    <section class="card card--lead" style="margin-top:18px">
       <div class="row">
         <span class="chip chip--ok"><i class="dot"></i>${esc(t('chip.approved'))}</span>
         <span class="sub">${esc(relativeTime(leadSummary.updated_at || lead.starts_at))}</span>
       </div>
-      <h2 style="margin-top:12px">${esc(t('home.leadTitle', { specialty: specialtyName(leadSpecialty) }))}</h2>
+      <h2 style="margin-top:12px">${esc(t('home.leadTitle', { specialty: specialtyName(lead.specialties || {}) }))}</h2>
       <p class="sub">${esc(lead.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
-      <div class="progress">
-        <div class="track"><i style="width:${leadPercent === null ? 0 : leadPercent}%"></i></div>
-        <div class="meter-meta">
-          <span>${esc(leadTotal
-            ? t('home.meterTotal', { done: num(leadSummary.roadmap_done || 0), total: num(leadTotal), sessions: countPhrase('entries', leadSummary.sessions || 0) })
-            : t('home.meter', { done: countPhrase('items', leadSummary.roadmap_done || 0), sessions: countPhrase('entries', leadSummary.sessions || 0) }))}</span>
-          ${leadPercent === null ? '' : `<b>${num(leadPercent)}%</b>`}
-        </div>
-      </div>
+      ${meterBlock(leadSummary, leadTotal)}
       <div class="actions">
         <button class="btn btn-primary btn-block" type="button" data-open="${esc(instanceOf(lead)?.id || '')}">${esc(t('home.open'))}</button>
       </div>
     </section>` : ''}
 
-    <section class="card" style="margin-top:18px">
+    ${approved
+      ? (cardAccepted ? `<section class="card" style="margin-top:18px"><div class="row"><h2>${esc(t('card.title'))}</h2><span class="chip chip--ok"><i class="dot"></i>${esc(t('card.verified'))}</span></div></section>` : '')
+      : `<section class="card" style="margin-top:18px">
       <h2>${esc(t('card.title'))}</h2>
       <p class="sub">${esc(t('card.lede'))}</p>
       ${state.documents.length
@@ -653,13 +740,66 @@ async function renderHome() {
         <input id="card-file" type="file" accept="image/jpeg,image/png,application/pdf" hidden />
       </div>
       <p class="hint">${esc(t('card.hint'))}</p>
-    </section>
+    </section>`}
 
-    <div class="section-head" id="section-specialties"><h2>${esc(t('home.specialties'))}</h2><span>${esc(t('home.available', { n: countPhrase('specialties', state.specialties.length) }))}</span></div>
-    <div class="list">
+    <p class="caption">${esc(profileLine(state.profile))}</p>
+  `, { tabbar: tabbar('home') });
+
+  bindCommon();
+  bindOpenButtons();
+  const cardFile = document.querySelector('#card-file');
+  if (cardFile) cardFile.addEventListener('change', () => uploadCard(cardFile.files && cardFile.files[0]));
+}
+
+// The logbook tab is its own screen: every open logbook with its place in the curriculum.
+async function renderLogbooks() {
+  if (state.isAdmin) return renderAdmin();
+  state.route = 'logbooks';
+  const openTrainings = openTrainingsOf();
+  const summaries = await loadSummaries(openTrainings);
+  const totals = demo ? {} : await loadRoadmapTotals(openTrainings);
+  const rows = openTrainings.map((training) => {
+    const instance = instanceOf(training);
+    const summary = summaries[instance?.id] || { roadmap_done: 0, sessions: 0 };
+    const total = totals[instance?.id] || 0;
+    return `<section class="card" style="margin-top:14px">
+      <div class="row">
+        <h2>${esc(t('home.leadTitle', { specialty: specialtyName(training.specialties || {}) }))}</h2>
+        <span class="chip chip--ok"><i class="dot"></i>${esc(t('chip.approved'))}</span>
+      </div>
+      <p class="sub">${esc(training.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
+      ${meterBlock(summary, total)}
+      <div class="actions">
+        <button class="btn btn-primary btn-block" type="button" data-open="${esc(instance?.id || '')}">${esc(t('home.open'))}</button>
+      </div>
+    </section>`;
+  });
+  shell(`
+    <p class="eyebrow">${esc(t('nav.logbooks'))}</p>
+    <h1 class="page">${esc(t('logbooks.title'))}</h1>
+    <p class="lede">${esc(countPhrase('logbooks', openTrainings.length))}.</p>
+    ${rows.join('') || `<section class="card" style="margin-top:14px">
+      <p class="sub">${esc(t('logbooks.empty'))}</p>
+      <div class="actions"><a class="btn btn-ghost btn-block" href="#specialties" data-go="specialties">${esc(t('logbooks.goSpecialties'))}</a></div>
+    </section>`}
+  `, { tabbar: tabbar('logbooks') });
+  bindCommon();
+  bindOpenButtons();
+}
+
+// The specialties tab is the catalogue: what is open, what is pending, what can be asked for.
+async function renderSpecialties() {
+  if (state.isAdmin) return renderAdmin();
+  state.route = 'specialties';
+  const latest = latestAccess();
+  shell(`
+    <p class="eyebrow">${esc(t('nav.specialties'))}</p>
+    <h1 class="page">${esc(t('specialties.title'))}</h1>
+    <p class="lede">${esc(t('specialties.lede'))}</p>
+    <div class="list" style="margin-top:14px">
       ${state.specialties.map((specialty) => {
         const training = trainingFor(specialty.id);
-        const access = accessFor(specialty.id);
+        const access = latest.get(specialty.id) || null;
         const name = specialtyName(specialty);
         if (training) {
           return `<div class="list-row">
@@ -689,19 +829,43 @@ async function renderHome() {
         </div>`;
       }).join('')}
     </div>
-    ${noticeMarkup()}
-    <p class="caption">${esc(profileLine(state.profile))}</p>
-  `, { tabbar: tabbar('home') });
-
+    <p class="caption">${esc(t('specialties.note'))}</p>
+  `, { tabbar: tabbar('specialties') });
   bindCommon();
-  document.querySelectorAll('[data-open]').forEach((button) => {
-    button.addEventListener('click', () => openLogbook(button.dataset.open));
-  });
-  document.querySelectorAll('[data-request]').forEach((button) => {
-    button.addEventListener('click', () => requestAccess(button.dataset.request, button, { repeat: button.dataset.repeat === '1' }));
-  });
-  const cardFile = document.querySelector('#card-file');
-  if (cardFile) cardFile.addEventListener('change', () => uploadCard(cardFile.files && cardFile.files[0]));
+  bindRequestButtons();
+}
+
+// Signing out is a decision, so it lives on its own screen with the account behind it.
+async function renderAccount() {
+  state.route = 'account';
+  const name = state.profile?.full_name || state.user?.email || '';
+  const email = state.user?.email || state.profile?.email || '';
+  const role = state.isAdmin ? t('account.roleAdmin') : t('account.roleTrainee');
+  const study = state.isAdmin ? '' : profileLine(state.profile);
+  shell(`
+    <p class="eyebrow">${esc(t('nav.account'))}</p>
+    <h1 class="page">${esc(t('account.title'))}</h1>
+    <section class="card" style="margin-top:14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="avatar avatar--soft">${esc(initial(name))}</span>
+        <div style="display:grid;gap:3px;min-width:0">
+          <b style="font-size:16px">${esc(name)}</b>
+          <span class="sub" dir="ltr" style="word-break:break-all">${esc(email)}</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:10px;margin-top:16px">
+        <div style="display:flex;justify-content:space-between;gap:12px"><span class="sub">${esc(t('account.role'))}</span><b>${esc(role)}</b></div>
+        ${study ? `<div style="display:flex;justify-content:space-between;gap:12px"><span class="sub">${esc(t('account.study'))}</span><b style="text-align:end">${esc(study)}</b></div>` : ''}
+      </div>
+    </section>
+    <section class="card" style="margin-top:14px">
+      <p class="sub">${esc(t('account.signOutLede'))}</p>
+      <div class="actions">
+        <button class="btn btn-ghost btn-block" type="button" id="sign-out">${esc(t('account.signOut'))}</button>
+      </div>
+    </section>
+  `, { tabbar: tabbar('account') });
+  bindCommon();
 }
 
 // Tell the reviewer a request is waiting. Best effort: the request itself already
@@ -1040,24 +1204,23 @@ async function revoke(accessId, button) {
 
 async function goToSection(section) {
   notice(null);
-  if (section === 'admin') {
-    if (state.route === 'admin') { window.scrollTo({ top: 0 }); return; }
-    await loadAdminData();
+  if (section === 'account') { state.route = 'account'; return renderAccount(); }
+  if (state.isAdmin) {
     state.route = 'admin';
     return renderAdmin();
   }
-  if (state.route !== 'home') {
-    await loadTraineeData();
-    await renderHome();
-  }
-  if (section === 'home') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-  const target = document.querySelector(`#section-${section}`)
-    || document.querySelector('#section-specialties');
-  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (section === 'admin') return goToSection('home');
+  if (section === 'logbooks') { await loadTraineeData(); state.route = 'logbooks'; return renderLogbooks(); }
+  if (section === 'specialties') { await loadTraineeData(); state.route = 'specialties'; return renderSpecialties(); }
+  if (state.route !== 'home') await loadTraineeData();
+  window.scrollTo({ top: 0 });
+  state.route = 'home';
+  return renderHome();
 }
 
 function bindCommon() {
   document.querySelector('#sign-out')?.addEventListener('click', async () => {
+    if (!window.confirm(t('account.signOutConfirm'))) return;
     notice(null);
     if (demo) { state.route = 'signup'; return renderSignup(); }
     const { error } = await supabase.auth.signOut();
@@ -1106,7 +1269,7 @@ async function loadTraineeData() {
     return;
   }
   const [accessResult, trainingResult, traineeResult, documentResult] = await Promise.all([
-    supabase.from('trainee_specialty_access').select('id,status,specialty_id,requested_at,decision_note,enrollment_id,specialties(name_ar,name_en)').order('requested_at', { ascending: false }),
+    supabase.from('trainee_specialty_access').select('id,status,specialty_id,requested_at,decided_at,decision_note,enrollment_id,specialties(name_ar,name_en)').order('requested_at', { ascending: false }),
     supabase.from('training_enrollments').select('id,status,kind,specialty_id,starts_at,specialties(name_ar,name_en),logbook_instances(id,status,logbook_template_versions(template_definition))').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false }),
     supabase.from('trainee_profiles').select('university_name,faculty_name,year_of_study').eq('profile_id', state.user.id).maybeSingle(),
     supabase.from('verification_documents').select('id,document_type,status,object_path,created_at').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false })
