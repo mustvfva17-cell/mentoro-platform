@@ -52,6 +52,11 @@ const STRINGS = {
     'admin.eyebrow': 'لوحة الإدارة', 'admin.title': 'الطلبات',
     'admin.lede': 'كل طلب هنا ينتظر قرارك. الموافقة تفتح لوجبوك التخصص فورًا.',
     'admin.tabRequests': 'الطلبات · {n}', 'admin.tabTrainees': 'المتدربون · {n}',
+    'admin.tabSpecialties': 'التخصصات · {n}', 'admin.specialtyTitle': 'التخصصات', 'admin.specialtyLede': 'كل تخصص وحالته. الفتح ينشر نسخة اللوجبوك ويجعلها قابلة للتخصيص، فيظهر زر الطلب للمتدربين.',
+    'admin.specialtyOpen': 'افتح للمتدربين', 'admin.specialtyOpenConfirm': 'فتح {specialty} للمتدربين؟ سيصبح لوجبوكه متاحًا للطلب.',
+    'admin.specialtyOpened': 'تم فتح {specialty} للمتدربين.', 'admin.specialtyOpenFailed': 'لم يُفتح التخصص، حاول مرة أخرى.',
+    'admin.specialtyStateOpen': 'مفتوح للمتدربين', 'admin.specialtyStateDraft': 'مسودة، لم يُفتح بعد', 'admin.specialtyStateNone': 'بلا لوجبوك',
+    'admin.specialtyNoVersion': 'هذا التخصص لا يملك نسخة HTML، فلا يمكن فتحه من هنا.',
     'admin.approve': 'الموافقة وفتح اللوجبوك', 'admin.reject': 'رفض',
     'admin.reviewCard': 'راجع بطاقة الجامعة', 'admin.closeCard': 'اقفل بطاقة الجامعة',
     'admin.viewImage': 'اعرض الصورة', 'admin.imageError': 'تعذّر فتح الصورة الآن.',
@@ -255,6 +260,11 @@ const STRINGS = {
     'admin.eyebrow': 'Admin', 'admin.title': 'Requests',
     'admin.lede': 'Everyone here is waiting on your decision. Approval opens the specialty logbook immediately.',
     'admin.tabRequests': 'Requests · {n}', 'admin.tabTrainees': 'Trainees · {n}',
+    'admin.tabSpecialties': 'Specialties · {n}', 'admin.specialtyTitle': 'Specialties', 'admin.specialtyLede': 'Every specialty and where it stands. Opening one publishes its logbook version and makes it assignable, so trainees can request it.',
+    'admin.specialtyOpen': 'Open to trainees', 'admin.specialtyOpenConfirm': 'Open {specialty} to trainees? Its logbook becomes requestable.',
+    'admin.specialtyOpened': '{specialty} is open to trainees.', 'admin.specialtyOpenFailed': 'The specialty was not opened. Try again.',
+    'admin.specialtyStateOpen': 'Open to trainees', 'admin.specialtyStateDraft': 'Draft, not open yet', 'admin.specialtyStateNone': 'No logbook',
+    'admin.specialtyNoVersion': 'This specialty has no HTML version, so it cannot be opened from here.',
     'admin.approve': 'Approve and open the logbook', 'admin.reject': 'Reject',
     'admin.reviewCard': 'Review university card', 'admin.closeCard': 'Close university card',
     'admin.viewImage': 'View image', 'admin.imageError': 'Could not open the image right now.',
@@ -428,6 +438,7 @@ const state = {
   isAdmin: false,
   route: 'signup',
   specialties: [],
+  catalogue: [],
   access: [],
   trainings: [],
   queue: [],
@@ -1694,6 +1705,50 @@ window.addEventListener('message', async (event) => {
 
 /* ----------------------------------------------------------------- admin */
 
+const isSpecialtyOpen = (row) => row.status === 'PUBLISHED' && row.isAssignable === true && row.templateActive !== false;
+
+// One card per specialty, so opening the next specialty is a decision an admin can make
+// from the portal instead of a SQL statement somebody has to remember to run.
+function specialtyCard(item) {
+  const name = specialtyName({ name_ar: item.name_ar, name_en: item.name_en });
+  const open = isSpecialtyOpen(item);
+  const chip = open
+    ? `<span class="chip chip--ok">${esc(t('admin.specialtyStateOpen'))}</span>`
+    : item.versionId
+      ? `<span class="chip chip--wait">${esc(t('admin.specialtyStateDraft'))}</span>`
+      : `<span class="chip chip--soft">${esc(t('admin.specialtyStateNone'))}</span>`;
+  return `<section class="card" style="margin-top:12px">
+      <div class="row"><h2>${esc(name)}</h2>${chip}</div>
+      ${item.path ? `<p class="sub" dir="ltr" style="margin-top:4px;text-align:start">${esc(item.path)}</p>` : ''}
+      ${open ? '' : item.versionId
+        ? `<div class="actions" style="margin-top:12px"><button class="btn btn-primary btn-block" type="button" data-open-specialty="${esc(item.id)}">${esc(t('admin.specialtyOpen'))}</button></div>`
+        : `<p class="sub" style="margin-top:8px">${esc(t('admin.specialtyNoVersion'))}</p>`}
+    </section>`;
+}
+
+async function openSpecialty(specialtyId, button) {
+  const item = state.catalogue.find((row) => row.id === specialtyId);
+  const name = item ? specialtyName({ name_ar: item.name_ar, name_en: item.name_en }) : '';
+  if (!window.confirm(t('admin.specialtyOpenConfirm', { specialty: name }))) return;
+  button.disabled = true;
+  const idle = button.innerHTML;
+  button.textContent = t('common.busy');
+  try {
+    if (demo) { notice(t('admin.specialtyOpened', { specialty: name }), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_open_specialty_to_trainees', { p_specialty_id: specialtyId, p_note: null });
+    if (error) throw error;
+    notice(t('admin.specialtyOpened', { specialty: name }), 'ok');
+    await loadAdminData();
+    await renderAdmin();
+  } catch (error) {
+    notice(friendlyError(error, 'admin.specialtyOpenFailed'), 'error');
+    await renderAdmin();
+  } finally {
+    button.disabled = false;
+    button.innerHTML = idle;
+  }
+}
+
 async function renderAdmin() {
   state.route = 'admin';
   const queue = state.queue.filter((item) => item.status === 'REQUESTED');
@@ -1702,19 +1757,20 @@ async function renderAdmin() {
 
   shell(`
     <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
-    <h1 class="page">${esc(t('admin.title'))}</h1>
-    <p class="lede">${esc(t('admin.lede'))}</p>
+    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : t('admin.title'))}</h1>
+    <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : t('admin.lede'))}</p>
 
     <div class="tabs">
       <button class="tab ${state.adminTab === 'queue' ? 'is-active' : ''}" type="button" data-tab="queue">${esc(t('admin.tabRequests', { n: num(queue.length) }))}</button>
       <button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>
+      <button class="tab ${state.adminTab === 'catalogue' ? 'is-active' : ''}" type="button" data-tab="catalogue">${esc(t('admin.tabSpecialties', { n: num(state.catalogue.filter((row) => !isSpecialtyOpen(row)).length) }))}</button>
     </div>
 
     ${state.waFollowUp ? `<a class="card wa-card" href="${esc(state.waFollowUp.href)}" target="_blank" rel="noopener noreferrer" style="margin-top:14px;display:block;text-decoration:none">
       <b>${esc(t('admin.waSend'))}</b>
       <span class="sub">${esc(t('admin.waHint'))}</span>
     </a>` : ''}
-    ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : list.length ? list.map((item) => (state.adminTab === 'queue' ? requestCard(item) : traineeCard(item))).join('')
+    ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? list.map((item) => (state.adminTab === 'queue' ? requestCard(item) : traineeCard(item))).join('')
       : emptyState(state.adminTab === 'queue'
         ? {
             icon: ICON.inbox,
@@ -1737,6 +1793,9 @@ async function renderAdmin() {
       state.adminTab = button.dataset.tab;
       await renderAdmin();
     });
+  });
+  document.querySelectorAll('[data-open-specialty]').forEach((button) => {
+    button.addEventListener('click', () => openSpecialty(button.dataset.openSpecialty, button));
   });
   document.querySelectorAll('[data-retry-admin]').forEach((button) => {
     button.addEventListener('click', async () => {
@@ -2065,6 +2124,11 @@ async function loadAdminData() {
     // ?fail=1 renders the failed-read state, so the "nothing is lost, retry" screen can be
     // reviewed on a phone the same way the empty states are.
     if (params.get('fail')) { state.adminError = t('admin.loadFailed'); state.queue = []; return; }
+    state.catalogue = [
+      { id: 'demo-gs', name_ar: 'الجراحة العامة', name_en: 'General Surgery', path: '/logbooks/general-surgery/index.html', versionId: 'v1', status: 'PUBLISHED', isAssignable: true, templateActive: true },
+      { id: 'demo-cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology', path: '/logbooks/cardiology/index.html', versionId: 'v2', status: 'DRAFT', isAssignable: false, templateActive: false },
+      { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology', path: '', versionId: null, status: null, isAssignable: false, templateActive: null }
+    ];
     state.queue = [
       { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com' }, trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ document_type: 'UNIVERSITY_ID', status: 'APPROVED', object_path: 'demo-trainee/university-id.png' }] },
       { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com' }, trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] }
@@ -2098,6 +2162,32 @@ async function loadAdminData() {
     if (documentsError) state.adminError = t('admin.loadFailed');
     documents = documentRows || [];
   }
+  const { data: catalogueRows, error: catalogueError } = await supabase
+    .from('specialties')
+    .select('id,slug,name_ar,name_en,is_active,logbook_templates(id,slug,is_active,logbook_template_versions(id,version_number,status,is_assignable,template_definition))')
+    .order('name_en');
+  if (catalogueError) state.adminError = t('admin.loadFailed');
+  state.catalogue = (catalogueRows || []).map((row) => {
+    const templates = (Array.isArray(row.logbook_templates) ? row.logbook_templates : [row.logbook_templates]).filter(Boolean);
+    let best = null;
+    templates.forEach((template) => {
+      const versions = (Array.isArray(template.logbook_template_versions) ? template.logbook_template_versions : [template.logbook_template_versions]).filter(Boolean);
+      versions.forEach((version) => {
+        if (((version.template_definition || {}).renderer || '') !== 'HTML') return;
+        if (!best || Number(version.version_number) > Number(best.version.version_number)) best = { version, template };
+      });
+    });
+    return {
+      id: row.id,
+      name_ar: row.name_ar,
+      name_en: row.name_en,
+      path: best ? ((best.version.template_definition || {}).html_path || '') : '',
+      versionId: best ? best.version.id : null,
+      status: best ? best.version.status : null,
+      isAssignable: best ? best.version.is_assignable === true : false,
+      templateActive: best ? best.template.is_active !== false : null
+    };
+  });
   state.publishable = await loadPublishableSpecialties();
   state.queue = rows.map((row) => ({
     ...row,
@@ -2160,7 +2250,7 @@ async function boot() {
     state.user = { id: 'demo', email: 'demo@mentoro' };
     state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5, contact_phone: '01012345678' };
     state.isAdmin = params.get('as') === 'admin';
-    if (state.isAdmin) { await loadAdminData(); state.route = 'admin'; return renderAdmin(); }
+    if (state.isAdmin) { await loadAdminData(); state.adminTab = params.get('tab') === 'catalogue' ? 'catalogue' : state.adminTab; state.route = 'admin'; return renderAdmin(); }
     await loadTraineeData();
     if (params.get('as') === 'account') { state.route = 'account'; return renderAccount(); }
     state.route = 'home';
