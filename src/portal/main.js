@@ -14,7 +14,7 @@ const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabase
 const STRINGS = {
   ar: {
     'nav.home': 'الرئيسية', 'nav.logbooks': 'اللوجبوك', 'nav.specialties': 'التخصصات',
-    'nav.admin': 'الإدارة', 'nav.account': 'حسابي', 'nav.lang': 'English',
+    'nav.admin': 'الإدارة', 'nav.account': 'خروج', 'nav.lang': 'English',
     'auth.tagline': 'إرشاد سريري في مصر',
     'auth.signupTitle': 'ابدأ تدريبك',
     'auth.signupLede': 'سجّل بياناتك، ويصل طلبك إلى فريق mentoro للمراجعة، وبعد الموافقة يُفتح لك لوجبوك تخصصك.',
@@ -117,7 +117,7 @@ const STRINGS = {
   },
   en: {
     'nav.home': 'Home', 'nav.logbooks': 'Logbooks', 'nav.specialties': 'Specialties',
-    'nav.admin': 'Admin', 'nav.account': 'Account', 'nav.lang': 'العربية',
+    'nav.admin': 'Admin', 'nav.account': 'Sign out', 'nav.lang': 'العربية',
     'auth.tagline': 'Clinical mentorship in Egypt',
     'auth.signupTitle': 'Start your training',
     'auth.signupLede': 'Register your details. The mentoro team reviews your request, and your specialty logbook opens once you are approved.',
@@ -233,6 +233,7 @@ const state = {
   queue: [],
   documents: [],
   adminTab: 'queue',
+  publishable: null,
   notice: null
 };
 
@@ -513,7 +514,7 @@ async function handleSignup(form) {
       const request = await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
       if (request.error) notice(friendlyError(request.error, 'msg.requestError'), 'error');
     }
-    if (profileSaved) notice(t('msg.signupDone'), 'ok');
+    if (profileSaved && !state.notice) notice(t('msg.signupDone'), 'ok');
     await boot();
   } catch (error) {
     notice(friendlyError(error, 'msg.signupError'), 'error');
@@ -550,14 +551,17 @@ const specialtyName = (item) => (state.lang === 'en'
   : (item.name_ar || item.name_en || ''));
 
 function tabbar(active) {
+  // Every tab now has a destination. An admin keeps Home as well, so the person who
+  // reviews requests can still open their own trainee logbook.
   const items = [
-    state.isAdmin ? { key: 'admin', label: t('nav.admin'), icon: '▦' } : { key: 'home', label: t('nav.home'), icon: '◉' },
+    { key: 'home', label: t('nav.home'), icon: '◉' },
+    ...(state.isAdmin ? [{ key: 'admin', label: t('nav.admin'), icon: '▦' }] : []),
     { key: 'logbooks', label: t('nav.logbooks'), icon: '▤' },
     { key: 'specialties', label: t('nav.specialties'), icon: '◈' }
   ];
   return `<nav class="tabbar">
-    ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}"><span class="ic">${item.icon}</span>${esc(item.label)}</a>`).join('')}
-    <button type="button" id="sign-out"><span class="ic">☰</span>${esc(t('nav.account'))}</button>
+    ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}" data-go="${item.key}"><span class="ic">${item.icon}</span>${esc(item.label)}</a>`).join('')}
+    <button type="button" id="sign-out"><span class="ic">⏻</span>${esc(t('nav.account'))}</button>
   </nav>`;
 }
 
@@ -915,6 +919,8 @@ function requestCard(item) {
   const trainee = item.trainee_profiles || {};
   const name = profile.full_name || profile.email || '';
   const meta = [trainee.university_name, trainee.year_of_study ? t('admin.yearLine', { n: num(trainee.year_of_study) }) : ''].filter(Boolean).join(' · ');
+  const canApprove = !state.publishable || state.publishable.has(item.specialty_id);
+  const repeatRequest = item.request_note === 'REPEAT_REQUEST';
   return `<article class="card">
     <div class="req-top">
       <span class="avatar avatar--soft">${esc(initial(name))}</span>
@@ -925,14 +931,17 @@ function requestCard(item) {
       <span class="chip chip--soft">${esc(relativeTime(item.requested_at))}</span>
     </div>
     <div class="req-meta">
-      <span class="chip chip--red">${esc(specialtyName(specialty))}</span>
+      <span class="chip chip--wait">${esc(specialtyName(specialty))}</span>
       ${profile.email ? `<span class="chip chip--soft" dir="ltr">${esc(profile.email)}</span>` : ''}
+      ${repeatRequest ? `<span class="chip chip--red">${esc(t('admin.reRequest'))}</span>` : ''}
     </div>
-    ${item.request_note ? `<p class="sub">${esc(item.request_note)}</p>` : ''}
     <div class="req-actions">
-      <button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>
+      ${canApprove
+        ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
+        : `<button class="btn btn-primary btn-sm" type="button" disabled aria-disabled="true">${esc(t('admin.approve'))}</button>`}
       <button class="btn btn-ghost btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
     </div>
+    ${canApprove ? '' : `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>`}
     <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="false">${esc(t('admin.reviewCard'))}</button>
     <div class="id-card" id="id-card-${esc(item.id)}" hidden>
       <dl>
@@ -940,6 +949,7 @@ function requestCard(item) {
         <div><dt>${esc(t('admin.faculty'))}</dt><dd>${esc(trainee.faculty_name || t('admin.notProvided'))}</dd></div>
         <div><dt>${esc(t('admin.year'))}</dt><dd>${esc(trainee.year_of_study ? num(trainee.year_of_study) : t('admin.notProvided'))}</dd></div>
         <div><dt>${esc(t('admin.email'))}</dt><dd dir="ltr">${esc(profile.email || '—')}</dd></div>
+        <div><dt>${esc(t('admin.phone'))}</dt><dd dir="ltr">${esc(trainee.contact_phone || t('admin.notProvided'))}</dd></div>
       </dl>
       ${(item.documents || []).length
         ? `<ul class="doc-list">${item.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="doc-actions"><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span>${doc.object_path ? `<button class="link-quiet" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.viewImage'))}</button>` : ''}</span></li>`).join('')}</ul><p class="hint">${esc(t('admin.imageHint'))}</p>`
@@ -998,13 +1008,39 @@ async function revoke(accessId, button) {
 
 /* ------------------------------------------------------------------ boot */
 
+async function goToSection(section) {
+  notice(null);
+  if (section === 'admin') {
+    if (state.route === 'admin') { window.scrollTo({ top: 0 }); return; }
+    await loadAdminData();
+    state.route = 'admin';
+    return renderAdmin();
+  }
+  if (state.route !== 'home') {
+    await loadTraineeData();
+    await renderHome();
+  }
+  if (section === 'home') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const target = document.querySelector(`#section-${section}`)
+    || document.querySelector('#section-specialties');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function bindCommon() {
   document.querySelector('#sign-out')?.addEventListener('click', async () => {
+    notice(null);
     if (demo) { state.route = 'signup'; return renderSignup(); }
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+    if (error) { notice(friendlyError(error, 'msg.network'), 'error'); return; }
     state.user = null;
     state.route = 'signup';
     renderSignup();
+  });
+  document.querySelectorAll('[data-go]').forEach((link) => {
+    link.addEventListener('click', async (event) => {
+      event.preventDefault();
+      await goToSection(link.dataset.go);
+    });
   });
 }
 
@@ -1018,7 +1054,14 @@ async function loadSpecialties() {
     ];
     return;
   }
-  const { data } = await supabase.from('specialties').select('id,slug,name_ar,name_en').eq('is_active', true).order('name_en');
+  const { data, error } = await supabase.from('specialties').select('id,slug,name_ar,name_en').eq('is_active', true).order('name_en');
+  if (error) {
+    // Without this the sign-up form rendered an empty required select that could never
+    // be submitted, and the trainee had no way to tell what was wrong.
+    state.specialties = [];
+    notice(friendlyError(error, 'msg.specialtiesUnavailable'), 'error');
+    return;
+  }
   state.specialties = data || [];
 }
 
@@ -1070,6 +1113,27 @@ async function loadRoadmapTotals(trainings) {
   return totals;
 }
 
+// Which specialties can actually be approved right now: a published, assignable HTML
+// template must exist, otherwise the approve RPC refuses. Null means "unknown" and the
+// queue keeps its buttons rather than guessing.
+async function loadPublishableSpecialties() {
+  const { data, error } = await supabase
+    .from('logbook_template_versions')
+    .select('is_assignable,status,template_definition,logbook_templates(specialty_id,is_active)')
+    .eq('status', 'PUBLISHED');
+  if (error) return null;
+  const publishable = new Set();
+  (data || []).forEach((row) => {
+    const template = Array.isArray(row.logbook_templates) ? row.logbook_templates[0] : row.logbook_templates;
+    const definition = row.template_definition || {};
+    if (!template || template.is_active === false) return;
+    if (row.is_assignable !== true) return;
+    if ((definition.renderer || '') !== 'HTML') return;
+    publishable.add(template.specialty_id);
+  });
+  return publishable;
+}
+
 async function loadAdminData() {
   if (demo) {
     state.queue = [
@@ -1093,6 +1157,7 @@ async function loadAdminData() {
   const { data: documents } = ids.length
     ? await supabase.from('verification_documents').select('trainee_profile_id,document_type,status,object_path,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false })
     : { data: [] };
+  state.publishable = await loadPublishableSpecialties();
   state.queue = rows.map((row) => ({
     ...row,
     trainee_profiles: traineeMap[row.trainee_profile_id] || null,
@@ -1138,4 +1203,9 @@ try { state.lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ar'; } catc
 const langParam = params.get('lang');
 if (langParam === 'en' || langParam === 'ar') state.lang = langParam;
 applyLang();
-boot();
+// boot() used to run unguarded: any failure there left a blank #app with nothing said.
+boot().catch((error) => {
+  const message = friendlyError(error, 'msg.network');
+  notice(message, 'error');
+  shell(`<div class="empty">${esc(message)}</div>`);
+});
