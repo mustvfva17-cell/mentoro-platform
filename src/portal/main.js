@@ -1181,7 +1181,7 @@ async function loadAdminData() {
   const ids = [...new Set(rows.map((row) => row.trainee_profile_id).filter(Boolean))];
   let traineeMap = {};
   if (ids.length) {
-    const { data: trainees } = await supabase.from('trainee_profiles').select('profile_id,university_name,faculty_name,year_of_study').in('profile_id', ids);
+    const { data: trainees } = await supabase.from('trainee_profiles').select('profile_id,university_name,faculty_name,year_of_study,contact_phone').in('profile_id', ids);
     traineeMap = Object.fromEntries((trainees || []).map((row) => [row.profile_id, row]));
   }
   const { data: documents } = ids.length
