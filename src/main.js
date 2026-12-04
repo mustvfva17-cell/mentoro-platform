@@ -496,7 +496,7 @@ function renderAuth() {
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: window.location.origin }
+        options: { redirectTo: window.location.origin + '/workspace' }
       });
       if (error) throw error;
     } catch (error) {
@@ -528,7 +528,7 @@ function renderAuth() {
         if (isDedicatedMentor) userMetadata.mentoro_account_intent = 'MENTOR';
         const { data: result, error } = await supabase.auth.signUp({
           email, password: pass,
-          options: { data: userMetadata, emailRedirectTo: window.location.origin }
+          options: { data: userMetadata, emailRedirectTo: window.location.origin + '/workspace' }
         });
         if (error) throw error;
         if (result.session) {

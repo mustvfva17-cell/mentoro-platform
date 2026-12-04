@@ -1,0 +1,1193 @@
+{
+  "specialty": "urology",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-urology-logbook-draft-v1 (authored by MENTORO engineering from the ISCP Urology Curriculum, August 2021, version 2 July 2023; clinical review pending)",
+  "roadmap": [
+    [
+      "Presentation of stone disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recognise the patient presenting with acute ureteric colic, urinary obstruction and sepsis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Manage appropriate investigation (CT, IVU , MRI and ultrasound) in such situations,",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Treat straightforward ureteric stones safely and appropriately, referring more complicated",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Treat straightforward bladder stones safely and effectively referring more complicated",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Treat straightforward renal stones, by means of extracorporeal shock wave lithotripsy",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Undertake appropriate metabolic assessment and treatment of straightforward urinary tract",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Acute ureteric colic: analgesia, imaging and discharge criteria",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Obstructed infected kidney: emergency decompression",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Ureteroscopy and laser stone fragmentation",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Percutaneous nephrolithotomy: indications and complications",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Metabolic stone clinic: recurrent stone formers",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diagnose the underlying cause of renal pain",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Manage the patient presenting with acute or chronic loin pain",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Refer onwards to other specialists if appropriate",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Manage the patient presenting with upper urinary tract obstruction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Presentation of upper tract obstruction (retroperitoneal fibrosis, ureteric stricture) and",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Undertake cystoscopy and stenting when appropriate",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Upper tract obstruction: retroperitoneal fibrosis and ureteric stricture",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Cystoscopy and ureteric stenting",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Nephrostomy: indications, care and complications",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Manage the patient presenting with LUTS from presentation to completion",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Manage the patient presenting with acute or chronic retention from presentation to",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently perform diagnostic cystoscopy, urodynamics, bladder neck incision and TURP",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently insert a suprapubic catheter, with ultrasound guidance as appropriate",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "LUTS: history, flow rate, residual volume and bladder diary",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Medical therapy for LUTS and its adverse effects",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "TURP: indications, consent and complications",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Urodynamics: when it changes management",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Diagnose and manage the common causes of haematuria using appropriate radiological and",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently perform diagnostic cystoscopy, bladder biopsy and TURBT in patients with",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently evaluate and manage of patients with ureteric obstruction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Know the indications for referral to specialist units and other colleagues for patients",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Visible haematuria: the two-week referral pathway",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Non-visible haematuria: risk stratification and investigation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Flexible cystoscopy in the haematuria clinic",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Upper tract imaging in haematuria: CT urogram",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Evaluate and manage patients with urethral stricture and refer onwards to other specialists",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently perform urethral dilatation and optical urethrotomy in patients with urethral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urethral stricture: assessment, urethrogram and dilation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urethroplasty: referral and follow-up",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Urethral catheterisation: difficult catheter and suprapubic placement",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Manage pyelonephritis, renal and peri-renal abscess from presentation to completion",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Manage patients presenting with recurrent UTI from presentation to completion",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently diagnose, assess and manage patients with different forms of cystitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently diagnose, assess and manage men with different forms of prostatitis and",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently diagnose, assess and manage men with different forms of gonococcal and non-",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Complicated urinary tract infection and urosepsis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recurrent urinary tract infection in women",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Prostatitis: acute and chronic",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antibiotic stewardship in urology",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Recognise the common malignant and potentially malignant conditions of the penis, including",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diagnose and excise, biopsy or treat conservatively common swellings of the skin and",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Apply straightforward plastic surgical techniques for primary wound closure",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recognise the indications for and to perform a circumcision",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Penile cancer: referral, biopsy and staging",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Circumcision: indications, consent and technique",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Genital dermatoses and premalignant lesions",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fournier gangrene: recognition and emergency debridement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diagnose and manage patients presenting with scrotal symptoms such as hydrocele, epididymal",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diagnose and manage initially, neoplastic conditions of the testis and refer onwards to",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diagnose, assess and manage serious infections such as acute necrotising fasciitis, seeking",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently undertake surgery for benign and malignant scrotal conditions including",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute scrotum: torsion versus epididymo-orchitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Scrotal exploration for suspected torsion",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Hydrocele and epididymal cyst",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Testicular tumour: referral and radical orchidectomy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vasectomy: counselling, technique and reversal referral",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Competently diagnose investigate and manage patients presenting of urinary incontinence",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Be able to undertake urodynamic studies, where needed, to investigate patients with urinary",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Treat straightforward patients with urinary incontinence including the provision of",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Presentation of voiding dysfunction and incontinence in patients with neurological disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urinary incontinence: stress, urgency and overflow",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pelvic floor assessment and conservative management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mid-urethral sling and bulking agents: referral",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Sacral neuromodulation: indications",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Be competent to diagnose and manage patients presenting with an elevated PSA including the",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Be competent in the evaluation and management of patients with organ confined, locally",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Be competent in performing diagnostic cystoscopy, urodynamics and TURP in patients with",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "PSA interpretation and the suspected cancer pathway",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Prostate biopsy: transperineal route and consent",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Risk stratification and treatment options in localised prostate cancer",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Metastatic prostate cancer: systemic therapy and bone health",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Radical prostatectomy: counselling and complications",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Competently diagnose, investigate and manage patients presenting with bladder cancer",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bladder cancer: flexible cystoscopy and TURBT",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Non-muscle-invasive bladder cancer: surveillance and intravesical therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Muscle-invasive bladder cancer: cystectomy and diversion discussion",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Cystectomy and ileal conduit: stoma care and complications",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Competently diagnose and initially manage patients presenting with renal cancer",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Manage appropriate investigation (CT, MRI etc.) in such situations, involving other",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal mass: imaging characterisation and Bosniak classification",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Partial and radical nephrectomy: indications",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Small renal mass surveillance",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal cell carcinoma: systemic therapy and follow-up",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Competently diagnose, assess and manage couples with infertility appropriately and refer on",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Male infertility: history, examination and semen analysis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Azoospermia: investigation and referral for assisted conception",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Ejaculatory disorders and retrograde ejaculation",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Competently diagnose, assess and manage men with erectile dysfunction appropriately and",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Erectile dysfunction: vascular, neuropathic and psychogenic causes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "PDE5 inhibitors and second-line treatments",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Penile implant referral",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Competently diagnose, assess and manage benign penile problems (including priapism and",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Peyronie disease: assessment and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Priapism: aspiration, shunt and emergency referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Penile fracture: immediate surgical repair",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently diagnose, assess and manage appropriately children presenting with urinary",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently diagnose, assess and manage appropriately patients presenting with the common",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Be aware of the important surgical conditions of childhood, their presentation as elective",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Undescended testis and hydrocele in children",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vesicoureteric reflux and paediatric urinary infection",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Posterior urethral valves and antenatal hydronephrosis",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Circumcision and phimosis in children",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently diagnose, assess and initially manage appropriately patients presenting with",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Understand the indications for treatment with haemodialysis or peritoneal dialysis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Competently assess bladder function in those patients under consideration for renal",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute kidney injury in urological practice",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chronic kidney disease: when to refer to nephrology",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Obstructive uropathy and its relief",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Assess and resuscitate the patient with multiple injuries",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Work appropriately as part of the trauma team, participating at a level appropriate to the",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Conduct the initial management of gun-shot and other penetrating wounds involving the",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Participate as an effective member of the major incident team as required",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Damage control in the multiply injured patient",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Trauma team roles and primary survey",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diagnose and manage the patient with possible injury to the urogenital tract from blunt and",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diagnose, resuscitate and transfer to specialist units patients suffering from renal and",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Manage ureteric injury when called upon but general surgical and gynecological colleagues",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Renal trauma grading and non-operative management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bladder and urethral injury: recognition and repair",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Urethral injury with pelvic fracture: immediate management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Flexible cystoscopy",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Urethral catheterisation and suprapubic catheter insertion",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Transurethral resection of bladder tumour",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Transurethral resection of the prostate",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Ureteroscopy and stone fragmentation",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Extracorporeal shock wave lithotripsy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Circumcision",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Scrotal exploration",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Hydrocele repair",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Radical orchidectomy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nephrectomy",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Percutaneous nephrolithotomy",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Ileal conduit formation",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Open and laparoscopic suturing in urology",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "stones",
+      "label": "Stone Disease",
+      "start": "Presentation of stone disease",
+      "end": "Diagnose the underlying cause of renal pain"
+    },
+    {
+      "id": "pain-obstruction",
+      "label": "Loin Pain & Upper Tract Obstruction",
+      "start": "Diagnose the underlying cause of renal pain",
+      "end": "Manage the patient presenting with LUTS from presentation to completion"
+    },
+    {
+      "id": "luts",
+      "label": "Lower Urinary Tract Symptoms",
+      "start": "Manage the patient presenting with LUTS from presentation to completion",
+      "end": "Diagnose and manage the common causes of haematuria using appropriate radiological and"
+    },
+    {
+      "id": "haematuria",
+      "label": "Haematuria",
+      "start": "Diagnose and manage the common causes of haematuria using appropriate radiological and",
+      "end": "Evaluate and manage patients with urethral stricture and refer onwards to other specialists"
+    },
+    {
+      "id": "stricture",
+      "label": "Urethral Stricture",
+      "start": "Evaluate and manage patients with urethral stricture and refer onwards to other specialists",
+      "end": "Manage pyelonephritis, renal and peri-renal abscess from presentation to completion"
+    },
+    {
+      "id": "uti",
+      "label": "Urinary Tract Infection",
+      "start": "Manage pyelonephritis, renal and peri-renal abscess from presentation to completion",
+      "end": "Recognise the common malignant and potentially malignant conditions of the penis, including"
+    },
+    {
+      "id": "genital-lesions",
+      "label": "Benign & Malignant Genital Skin Lesions",
+      "start": "Recognise the common malignant and potentially malignant conditions of the penis, including",
+      "end": "Diagnose and manage patients presenting with scrotal symptoms such as hydrocele, epididymal"
+    },
+    {
+      "id": "scrotum",
+      "label": "Scrotal Swelling",
+      "start": "Diagnose and manage patients presenting with scrotal symptoms such as hydrocele, epididymal",
+      "end": "Competently diagnose investigate and manage patients presenting of urinary incontinence"
+    },
+    {
+      "id": "incontinence",
+      "label": "Urinary Incontinence",
+      "start": "Competently diagnose investigate and manage patients presenting of urinary incontinence",
+      "end": "Be competent to diagnose and manage patients presenting with an elevated PSA including the"
+    },
+    {
+      "id": "prostate-cancer",
+      "label": "Prostate Cancer",
+      "start": "Be competent to diagnose and manage patients presenting with an elevated PSA including the",
+      "end": "Competently diagnose, investigate and manage patients presenting with bladder cancer"
+    },
+    {
+      "id": "bladder-cancer",
+      "label": "Bladder Cancer",
+      "start": "Competently diagnose, investigate and manage patients presenting with bladder cancer",
+      "end": "Competently diagnose and initially manage patients presenting with renal cancer"
+    },
+    {
+      "id": "renal-cancer",
+      "label": "Renal Cancer",
+      "start": "Competently diagnose and initially manage patients presenting with renal cancer",
+      "end": "Competently diagnose, assess and manage couples with infertility appropriately and refer on"
+    },
+    {
+      "id": "infertility",
+      "label": "Male Infertility & Ejaculatory Disorders",
+      "start": "Competently diagnose, assess and manage couples with infertility appropriately and refer on",
+      "end": "Competently diagnose, assess and manage men with erectile dysfunction appropriately and"
+    },
+    {
+      "id": "erectile",
+      "label": "Erectile Dysfunction",
+      "start": "Competently diagnose, assess and manage men with erectile dysfunction appropriately and",
+      "end": "Competently diagnose, assess and manage benign penile problems (including priapism and"
+    },
+    {
+      "id": "penile",
+      "label": "Penile Deformity, Priapism & Penile Fracture",
+      "start": "Competently diagnose, assess and manage benign penile problems (including priapism and",
+      "end": "Competently diagnose, assess and manage appropriately children presenting with urinary"
+    },
+    {
+      "id": "paediatric",
+      "label": "Paediatric Urology",
+      "start": "Competently diagnose, assess and manage appropriately children presenting with urinary",
+      "end": "Competently diagnose, assess and initially manage appropriately patients presenting with"
+    },
+    {
+      "id": "renal-failure",
+      "label": "Renal Failure",
+      "start": "Competently diagnose, assess and initially manage appropriately patients presenting with",
+      "end": "Assess and resuscitate the patient with multiple injuries"
+    },
+    {
+      "id": "polytrauma",
+      "label": "The Multiply Injured Patient",
+      "start": "Assess and resuscitate the patient with multiple injuries",
+      "end": "Diagnose and manage the patient with possible injury to the urogenital tract from blunt and"
+    },
+    {
+      "id": "urinary-trauma",
+      "label": "Renal Tract Trauma",
+      "start": "Diagnose and manage the patient with possible injury to the urogenital tract from blunt and",
+      "end": "Flexible cystoscopy"
+    },
+    {
+      "id": "procedures",
+      "label": "Index Procedures",
+      "start": "Flexible cystoscopy",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, age and urgency triage",
+    "History: storage, voiding, haematuria, pain, sexual and bowel function",
+    "Medication, catheter and previous urological surgery history",
+    "Examination including abdomen, external genitalia and digital rectal examination",
+    "Urine dipstick, flow rate and post-void residual",
+    "Imaging and endoscopy selection with the reasoning recorded",
+    "Differential diagnosis and the management plan",
+    "Consent, counselling and safety-netting advice",
+    "Follow-up, MDT discussion and onward referral"
+  ],
+  "clinicalInterpretation": [
+    "Correlating CT urogram findings with the likely cause of visible haematuria",
+    "Interpreting PSA, prostate volume and biopsy histology together",
+    "Reading a urine culture with mixed growth and deciding on treatment",
+    "Interpreting urodynamic traces in mixed urinary incontinence",
+    "Recognising an obstructed infected kidney on imaging and acting on it"
+  ],
+  "emergencyTemplates": {
+    "Acute Ureteric Colic with Obstruction": {
+      "redFlags": [
+        "Loin-to-groin pain with vomiting and unable to keep fluids down",
+        "Fever or rigors with an obstructed kidney",
+        "Rising creatinine or a solitary kidney",
+        "Anuria or bilateral obstruction"
+      ],
+      "investigations": [
+        "Urine dipstick, blood and urine culture",
+        "Non-contrast CT of the kidneys, ureters and bladder",
+        "Full blood count, urea and electrolytes, C-reactive protein",
+        "Pregnancy test where relevant"
+      ],
+      "ddx": [
+        "Ureteric stone",
+        "Pyelonephritis",
+        "Ruptured abdominal aortic aneurysm",
+        "Testicular torsion",
+        "Renal colic from tumour or blood clot",
+        "Musculoskeletal loin pain"
+      ]
+    },
+    "Obstructed Infected Kidney": {
+      "redFlags": [
+        "Fever with an obstructed collecting system on imaging",
+        "Hypotension or confusion suggesting urosepsis",
+        "Poor response to antibiotics alone",
+        "Solitary or transplanted kidney"
+      ],
+      "investigations": [
+        "Blood cultures and urine culture before antibiotics",
+        "Full blood count, urea and electrolytes, lactate",
+        "CT with contrast or ultrasound to confirm obstruction",
+        "Emergency nephrostomy or stent planning"
+      ],
+      "ddx": [
+        "Pyelonephritis without obstruction",
+        "Perinephric abscess",
+        "Emphysematous pyelonephritis",
+        "Renal abscess",
+        "Acute papillary necrosis"
+      ]
+    },
+    "Fournier Gangrene": {
+      "redFlags": [
+        "Pain out of proportion with swelling and crepitus of the scrotum or perineum",
+        "Skin necrosis or dusky discolouration",
+        "Systemic toxicity, tachycardia or hypotension",
+        "Diabetes or immunosuppression with rapid spread"
+      ],
+      "investigations": [
+        "Immediate surgical review for debridement",
+        "Full blood count, urea and electrolytes, glucose, lactate",
+        "Blood cultures and tissue culture",
+        "CT to define the extent of gas and necrosis"
+      ],
+      "ddx": [
+        "Severe cellulitis of the scrotum",
+        "Scrotal abscess",
+        "Epididymo-orchitis",
+        "Testicular torsion",
+        "Hidradenitis suppurativa"
+      ]
+    },
+    "Testicular Torsion": {
+      "redFlags": [
+        "Sudden severe testicular pain with nausea or vomiting",
+        "High-riding testis with absent cremasteric reflex",
+        "Pain for more than a few hours",
+        "Dusky testis at examination"
+      ],
+      "investigations": [
+        "Immediate surgical exploration; imaging must not delay theatre",
+        "Doppler ultrasound only if it will not delay surgery",
+        "Urine dipstick and culture",
+        "Bloods if systemically unwell"
+      ],
+      "ddx": [
+        "Torsion of the appendix testis",
+        "Epididymo-orchitis",
+        "Incarcerated hernia",
+        "Idiopathic scrotal oedema",
+        "Testicular tumour"
+      ]
+    },
+    "Priapism": {
+      "redFlags": [
+        "Painful erection lasting more than four hours",
+        "Rigid corpora with a soft glans suggesting low-flow priapism",
+        "Recent intracavernosal injection or new medication",
+        "Sickle cell disease"
+      ],
+      "investigations": [
+        "Corporal blood gas to distinguish low-flow from high-flow",
+        "Full blood count and sickle screen",
+        "Drug and injection history",
+        "Doppler ultrasound if high-flow is suspected"
+      ],
+      "ddx": [
+        "Low-flow ischaemic priapism",
+        "High-flow arterial priapism after trauma",
+        "Stuttering priapism in sickle cell disease",
+        "Medication-induced priapism",
+        "Malignant infiltration"
+      ]
+    },
+    "Penile Fracture": {
+      "redFlags": [
+        "Audible snap with immediate detumescence during intercourse",
+        "Haematoma described as an aubergine deformity",
+        "Deviation of the penis",
+        "Blood at the meatus suggesting urethral injury"
+      ],
+      "investigations": [
+        "Immediate urological review for surgical repair",
+        "Clinical assessment of urethral injury",
+        "Retrograde urethrogram if urethral injury is suspected",
+        "Group and save and baseline bloods"
+      ],
+      "ddx": [
+        "Rupture of the dorsal vessels",
+        "Penile haematoma without tunica rupture",
+        "Urethral injury",
+        "Peyronie disease with acute pain"
+      ]
+    },
+    "Renal Trauma": {
+      "redFlags": [
+        "Frank haematuria after blunt or penetrating trauma",
+        "Haemodynamic instability with a flank mass",
+        "Penetrating injury to the flank or abdomen",
+        "Falling haemoglobin"
+      ],
+      "investigations": [
+        "CT with contrast in the stable patient",
+        "Focused assessment with sonography in trauma if unstable",
+        "Full blood count, urea and electrolytes, cross-match",
+        "Formal trauma team assessment first"
+      ],
+      "ddx": [
+        "Renal laceration or haematoma",
+        "Renal pedicle injury",
+        "Bladder rupture",
+        "Ureteric injury",
+        "Splenic or hepatic injury"
+      ]
+    },
+    "Post-TURP Haemorrhage": {
+      "redFlags": [
+        "Heavy bleeding with clot retention after resection",
+        "Falling blood pressure or tachycardia",
+        "Failure to irrigate clear",
+        "Confusion in an elderly patient"
+      ],
+      "investigations": [
+        "Full blood count, coagulation screen, cross-match",
+        "Bladder irrigation and clot evacuation",
+        "Urea and electrolytes including sodium",
+        "Theatre for diathermy if bleeding persists"
+      ],
+      "ddx": [
+        "Arterial bleeding from the prostatic bed",
+        "Bladder neck or urethral injury",
+        "Coagulopathy",
+        "Bladder perforation",
+        "Infection with secondary bleeding"
+      ]
+    }
+  }
+}

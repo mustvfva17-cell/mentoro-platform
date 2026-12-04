@@ -3,7 +3,7 @@ import { listSpecialtyModules } from '../src/logbooks/module-registry.js';
 
 const modules = listSpecialtyModules();
 const ids = modules.map((module) => module.id);
-assert.equal(modules.length, 13, 'The central registry must contain thirteen specialty modules.');
+assert.equal(modules.length, 24, 'The central registry must contain twenty-four specialty modules.');
 assert.equal(new Set(ids).size, ids.length, 'Specialty IDs must be unique.');
 
 const htmlModules = modules.filter((module) => module.renderer === 'HTML');
@@ -25,7 +25,18 @@ assert.deepEqual(
     '/logbooks/obgyn/index.html',
     '/logbooks/ent/index.html',
     '/logbooks/ophthalmology-clinical/index.html',
-    '/logbooks/pediatric-surgery/index.html'
+    '/logbooks/pediatric-surgery/index.html',
+    '/logbooks/dermatology/index.html',
+    '/logbooks/urology/index.html',
+    '/logbooks/psychiatry/index.html',
+    '/logbooks/radiology/index.html',
+    '/logbooks/nephrology/index.html',
+    '/logbooks/pulmonology/index.html',
+    '/logbooks/endocrinology-and-diabetes/index.html',
+    '/logbooks/rheumatology/index.html',
+    '/logbooks/hematology/index.html',
+    '/logbooks/infectious-diseases/index.html',
+    '/logbooks/emergency-medicine/index.html'
   ]),
   'Only currently integrated HTML runtime pages may be registered.'
 );
@@ -96,4 +107,4 @@ for (const module of modules.filter((candidate) => candidate.renderer !== 'HTML'
     `${module.id} must not claim an HTML runtime before one is ported.`);
 }
 
-console.log('Specialty registry contract passed: twelve modules, twelve registered HTML runtimes.');
+console.log('Specialty registry contract passed: twenty-four modules, twenty-four registered HTML runtimes.');

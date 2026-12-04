@@ -1,14 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8fafc" />
-    <meta name="description" content="MENTORO — a structured medical training and mentorship platform." />
-    <title>mentoro — Medical mentorship</title>
+    <meta name="theme-color" content="#FAFAF8" />
+    <meta name="description" content="mentoro — بوابة المتدرب: حساب واحد، ولوجبوك لكل تخصص تفتحه." />
+    <title>mentoro — بوابة المتدرب</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <div id="app">
+      <!-- First paint. Replaced by the portal as soon as boot() resolves; without it the
+           phone showed a blank white screen for as long as the session took to load. -->
+      <div class="boot" aria-hidden="true">
+        <div class="boot-bar"><span class="skel skel--brand"></span></div>
+        <div class="boot-body">
+          <span class="skel skel--title"></span>
+          <span class="skel skel--line"></span>
+          <span class="skel skel--card"></span>
+          <span class="skel skel--card"></span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/portal/main.js"></script>
   </body>
 </html>

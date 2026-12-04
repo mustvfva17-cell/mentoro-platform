@@ -1,0 +1,1046 @@
+{
+  "specialty": "psychiatry",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-psychiatry-logbook-draft-v1 (authored by MENTORO engineering from the Royal College of Psychiatrists Core Psychiatry Curriculum 2022, version 1.0; clinical review pending)",
+  "roadmap": [
+    [
+      "Psychiatric history taking from the patient and an informant",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mental state examination and its structured recording",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Biopsychosocial formulation and a written management plan",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Risk assessment: self-harm, suicide, risk to others and safeguarding",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Assessing capacity and applying the Mental Capacity Act",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Interviewing through an interpreter",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Assessing patients from different cultural and spiritual backgrounds",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Breaking bad news and discussing diagnosis with a patient and family",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recognising and managing stigma in the clinical encounter",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Depressive episode: assessment and severity grading",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antidepressant selection, monitoring and discontinuation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Treatment-resistant depression and augmentation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bipolar affective disorder: acute mania and depression",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mood stabilisers: lithium monitoring and toxicity",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Electroconvulsive therapy: indications and consent",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Postnatal depression and perinatal mental health referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Suicidal ideation: immediate management and safety planning",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Seasonal and atypical depression presentations",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Generalised anxiety disorder and panic disorder",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Obsessive-compulsive disorder: assessment and exposure work",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Body dysmorphic disorder",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Post-traumatic stress disorder and trauma-informed care",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Adjustment disorder and acute stress reaction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Phobic anxiety and avoidance",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "SSRI use in anxiety disorders and serotonergic toxicity",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Psychological therapy referral and stepped care",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Emotionally unstable personality disorder: assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Managing self-harm and repeated crisis presentations",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dialectical behaviour therapy and its indications",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Boundary setting and therapeutic relationships",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Working with splitting and team conflict",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Complex PTSD and dissociation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Personality disorder in acute inpatient settings",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anorexia nervosa: medical risk assessment and refeeding",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bulimia nervosa and binge eating disorder",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Refeeding syndrome: prevention and monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Capacity and treatment refusal in severe anorexia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Family-based treatment and multi-disciplinary care",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Alcohol withdrawal: assessment and assisted withdrawal",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Wernicke encephalopathy and thiamine replacement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Opioid dependence and substitution therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Drug-induced psychosis and dual diagnosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tobacco dependence and brief intervention",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Motivational interviewing and the stages of change",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Harm reduction and needle exchange liaison",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cognitive assessment and the cognitive screen",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dementia subtypes: recognition and investigation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Behavioural and psychological symptoms of dementia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Delirium versus dementia: the acute differential",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Capacity and best-interest decisions in dementia care",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Depression in older adults and its atypical presentation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Carer support and safeguarding in older adult psychiatry",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Developmentally appropriate assessment of a child or young person",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Attention deficit hyperactivity disorder: assessment and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Autism assessment and neurodevelopmental referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Child safeguarding and the child protection process",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Self-harm in adolescents",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Working with parents, schools and children's services",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Consent and capacity in under-18s",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Assessing mental illness in a person with a learning disability",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diagnostic overshadowing and communication adjustments",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Challenging behaviour: formulation and positive behaviour support",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Epilepsy and psychotropic medication in learning disability",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Autism in adulthood: recognition and reasonable adjustments",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Deprivation of Liberty Safeguards in learning disability care",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Perinatal mental health assessment and risk in pregnancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Psychotropic medication in pregnancy and breastfeeding",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Puerperal psychosis: recognition and emergency admission",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mother and baby unit referral criteria",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pre-conception counselling in severe mental illness",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Delirium on the medical ward: assessment and management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Medically unexplained symptoms and functional disorders",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Self-poisoning in the emergency department",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Psychiatric assessment of the physically unwell patient",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Alcohol-related liver disease and psychiatric liaison",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Capacity to consent to medical treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Psychodynamic psychotherapy: key concepts and formulation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cognitive behavioural therapy: formulation and technique",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Supportive psychotherapy and containing distress",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Group therapy dynamics",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Supervision of a psychotherapy case",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Indications and referral routes for specialist psychotherapy",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Risk to others: assessment and management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mental Health Act assessment and detention",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fitness to plead and the criminal justice pathway",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Restricted patients and Ministry of Justice liaison",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Managing violence and aggression on the ward",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sexual offending and risk assessment tools",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Out-of-hours psychiatric assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Section 136 assessment and the place of safety",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute agitation: de-escalation and rapid tranquillisation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Serotonin syndrome and neuroleptic malignant syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Suicide risk in the emergency department",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Psychiatric intensive care referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Alcohol and drug intoxication in the emergency setting",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antipsychotic side effects: extrapyramidal and metabolic",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "QTc prolongation and cardiac risk in psychiatry",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Lithium: monitoring, toxicity and interactions",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antidepressant discontinuation and switching",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Physical health checks in severe mental illness",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Drug interactions in psychiatry",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Prescribing in renal and hepatic impairment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mental Health Act: assessment, detention and appeals",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mental Capacity Act: capacity and best interests",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Deprivation of Liberty Safeguards",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Confidentiality and information sharing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Adult safeguarding and domestic abuse",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Consent to treatment in psychiatry",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Equality, diversity and discrimination in mental health care",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Quality improvement project in a clinical setting",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Clinical audit and closing the loop",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Multi-disciplinary team working and handover",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Teaching and supervising junior colleagues",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Complaints, serious incidents and duty of candour",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Service user and carer involvement in service design",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Reflective practice and appraisal",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Structured risk assessment tools and their limits",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Requesting and interpreting investigations in psychiatry",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Electroconvulsive therapy: observation and aftercare",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Rapid tranquillisation: protocol and monitoring",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Physical health examination in psychiatric inpatients",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Mental Health Act assessment participation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Discharge planning and GP communication",
+      "Core",
+      "Observed",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "assessment",
+      "label": "Assessment, Formulation & Communication",
+      "start": "Psychiatric history taking from the patient and an informant",
+      "end": "Depressive episode: assessment and severity grading"
+    },
+    {
+      "id": "mood",
+      "label": "Mood Disorders",
+      "start": "Depressive episode: assessment and severity grading",
+      "end": "Generalised anxiety disorder and panic disorder"
+    },
+    {
+      "id": "anxiety-ocd",
+      "label": "Anxiety, OCD & Related Disorders",
+      "start": "Generalised anxiety disorder and panic disorder",
+      "end": "Emotionally unstable personality disorder: assessment"
+    },
+    {
+      "id": "personality",
+      "label": "Personality Disorder & Complex Needs",
+      "start": "Emotionally unstable personality disorder: assessment",
+      "end": "Anorexia nervosa: medical risk assessment and refeeding"
+    },
+    {
+      "id": "eating",
+      "label": "Eating Disorders",
+      "start": "Anorexia nervosa: medical risk assessment and refeeding",
+      "end": "Alcohol withdrawal: assessment and assisted withdrawal"
+    },
+    {
+      "id": "addictions",
+      "label": "Substance Misuse & Addictions",
+      "start": "Alcohol withdrawal: assessment and assisted withdrawal",
+      "end": "Cognitive assessment and the cognitive screen"
+    },
+    {
+      "id": "older-adults",
+      "label": "Older Adults & Dementia",
+      "start": "Cognitive assessment and the cognitive screen",
+      "end": "Developmentally appropriate assessment of a child or young person"
+    },
+    {
+      "id": "camhs",
+      "label": "Child & Adolescent Psychiatry",
+      "start": "Developmentally appropriate assessment of a child or young person",
+      "end": "Assessing mental illness in a person with a learning disability"
+    },
+    {
+      "id": "learning-disability",
+      "label": "Learning Disability & Neurodevelopmental Conditions",
+      "start": "Assessing mental illness in a person with a learning disability",
+      "end": "Perinatal mental health assessment and risk in pregnancy"
+    },
+    {
+      "id": "perinatal",
+      "label": "Perinatal Psychiatry",
+      "start": "Perinatal mental health assessment and risk in pregnancy",
+      "end": "Delirium on the medical ward: assessment and management"
+    },
+    {
+      "id": "liaison",
+      "label": "Liaison Psychiatry & Physical Health",
+      "start": "Delirium on the medical ward: assessment and management",
+      "end": "Psychodynamic psychotherapy: key concepts and formulation"
+    },
+    {
+      "id": "psychotherapy",
+      "label": "Psychological Therapies",
+      "start": "Psychodynamic psychotherapy: key concepts and formulation",
+      "end": "Risk to others: assessment and management"
+    },
+    {
+      "id": "forensic",
+      "label": "Forensic Psychiatry & Risk",
+      "start": "Risk to others: assessment and management",
+      "end": "Out-of-hours psychiatric assessment"
+    },
+    {
+      "id": "emergency",
+      "label": "Emergency Psychiatry",
+      "start": "Out-of-hours psychiatric assessment",
+      "end": "Antipsychotic side effects: extrapyramidal and metabolic"
+    },
+    {
+      "id": "psychopharmacology",
+      "label": "Psychopharmacology & Physical Health",
+      "start": "Antipsychotic side effects: extrapyramidal and metabolic",
+      "end": "Mental Health Act: assessment, detention and appeals"
+    },
+    {
+      "id": "law-ethics",
+      "label": "Legislation, Ethics & Safeguarding",
+      "start": "Mental Health Act: assessment, detention and appeals",
+      "end": "Quality improvement project in a clinical setting"
+    },
+    {
+      "id": "leadership",
+      "label": "Leadership, Quality & Teaching",
+      "start": "Quality improvement project in a clinical setting",
+      "end": "Structured risk assessment tools and their limits"
+    },
+    {
+      "id": "procedures",
+      "label": "Investigations, Procedures & Emergency Care",
+      "start": "Structured risk assessment tools and their limits",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, source of referral and urgency triage",
+    "History from the patient and, where possible, an informant",
+    "Past psychiatric, medical, substance and forensic history",
+    "Premorbid personality, social circumstances and developmental history",
+    "Mental state examination",
+    "Risk assessment: self, others, safeguarding and vulnerability",
+    "Formulation linking predisposing, precipitating, perpetuating and protective factors",
+    "Management plan, capacity and legal framework",
+    "Communication with the patient, family, GP and the multi-disciplinary team"
+  ],
+  "clinicalInterpretation": [
+    "Reading a mental state examination and building a formulation that explains the presentation",
+    "Interpreting lithium levels, renal function and thyroid results together",
+    "Recognising the metabolic syndrome pattern on antipsychotic monitoring bloods",
+    "Interpreting a cognitive screen alongside collateral history in suspected dementia",
+    "Recognising serotonin syndrome from a medication and symptom timeline"
+  ],
+  "emergencyTemplates": {
+    "Acute Agitation and Violence": {
+      "redFlags": [
+        "Imminent risk to staff, other patients or the patient",
+        "Agitation with signs of delirium or physical illness",
+        "Access to a weapon or barricade",
+        "Sudden change in behaviour in a patient with psychosis"
+      ],
+      "investigations": [
+        "De-escalation first; call for help early",
+        "Observations including temperature, glucose and oxygen saturation",
+        "Screen for delirium, intoxication and head injury",
+        "ECG and bloods before rapid tranquillisation where possible"
+      ],
+      "ddx": [
+        "Acute psychosis",
+        "Delirium from physical illness",
+        "Alcohol or drug intoxication or withdrawal",
+        "Head injury",
+        "Hypoglycaemia",
+        "Neuroleptic malignant syndrome"
+      ]
+    },
+    "Suicide Risk in the Emergency Department": {
+      "redFlags": [
+        "Current suicidal intent with a plan and access to means",
+        "Recent attempt with high lethality",
+        "Hopelessness with agitation or severe insomnia",
+        "Recent loss, discharge or anniversary"
+      ],
+      "investigations": [
+        "Full psychosocial and risk assessment",
+        "Medical assessment of any ingestion or injury first",
+        "Collateral history from family or GP where possible",
+        "Consider the Mental Health Act if detention is needed"
+      ],
+      "ddx": [
+        "Depressive episode",
+        "Psychosis with command hallucinations",
+        "Emotionally unstable personality disorder with crisis",
+        "Substance intoxication",
+        "Adjustment reaction to acute stress"
+      ]
+    },
+    "Delirium on the Medical Ward": {
+      "redFlags": [
+        "Acute onset with fluctuating attention and consciousness",
+        "New confusion in an older patient with infection",
+        "Visual hallucinations with tremor",
+        "Reduced consciousness or focal neurology"
+      ],
+      "investigations": [
+        "Full blood count, urea and electrolytes, glucose, calcium, liver function",
+        "Infection screen including urine and chest",
+        "Review every medication for deliriogenic drugs",
+        "Consider head imaging if focal signs or trauma"
+      ],
+      "ddx": [
+        "Delirium from infection or metabolic derangement",
+        "Dementia with behavioural disturbance",
+        "Alcohol withdrawal",
+        "Drug toxicity",
+        "Non-convulsive status epilepticus",
+        "Hypoxia"
+      ]
+    },
+    "Serotonin Syndrome": {
+      "redFlags": [
+        "Clonus, hyperreflexia and agitation after a serotonergic drug change",
+        "Fever with autonomic instability",
+        "Dilated pupils with sweating and tremor",
+        "Recent addition of an SSRI to a monoamine oxidase inhibitor or tramadol"
+      ],
+      "investigations": [
+        "Stop the serotonergic agents immediately",
+        "Observations, ECG and creatine kinase",
+        "Urea and electrolytes, liver function, coagulation",
+        "Medication review for every serotonergic drug"
+      ],
+      "ddx": [
+        "Neuroleptic malignant syndrome",
+        "Anticholinergic toxicity",
+        "Malignant hyperthermia",
+        "Alcohol withdrawal",
+        "Sepsis with agitation"
+      ]
+    },
+    "Neuroleptic Malignant Syndrome": {
+      "redFlags": [
+        "Rigidity, fever and altered consciousness after antipsychotic initiation or dose increase",
+        "Autonomic instability with labile blood pressure",
+        "Raised creatine kinase",
+        "Recent depot antipsychotic injection"
+      ],
+      "investigations": [
+        "Stop the antipsychotic; urgent medical admission",
+        "Creatine kinase, urea and electrolytes, liver function, coagulation",
+        "ECG for QT and arrhythmia",
+        "Consider dantrolene or bromocriptine with medical support"
+      ],
+      "ddx": [
+        "Serotonin syndrome",
+        "Malignant hyperthermia",
+        "Sepsis",
+        "Heat stroke",
+        "Acute dystonia with agitation"
+      ]
+    },
+    "Puerperal Psychosis": {
+      "redFlags": [
+        "Acute confusion, mania or psychosis within two weeks of delivery",
+        "Ideas of harm to the baby or command hallucinations",
+        "Severe insomnia with elation",
+        "Previous puerperal psychosis or bipolar disorder"
+      ],
+      "investigations": [
+        "Urgent psychiatric assessment and mother and baby unit referral",
+        "Screen for infection, eclampsia and thyroid disease",
+        "Risk assessment for the infant with safeguarding plan",
+        "Involve the obstetric and midwifery team"
+      ],
+      "ddx": [
+        "Puerperal psychosis",
+        "Severe postnatal depression",
+        "Delirium from sepsis or eclampsia",
+        "Thyroid storm",
+        "Substance misuse"
+      ]
+    },
+    "Alcohol Withdrawal": {
+      "redFlags": [
+        "Tremor, sweating and agitation within 24 hours of stopping alcohol",
+        "Seizures or confusion suggesting impending delirium tremens",
+        "Tachycardia with hypertension",
+        "History of complicated withdrawal"
+      ],
+      "investigations": [
+        "CIWA scoring and assisted withdrawal protocol",
+        "Full blood count, urea and electrolytes, liver function, magnesium",
+        "Thiamine and vitamins before glucose",
+        "Screen for infection and head injury"
+      ],
+      "ddx": [
+        "Alcohol withdrawal",
+        "Hepatic encephalopathy",
+        "Sepsis",
+        "Hypoglycaemia",
+        "Head injury with subdural haematoma",
+        "Benzodiazepine withdrawal"
+      ]
+    },
+    "Section 136 and the Place of Safety": {
+      "redFlags": [
+        "Detained person with immediate risk of serious harm",
+        "Medical or psychiatric emergency in police custody",
+        "Intoxication masking an underlying psychosis",
+        "Vulnerable adult or child in a place of safety"
+      ],
+      "investigations": [
+        "Prompt assessment by the approved mental health professional and doctor",
+        "Physical health screen including observations and glucose",
+        "Risk assessment and safeguarding referral",
+        "Record the legal framework and time limits"
+      ],
+      "ddx": [
+        "Acute psychosis",
+        "Intoxication or withdrawal",
+        "Delirium",
+        "Learning disability with behavioural disturbance",
+        "Personality disorder in crisis"
+      ]
+    }
+  }
+}

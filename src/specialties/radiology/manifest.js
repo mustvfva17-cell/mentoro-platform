@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "radiology",
+  name: "Radiology",
+  sourceLabel: "Clinical radiology (RCR curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/radiology/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/radiology/",
+  sourceArchive: "Royal College of Radiologists Clinical Radiology Curriculum (update 15 May 2023), syllabus tables by system",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published RCR clinical radiology curriculum; a consultant radiologist must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});

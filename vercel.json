@@ -12,5 +12,9 @@
   ],
   "crons": [
     { "path": "/api/keepalive", "schedule": "17 3 * * *" }
+  ],
+  "rewrites": [
+    { "source": "/workspace", "destination": "/workspace.html" },
+    { "source": "/workspace/:path*", "destination": "/workspace.html" }
   ]
 }

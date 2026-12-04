@@ -1,0 +1,2364 @@
+import './portal.css';
+import { createClient } from '@supabase/supabase-js';
+
+const app = document.querySelector('#app');
+const params = new URLSearchParams(window.location.search);
+const demo = import.meta.env.DEV && params.has('demo');
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
+
+/* ------------------------------------------------------------------ copy */
+
+const STRINGS = {
+  ar: {
+    'nav.home': 'الرئيسية', 'nav.logbooks': 'اللوجبوك', 'nav.specialties': 'التخصصات',
+    'nav.admin': 'الإدارة', 'nav.account': 'حسابي', 'nav.lang': 'English',
+    'auth.tagline': 'إرشاد سريري في مصر',
+    'auth.signupTitle': 'ابدأ تدريبك',
+    'auth.signupLede': 'سجّل بياناتك، ويصل طلبك إلى فريق mentoro للمراجعة، وبعد الموافقة يُفتح لك لوجبوك تخصصك.',
+    'auth.loginTitle': 'أهلًا بعودتك',
+    'auth.loginLede': 'سجّل دخولك لمتابعة عملك من حيث توقفت.',
+    'field.name': 'الاسم بالكامل', 'field.namePh': 'الاسم كما هو في الكلية',
+    'field.email': 'البريد الإلكتروني', 'field.phone': 'رقم الموبايل (واتساب)',
+    'field.phoneHint': 'نستخدمه في التنبيهات فقط.', 'field.password': 'كلمة السر',
+    'field.passwordPh': '8 حروف على الأقل', 'field.passwordHint': '8 حروف على الأقل', 'field.university': 'الجامعة',
+    'field.universityPh': 'طب المنصورة', 'field.year': 'السنة الدراسية',
+    'field.specialty': 'التخصص الذي تريد البدء به', 'field.specialtyPh': 'اختر التخصص',
+    'field.specialtyHint': 'يمكنك طلب تخصص آخر لاحقًا من دون حساب جديد.',
+    'year.4': 'سنة رابعة', 'year.5': 'سنة خامسة', 'year.6': 'سنة سادسة', 'year.7': 'امتياز',
+    'consent': 'أوافق على عدم كتابة أي بيانات مرضى في اللوجبوك: بلا أسماء أو أرقام ملفات أو صور تكشف هوية المريض.',
+    'auth.submitSignup': 'أرسل الطلب', 'auth.submitLogin': 'دخول',
+    'auth.google': 'المتابعة بحساب Google', 'auth.or': 'أو',
+    'auth.signupNote': 'سيصلك إشعار عند قبولك.',
+    'auth.haveAccount': 'هل لديك حساب؟', 'auth.signIn': 'سجّل دخول',
+    'auth.noAccount': 'تحتاج حسابًا؟', 'auth.createAccount': 'أنشئ حساب متدرب',
+    'home.eyebrow': 'لوحتك التدريبية', 'home.hello': 'أهلًا، {name}',
+    'home.ledeOpen': 'لديك {n} لوحات مفتوحة', 'home.ledePending': '، و{n} طلب قيد المراجعة',
+    'home.ledeOpen1': 'لديك لوحة واحدة مفتوحة', 'home.ledePending1': '، وطلب واحد قيد المراجعة',
+    'admin.yearLine': 'سنة {n}',
+    'home.ledeAwaiting': 'وصل طلبك وهو قيد المراجعة.',
+    'home.ledeEmpty': 'لا توجد لوحة مفتوحة بعد — اختر تخصصًا من الأسفل واطلب الوصول.',
+    'home.leadTitle': 'لوحة {specialty}', 'home.leadDirect': 'تدريب فردي · متابعة فريق mentoro',
+    'home.leadMentored': 'تدريب مع مرشد',
+    'home.meter': '{done} في خطة المنهج · {sessions}',
+    'home.meterTotal': '{done} من {total} بندًا في خطة المنهج · {sessions}',
+    'home.open': 'افتح اللوجبوك', 'home.specialties': 'التخصصات',
+    'home.available': '{n} متاحة', 'home.rowOpen': 'مفتوحة · {n} تدريب',
+    'home.rowPending': 'طلبك لدى فريق mentoro', 'home.rowLocked': 'يحتاج موافقة للفتح',
+    'home.request': 'اطلب الوصول', 'home.caption': '{university} · سنة {year}',
+    'chip.approved': 'معتمد', 'chip.open': 'مفتوح', 'chip.review': 'قيد المراجعة',
+    'admin.eyebrow': 'لوحة الإدارة', 'admin.title': 'الطلبات',
+    'admin.lede': 'كل طلب هنا ينتظر قرارك. الموافقة تفتح لوجبوك التخصص فورًا.',
+    'admin.tabRequests': 'الطلبات · {n}', 'admin.tabTrainees': 'المتدربون · {n}',
+    'admin.tabSpecialties': 'التخصصات · {n}', 'admin.specialtyTitle': 'التخصصات', 'admin.specialtyLede': 'كل تخصص وحالته. الفتح ينشر نسخة اللوجبوك ويجعلها قابلة للتخصيص، فيظهر زر الطلب للمتدربين.',
+    'admin.specialtyOpen': 'افتح للمتدربين', 'admin.specialtyOpenConfirm': 'فتح {specialty} للمتدربين؟ سيصبح لوجبوكه متاحًا للطلب.',
+    'admin.specialtyOpened': 'تم فتح {specialty} للمتدربين.', 'admin.specialtyOpenFailed': 'لم يُفتح التخصص، حاول مرة أخرى.',
+    'admin.specialtyStateOpen': 'مفتوح للمتدربين', 'admin.specialtyStateDraft': 'مسودة، لم يُفتح بعد', 'admin.specialtyStateNone': 'بلا لوجبوك',
+    'admin.specialtyNoVersion': 'هذا التخصص لا يملك نسخة HTML، فلا يمكن فتحه من هنا.',
+    'admin.approve': 'الموافقة وفتح اللوجبوك', 'admin.reject': 'رفض',
+    'admin.reviewCard': 'راجع بطاقة الجامعة', 'admin.closeCard': 'اقفل بطاقة الجامعة',
+    'admin.viewImage': 'اعرض الصورة', 'admin.imageError': 'تعذّر فتح الصورة الآن.',
+    'admin.imageHint': 'الرابط صالح 60 ثانية فقط ولا يُخزَّن.',
+    'admin.university': 'الجامعة', 'admin.faculty': 'الكلية', 'admin.year': 'السنة',
+    'admin.email': 'البريد', 'admin.notProvided': 'غير مذكورة',
+    'admin.noDocs': 'لا توجد مستندات جامعة مرفوعة على الحساب.',
+    'admin.docApprove': 'اعتماد المستند', 'admin.docReject': 'رفض المستند',
+    'admin.docApproved': 'تم اعتماد المستند، وأصبح الحساب موثقًا.', 'admin.docRejected': 'تم رفض المستند.',
+    'admin.docFailed': 'لم يُحفظ قرار المستند، حاول مرة أخرى.',
+    'admin.docRejectPrompt': 'سبب رفض المستند (سيظهر للمتدرب):', 'admin.docRejectReason': 'اكتب سبب الرفض أولًا.',
+    'admin.docNotAwaiting': 'هذا الحساب لم يعد في انتظار التوثيق.', 'admin.docNotPending': 'هذا المستند لم يعد قيد المراجعة.',
+    'card.title': 'بطاقة الجامعة',
+    'card.lede': 'ارفع صورة بطاقة الكلية أو إيصال القيد. الملف خاص، ويشاهده فريق المراجعة فقط.',
+    'card.choose': 'اختر صورة أو ملف PDF',
+    'card.hint': 'JPG أو PNG أو PDF · 8 ميجابايت كحد أقصى',
+    'card.uploading': 'جارٍ الرفع…',
+    'card.uploaded': 'تم رفع البطاقة، وهي في انتظار المراجعة.',
+    'card.badType': 'الملف يجب أن يكون صورة أو PDF.',
+    'card.badSize': 'الملف أكبر من 8 ميجابايت.',
+    'card.failed': 'تعذّر رفع الملف. جرّب مرة أخرى.',
+    'card.verified': 'موثّقة',
+    'logbooks.title': 'اللوجبوك',
+    'logbooks.empty': 'لا توجد لوحة مفتوحة بعد. اطلب تخصصًا من صفحة التخصصات، ويُفتح لوجبوكه بعد الموافقة.',
+    'logbooks.goSpecialties': 'اذهب إلى التخصصات',
+    'logbooks.back': 'كل اللوجبوكات',
+    'hub.progress': 'التقدم في خطة المنهج',
+    'hub.sections': 'أقسام اللوجبوك',
+    'hub.recent': 'آخر ما سجّلت',
+    'hub.noRecent': 'لم تسجّل شيئًا بعد. أول جلسة أو حالة تكتبها تظهر هنا.',
+    'hub.roadmap': 'الخطة السريرية',
+    'hub.sessions': 'الجلسات السريرية',
+    'hub.cases': 'الحالات السريرية',
+    'hub.procedures': 'الإجراءات والمناقشات',
+    'hub.emergency': 'الطوارئ',
+    'hub.reflection': 'التأمل',
+    'hub.open': 'افتح اللوجبوك',
+    'hub.lastActivity': 'آخر تحديث {when}',
+    'hub.ofTotal': '{done} من {total}',
+    'hub.typeSession': 'جلسة سريرية',
+    'hub.typeCase': 'حالة سريرية',
+    'hub.typeProcedure': 'إجراء',
+    'hub.typeDiscussion': 'مناقشة تعليمية',
+    'hub.typeEmergency': 'تعرض طارئ',
+    'hub.logged': 'مكتوب',
+    'hub.notYet': 'لم يُكتب بعد',
+    'empty.logbooksTitle': 'لا لوجبوك مفتوح بعد',
+    'empty.logbooksHint': 'اطلب تخصصًا، ويُفتح لوجبوكه بعد موافقة فريق mentoro.',
+    'empty.planTitle': 'خطة المنهج غير محمّلة',
+    'empty.planHint': 'لم يُعثر على ملف المنهج لهذا اللوجبوك، فلا يمكن حساب التقدم. افتح اللوجبوك وسجّل بنودك، وسيظهر العدد عند تحميل الخطة.',
+    'empty.queueTitle': 'لا طلبات جديدة الآن',
+    'empty.queueHint': 'كل طلب جديد يصل هنا فورًا. المتدربون المعتمدون في التبويب الثاني.',
+    'empty.queueAction': 'المتدربون المعتمدون',
+    'empty.traineesTitle': 'لا متدربين معتمدين بعد',
+    'empty.traineesHint': 'بعد أول موافقة يظهر المتدرب هنا، ويمكنك إلغاء وصوله في أي وقت.',
+    'empty.traineesAction': 'الطلبات',
+    'empty.specialtiesTitle': 'لا تخصصات متاحة الآن',
+    'empty.specialtiesHint': 'لم تُضف تخصصات إلى المنصة بعد. راجع فريق mentoro.',
+    'specialties.title': 'التخصصات',
+    'specialties.lede': 'كل تخصص وحالته: مفتوح، أو قيد المراجعة، أو يحتاج موافقة قبل فتح اللوجبوك.',
+    'specialties.note': 'الموافقة تفتح لوجبوك التخصص كاملًا، ويمكنك طلب تخصص آخر في أي وقت.',
+    'account.title': 'حسابي',
+    'account.role': 'الدور',
+    'account.roleAdmin': 'مدير المنصة',
+    'account.roleTrainee': 'متدرب',
+    'account.study': 'الدراسة',
+    'account.signOutLede': 'تسجيل الخروج ينهي الجلسة على هذا الجهاز، ويحتاج تسجيل الدخول مرة أخرى.',
+    'account.signOut': 'تسجيل الخروج',
+    'account.signOutConfirm': 'تسجيل الخروج من هذا الجهاز؟',
+    'account.details': 'بياناتي', 'account.edit': 'تعديل البيانات', 'account.save': 'حفظ', 'account.cancel': 'إلغاء',
+    'account.saved': 'تم حفظ بياناتك.', 'account.saveFailed': 'لم تُحفظ البيانات، حاول مرة أخرى.',
+    'account.fillAll': 'اكتب الاسم والجامعة والكلية والسنة أولًا.', 'account.notProvided': 'غير مذكورة',
+    'account.phoneHint': 'رقم مصري للواتساب، 11 رقمًا يبدأ بـ 01. يمكن تغييره ولا يمكن حذفه.',
+    'account.specialties': 'التخصصات', 'account.specialtiesEmpty': 'لم تطلب أي تخصص بعد. اطلبه من تبويب التخصصات.',
+    'account.specialtiesNote': 'فتح التخصص أو سحبه قرار فريق المنصة. أنت تطلبه من تبويب التخصصات، والقرار يظهر هنا.',
+    'account.specialtyOpened': 'مفتوح لك، من تبويب اللوجبوك', 'account.specialtyRefused': 'مرفوض',
+    'account.documents': 'مستند الجامعة', 'account.docMissing': 'لم ترفع بطاقة جامعتك بعد. ترفعها من الرئيسية.',
+    'account.docLocked': 'بعد الإرسال لا يمكن تغييره؛ المراجعة لفريق mentoro.',
+    'account.adminNote': 'أدوات الإدارة في لوحة الإدارة. هذه الشاشة لحسابك وتسجيل الخروج.',
+    'field.faculty': 'الكلية', 'field.facultyPh': 'كلية الطب',
+    'docStatus.PENDING': 'قيد المراجعة', 'docStatus.APPROVED': 'معتمد', 'docStatus.REJECTED': 'مرفوض',
+    'admin.incomplete': 'بيانات الجامعة غير مكتملة',
+    'admin.emptyQueue': 'لا توجد طلبات جديدة الآن.', 'admin.emptyTrainees': 'لا يوجد متدربون معتمدون بعد.',
+    'admin.revoke': 'إلغاء الوصول',
+    'admin.revokeConfirm': 'إلغاء وصول المتدرب؟ تبقى بياناته محفوظة ويصبح اللوجبوك للقراءة فقط.',
+    'admin.approved': 'تمت الموافقة، وفُتح اللوجبوك للمتدرب.', 'admin.rejected': 'تم الرفض.',
+    'admin.revoked': 'تم إلغاء الوصول.', 'admin.decideError': 'لم يُحفظ القرار، حاول مرة أخرى.',
+    'admin.revokeError': 'تعذّر إلغاء الوصول الآن.',
+    'admin.rejectReasonPrompt': 'سبب الرفض (سيظهر للمتدرب):',
+    'admin.rejectReasonRequired': 'اكتب سبب الرفض أولًا حتى يراه المتدرب.',
+    'admin.afterSpecialty': '{specialty} · {when}',
+    'common.busy': 'جارٍ…',
+    'time.now': 'الآن', 'time.minutes': 'من {n} دقيقة', 'time.hours': 'من {n} ساعة', 'time.days': 'من {n} يوم',
+    'msg.requestSent': 'أُرسل طلبك إلى فريق mentoro. بعد قبولك يُفتح اللوجبوك هنا.',
+    'msg.signupDone': 'وصل طلبك. بعد قبولك يُفتح هنا لوجبوك تخصصك.',
+    'msg.confirmEmail': 'أرسلنا إليك بريد تأكيد. افتحه ثم سجّل دخولك.',
+    'msg.signupError': 'حدثت مشكلة، حاول مرة أخرى.',
+    'msg.loginError': 'البريد الإلكتروني أو كلمة المرور غير صحيح.',
+    'msg.requestError': 'تعذّر إرسال الطلب الآن.',
+    'admin.loadFailed': 'تعذّر تحميل الطلبات الآن. لم يُفقد أي طلب — أعد المحاولة.',
+    'home.progressUnavailable': 'تعذّر تحميل تقدّمك الآن، والأرقام المعروضة ليست محدّثة.',
+    'msg.emailNotConfirmed': 'لم يُفعّل بريدك بعد. افتح رابط التأكيد الذي أرسلناه إلى بريدك ثم سجّل الدخول.',
+    'field.showPassword': 'إظهار',
+    'field.hidePassword': 'إخفاء',
+    'auth.forgot': 'نسيت كلمة السر؟',
+    'auth.forgotNeedsEmail': 'اكتب بريدك أولًا ثم اضغط نسيت كلمة السر.',
+    'auth.forgotSent': 'أرسلنا رابط إعادة التعيين إلى بريدك.',
+    'auth.newPasswordTitle': 'كلمة سر جديدة',
+    'auth.newPasswordLede': 'اختر كلمة سر جديدة لحسابك.',
+    'auth.newPasswordSaved': 'تم تغيير كلمة السر.',
+    'wait.chip': 'قيد المراجعة',
+    'wait.title': 'طلبك وصل، وهو الآن عند فريق mentoro',
+    'wait.body': 'تخصص {specialty} · أُرسل {when}.',
+    'wait.bodyNoSpecialty': 'أُرسل طلبك {when}.',
+    'wait.item1': 'نراجع بطاقة الجامعة وبياناتك، ثم نفتح لك اللوجبوك.',
+    'wait.item2': 'سنراسلك على واتساب على الرقم الذي أدخلته عند التسجيل.',
+    'week.title': 'أول أسبوع: من أين تبدأ',
+    'week.lede': 'لا تبدأ بالمنهج كله. ابدأ بتسجيل واحد هذا الأسبوع.',
+    'week.one': 'سجّل أول حالة شاهدتها، ولو كانت متابعة بسيطة.',
+    'week.two': 'التسجيل الواحد يأخذ دقيقتين: الحالة، وما فعلته، وما تعلّمته.',
+    'week.three': 'من يقرأه: فريق mentoro وملفك عند التقديم، ولا أحد غيرهم.',
+    'home.rowComing': 'هذا التخصص لم يُفتح بعد.',
+    'chip.coming': 'قريبًا',
+    'admin.waNudge': 'رسالة واتساب',
+    'admin.waSend': 'أرسل النتيجة على واتساب',
+    'admin.waHint': 'الرسالة جاهزة بالعربي — افتحها وأرسلها من رقمك.',
+    'admin.waNoPhone': 'لا يوجد رقم واتساب لهذا المتدرب.',
+    'admin.traineeFallback': 'دكتور',
+    'admin.waNudgeText': 'مرحبًا {name}، معك فريق mentoro. طلبك لتخصص {specialty} وصل ونحن نراجعه الآن. لو محتاج تعدّل أي بيانات، رد على الرسالة دي.',
+    'admin.waApprove': 'أهلًا {name}، تم قبول طلبك في تخصص {specialty} على mentoro. افتح اللوجبوك من هنا: {portal} — ابدأ بتسجيل واحد هذا الأسبوع، والتسجيل بياخد دقيقتين.',
+    'admin.waReject': 'مرحبًا {name}، راجعنا طلبك لتخصص {specialty} على mentoro.{note}',
+    'msg.sessionExpired': 'انتهت الجلسة. سجّل الدخول من جديد.',
+    'admin.retry': 'إعادة المحاولة',
+    'msg.connection': 'إعدادات الاتصال بالخادم غير موجودة.',
+    'msg.popup': 'منع المتصفح فتح النافذة. اسمح بالنوافذ المنبثقة وحاول مرة أخرى.',
+    'msg.notWired': 'هذا اللوجبوك غير مرتبط بتشغيل بعد.',
+    'msg.saveFailed': 'تعذّر الحفظ.', 'msg.saveConflict': 'تغيّر اللوجبوك في نافذة أخرى. أغلق النافذة وافتحه من جديد.',
+    'msg.loadFailed': 'تعذّر تحميل اللوجبوك.',
+    'doc.UNIVERSITY_ID': 'بطاقة جامعية', 'doc.STUDENT_CARD': 'كارنيه الكلية', 'doc.TRANSCRIPT': 'بيان درجات',
+    'doc.ENROLLMENT_PROOF': 'إثبات قيد', 'doc.NATIONAL_ID': 'بطاقة رقم قومي', 'doc.OTHER': 'مستند آخر',
+    'docStatus.PENDING': 'قيد المراجعة', 'docStatus.APPROVED': 'مقبول', 'docStatus.REJECTED': 'مرفوض',
+    'doc.default': 'مستند', 'docStatus.default': 'قيد المراجعة',
+    'field.faculty': 'الكلية', 'field.facultyPh': 'كلية الطب',
+    'field.phonePh': '01xxxxxxxxx', 'field.phoneInvalid': 'اكتب رقم موبايل مصري صحيح، مثل 01012345678.',
+    'msg.emailTaken': 'هذا البريد مسجل بالفعل. سجّل الدخول بدل إنشاء حساب جديد.',
+    'msg.network': 'تعذّر الوصول إلى الخادم. تحقق من الاتصال وحاول مرة أخرى.',
+    'msg.notTrainee': 'الحساب غير مهيأ كحساب متدرب بعد. سجّل الخروج ثم الدخول مرة أخرى.',
+    'msg.alreadyHasAccess': 'لديك وصول إلى هذا التخصص بالفعل.',
+    'msg.specialtyUnavailable': 'هذا التخصص غير متاح الآن. اختر تخصصًا آخر أو حاول لاحقًا.',
+    'msg.profileIncomplete': 'أكمل اسمك وجامعتك وكليتك وسنتك الدراسية.',
+    'msg.profileNotSaved': 'أُنشئ حسابك، لكن بيانات الجامعة لم تُحفظ. أرسلها لفريق mentoro على واتساب.',
+    'msg.phoneNotSaved': 'تم إنشاء حسابك، لكن رقم الموبايل لم يُحفظ. أرسله لفريق mentoro على واتساب.',
+    'msg.uploadFailed': 'تعذّر رفع الملف. جرّب صورة أصغر أو صيغة أخرى.',
+    'admin.noTemplate': 'لوجبوك هذا التخصص لم يُنشر بعد. انشر نسخة المنهج أولًا.',
+    'admin.alreadyDecided': 'هذا الطلب تمت معالجته بالفعل. حدّث الصفحة.',
+    'admin.reRequest': 'طلب متكرر — رُفض سابقًا',
+    'admin.phone': 'واتساب',
+    'home.rowRejected': 'رُفض طلبك',
+    'home.reRequest': 'اطلب مرة أخرى',
+    'home.reRequestConfirm': 'رُفض طلبك سابقًا في هذا التخصص. إرسال طلب جديد؟',
+    'home.rejectedNote': 'سبب الرفض: {note}',
+    'home.rejectedNoNote': 'لم يُذكر سبب.',
+    'home.meter': '{done} في خطة المنهج · {sessions}',
+    'home.rowOpen': 'مفتوحة · {n}',
+    'home.available': '{n}',
+    'home.ledeRefused': 'طلبك لم يُقبل. السبب ظاهر أسفل الصفحة، ويمكنك إرسال طلب جديد.',
+    'msg.specialtiesUnavailable': 'تعذّر تحميل قائمة التخصصات. اسحب لأسفل لتحديث الصفحة.'
+  },
+  en: {
+    'nav.home': 'Home', 'nav.logbooks': 'Logbooks', 'nav.specialties': 'Specialties',
+    'nav.admin': 'Admin', 'nav.account': 'Account', 'nav.lang': 'العربية',
+    'auth.tagline': 'Clinical mentorship in Egypt',
+    'auth.signupTitle': 'Start your training',
+    'auth.signupLede': 'Register your details. The mentoro team reviews your request, and your specialty logbook opens once you are approved.',
+    'auth.loginTitle': 'Welcome back',
+    'auth.loginLede': 'Sign in to pick up where you left off.',
+    'field.name': 'Full name', 'field.namePh': 'As it appears at your faculty',
+    'field.email': 'Email', 'field.phone': 'Mobile (WhatsApp)',
+    'field.phoneHint': 'Used for notifications only.', 'field.password': 'Password',
+    'field.passwordPh': 'At least 8 characters', 'field.passwordHint': 'At least 8 characters', 'field.university': 'University',
+    'field.universityPh': 'Mansoura Medicine', 'field.year': 'Year of study',
+    'field.specialty': 'Specialty to start with', 'field.specialtyPh': 'Choose a specialty',
+    'field.specialtyHint': 'You can request another specialty later without a new account.',
+    'year.4': 'Fourth year', 'year.5': 'Fifth year', 'year.6': 'Sixth year', 'year.7': 'Intern',
+    'consent': 'I agree that no patient data goes into the logbook: no names, file numbers, or identifying photos.',
+    'auth.submitSignup': 'Send request', 'auth.submitLogin': 'Sign in',
+    'auth.google': 'Continue with Google', 'auth.or': 'or',
+    'auth.signupNote': 'You will get a notification once you are approved.',
+    'auth.haveAccount': 'Already have an account?', 'auth.signIn': 'Sign in',
+    'auth.noAccount': 'Need an account?', 'auth.createAccount': 'Create a trainee account',
+    'home.eyebrow': 'Your training board', 'home.hello': 'Hello, {name}',
+    'home.ledeOpen': 'You have {n} open logbooks', 'home.ledePending': ', and {n} requests awaiting review',
+    'home.ledeOpen1': 'You have 1 open logbook', 'home.ledePending1': ', and 1 request awaiting review',
+    'admin.yearLine': 'year {n}',
+    'home.ledeAwaiting': 'Your request is in and awaiting review.',
+    'home.ledeEmpty': 'No open logbook yet. Pick a specialty below and request access.',
+    'home.leadTitle': '{specialty} logbook', 'home.leadDirect': 'Individual training · mentoro follow-up',
+    'home.leadMentored': 'Training with a mentor',
+    'home.meter': '{done} · {sessions}',
+    'home.meterTotal': '{done} of {total} curriculum items · {sessions}',
+    'home.open': 'Open the logbook', 'home.specialties': 'Specialties',
+    'home.available': '{n} available', 'home.rowOpen': 'Open · {n} training',
+    'home.rowPending': 'Your request is with the mentoro team', 'home.rowLocked': 'Needs approval to open',
+    'home.request': 'Request access', 'home.caption': '{university} · year {year}',
+    'chip.approved': 'Approved', 'chip.open': 'Open', 'chip.review': 'Under review',
+    'admin.eyebrow': 'Admin', 'admin.title': 'Requests',
+    'admin.lede': 'Everyone here is waiting on your decision. Approval opens the specialty logbook immediately.',
+    'admin.tabRequests': 'Requests · {n}', 'admin.tabTrainees': 'Trainees · {n}',
+    'admin.tabSpecialties': 'Specialties · {n}', 'admin.specialtyTitle': 'Specialties', 'admin.specialtyLede': 'Every specialty and where it stands. Opening one publishes its logbook version and makes it assignable, so trainees can request it.',
+    'admin.specialtyOpen': 'Open to trainees', 'admin.specialtyOpenConfirm': 'Open {specialty} to trainees? Its logbook becomes requestable.',
+    'admin.specialtyOpened': '{specialty} is open to trainees.', 'admin.specialtyOpenFailed': 'The specialty was not opened. Try again.',
+    'admin.specialtyStateOpen': 'Open to trainees', 'admin.specialtyStateDraft': 'Draft, not open yet', 'admin.specialtyStateNone': 'No logbook',
+    'admin.specialtyNoVersion': 'This specialty has no HTML version, so it cannot be opened from here.',
+    'admin.approve': 'Approve and open the logbook', 'admin.reject': 'Reject',
+    'admin.reviewCard': 'Review university card', 'admin.closeCard': 'Close university card',
+    'admin.viewImage': 'View image', 'admin.imageError': 'Could not open the image right now.',
+    'admin.imageHint': 'The link is valid for 60 seconds and is never stored.',
+    'admin.university': 'University', 'admin.faculty': 'Faculty', 'admin.year': 'Year',
+    'admin.email': 'Email', 'admin.notProvided': 'Not provided',
+    'admin.noDocs': 'No university documents uploaded on this account.',
+    'admin.docApprove': 'Approve doc', 'admin.docReject': 'Refuse doc',
+    'admin.docApproved': 'Document approved. The account is now verified.', 'admin.docRejected': 'Document refused.',
+    'admin.docFailed': 'The document decision was not saved. Try again.',
+    'admin.docRejectPrompt': 'Reason for refusing the document (the trainee sees it):', 'admin.docRejectReason': 'Write the reason first.',
+    'admin.docNotAwaiting': 'This account is no longer awaiting verification.', 'admin.docNotPending': 'This document is no longer under review.',
+    'card.title': 'University card',
+    'card.lede': 'Upload a photo of your faculty card or enrolment letter. The file stays private and only the review team sees it.',
+    'card.choose': 'Choose an image or PDF',
+    'card.hint': 'JPG, PNG or PDF · 8 MB maximum',
+    'card.uploading': 'Uploading…',
+    'card.uploaded': 'Card uploaded and waiting for review.',
+    'card.badType': 'The file must be an image or a PDF.',
+    'card.badSize': 'The file is larger than 8 MB.',
+    'card.failed': 'The upload failed. Try again.',
+    'card.verified': 'Verified',
+    'logbooks.title': 'Logbooks',
+    'logbooks.empty': 'No logbook is open yet. Request a specialty from the Specialties page and its logbook opens once you are approved.',
+    'logbooks.goSpecialties': 'Go to Specialties',
+    'logbooks.back': 'All logbooks',
+    'hub.progress': 'Progress through the curriculum',
+    'hub.sections': 'Logbook sections',
+    'hub.recent': 'What you logged last',
+    'hub.noRecent': 'Nothing logged yet. Your first session or case shows up here.',
+    'hub.roadmap': 'Clinical roadmap',
+    'hub.sessions': 'Clinical sessions',
+    'hub.cases': 'Clinical cases',
+    'hub.procedures': 'Procedures and discussions',
+    'hub.emergency': 'Emergency',
+    'hub.reflection': 'Reflection',
+    'hub.open': 'Open the logbook',
+    'hub.lastActivity': 'Last update {when}',
+    'hub.ofTotal': '{done} of {total}',
+    'hub.typeSession': 'Clinical session',
+    'hub.typeCase': 'Clinical case',
+    'hub.typeProcedure': 'Procedure',
+    'hub.typeDiscussion': 'Teaching discussion',
+    'hub.typeEmergency': 'Emergency exposure',
+    'hub.logged': 'Written',
+    'hub.notYet': 'Not written yet',
+    'empty.logbooksTitle': 'No logbook open yet',
+    'empty.logbooksHint': 'Request a specialty and its logbook opens once the mentoro team approves you.',
+    'empty.planTitle': 'The curriculum plan is not loaded',
+    'empty.planHint': 'No curriculum file was found for this logbook, so progress cannot be counted. Open the logbook and keep logging; the count appears once the plan loads.',
+    'empty.queueTitle': 'No new requests right now',
+    'empty.queueHint': 'Every new request lands here. Approved trainees are in the second tab.',
+    'empty.queueAction': 'Approved trainees',
+    'empty.traineesTitle': 'No approved trainees yet',
+    'empty.traineesHint': 'Once you approve someone they appear here, and you can revoke access at any time.',
+    'empty.traineesAction': 'Requests',
+    'empty.specialtiesTitle': 'No specialties available',
+    'empty.specialtiesHint': 'No specialties have been added to the platform yet. Check with the mentoro team.',
+    'specialties.title': 'Specialties',
+    'specialties.lede': 'Every specialty and where it stands: open, under review, or waiting for approval before its logbook opens.',
+    'specialties.note': 'Approval opens the whole specialty logbook. You can request another specialty at any time.',
+    'account.title': 'Account',
+    'account.role': 'Role',
+    'account.roleAdmin': 'Platform admin',
+    'account.roleTrainee': 'Trainee',
+    'account.study': 'Study',
+    'account.signOutLede': 'Signing out ends the session on this device, and you will have to sign in again.',
+    'account.signOut': 'Sign out',
+    'account.signOutConfirm': 'Sign out of this device?',
+    'account.details': 'My details', 'account.edit': 'Edit details', 'account.save': 'Save', 'account.cancel': 'Cancel',
+    'account.saved': 'Your details are saved.', 'account.saveFailed': 'The details were not saved. Try again.',
+    'account.fillAll': 'Fill in your name, university, faculty and year first.', 'account.notProvided': 'Not provided',
+    'account.phoneHint': 'Egyptian WhatsApp number, 11 digits starting 01. It can be changed but not removed.',
+    'account.specialties': 'Specialties', 'account.specialtiesEmpty': 'You have not requested a specialty yet. Request one from the Specialties tab.',
+    'account.specialtiesNote': 'Opening or withdrawing a specialty is the platform team decision. You request it in the Specialties tab and the decision shows here.',
+    'account.specialtyOpened': 'Open for you, in the Logbooks tab', 'account.specialtyRefused': 'Refused',
+    'account.documents': 'University document', 'account.docMissing': 'You have not uploaded your university card yet. You upload it from the home screen.',
+    'account.docLocked': 'Once sent it cannot be changed; review belongs to the mentoro team.',
+    'account.adminNote': 'Admin tools live in the admin dashboard. This screen is your account and sign out.',
+    'field.faculty': 'Faculty', 'field.facultyPh': 'Faculty of Medicine',
+    'docStatus.PENDING': 'Under review', 'docStatus.APPROVED': 'Approved', 'docStatus.REJECTED': 'Refused',
+    'admin.incomplete': 'University details incomplete',
+    'admin.emptyQueue': 'No new requests right now.', 'admin.emptyTrainees': 'No approved trainees yet.',
+    'admin.revoke': 'Revoke access',
+    'admin.revokeConfirm': 'Revoke this trainee? Their data is kept and the logbook becomes read-only.',
+    'admin.approved': 'Approved. The logbook opened for the trainee.', 'admin.rejected': 'Rejected.',
+    'admin.revoked': 'Access revoked.', 'admin.decideError': 'The decision did not save. Try again.',
+    'admin.revokeError': 'Could not revoke access right now.',
+    'admin.rejectReasonPrompt': 'Reason for rejection (the trainee will see it):',
+    'admin.rejectReasonRequired': 'Write a reason first so the trainee sees it.',
+    'admin.afterSpecialty': '{specialty} · {when}',
+    'common.busy': 'Working…',
+    'time.now': 'just now', 'time.minutes': '{n} min ago', 'time.hours': '{n} h ago', 'time.days': '{n} d ago',
+    'msg.requestSent': 'Your request went to the mentoro team. The logbook opens here once you are approved.',
+    'msg.signupDone': 'Your request is in. Your specialty logbook opens here once you are approved.',
+    'msg.confirmEmail': 'We sent a confirmation email. Open it, then sign in.',
+    'msg.signupError': 'Something went wrong. Try again.',
+    'msg.loginError': 'That email or password is not right.',
+    'msg.requestError': 'Could not send the request right now.',
+    'admin.loadFailed': 'Could not load the queue. Nothing is lost — retry.',
+    'home.progressUnavailable': 'Could not load your progress. The numbers shown are not current.',
+    'msg.emailNotConfirmed': 'Your email is not confirmed yet. Open the confirmation link we sent, then sign in.',
+    'field.showPassword': 'Show',
+    'field.hidePassword': 'Hide',
+    'auth.forgot': 'Forgot your password?',
+    'auth.forgotNeedsEmail': 'Enter your email first, then tap forgot password.',
+    'auth.forgotSent': 'We sent a reset link to your email.',
+    'auth.newPasswordTitle': 'New password',
+    'auth.newPasswordLede': 'Choose a new password for your account.',
+    'auth.newPasswordSaved': 'Your password was changed.',
+    'wait.chip': 'Awaiting review',
+    'wait.title': 'Your request is in, and it is with the mentoro team',
+    'wait.body': '{specialty} · sent {when}.',
+    'wait.bodyNoSpecialty': 'Your request was sent {when}.',
+    'wait.item1': 'We check your university card and details, then open your logbook.',
+    'wait.item2': 'We will message you on WhatsApp at the number you signed up with.',
+    'week.title': 'First week: where to start',
+    'week.lede': 'Do not start with the whole curriculum. Start with one entry this week.',
+    'week.one': 'Log the first case you saw, even a simple follow-up.',
+    'week.two': 'One entry takes two minutes: the case, what you did, what you learned.',
+    'week.three': 'Who reads it: the mentoro team and your application file. Nobody else.',
+    'home.rowComing': 'This specialty is not open yet.',
+    'chip.coming': 'Soon',
+    'admin.waNudge': 'WhatsApp message',
+    'admin.waSend': 'Send the outcome on WhatsApp',
+    'admin.waHint': 'The message is written for you — open it and send it from your own number.',
+    'admin.waNoPhone': 'No WhatsApp number on file for this trainee.',
+    'admin.traineeFallback': 'doctor',
+    'admin.waNudgeText': 'Hello {name}, this is the mentoro team. Your request for {specialty} is in and we are reviewing it now. Reply here if any of your details need changing.',
+    'admin.waApprove': 'Hello {name}, your request for {specialty} on mentoro is approved. Open your logbook here: {portal} — start with one entry this week; one entry takes about two minutes.',
+    'admin.waReject': 'Hello {name}, we reviewed your request for {specialty} on mentoro.{note}',
+    'msg.sessionExpired': 'Your session expired. Please sign in again.',
+    'admin.retry': 'Retry',
+    'msg.connection': 'Server connection settings are missing.',
+    'msg.popup': 'The browser blocked the window. Allow pop-ups and try again.',
+    'msg.notWired': 'This logbook is not wired to a runtime yet.',
+    'msg.saveFailed': 'Saving failed.', 'msg.saveConflict': 'The logbook changed in another tab. Close it and open it again.',
+    'msg.loadFailed': 'Could not load the logbook.',
+    'doc.UNIVERSITY_ID': 'University ID', 'doc.STUDENT_CARD': 'Student card', 'doc.TRANSCRIPT': 'Transcript',
+    'doc.ENROLLMENT_PROOF': 'Enrollment proof', 'doc.NATIONAL_ID': 'National ID', 'doc.OTHER': 'Other document',
+    'docStatus.PENDING': 'Under review', 'docStatus.APPROVED': 'Accepted', 'docStatus.REJECTED': 'Rejected',
+    'doc.default': 'Document', 'docStatus.default': 'Under review',
+    'field.faculty': 'Faculty', 'field.facultyPh': 'Faculty of Medicine',
+    'field.phonePh': '01xxxxxxxxx', 'field.phoneInvalid': 'Enter a valid Egyptian mobile number, like 01012345678.',
+    'msg.emailTaken': 'That email already has an account. Sign in instead.',
+    'msg.network': 'Could not reach the server. Check your connection and try again.',
+    'msg.notTrainee': 'This account is not set up as a trainee yet. Sign out and sign in again.',
+    'msg.alreadyHasAccess': 'You already have access to this specialty.',
+    'msg.specialtyUnavailable': 'This specialty is not available right now. Pick another or try later.',
+    'msg.profileIncomplete': 'Complete your name, university, faculty and year of study.',
+    'msg.profileNotSaved': 'Your account was created, but your university details were not saved. Send them to the mentoro team on WhatsApp.',
+    'msg.phoneNotSaved': 'Your account was created, but your mobile number was not saved. Send it to the mentoro team on WhatsApp.',
+    'msg.uploadFailed': 'The upload failed. Try a smaller image or another format.',
+    'admin.noTemplate': 'This specialty logbook is not published yet. Publish a curriculum version first.',
+    'admin.alreadyDecided': 'This request was already handled. Refresh the page.',
+    'admin.reRequest': 'Repeat request - refused before',
+    'admin.phone': 'WhatsApp',
+    'home.rowRejected': 'Your request was refused',
+    'home.reRequest': 'Request again',
+    'home.reRequestConfirm': 'Your earlier request for this specialty was refused. Send a new one?',
+    'home.rejectedNote': 'Reason: {note}',
+    'home.rejectedNoNote': 'No reason was given.',
+    'home.meter': '{done} · {sessions}',
+    'home.rowOpen': 'Open · {n}',
+    'home.available': '{n}',
+    'home.ledeRefused': 'Your request was refused. The reason is shown below, and you can send a new one.',
+    'msg.specialtiesUnavailable': 'The specialty list did not load. Pull down to refresh the page.'
+  }
+};
+
+const LANG_KEY = 'mentoro.portal.lang';
+const state = {
+  lang: 'ar',
+  user: null,
+  profile: null,
+  isAdmin: false,
+  route: 'signup',
+  specialties: [],
+  catalogue: [],
+  access: [],
+  trainings: [],
+  queue: [],
+  documents: [],
+  adminTab: 'queue',
+  hubInstance: null,
+  publishable: null,
+  notice: null
+};
+
+function t(key, vars) {
+  const table = STRINGS[state.lang] || STRINGS.ar;
+  let text = table[key] ?? STRINGS.ar[key] ?? key;
+  if (vars) text = text.replace(/\{(\w+)\}/g, (match, name) => (vars[name] ?? match));
+  return text;
+}
+
+const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[char]));
+// Latin digits in both languages: Arabic-Indic five and zero are hard to tell apart at 11px.
+const num = (value) => new Intl.NumberFormat('en-US').format(Number(value) || 0);
+const relativeTime = (iso) => {
+  if (!iso) return '';
+  const diff = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
+  if (diff < 60) return t('time.now');
+  if (diff < 3600) return countPhrase('minutes', Math.round(diff / 60));
+  if (diff < 86400) return countPhrase('hours', Math.round(diff / 3600));
+  return countPhrase('days', Math.round(diff / 86400));
+};
+const initial = (name = '') => {
+  const trimmed = String(name).trim();
+  return trimmed.replace(/^ال/, '')[0] || trimmed[0] || 'م';
+};
+
+function applyLang() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+}
+function setLang(lang) {
+  state.lang = lang === 'en' ? 'en' : 'ar';
+  try { localStorage.setItem(LANG_KEY, state.lang); } catch (error) { /* private mode */ }
+  applyLang();
+  render();
+}
+// The notice lives in a fixed slot above the tab bar, so a message is always where the
+// thumb is - never 300px below the button that produced it. Every failure paints here.
+let noticeToken = 0;
+function notice(text, kind = 'info') {
+  state.notice = text ? { text, kind } : null;
+  paintNotice();
+}
+function paintNotice() {
+  const slot = document.querySelector('#toast');
+  if (!slot) return;
+  slot.innerHTML = state.notice
+    ? `<p class="notice notice--${state.notice.kind}" role="status">${esc(state.notice.text)}</p>`
+    : '';
+  const token = ++noticeToken;
+  if (state.notice && state.notice.kind === 'ok') {
+    setTimeout(() => {
+      if (token !== noticeToken) return;
+      state.notice = null;
+      paintNotice();
+    }, 6000);
+  }
+}
+// Kept so the auth and home screens read the same as before; the toast slot renders it.
+function noticeMarkup() { return ''; }
+
+// Arabic and English counts are not "number + noun". 0, 1, 2, 3-10 and 11+ each take a
+// different form, so every count the portal prints goes through here.
+const COUNT_FORMS = {
+  ar: {
+    logbooks: ['لا توجد لوحات مفتوحة', 'لوحة واحدة مفتوحة', 'لوحتان مفتوحتان', '{n} لوحات مفتوحة', '{n} لوحة مفتوحة'],
+    requests: ['لا طلبات قيد المراجعة', 'طلب واحد قيد المراجعة', 'طلبان قيد المراجعة', '{n} طلبات قيد المراجعة', '{n} طلبًا قيد المراجعة'],
+    entries: ['لا تسجيلات', 'تسجيل واحد', 'تسجيلان', '{n} تسجيلات', '{n} تسجيلًا'],
+    items: ['لا بنود', 'بند واحد', 'بندان', '{n} بنود', '{n} بندًا'],
+    trainings: ['لا تدريبات', 'تدريب واحد', 'تدريبان', '{n} تدريبات', '{n} تدريبًا'],
+    specialties: ['لا تخصصات', 'تخصص واحد', 'تخصصان', '{n} تخصصات', '{n} تخصصًا'],
+    minutes: ['الآن', 'من دقيقة', 'من دقيقتين', 'من {n} دقائق', 'من {n} دقيقة'],
+    hours: ['الآن', 'من ساعة', 'من ساعتين', 'من {n} ساعات', 'من {n} ساعة'],
+    days: ['الآن', 'من يوم', 'من يومين', 'من {n} أيام', 'من {n} يوم'],
+    docs: ['لا مستندات', 'مستند واحد', 'مستندان', '{n} مستندات', '{n} مستندًا']
+  },
+  en: {
+    logbooks: ['no open logbooks', '1 open logbook', '2 open logbooks', '{n} open logbooks', '{n} open logbooks'],
+    requests: ['no requests awaiting review', '1 request awaiting review', '2 requests awaiting review', '{n} requests awaiting review', '{n} requests awaiting review'],
+    entries: ['0 entries', '1 entry', '2 entries', '{n} entries', '{n} entries'],
+    items: ['0 curriculum items', '1 curriculum item', '2 curriculum items', '{n} curriculum items', '{n} curriculum items'],
+    trainings: ['0 trainings', '1 training', '2 trainings', '{n} trainings', '{n} trainings'],
+    specialties: ['0 specialties', '1 specialty', '2 specialties', '{n} specialties', '{n} specialties'],
+    minutes: ['just now', '1 min ago', '2 min ago', '{n} min ago', '{n} min ago'],
+    hours: ['just now', '1 h ago', '2 h ago', '{n} h ago', '{n} h ago'],
+    days: ['just now', '1 d ago', '2 d ago', '{n} d ago', '{n} d ago'],
+    docs: ['no documents', '1 document', '2 documents', '{n} documents', '{n} documents']
+  }
+};
+function countPhrase(kind, value) {
+  const n = Number(value) || 0;
+  const forms = (COUNT_FORMS[state.lang] || COUNT_FORMS.ar)[kind] || COUNT_FORMS.ar[kind];
+  const index = n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 10 ? 3 : 4;
+  return String(forms[index]).replace('{n}', num(n));
+}
+
+// One place that turns a provider failure into Arabic the user can act on. Raw strings
+// such as "Invalid login credentials", "Failed to fetch" or an RPC's English refusal
+// never reach the screen; the class of failure decides the sentence.
+function friendlyError(error, fallbackKey) {
+  const message = String((error && error.message) || '');
+  const code = String((error && (error.code || error.status)) || '');
+  if (/user_already_exists|already registered|already been registered/i.test(message) || code === '422') return t('msg.emailTaken');
+  if (/email not confirmed|email_not_confirmed/i.test(message)) return t('msg.emailNotConfirmed');
+  if (code === '401' || /jwt expired|invalid jwt|token has expired|refresh token/i.test(message)) return t('msg.sessionExpired');
+  if (/invalid login credentials|invalid_grant|invalid email or password/i.test(message)) return t('msg.loginError');
+  if (/failed to fetch|networkerror|load failed|network request failed|aborted/i.test(message)) return t('msg.network');
+  if (/no published logbook/i.test(message)) return t('admin.noTemplate');
+  if (/already been decided/i.test(message)) return t('admin.alreadyDecided');
+  if (/already have access/i.test(message)) return t('msg.alreadyHasAccess');
+  if (/only an active trainee|active trainee session required/i.test(message)) return t('msg.notTrainee');
+  if (/not available|no longer available/i.test(message)) return t('msg.specialtyUnavailable');
+  if (/valid egyptian mobile number/i.test(message)) return t('field.phoneInvalid');
+  if (/not awaiting identity verification/i.test(message)) return t('admin.docNotAwaiting');
+  if (/not pending review/i.test(message)) return t('admin.docNotPending');
+  if (/complete your name/i.test(message)) return t('account.fillAll');
+  if (/complete your name/i.test(message)) return t('msg.profileIncomplete');
+  return t(fallbackKey);
+}
+
+function shell(body, { tabbar = null } = {}) {
+  app.innerHTML = `
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-in">
+          <a class="brand" href="./" aria-label="mentoro"><img src="/mentoro_lockup.png" alt="mentoro"></a>
+          <div class="topbar-right">
+            <button class="lang-btn" type="button" id="lang-toggle" aria-label="${esc(t('nav.lang'))}">${esc(t('nav.lang'))}</button>
+            ${state.user ? `<span class="avatar">${esc(initial(state.profile?.full_name || state.user.email))}</span>` : ''}
+          </div>
+        </div>
+      </header>
+      <main>${body}</main>
+      ${tabbar || ''}
+      <div class="toast-slot" id="toast" aria-live="polite"></div>
+    </div>`;
+  document.querySelector('#lang-toggle')?.addEventListener('click', () => {
+    setLang(state.lang === 'ar' ? 'en' : 'ar');
+  });
+  paintNotice();
+}
+
+function render() {
+  applyLang();
+  if (state.route === 'signup') return renderSignup('signup');
+  if (state.route === 'login') return renderSignup('login');
+  // An admin has no trainee dashboard: their own trainee rows are not what they came for.
+  if (state.isAdmin) return state.route === 'account' ? renderAccount() : renderAdmin();
+  if (state.route === 'logbooks') return renderLogbooks();
+  if (state.route === 'specialties') return renderSpecialties();
+  if (state.route === 'account') return renderAccount();
+  if (state.route === 'admin') return renderHome();
+  return renderHome();
+}
+
+/* --------------------------------------------------------------- auth */
+
+function renderSignup(mode = 'signup') {
+  const nextRoute = mode === 'login' ? 'login' : 'signup';
+  if (state.route !== nextRoute) state.notice = null;
+  state.route = nextRoute;
+  const isSignup = mode === 'signup';
+  shell(`
+    <div class="auth-head">
+      <p class="eyebrow">${esc(t('auth.tagline'))}</p>
+      <h1>${esc(isSignup ? t('auth.signupTitle') : t('auth.loginTitle'))}</h1>
+      <p>${esc(isSignup ? t('auth.signupLede') : t('auth.loginLede'))}</p>
+    </div>
+
+    <div class="auth-body">
+      <form class="form" id="auth-form">
+        ${isSignup ? `
+        <div class="field">
+          <label for="full-name">${esc(t('field.name'))}</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="name" required placeholder="${esc(t('field.namePh'))}">
+        </div>` : ''}
+        <div class="field">
+          <label for="email">${esc(t('field.email'))}</label>
+          <input id="email" name="email" type="email" dir="ltr" autocomplete="email" required placeholder="name@gmail.com">
+        </div>
+        ${isSignup ? `
+        <div class="field">
+          <label for="phone">${esc(t('field.phone'))}</label>
+          <input id="phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="11" placeholder="${esc(t('field.phonePh'))}">
+          <span class="hint">${esc(t('field.phoneHint'))}</span>
+        </div>` : ''}
+        <div class="field">
+          <label for="password">${esc(t('field.password'))}</label>
+          <span class="pw-wrap">
+            <input id="password" name="password" type="password" dir="ltr" autocomplete="${isSignup ? 'new-password' : 'current-password'}" required minlength="8" placeholder="••••••••">
+            <button class="pw-toggle" type="button" id="pw-toggle" aria-pressed="false">${esc(t('field.showPassword'))}</button>
+          </span>
+          ${isSignup ? `<span class="hint">${esc(t('field.passwordHint'))}</span>` : `<button class="link-quiet" type="button" id="forgot-password">${esc(t('auth.forgot'))}</button>`}
+        </div>
+        ${isSignup ? `
+        <div class="field">
+          <label for="university">${esc(t('field.university'))}</label>
+          <input id="university" name="university" type="text" required placeholder="${esc(t('field.universityPh'))}">
+        </div>
+        <div class="field">
+          <label for="year">${esc(t('field.year'))}</label>
+          <select id="year" name="year">
+            <option value="4">${esc(t('year.4'))}</option>
+            <option value="5" selected>${esc(t('year.5'))}</option>
+            <option value="6">${esc(t('year.6'))}</option>
+            <option value="7">${esc(t('year.7'))}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="specialty">${esc(t('field.specialty'))}</label>
+          <select id="specialty" name="specialty" required>
+            <option value="">${esc(t('field.specialtyPh'))}</option>
+            ${state.specialties.map((item) => `<option value="${esc(item.id)}">${esc(specialtyName(item))}</option>`).join('')}
+          </select>
+          <span class="hint">${esc(t('field.specialtyHint'))}</span>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="consent" required>
+          <span>${esc(t('consent'))}</span>
+        </label>` : ''}
+        <button class="btn btn-primary btn-block" type="submit">${esc(isSignup ? t('auth.submitSignup') : t('auth.submitLogin'))}</button>
+        <div class="auth-or"><span>${esc(t('auth.or'))}</span></div>
+        <button class="btn btn-google btn-block" type="button" id="google-signin">
+          <svg class="g-mark" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18Z"/><path fill="#FBBC05" d="M3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33Z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58Z"/></svg>
+          <span>${esc(t('auth.google'))}</span>
+        </button>
+        <p class="form-note">${esc(isSignup ? t('auth.signupNote') : '')}</p>
+      </form>
+      ${noticeMarkup()}
+    </div>
+
+    <p class="auth-foot">${isSignup
+      ? `${esc(t('auth.haveAccount'))} <button type="button" id="to-login">${esc(t('auth.signIn'))}</button>`
+      : `${esc(t('auth.noAccount'))} <button type="button" id="to-signup">${esc(t('auth.createAccount'))}</button>`}</p>
+  `);
+
+  const pwToggle = document.querySelector('#pw-toggle');
+  pwToggle?.addEventListener('click', () => {
+    const input = document.querySelector('#password');
+    if (!input) return;
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    pwToggle.setAttribute('aria-pressed', String(!showing));
+    pwToggle.textContent = showing ? t('field.showPassword') : t('field.hidePassword');
+  });
+  document.querySelector('#forgot-password')?.addEventListener('click', () => handleForgotPassword());
+  document.querySelector('#to-login')?.addEventListener('click', () => renderSignup('login'));
+  document.querySelector('#to-signup')?.addEventListener('click', () => renderSignup('signup'));
+  document.querySelector('#auth-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    isSignup ? handleSignup(event.target) : handleLogin(event.target);
+  });
+  document.querySelector('#google-signin')?.addEventListener('click', handleGoogleSignIn);
+}
+
+// A Google account is how a lot of these trainees already exist, and the old app let them in
+// that way. The redirect comes back to the page the person started on, so a trainee who opened a
+// deep link lands back on it instead of being dropped on the home screen.
+async function handleGoogleSignIn() {
+  const button = document.querySelector('#google-signin');
+  notice(null);
+  try {
+    if (demo) { notice(t('msg.connection'), 'error'); return; }
+    if (!supabase) throw new Error(t('msg.connection'));
+    if (button) button.disabled = true;
+    const back = `${location.origin}${location.pathname}${location.search}`;
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: back, queryParams: { prompt: 'select_account' } }
+    });
+    if (error) throw error;
+  } catch (error) {
+    notice(friendlyError(error, 'msg.loginError'), 'error');
+    if (button) button.disabled = false;
+  }
+}
+
+// A student who forgets the password had no way back at all. Supabase sends the reset mail and
+// the link returns to this page, where the recovery session lets them set a new one.
+async function handleForgotPassword() {
+  const email = String(document.querySelector('#email')?.value || '').trim();
+  if (!email) { notice(t('auth.forgotNeedsEmail'), 'error'); return; }
+  try {
+    if (!supabase) throw new Error(t('msg.connection'));
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${location.origin}${location.pathname}`
+    });
+    if (error) throw error;
+    notice(t('auth.forgotSent'), 'ok');
+  } catch (error) {
+    notice(friendlyError(error, 'msg.network'), 'error');
+  }
+}
+
+// The reset link comes back with a recovery session, so the portal asks for the new password
+// once instead of dropping the trainee on the home screen with a password they cannot change.
+function renderRecovery() {
+  state.route = 'recovery';
+  shell(`
+    <div class="auth-head">
+      <h1>${esc(t('auth.newPasswordTitle'))}</h1>
+      <p>${esc(t('auth.newPasswordLede'))}</p>
+    </div>
+    <div class="auth-body">
+      <form class="form" id="recovery-form">
+        <div class="field">
+          <label for="new-password">${esc(t('field.password'))}</label>
+          <input id="new-password" name="password" type="password" dir="ltr" autocomplete="new-password" required minlength="8" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">${esc(t('auth.newPasswordTitle'))}</button>
+      </form>
+      ${noticeMarkup()}
+    </div>
+  `);
+  document.querySelector('#recovery-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const password = String(new FormData(event.target).get('password') || '');
+    try {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      notice(t('auth.newPasswordSaved'), 'ok');
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
+      await boot();
+    } catch (error) {
+      notice(friendlyError(error, 'msg.network'), 'error');
+    }
+  });
+}
+
+async function handleSignup(form) {
+  const button = form.querySelector('button[type="submit"]');
+  const data = new FormData(form);
+  const fullName = String(data.get('fullName') || '').trim();
+  const email = String(data.get('email') || '').trim();
+  const phone = String(data.get('phone') || '').trim();
+  const password = String(data.get('password') || '');
+  const university = String(data.get('university') || '').trim();
+  const faculty = String(data.get('faculty') || '').trim();
+  const year = Number(data.get('year') || 0) || null;
+  const specialtyId = String(data.get('specialty') || '');
+  button.disabled = true;
+  notice(null);
+  let profileSaved = true;
+  try {
+    if (demo) { notice(t('msg.signupDone'), 'ok'); renderSignup('signup'); return; }
+    if (!supabase) throw new Error(t('msg.connection'));
+    if (phone && !/^01[0-9]{9}$/.test(phone)) {
+      notice(t('field.phoneInvalid'), 'error');
+      return;
+    }
+    // With email confirmation on (prod), signUp returns no session and this function returns
+    // before provisioning. The payload rides on the auth user's metadata so the first
+    // signed-in boot can finish the job instead of losing the trainee's details.
+    const pendingSignup = {
+      university_name: university || '',
+      faculty_name: faculty || '',
+      year_of_study: year || null,
+      contact_phone: phone || null,
+      specialty_id: specialtyId || null
+    };
+    const { data: created, error } = await supabase.auth.signUp({
+      email, password, options: { data: { full_name: fullName, pending_signup: pendingSignup } }
+    });
+    if (error) throw error;
+    if (!created.session) {
+      notice(t('msg.confirmEmail'), 'ok');
+      renderSignup('login');
+      return;
+    }
+    const provisioned = await supabase.rpc('provision_current_trainee', { p_full_name: fullName });
+    if (provisioned.error) throw provisioned.error;
+    // The profile goes through the trainee RPC, which is the only supported write path:
+    // the table is read-only to the browser, so the old direct upsert failed with a 403
+    // and left university and year NULL without telling anybody.
+    const saved = await supabase.rpc('update_current_trainee_profile', {
+      p_full_name: fullName,
+      p_university_name: university,
+      p_faculty_name: faculty,
+      p_year_of_study: year
+    });
+    if (saved.error) {
+      profileSaved = false;
+      notice(t('msg.profileNotSaved'), 'error');
+    }
+    if (phone) {
+      // Optional: the number is only used by the review team to reach the trainee.
+      const contact = await supabase.rpc('set_my_contact_phone', { p_phone: phone });
+      if (contact.error) {
+        profileSaved = false;
+        notice(friendlyError(contact.error, 'msg.phoneNotSaved'), 'error');
+      }
+    }
+    if (specialtyId) {
+      const request = await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
+      if (request.error) notice(friendlyError(request.error, 'msg.requestError'), 'error');
+    }
+    if (profileSaved && !state.notice) notice(t('msg.signupDone'), 'ok');
+    await boot();
+  } catch (error) {
+    notice(friendlyError(error, 'msg.signupError'), 'error');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function handleLogin(form) {
+  const button = form.querySelector('button[type="submit"]');
+  const data = new FormData(form);
+  button.disabled = true;
+  notice(null);
+  try {
+    if (demo) { await boot(); return; }
+    if (!supabase) throw new Error(t('msg.connection'));
+    const { error } = await supabase.auth.signInWithPassword({
+      email: String(data.get('email') || '').trim(),
+      password: String(data.get('password') || '')
+    });
+    if (error) throw error;
+    await boot();
+  } catch (error) {
+    notice(friendlyError(error, 'msg.loginError'), 'error');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+/* --------------------------------------------------------------- trainee */
+
+const specialtyName = (item) => (state.lang === 'en'
+  ? (item.name_en || item.name_ar || '')
+  : (item.name_ar || item.name_en || ''));
+
+// Icons are drawn, not glyphs: at 24px a text character reads as a smudge.
+const ICON = {
+  home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.5l8.5 7.1"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5.2h4V20"/></svg>',
+  admin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8"/><path d="M8 12.5h8"/><path d="M8 16.5h5"/></svg>',
+  logbooks: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5H18a1.5 1.5 0 0 1 1.5 1.5v15H6.5A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 3.5Z"/><path d="M8.5 3.5v16"/><path d="M12 8h4.5"/><path d="M12 11.5h4.5"/></svg>',
+  specialties: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>',
+  account: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>',
+  inbox: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 6.2 5.2A2 2 0 0 1 8.1 3.8h7.8a2 2 0 0 1 1.9 1.4L20 13.5"/><path d="M4 13.5h4l1.2 2.4h5.6L16 13.5h4v4.3a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 17.8Z"/></svg>'
+};
+
+function tabbar(active) {
+  const items = state.isAdmin
+    ? [
+        { key: 'admin', label: t('nav.admin'), icon: ICON.admin },
+        { key: 'account', label: t('nav.account'), icon: ICON.account }
+      ]
+    : [
+        { key: 'home', label: t('nav.home'), icon: ICON.home },
+        { key: 'logbooks', label: t('nav.logbooks'), icon: ICON.logbooks },
+        { key: 'specialties', label: t('nav.specialties'), icon: ICON.specialties },
+        { key: 'account', label: t('nav.account'), icon: ICON.account }
+      ];
+  return `<nav class="tabbar">
+    ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}" data-go="${item.key}"><span class="ic">${item.icon}</span>${esc(item.label)}</a>`).join('')}
+  </nav>`;
+}
+
+// The access table keeps every decision row, so a specialty asked for twice has two of
+// them. Every screen prints the newest row per specialty, which is also what makes a
+// stale rejection line disappear once the same specialty is pending or approved again.
+function latestAccess() {
+  const map = new Map();
+  const stamp = (row) => new Date(row.decided_at || row.requested_at || 0).getTime();
+  state.access.forEach((row) => {
+    const previous = map.get(row.specialty_id);
+    if (!previous || stamp(row) >= stamp(previous)) map.set(row.specialty_id, row);
+  });
+  return map;
+}
+
+const accessFor = (specialtyId) => latestAccess().get(specialtyId) || null;
+const trainingFor = (specialtyId) => state.trainings.find((item) => item.specialty_id === specialtyId && ['CONFIRMED', 'ACTIVE'].includes(item.status)) || null;
+function instanceOf(training) {
+  const relation = training?.logbook_instances;
+  return Array.isArray(relation) ? relation[0] : relation;
+}
+function htmlPathOf(training) {
+  const versionRelation = instanceOf(training)?.logbook_template_versions;
+  const version = Array.isArray(versionRelation) ? versionRelation[0] : versionRelation;
+  return version?.template_definition?.html_path || '';
+}
+
+// One empty state for every screen that can have nothing to show: a mark, what is
+// missing, what happens next, and the way on. A bare sentence left the reader stuck.
+function emptyState({ icon = ICON.inbox, title, hint, action = '' }) {
+  return `<section class="empty">
+      <span class="empty-mark">${icon}</span>
+      <b>${esc(title)}</b>
+      <p>${esc(hint)}</p>
+      ${action ? `<div class="empty-action">${action}</div>` : ''}
+    </section>`;
+}
+
+function meterBlock(summary, total) {
+  const done = summary.roadmap_done || 0;
+  const percent = total ? Math.min(100, Math.round((done / total) * 100)) : null;
+  return `<div class="progress">
+        <div class="track"><i style="width:${percent === null ? 0 : percent}%"></i></div>
+        <div class="meter-meta">
+          <span>${esc(total
+            ? t('home.meterTotal', { done: num(done), total: num(total), sessions: countPhrase('entries', summary.sessions || 0) })
+            : t('home.meter', { done: countPhrase('items', done), sessions: countPhrase('entries', summary.sessions || 0) }))}</span>
+          ${percent === null ? '' : `<b>${num(percent)}%</b>`}
+        </div>
+      </div>`;
+}
+
+async function loadSummaries(trainings) {
+  const summaries = {};
+  if (demo) return summaries;
+  let progressFailed = false;
+  await Promise.all(trainings.map(async (training) => {
+    const instance = instanceOf(training);
+    if (!instance) return;
+    const { data, error } = await supabase.rpc('get_my_logbook_summary', { p_instance_id: instance.id });
+    if (error) { progressFailed = true; return; }
+    if (data) summaries[instance.id] = data;
+  }));
+  if (progressFailed) notice(t('home.progressUnavailable'), 'error');
+  return summaries;
+}
+
+function bindOpenButtons() {
+  document.querySelectorAll('[data-open]').forEach((button) => {
+    button.addEventListener('click', () => openLogbook(button.dataset.open));
+  });
+}
+
+function bindRequestButtons() {
+  document.querySelectorAll('[data-request]').forEach((button) => {
+    button.addEventListener('click', () => requestAccess(button.dataset.request, button, { repeat: button.dataset.repeat === '1' }));
+  });
+}
+
+const openTrainingsOf = () => state.trainings.filter((item) => ['CONFIRMED', 'ACTIVE'].includes(item.status));
+
+async function renderHome() {
+  if (state.isAdmin) return renderAdmin();
+  state.route = 'home';
+  const openTrainings = openTrainingsOf();
+  const latest = [...latestAccess().values()];
+  const pending = latest.filter((item) => item.status === 'REQUESTED');
+  const rejected = latest.filter((item) => item.status === 'REJECTED' && !trainingFor(item.specialty_id));
+  const lead = openTrainings[0] || null;
+  const summaries = await loadSummaries(lead ? [lead] : []);
+  const totals = lead && !demo ? await loadRoadmapTotals([lead]) : {};
+  const leadSummary = lead ? summaries[instanceOf(lead)?.id] || { roadmap_done: 0, sessions: 0 } : null;
+  const leadTotal = lead ? totals[instanceOf(lead)?.id] || 0 : 0;
+  const firstName = (state.profile?.full_name || '').split(' ')[0] || (state.lang === 'ar' ? 'دكتور' : 'doctor');
+  const approved = openTrainings.length > 0;
+  const cardAccepted = state.documents.some((doc) => doc.status === 'APPROVED');
+
+  shell(`
+    <h1 class="page">${esc(t('home.hello', { name: firstName }))}</h1>
+    <p class="lede">${openTrainings.length
+      ? `${esc(countPhrase('logbooks', openTrainings.length))}${pending.length ? '، و' + esc(countPhrase('requests', pending.length)) : ''}.`
+      : esc(pending.length ? t('home.ledeAwaiting') : rejected.length ? t('home.ledeRefused') : t('home.ledeEmpty'))}</p>
+    ${profileLine(state.profile) ? `<div class="who-line"><span class="chip chip--soft">${esc(profileLine(state.profile))}</span></div>` : ''}
+    ${rejected.length ? `<div class="notice notice--error" style="margin-top:14px">${rejected.map((item) => `${esc(specialtyName(item.specialties || {}))}: ${esc(t('home.rowRejected'))}${item.decision_note ? ' — ' + esc(t('home.rejectedNote', { note: item.decision_note })) : ' — ' + esc(t('home.rejectedNoNote'))}`).join('<br>')}</div>` : ''}
+
+    ${pending.length ? `<section class="card" style="margin-top:18px">
+      <div class="row"><span class="chip chip--wait"><i class="dot"></i>${esc(t('wait.chip'))}</span><span class="sub">${esc(relativeTime(pending[0].requested_at))}</span></div>
+      <h2 style="margin-top:12px">${esc(t('wait.title'))}</h2>
+      <p class="sub">${esc(specialtyName(pending[0].specialties || {}) ? t('wait.body', { specialty: specialtyName(pending[0].specialties || {}), when: relativeTime(pending[0].requested_at) }) : t('wait.bodyNoSpecialty', { when: relativeTime(pending[0].requested_at) }))}</p>
+      <ul class="doc-list">
+        <li><span>${esc(t('wait.item1'))}</span></li>
+        <li><span>${esc(t('wait.item2'))}</span></li>
+      </ul>
+    </section>` : ''}
+
+    ${lead ? `
+    <section class="card card--lead" style="margin-top:18px">
+      <div class="row">
+        <span class="chip chip--ok"><i class="dot"></i>${esc(t('chip.approved'))}</span>
+        <span class="sub">${esc(relativeTime(leadSummary.updated_at || lead.starts_at))}</span>
+      </div>
+      <h2 style="margin-top:12px">${esc(t('home.leadTitle', { specialty: specialtyName(lead.specialties || {}) }))}</h2>
+      <p class="sub">${esc(lead.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
+      ${meterBlock(leadSummary, leadTotal)}
+      <div class="actions">
+        <button class="btn btn-primary btn-block" type="button" data-open="${esc(instanceOf(lead)?.id || '')}">${esc(t('home.open'))}</button>
+      </div>
+    </section>` : ''}
+
+    ${approved ? `<section class="card" style="margin-top:18px">
+      <h2>${esc(t('week.title'))}</h2>
+      <p class="sub">${esc(t('week.lede'))}</p>
+      <ul class="doc-list">
+        <li><span>${esc(t('week.one'))}</span></li>
+        <li><span>${esc(t('week.two'))}</span></li>
+        <li><span>${esc(t('week.three'))}</span></li>
+      </ul>
+    </section>` : ''}
+
+    ${approved
+      ? (cardAccepted ? `<section class="card" style="margin-top:18px"><div class="row"><h2>${esc(t('card.title'))}</h2><span class="chip chip--ok"><i class="dot"></i>${esc(t('card.verified'))}</span></div></section>` : '')
+      : `<section class="card" style="margin-top:18px">
+      <h2>${esc(t('card.title'))}</h2>
+      <p class="sub">${esc(t('card.lede'))}</p>
+      ${state.documents.length
+        ? `<ul class="doc-list">${state.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span></li>`).join('')}</ul>`
+        : ''}
+      <div class="actions">
+        <label class="btn btn-ghost btn-sm" for="card-file">${esc(t('card.choose'))}</label>
+        <input id="card-file" type="file" accept="image/jpeg,image/png,application/pdf" hidden />
+      </div>
+      <p class="hint">${esc(t('card.hint'))}</p>
+    </section>`}
+  `, { tabbar: tabbar('home') });
+
+  bindCommon();
+  bindOpenButtons();
+  const cardFile = document.querySelector('#card-file');
+  if (cardFile) cardFile.addEventListener('change', () => uploadCard(cardFile.files && cardFile.files[0]));
+}
+
+// The hub is what one open logbook should land on: where the trainee is in the real
+// curriculum, what the logbook is made of, what they logged last, and the way in.
+const HUB_SECTION_KEYS = ['roadmap', 'sessions', 'cases', 'procedures', 'emergency', 'reflection'];
+
+function entryTitle(type, item) {
+  const first = (value) => (typeof value === 'string' && value.trim() ? value.trim() : '');
+  if (type === 'session') return first(item.focus) || first(item.setting) || t('hub.typeSession');
+  if (type === 'case') return first(item.presentation) || first(item.dx) || t('hub.typeCase');
+  if (type === 'procedure') return first(item.procedure) || first(item.topic) || t('hub.typeProcedure');
+  return first(item.complaint) || first(item.template) || t('hub.typeEmergency');
+}
+
+function entryTypeLabel(type, item) {
+  if (type === 'session') return t('hub.typeSession');
+  if (type === 'case') return t('hub.typeCase');
+  if (type === 'procedure') return item.role === 'Discussion' ? t('hub.typeDiscussion') : t('hub.typeProcedure');
+  return t('hub.typeEmergency');
+}
+
+// Every entry type the logbook writes, newest first, capped for the hub.
+function recentEntries(state_) {
+  const rows = [];
+  const push = (type, list) => (Array.isArray(list) ? list : []).forEach((item) => {
+    if (!item) return;
+    rows.push({ type, item, date: String(item.date || '') });
+  });
+  push('session', state_?.sessions);
+  push('case', state_?.cases);
+  push('procedure', state_?.procedures);
+  push('emergency', state_?.emergency);
+  return rows
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    .slice(0, 3);
+}
+
+async function loadLogbookState(instanceId) {
+  if (demo) return demoLogbookState();
+  try {
+    const { data, error } = await supabase.rpc('get_my_logbook_html_state', { p_instance_id: instanceId });
+    if (error) { notice(t('home.progressUnavailable'), 'error'); return null; }
+    if (!data) return null;
+    return data.state || null;
+  } catch (error) {
+    notice(t('home.progressUnavailable'), 'error');
+    return null;
+  }
+}
+
+// Demo data so the hub can be reviewed without a live logbook behind it.
+function demoLogbookState() {
+  return {
+    roadmap: { '1': 'done', '2': 'done', '3': 'done', '4': 'done' },
+    sessions: [
+      { date: '2026-12-02', setting: 'Ward', focus: 'اعتلال عضلة القلب' },
+      { date: '2026-11-27', setting: 'CCU', focus: 'قصور القلب الحاد' }
+    ],
+    cases: [{ date: '2026-12-01', presentation: 'ألم صدر عند الجهد' }],
+    procedures: [{ date: '2026-11-29', procedure: 'تخطيط القلب' }],
+    emergency: [{ date: '2026-11-20', complaint: 'خفقان' }],
+    reflection: { next: 'x' }
+  };
+}
+
+async function renderLogbookHub(instanceId) {
+  if (state.isAdmin) return renderAdmin();
+  state.route = 'logbooks';
+  const openTrainings = openTrainingsOf();
+  const training = openTrainings.find((item) => instanceOf(item)?.id === instanceId) || null;
+  if (!training) return renderLogbookList(openTrainings);
+  const instance = instanceOf(training);
+  const summaries = await loadSummaries([training]);
+  const summary = summaries[instance?.id] || {};
+  const totals = demo ? {} : await loadRoadmapTotals([training]);
+  // Demo has no curriculum file behind it, so it carries its own denominator unless the
+  // screenshot needs the "no plan loaded" state.
+  const total = demo ? (params.get('noplan') ? 0 : 117) : totals[instance?.id] || 0;
+  const logbookState = await loadLogbookState(instance.id);
+  const done = summary.roadmap_done || (logbookState?.roadmap
+    ? Object.values(logbookState.roadmap).filter((value) => value === 'done').length
+    : 0);
+  const percent = total ? Math.min(100, Math.round((done / total) * 100)) : null;
+  const countOf = (key, fallback) => (Array.isArray(logbookState?.[key]) ? logbookState[key].length : fallback || 0);
+  const sections = [
+    { view: 'roadmap', name: t('hub.roadmap'), count: total ? t('hub.ofTotal', { done: num(done), total: num(total) }) : countPhrase('items', done) },
+    { view: 'sessions', name: t('hub.sessions'), count: countPhrase('entries', countOf('sessions', summary.sessions)) },
+    { view: 'cases', name: t('hub.cases'), count: countPhrase('entries', countOf('cases', summary.cases)) },
+    { view: 'procedures', name: t('hub.procedures'), count: countPhrase('entries', countOf('procedures', summary.procedures)) },
+    { view: 'emergency', name: t('hub.emergency'), count: countPhrase('entries', countOf('emergency', 0)) },
+    { view: 'progress', name: t('hub.reflection'), count: logbookState?.reflection && Object.keys(logbookState.reflection).length ? t('hub.logged') : t('hub.notYet') }
+  ];
+  const recent = recentEntries(logbookState);
+  const specialty = specialtyName(training.specialties || {});
+
+  shell(`
+    ${openTrainings.length > 1 ? `<button class="link-quiet back-link" type="button" data-back-hub>&larr; ${esc(t('logbooks.back'))}</button>` : ''}
+    <h1 class="page">${esc(specialty)}</h1>
+    <p class="lede">${esc(training.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
+
+    ${total ? `<section class="card card--lead" style="margin-top:16px">
+      <div class="hub-progress">
+        <b>${num(percent)}%</b>
+        <span>${esc(t('hub.progress'))}</span>
+      </div>
+      <div class="progress">
+        <div class="track"><i style="width:${percent}%"></i></div>
+        <div class="meter-meta">
+          <span>${esc(t('hub.ofTotal', { done: num(done), total: num(total) }))}</span>
+          <span>${esc(summary.updated_at ? t('hub.lastActivity', { when: relativeTime(summary.updated_at) }) : '')}</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary btn-block" type="button" data-open="${esc(instance.id)}">${esc(t('hub.open'))}</button>
+      </div>
+    </section>` : `<div style="margin-top:16px">${emptyState({
+        icon: ICON.logbooks,
+        title: t('empty.planTitle'),
+        hint: t('empty.planHint'),
+        action: `<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(instance.id)}">${esc(t('hub.open'))}</button>`
+      })}</div>`}
+
+    <div class="section-head"><h2>${esc(t('hub.sections'))}</h2></div>
+    <div class="list hub-sections">
+      ${sections.map((section) => `<button class="hub-section" type="button" data-open-view="${esc(section.view)}" data-instance="${esc(instance.id)}">
+        <span class="name">${esc(section.name)}</span>
+        <span class="count">${esc(section.count)}<span class="chev" aria-hidden="true">&lsaquo;</span></span>
+      </button>`).join('')}
+    </div>
+
+    <div class="section-head"><h2>${esc(t('hub.recent'))}</h2></div>
+    ${recent.length
+      ? `<div class="list">${recent.map((row) => `<div class="entry-row">
+          <span class="what">${esc(entryTypeLabel(row.type, row.item))} · ${esc(entryTitle(row.type, row.item))}</span>
+          <span class="when">${esc(row.date || '')}</span>
+        </div>`).join('')}</div>`
+      : `<p class="caption" style="text-align:start">${esc(t('hub.noRecent'))}</p>`}
+  `, { tabbar: tabbar('logbooks') });
+  bindCommon();
+  bindOpenButtons();
+  document.querySelectorAll('[data-open-view]').forEach((button) => {
+    button.addEventListener('click', () => openLogbook(button.dataset.instance, button.dataset.openView));
+  });
+  document.querySelector('[data-back-hub]')?.addEventListener('click', () => {
+    state.hubInstance = null;
+    renderLogbooks();
+  });
+}
+
+// The list is only for a trainee with more than one open logbook.
+async function renderLogbookList(openTrainings) {
+  const summaries = await loadSummaries(openTrainings);
+  const totals = demo ? {} : await loadRoadmapTotals(openTrainings);
+  const rows = openTrainings.map((training) => {
+    const instance = instanceOf(training);
+    const summary = summaries[instance?.id] || { roadmap_done: 0, sessions: 0 };
+    const total = totals[instance?.id] || 0;
+    return `<section class="card" style="margin-top:14px">
+      <div class="row">
+        <h2>${esc(t('home.leadTitle', { specialty: specialtyName(training.specialties || {}) }))}</h2>
+        <span class="chip chip--ok"><i class="dot"></i>${esc(t('chip.approved'))}</span>
+      </div>
+      <p class="sub">${esc(training.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
+      ${meterBlock(summary, total)}
+      <div class="actions">
+        <button class="btn btn-primary btn-block" type="button" data-hub="${esc(instance?.id || '')}">${esc(t('home.open'))}</button>
+      </div>
+    </section>`;
+  });
+  shell(`
+    <h1 class="page">${esc(t('logbooks.title'))}</h1>
+    <p class="lede">${esc(countPhrase('logbooks', openTrainings.length))}.</p>
+    ${rows.join('')}
+  `, { tabbar: tabbar('logbooks') });
+  bindCommon();
+  document.querySelectorAll('[data-hub]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.hubInstance = button.dataset.hub;
+      renderLogbooks();
+    });
+  });
+}
+
+async function renderLogbooks() {
+  if (state.isAdmin) return renderAdmin();
+  state.route = 'logbooks';
+  const openTrainings = openTrainingsOf();
+  if (!openTrainings.length) {
+    shell(`
+      <h1 class="page">${esc(t('logbooks.title'))}</h1>
+      <div style="margin-top:16px">${emptyState({
+        icon: ICON.logbooks,
+        title: t('empty.logbooksTitle'),
+        hint: t('empty.logbooksHint'),
+        action: `<a class="btn btn-ghost btn-sm" href="#specialties" data-go="specialties">${esc(t('logbooks.goSpecialties'))}</a>`
+      })}</div>
+    `, { tabbar: tabbar('logbooks') });
+    bindCommon();
+    return;
+  }
+  const target = state.hubInstance && openTrainings.some((item) => instanceOf(item)?.id === state.hubInstance)
+    ? state.hubInstance
+    : (openTrainings.length === 1 ? instanceOf(openTrainings[0])?.id : null);
+  if (target) return renderLogbookHub(target);
+  return renderLogbookList(openTrainings);
+}
+
+// The specialties tab is the catalogue: what is open, what is pending, what can be asked for.
+async function renderSpecialties() {
+  if (state.isAdmin) return renderAdmin();
+  state.route = 'specialties';
+  const latest = latestAccess();
+  // Only a specialty with a published, assignable HTML template can actually be approved, so
+  // the rest say "soon" instead of offering a request that would sit unapprovable in the queue.
+  // null means the answer is unknown (the read failed) and every row keeps its button.
+  const publishable = demo ? null : await loadPublishableSpecialties();
+  shell(`
+    <h1 class="page">${esc(t('specialties.title'))}</h1>
+    <p class="lede">${esc(t('specialties.lede'))}</p>
+    ${state.specialties.length ? '' : `<div style="margin-top:14px">${emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })}</div>`}
+    <div class="list" style="margin-top:14px" ${state.specialties.length ? '' : 'hidden'}>
+      ${state.specialties.map((specialty) => {
+        const training = trainingFor(specialty.id);
+        const access = latest.get(specialty.id) || null;
+        const name = specialtyName(specialty);
+        if (training) {
+          return `<div class="list-row">
+            <div class="mark">${esc(initial(name))}</div>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowOpen', { n: countPhrase('trainings', state.trainings.filter((row) => row.specialty_id === specialty.id).length) }))}</span></div>
+            <span class="chip chip--ok">${esc(t('chip.open'))}</span>
+          </div>`;
+        }
+        if (access?.status === 'REJECTED') {
+          return `<div class="list-row">
+            <div class="mark mark--locked">${esc(initial(name))}</div>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowRejected'))}${access.decision_note ? ' · ' + esc(access.decision_note) : ''}</span></div>
+            <button class="btn btn-ghost btn-sm" type="button" data-request="${esc(specialty.id)}" data-repeat="1">${esc(t('home.reRequest'))}</button>
+          </div>`;
+        }
+        if (access?.status === 'REQUESTED') {
+          return `<div class="list-row">
+            <div class="mark">${esc(initial(name))}</div>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowPending'))}</span></div>
+            <span class="chip chip--wait">${esc(t('chip.review'))}</span>
+          </div>`;
+        }
+        if (publishable && !publishable.has(specialty.id)) {
+          return `<div class="list-row">
+            <div class="mark mark--locked">${esc(initial(name))}</div>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowComing'))}</span></div>
+            <span class="chip chip--soft">${esc(t('chip.coming'))}</span>
+          </div>`;
+        }
+        return `<div class="list-row">
+          <div class="mark mark--locked">${esc(initial(name))}</div>
+          <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowLocked'))}</span></div>
+          <button class="btn btn-ghost btn-sm" type="button" data-request="${esc(specialty.id)}">${esc(t('home.request'))}</button>
+        </div>`;
+      }).join('')}
+    </div>
+    ${state.specialties.length ? `<p class="caption">${esc(t('specialties.note'))}</p>` : ''}
+  `, { tabbar: tabbar('specialties') });
+  bindCommon();
+  bindRequestButtons();
+}
+
+// The account screen is the trainee's own record: every field the platform holds, the
+// ones they can change, and the ones that belong to somebody else. A field they cannot
+// change says so in words instead of looking like a form that failed to load.
+async function renderAccount() {
+  state.route = 'account';
+  if (!demo && !state.isAdmin) await loadTraineeData();
+  const name = state.profile?.full_name || state.user?.email || '';
+  const email = state.user?.email || state.profile?.email || '';
+  const role = state.isAdmin ? t('account.roleAdmin') : t('account.roleTrainee');
+  const editing = !state.isAdmin && state.accountEdit === true;
+  const shown = (field) => (field ? esc(field) : `<span class="sub">${esc(t('account.notProvided'))}</span>`);
+  const line = (label, body, dir = '') => `
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+          <span class="sub">${esc(label)}</span>
+          <b style="text-align:end;min-width:0;word-break:break-word"${dir ? ` dir="${dir}"` : ''}>${body}</b>
+        </div>`;
+  const yearValue = Number(state.profile?.year_of_study || 0);
+  const yearShown = yearValue ? yearLabel(yearValue) : '';
+  const phone = state.profile?.contact_phone || '';
+
+  const detailsCard = editing ? `
+    <section class="card" style="margin-top:14px">
+      <h2 >${esc(t('account.details'))}</h2>
+      <form class="form" id="account-form" style="margin-top:12px">
+        <div class="field">
+          <label for="acc-name">${esc(t('field.name'))}</label>
+          <input id="acc-name" name="fullName" type="text" autocomplete="name" required value="${esc(name)}" placeholder="${esc(t('field.namePh'))}">
+        </div>
+        <div class="field">
+          <label for="acc-university">${esc(t('field.university'))}</label>
+          <input id="acc-university" name="university" type="text" required value="${esc(state.profile?.university_name || '')}" placeholder="${esc(t('field.universityPh'))}">
+        </div>
+        <div class="field">
+          <label for="acc-faculty">${esc(t('field.faculty'))}</label>
+          <input id="acc-faculty" name="faculty" type="text" required value="${esc(state.profile?.faculty_name || '')}" placeholder="${esc(t('field.facultyPh'))}">
+        </div>
+        <div class="field">
+          <label for="acc-year">${esc(t('field.year'))}</label>
+          <select id="acc-year" name="year">
+            ${yearOptions(yearValue).map((option) => `<option value="${option}"${option === yearValue ? ' selected' : ''}>${esc(yearLabel(option))}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label for="acc-phone">${esc(t('field.phone'))}</label>
+          <input id="acc-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="11" value="${esc(phone)}" placeholder="${esc(t('field.phonePh'))}">
+          <span class="hint">${esc(t('account.phoneHint'))}</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary btn-block" type="submit">${esc(t('account.save'))}</button>
+          <button class="btn btn-ghost btn-block" type="button" id="account-cancel">${esc(t('account.cancel'))}</button>
+        </div>
+      </form>
+    </section>` : `
+    <section class="card" style="margin-top:14px">
+      <h2 >${esc(t('account.details'))}</h2>
+      <div style="display:grid;gap:10px;margin-top:12px">
+        ${line(t('field.name'), shown(state.profile?.full_name || name))}
+        ${line(t('field.university'), shown(state.profile?.university_name))}
+        ${line(t('field.faculty'), shown(state.profile?.faculty_name))}
+        ${line(t('field.year'), shown(yearShown))}
+        ${line(t('field.phone'), shown(phone), 'ltr')}
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button class="btn btn-ghost btn-block" type="button" id="account-edit">${esc(t('account.edit'))}</button>
+      </div>
+    </section>`;
+
+  const access = latestAccess();
+  const accessRows = state.isAdmin ? '' : state.specialties.map((specialty) => {
+    const training = trainingFor(specialty.id);
+    const request = access.get(specialty.id) || null;
+    if (!training && !request) return '';
+    const specialtyLabel = esc(specialtyName(specialty));
+    if (training) {
+      return `<div class="list-row">
+            <div class="mark">${esc(initial(specialtyLabel))}</div>
+            <div class="body"><b>${specialtyLabel}</b><span>${esc(t('account.specialtyOpened'))}</span></div>
+            <span class="chip chip--ok">${esc(t('chip.open'))}</span>
+          </div>`;
+    }
+    if (request.status === 'REJECTED') {
+      return `<div class="list-row">
+            <div class="mark mark--locked">${esc(initial(specialtyLabel))}</div>
+            <div class="body"><b>${specialtyLabel}</b><span>${esc(request.decision_note || t('home.rowRejected'))}</span></div>
+            <span class="chip chip--soft">${esc(t('account.specialtyRefused'))}</span>
+          </div>`;
+    }
+    return `<div class="list-row">
+            <div class="mark">${esc(initial(specialtyLabel))}</div>
+            <div class="body"><b>${specialtyLabel}</b><span>${esc(t('home.rowPending'))}</span></div>
+            <span class="chip chip--wait">${esc(t('chip.review'))}</span>
+          </div>`;
+  }).join('');
+
+  const docs = state.documents || [];
+  const documentRows = docs.map((row) => `
+        <div class="list-row">
+          <div class="mark">${esc(initial(t('doc.' + row.document_type) || t('doc.default')))}</div>
+          <div class="body"><b>${esc(t('doc.' + row.document_type))}</b><span>${esc(t('account.docLocked'))}</span></div>
+          ${row.status === 'APPROVED' ? `<span class="chip chip--ok">${esc(t('docStatus.APPROVED'))}</span>` : row.status === 'REJECTED' ? `<span class="chip chip--soft">${esc(t('docStatus.REJECTED'))}</span>` : `<span class="chip chip--wait">${esc(t('docStatus.PENDING'))}</span>`}
+        </div>`).join('');
+
+  shell(`
+    <h1 class="page">${esc(t('account.title'))}</h1>
+    <section class="card" style="margin-top:14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="avatar avatar--soft">${esc(initial(name))}</span>
+        <div style="display:grid;gap:3px;min-width:0">
+          <b style="font-size:16px">${esc(name)}</b>
+          <span class="sub" dir="ltr" style="word-break:break-all">${esc(email)}</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:10px;margin-top:16px">
+        ${line(t('account.role'), esc(role))}
+      </div>
+    </section>
+    ${state.isAdmin ? `<section class="card" style="margin-top:14px"><p class="sub">${esc(t('account.adminNote'))}</p></section>` : detailsCard}
+    ${state.isAdmin ? '' : `<section class="card" style="margin-top:14px">
+      <h2 >${esc(t('account.specialties'))}</h2>
+      ${accessRows ? `<div class="list" style="margin-top:12px">${accessRows}</div>` : `<p class="sub" style="margin-top:8px">${esc(t('account.specialtiesEmpty'))}</p>`}
+      <p class="caption" style="margin-top:10px">${esc(t('account.specialtiesNote'))}</p>
+    </section>
+    <section class="card" style="margin-top:14px">
+      <h2 >${esc(t('account.documents'))}</h2>
+      ${docs.length ? `<div class="list" style="margin-top:12px">${documentRows}</div>` : `<p class="sub" style="margin-top:8px">${esc(t('account.docMissing'))}</p>`}
+    </section>`}
+    <section class="card" style="margin-top:14px">
+      <p class="sub">${esc(t('account.signOutLede'))}</p>
+      <div class="actions">
+        <button class="btn btn-ghost btn-block" type="button" id="sign-out">${esc(t('account.signOut'))}</button>
+      </div>
+    </section>
+  `, { tabbar: tabbar('account') });
+  bindCommon();
+
+  document.querySelector('#account-edit')?.addEventListener('click', () => {
+    state.accountEdit = true;
+    notice(null);
+    renderAccount();
+  });
+  document.querySelector('#account-cancel')?.addEventListener('click', () => {
+    state.accountEdit = false;
+    notice(null);
+    renderAccount();
+  });
+  document.querySelector('#account-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const fullName = String(document.querySelector('#acc-name')?.value || '').trim();
+    const university = String(document.querySelector('#acc-university')?.value || '').trim();
+    const faculty = String(document.querySelector('#acc-faculty')?.value || '').trim();
+    const year = Number(document.querySelector('#acc-year')?.value || 0);
+    const nextPhone = String(document.querySelector('#acc-phone')?.value || '').replace(/[^0-9]/g, '');
+    if (fullName.length < 2 || university.length < 2 || faculty.length < 2 || !year) {
+      notice(t('account.fillAll'), 'error');
+      return;
+    }
+    if (nextPhone && !/^01[0-9]{9}$/.test(nextPhone)) {
+      notice(t('field.phoneInvalid'), 'error');
+      return;
+    }
+    if (demo) {
+      state.profile = { ...state.profile, full_name: fullName, university_name: university, faculty_name: faculty, year_of_study: year, contact_phone: nextPhone || state.profile?.contact_phone || '' };
+      state.accountEdit = false;
+      notice(t('account.saved'), 'ok');
+      return renderAccount();
+    }
+    const saved = await supabase.rpc('update_current_trainee_profile', {
+      p_full_name: fullName,
+      p_university_name: university,
+      p_faculty_name: faculty,
+      p_year_of_study: year
+    });
+    if (saved.error) {
+      notice(friendlyError(saved.error, 'account.saveFailed'), 'error');
+      return;
+    }
+    if (nextPhone && nextPhone !== phone) {
+      const phoneSaved = await supabase.rpc('set_my_contact_phone', { p_phone: nextPhone });
+      if (phoneSaved.error) {
+        notice(friendlyError(phoneSaved.error, 'account.saveFailed'), 'error');
+        return;
+      }
+    }
+    state.accountEdit = false;
+    notice(t('account.saved'), 'ok');
+    await loadTraineeData();
+    await renderAccount();
+  });
+}
+
+// The usual medical years have names; anything else the profile can hold (1 to 12) falls
+// back to "year n" rather than inventing a name for it.
+function yearLabel(year) {
+  return ['4', '5', '6', '7'].includes(String(year)) ? t('year.' + year) : t('admin.yearLine', { n: year });
+}
+
+// The year of study the profile can hold is 1 to 12; the picker offers the usual
+// medical years and always includes whatever the profile already says.
+function yearOptions(current) {
+  const usual = [4, 5, 6, 7];
+  if (current && !usual.includes(current)) usual.push(current);
+  return usual.sort((a, b) => a - b);
+}
+
+// Tell the reviewer a request is waiting. Best effort: the request itself already
+// succeeded, and the server route re-checks the row with the trainee's own token.
+async function notifyReviewer(accessId) {
+  if (!accessId) return;
+  try {
+    const { data } = await supabase.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) return;
+    await fetch('/api/notifications/admin-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ accessId })
+    });
+  } catch {
+    /* the request stands even when the ping does not land */
+  }
+}
+
+const CARD_MAX_BYTES = 8 * 1024 * 1024;
+const CARD_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
+
+// Upload the university card into the private bucket, in the trainee's own folder,
+// then register it. The row lands PENDING; only an admin decides.
+async function uploadCard(file) {
+  if (!file) return;
+  const extension = CARD_TYPES[file.type];
+  if (!extension) { notice(t('card.badType'), 'error'); return renderHome(); }
+  if (file.size > CARD_MAX_BYTES) { notice(t('card.badSize'), 'error'); return renderHome(); }
+  if (demo) { notice(t('card.uploading'), 'info'); return renderHome(); }
+  notice(t('card.uploading'), 'info');
+  try {
+    const path = `${state.user.id}/${Date.now()}-university-id.${extension}`;
+    const upload = await supabase.storage.from('trainee-verification').upload(path, file, { contentType: file.type, upsert: false });
+    if (upload.error) throw upload.error;
+    const registered = await supabase.rpc('register_my_verification_document', { p_object_path: path, p_document_type: 'UNIVERSITY_ID' });
+    if (registered.error) throw registered.error;
+    notice(t('card.uploaded'), 'ok');
+    await loadTraineeData();
+    await renderHome();
+  } catch (error) {
+    notice(friendlyError(error, 'card.failed'), 'error');
+    await renderHome();
+  }
+}
+
+async function requestAccess(specialtyId, button, { repeat = false } = {}) {
+  // A refused request must never quietly slide back into the admin queue: the trainee is
+  // told why it was refused, and a second attempt is an explicit, confirmed action that
+  // arrives at the reviewer marked as a repeat.
+  if (repeat && !window.confirm(t('home.reRequestConfirm'))) return;
+  button.disabled = true;
+  try {
+    if (demo) { notice(t('msg.requestSent'), 'ok'); return renderHome(); }
+    const { data: accessId, error } = await supabase.rpc('request_specialty_access', {
+      p_specialty_id: specialtyId,
+      p_note: repeat ? 'REPEAT_REQUEST' : null
+    });
+    if (error) throw error;
+    notifyReviewer(accessId);
+    notice(t('msg.requestSent'), 'ok');
+    await loadTraineeData();
+    await renderHome();
+  } catch (error) {
+    notice(friendlyError(error, 'msg.requestError'), 'error');
+    await renderHome();
+  } finally {
+    button.disabled = false;
+  }
+}
+
+/* --------------------------------------------------------------- logbook */
+
+const openWindows = new Map();
+const syncState = new Map();
+
+function openLogbook(instanceId, view = '') {
+  if (!instanceId) return;
+  const training = state.trainings.find((item) => instanceOf(item)?.id === instanceId);
+  const path = htmlPathOf(training);
+  if (!path) { notice(t('msg.notWired'), 'error'); return renderHome(); }
+  const url = `${path}?instance=${instanceId}${view ? `&view=${encodeURIComponent(view)}` : ''}`;
+  const existing = openWindows.get(instanceId);
+  if (existing && !existing.closed) {
+    // A section tap on a logbook that is already open moves it instead of opening a second one.
+    if (view) existing.location.href = url;
+    existing.focus();
+    return;
+  }
+  const child = window.open(url, '_blank');
+  if (!child) { notice(t('msg.popup'), 'error'); return renderHome(); }
+  openWindows.set(instanceId, child);
+  syncState.set(instanceId, { revision: null, loaded: false, saving: false, state: null, timer: null });
+}
+
+function postToChild(instanceId, payload) {
+  const child = openWindows.get(instanceId);
+  if (child && !child.closed) child.postMessage({ ...payload, instanceId }, window.location.origin);
+}
+
+async function loadStateIntoChild(instanceId) {
+  const sync = syncState.get(instanceId);
+  if (!sync) return;
+  try {
+    const { data, error } = await supabase.rpc('get_my_logbook_html_state', { p_instance_id: instanceId });
+    if (error) throw error;
+    sync.revision = Number(data?.revision ?? 0);
+    sync.loaded = true;
+    postToChild(instanceId, {
+      type: 'MENTORO_LOGBOOK_LOAD_STATE',
+      state: data?.state && typeof data.state === 'object' ? data.state : null,
+      revision: sync.revision,
+      hasCloudState: sync.revision > 0,
+      readOnly: false
+    });
+    const { data: reviews } = await supabase.rpc('get_my_logbook_html_item_reviews', { p_instance_id: instanceId });
+    postToChild(instanceId, { type: 'MENTORO_LOGBOOK_LOAD_REVIEWS', reviews: Array.isArray(reviews) ? reviews : [], error: null });
+  } catch (error) {
+    postToChild(instanceId, { type: 'MENTORO_LOGBOOK_LOAD_ERROR', error: error?.message || t('msg.loadFailed') });
+  }
+}
+
+async function flushState(instanceId) {
+  const sync = syncState.get(instanceId);
+  if (!sync || sync.saving || !sync.loaded || !sync.state || !Number.isInteger(sync.revision)) return;
+  sync.saving = true;
+  const toSave = sync.state;
+  try {
+    const { data, error } = await supabase.rpc('save_my_logbook_html_state', {
+      p_instance_id: instanceId, p_state: toSave, p_expected_revision: sync.revision
+    });
+    if (error) throw error;
+    sync.revision = Number(data);
+    postToChild(instanceId, { type: 'MENTORO_LOGBOOK_SAVE_RESULT', ok: true, revision: sync.revision });
+    if (sync.state !== toSave) { clearTimeout(sync.timer); sync.timer = setTimeout(() => flushState(instanceId), 250); }
+  } catch (error) {
+    postToChild(instanceId, {
+      type: 'MENTORO_LOGBOOK_SAVE_RESULT', ok: false,
+      error: String(error?.message || '').includes('LOGBOOK_STATE_CONFLICT') ? t('msg.saveConflict') : (error?.message || t('msg.saveFailed'))
+    });
+  } finally {
+    sync.saving = false;
+  }
+}
+
+window.addEventListener('message', async (event) => {
+  if (event.origin !== window.location.origin || !event.data || typeof event.data !== 'object') return;
+  const { type, instanceId } = event.data;
+  if (!/^[0-9a-f-]{36}$/i.test(instanceId || '')) return;
+  let child = openWindows.get(instanceId);
+  if (child && (child.closed || event.source !== child)) return;
+  if (!child) {
+    // Re-attach: the portal reloaded, or the logbook was opened before this tab knew about it.
+    // The message is same-origin and carries a valid instance id, so adopt the window instead of
+    // dropping it and leaving the logbook stuck on "connecting" forever.
+    if (!event.source || typeof event.source.postMessage !== 'function') return;
+    child = event.source;
+    openWindows.set(instanceId, child);
+    if (!syncState.has(instanceId)) {
+      syncState.set(instanceId, { revision: null, loaded: false, saving: false, state: null, timer: null });
+    }
+  }
+  if (type === 'MENTORO_LOGBOOK_READY') { await loadStateIntoChild(instanceId); return; }
+  if (type === 'MENTORO_LOGBOOK_STATE_CHANGED' && event.data.state && typeof event.data.state === 'object') {
+    const sync = syncState.get(instanceId);
+    if (!sync || !sync.loaded) return;
+    sync.state = event.data.state;
+    clearTimeout(sync.timer);
+    sync.timer = setTimeout(() => flushState(instanceId), event.data.flushNow === true ? 0 : 700);
+  }
+});
+
+/* ----------------------------------------------------------------- admin */
+
+const isSpecialtyOpen = (row) => row.status === 'PUBLISHED' && row.isAssignable === true && row.templateActive !== false;
+
+// One card per specialty, so opening the next specialty is a decision an admin can make
+// from the portal instead of a SQL statement somebody has to remember to run.
+function specialtyCard(item) {
+  const name = specialtyName({ name_ar: item.name_ar, name_en: item.name_en });
+  const open = isSpecialtyOpen(item);
+  const chip = open
+    ? `<span class="chip chip--ok">${esc(t('admin.specialtyStateOpen'))}</span>`
+    : item.versionId
+      ? `<span class="chip chip--wait">${esc(t('admin.specialtyStateDraft'))}</span>`
+      : `<span class="chip chip--soft">${esc(t('admin.specialtyStateNone'))}</span>`;
+  return `<section class="card" style="margin-top:12px">
+      <div class="row"><h2>${esc(name)}</h2>${chip}</div>
+      ${item.path ? `<p class="sub" dir="ltr" style="margin-top:4px;text-align:start">${esc(item.path)}</p>` : ''}
+      ${open ? '' : item.versionId
+        ? `<div class="actions" style="margin-top:12px"><button class="btn btn-primary btn-block" type="button" data-open-specialty="${esc(item.id)}">${esc(t('admin.specialtyOpen'))}</button></div>`
+        : `<p class="sub" style="margin-top:8px">${esc(t('admin.specialtyNoVersion'))}</p>`}
+    </section>`;
+}
+
+async function openSpecialty(specialtyId, button) {
+  const item = state.catalogue.find((row) => row.id === specialtyId);
+  const name = item ? specialtyName({ name_ar: item.name_ar, name_en: item.name_en }) : '';
+  if (!window.confirm(t('admin.specialtyOpenConfirm', { specialty: name }))) return;
+  button.disabled = true;
+  const idle = button.innerHTML;
+  button.textContent = t('common.busy');
+  try {
+    if (demo) { notice(t('admin.specialtyOpened', { specialty: name }), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_open_specialty_to_trainees', { p_specialty_id: specialtyId, p_note: null });
+    if (error) throw error;
+    notice(t('admin.specialtyOpened', { specialty: name }), 'ok');
+    await loadAdminData();
+    await renderAdmin();
+  } catch (error) {
+    notice(friendlyError(error, 'admin.specialtyOpenFailed'), 'error');
+    await renderAdmin();
+  } finally {
+    button.disabled = false;
+    button.innerHTML = idle;
+  }
+}
+
+async function renderAdmin() {
+  state.route = 'admin';
+  const queue = state.queue.filter((item) => item.status === 'REQUESTED');
+  const approved = state.queue.filter((item) => item.status === 'APPROVED');
+  const list = state.adminTab === 'queue' ? queue : approved;
+
+  shell(`
+    <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
+    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : t('admin.title'))}</h1>
+    <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : t('admin.lede'))}</p>
+
+    <div class="tabs">
+      <button class="tab ${state.adminTab === 'queue' ? 'is-active' : ''}" type="button" data-tab="queue">${esc(t('admin.tabRequests', { n: num(queue.length) }))}</button>
+      <button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>
+      <button class="tab ${state.adminTab === 'catalogue' ? 'is-active' : ''}" type="button" data-tab="catalogue">${esc(t('admin.tabSpecialties', { n: num(state.catalogue.filter((row) => !isSpecialtyOpen(row)).length) }))}</button>
+    </div>
+
+    ${state.waFollowUp ? `<a class="card wa-card" href="${esc(state.waFollowUp.href)}" target="_blank" rel="noopener noreferrer" style="margin-top:14px;display:block;text-decoration:none">
+      <b>${esc(t('admin.waSend'))}</b>
+      <span class="sub">${esc(t('admin.waHint'))}</span>
+    </a>` : ''}
+    ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? list.map((item) => (state.adminTab === 'queue' ? requestCard(item) : traineeCard(item))).join('')
+      : emptyState(state.adminTab === 'queue'
+        ? {
+            icon: ICON.inbox,
+            title: t('empty.queueTitle'),
+            hint: t('empty.queueHint'),
+            action: `<button class="btn btn-ghost btn-sm" type="button" data-tab="approved">${esc(t('empty.queueAction'))}</button>`
+          }
+        : {
+            icon: ICON.account,
+            title: t('empty.traineesTitle'),
+            hint: t('empty.traineesHint'),
+            action: `<button class="btn btn-ghost btn-sm" type="button" data-tab="queue">${esc(t('empty.traineesAction'))}</button>`
+          })}
+    ${noticeMarkup()}
+  `, { tabbar: tabbar('admin') });
+
+  bindCommon();
+  document.querySelectorAll('[data-tab]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      state.adminTab = button.dataset.tab;
+      await renderAdmin();
+    });
+  });
+  document.querySelectorAll('[data-review-doc]').forEach((button) => {
+    button.addEventListener('click', () => reviewDocument(button.dataset.reviewDoc, button.dataset.trainee, button.dataset.decision, button));
+  });
+  document.querySelectorAll('[data-open-specialty]').forEach((button) => {
+    button.addEventListener('click', () => openSpecialty(button.dataset.openSpecialty, button));
+  });
+  document.querySelectorAll('[data-retry-admin]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      state.adminError = null;
+      await loadAdminData();
+      await renderAdmin();
+    });
+  });
+  document.querySelectorAll('[data-decide]').forEach((button) => {
+    button.addEventListener('click', () => decide(button.dataset.decide, button.dataset.decision, button));
+  });
+  document.querySelectorAll('[data-revoke]').forEach((button) => {
+    button.addEventListener('click', () => revoke(button.dataset.revoke, button));
+  });
+  document.querySelectorAll('[data-id-card]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const panel = document.querySelector(`#id-card-${button.dataset.idCard}`);
+      if (!panel) return;
+      const open = panel.hasAttribute('hidden');
+      panel.toggleAttribute('hidden', !open);
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? t('admin.closeCard') : t('admin.reviewCard');
+    });
+  });
+  document.querySelectorAll('[data-view-doc]').forEach((button) => {
+    button.addEventListener('click', () => openVerificationImage(button.dataset.viewDoc, button));
+  });
+  if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
+}
+
+// Ask Storage for a 60-second signed URL and open it in a new tab. The URL is never
+// put in the DOM, kept in state, or written to a log: only the object path lives here.
+async function openVerificationImage(objectPath, button) {
+  if (!objectPath) return;
+  button.disabled = true;
+  try {
+    if (demo) { notice(t('admin.imageHint'), 'info'); return; }
+    const { data, error } = await supabase.storage.from('trainee-verification').createSignedUrl(objectPath, 60);
+    if (error) throw error;
+    const opened = window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) notice(t('msg.popup'), 'error');
+  } catch (error) {
+    notice(friendlyError(error, 'admin.imageError'), 'error');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// The notification system this product actually needs: the admin taps once and WhatsApp opens
+// with the message written, sent from their own number. No outbox, no mail infrastructure.
+function waLink(phone, text) {
+  const digits = String(phone || '').replace(/[^0-9]/g, '');
+  if (!digits) return '';
+  // Local Egyptian numbers arrive as 01xxxxxxxxx; wa.me needs the country code.
+  const international = digits.startsWith('0') ? `20${digits.slice(1)}` : digits;
+  return `https://wa.me/${international}?text=${encodeURIComponent(text)}`;
+}
+
+function waText(kind, { name, specialty, note }) {
+  const portal = `${location.origin}${location.pathname}`;
+  const who = name || t('admin.traineeFallback');
+  const what = specialty || '';
+  if (kind === 'APPROVE') return t('admin.waApprove', { name: who, specialty: what, portal });
+  if (kind === 'REJECT') return t('admin.waReject', { name: who, specialty: what, note: note ? ` ${note}` : '' });
+  return t('admin.waNudgeText', { name: who, specialty: what });
+}
+
+// University, faculty and year travel together now that the sign-up asks for the faculty.
+function profileLine(profile) {
+  if (!profile) return '';
+  const parts = [profile.university_name, profile.faculty_name].filter(Boolean);
+  if (profile.year_of_study) parts.push(t('admin.yearLine', { n: num(profile.year_of_study) }));
+  return parts.join(' · ');
+}
+
+function requestCard(item) {
+  const specialty = item.specialties || {};
+  const profile = item.profiles || {};
+  const trainee = item.trainee_profiles || {};
+  const name = profile.full_name || profile.email || '';
+  const meta = profileLine(trainee);
+  const canApprove = !state.publishable || state.publishable.has(item.specialty_id);
+  const repeatRequest = item.request_note === 'REPEAT_REQUEST';
+  return `<article class="card req-card">
+    <div class="req-head">
+      <b>${esc(name)}</b>
+      <span class="chip chip--wait">${esc(specialtyName(specialty))}</span>
+    </div>
+    <p class="sub">${esc(meta || t('admin.incomplete'))}</p>
+    ${repeatRequest ? `<div class="req-meta" style="margin-top:8px"><span class="chip chip--red">${esc(t('admin.reRequest'))}</span></div>` : ''}
+    <button class="link-quiet" type="button" data-id-card="${esc(item.id)}" aria-expanded="${state.demoExpand === item.id ? 'true' : 'false'}">${esc(t('admin.reviewCard'))}${(item.documents || []).length ? ` · ${esc(countPhrase('docs', (item.documents || []).length))}` : ''}</button>
+    <div class="req-actions">
+      ${canApprove
+        ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
+        : `<button class="btn btn-blocked btn-sm" type="button" disabled aria-disabled="true">${esc(t('admin.approve'))}</button>`}
+      <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
+    </div>
+    ${canApprove ? '' : `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>`}
+    ${trainee.contact_phone
+      ? `<a class="link-quiet" href="${esc(waLink(trainee.contact_phone, waText('NUDGE', { name, specialty: specialtyName(specialty) })))}" target="_blank" rel="noopener noreferrer">${esc(t('admin.waNudge'))}</a>`
+      : `<p class="hint">${esc(t('admin.waNoPhone'))}</p>`}
+    <div class="id-card" id="id-card-${esc(item.id)}"${state.demoExpand === item.id ? '' : ' hidden'}>
+      <dl>
+        <div><dt>${esc(t('admin.university'))}</dt><dd>${esc(trainee.university_name || t('admin.notProvided'))}</dd></div>
+        <div><dt>${esc(t('admin.faculty'))}</dt><dd>${esc(trainee.faculty_name || t('admin.notProvided'))}</dd></div>
+        <div><dt>${esc(t('admin.year'))}</dt><dd>${esc(trainee.year_of_study ? num(trainee.year_of_study) : t('admin.notProvided'))}</dd></div>
+        <div><dt>${esc(t('admin.email'))}</dt><dd dir="ltr">${esc(profile.email || '—')}</dd></div>
+        ${trainee.contact_phone ? `<div><dt>${esc(t('admin.phone'))}</dt><dd dir="ltr">${esc(trainee.contact_phone)}</dd></div>` : ''}
+      </dl>
+      ${(item.documents || []).length
+        ? `<ul class="doc-list">${item.documents.map((doc) => documentRow(doc, item)).join('')}</ul><p class="hint">${esc(t('admin.imageHint'))}</p>`
+        : `<p class="sub">${esc(t('admin.noDocs'))}</p>`}
+    </div>
+  </article>`;
+}
+
+// A verification document is its own decision, and it is the one that turns an account
+// from PENDING_VERIFICATION into VERIFIED. It used to be visible on the card and
+// undecidable anywhere, so a trainee could hold an open logbook and a card that said
+// قيد المراجعة forever.
+function documentRow(doc, item) {
+  const awaiting = ['PENDING_VERIFICATION', 'REJECTED'].includes((item.profiles || {}).account_status);
+  const chip = `<span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span>`;
+  const view = doc.object_path ? `<button class="link-quiet" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.viewImage'))}</button>` : '';
+  const decide = doc.status === 'PENDING' && awaiting
+    ? `<button class="btn btn-ghost btn-sm" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(item.trainee_profile_id)}" data-decision="APPROVE">${esc(t('admin.docApprove'))}</button><button class="btn btn-ghost btn-sm btn-danger" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(item.trainee_profile_id)}" data-decision="REJECT">${esc(t('admin.docReject'))}</button>`
+    : '';
+  return `<li class="doc-row"><span class="doc-name">${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="doc-actions">${chip}${view}</span>${decide ? `<span class="doc-buttons">${decide}</span>` : ''}</li>`;
+}
+
+async function reviewDocument(documentId, traineeProfileId, decision, button) {
+  let reason = null;
+  if (decision === 'REJECT') {
+    const answer = window.prompt(t('admin.docRejectPrompt'));
+    if (answer === null) return;
+    reason = answer.trim();
+    if (!reason) { notice(t('admin.docRejectReason'), 'error'); return; }
+  }
+  button.disabled = true;
+  try {
+    if (demo) { notice(decision === 'APPROVE' ? t('admin.docApproved') : t('admin.docRejected'), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_review_trainee_verification', {
+      p_trainee_profile_id: traineeProfileId,
+      p_document_id: documentId,
+      p_decision: decision,
+      p_reason: reason
+    });
+    if (error) throw error;
+    notice(decision === 'APPROVE' ? t('admin.docApproved') : t('admin.docRejected'), 'ok');
+    await loadAdminData();
+    await renderAdmin();
+  } catch (error) {
+    // The user sees Arabic, but a failure nobody can read is a failure nobody can fix:
+    // the admin document review shipped with a missing id and the generic copy hid it.
+    console.error('document review failed', error);
+    notice(friendlyError(error, 'admin.docFailed'), 'error');
+    await renderAdmin();
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function traineeCard(item) {
+  const specialty = item.specialties || {};
+  const profile = item.profiles || {};
+  const name = profile.full_name || profile.email || '';
+  return `<div class="list-row list-row--trainee${(item.documents || []).length ? ' list-row--docs' : ''}">
+    <div class="mark">${esc(initial(name))}</div>
+    <div class="body"><b>${esc(name)}</b><span>${esc(t('admin.afterSpecialty', { specialty: specialtyName(specialty), when: relativeTime(item.decided_at) }))}</span></div>
+    <span class="doc-actions">
+      ${item.trainee_profiles?.contact_phone ? `<a class="link-quiet" href="${esc(waLink(item.trainee_profiles.contact_phone, waText('APPROVE', { name, specialty: specialtyName(specialty) })))}" target="_blank" rel="noopener noreferrer">${esc(t('admin.waNudge'))}</a>` : ''}
+      <button class="link-quiet" type="button" data-revoke="${esc(item.id)}">${esc(t('admin.revoke'))}</button>
+    </span>
+    ${(item.documents || []).length ? `<ul class="doc-list">${item.documents.map((doc) => documentRow(doc, item)).join('')}</ul>` : ''}
+  </div>`;
+}
+
+async function decide(accessId, decision, button) {
+  let note = null;
+  if (decision === 'REJECT') {
+    const answer = window.prompt(t('admin.rejectReasonPrompt'));
+    if (answer === null) return;
+    note = answer.trim();
+    if (!note) { notice(t('admin.rejectReasonRequired'), 'error'); return; }
+  }
+  button.disabled = true;
+  // A tap that takes a second with no change reads as a dead button, so the tapped
+  // button says what it is doing while the RPC is in flight.
+  const idleLabel = button.innerHTML;
+  button.textContent = t('common.busy');
+  try {
+    if (demo) { notice(decision === 'APPROVE' ? t('admin.approved') : t('admin.rejected'), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_decide_specialty_access', {
+      p_access_id: accessId, p_decision: decision, p_note: note, p_request_id: crypto.randomUUID()
+    });
+    if (error) throw error;
+    notice(decision === 'APPROVE' ? t('admin.approved') : t('admin.rejected'), 'ok');
+    const row = state.queue.find((entry) => entry.id === accessId);
+    const phone = row?.trainee_profiles?.contact_phone;
+    const href = phone
+      ? waLink(phone, waText(decision, {
+        name: row?.profiles?.full_name || row?.profiles?.email,
+        specialty: specialtyName(row?.specialties || {}),
+        note
+      }))
+      : '';
+    await loadAdminData();
+    state.waFollowUp = href ? { href } : null;
+    await renderAdmin();
+  } catch (error) {
+    notice(friendlyError(error, 'admin.decideError'), 'error');
+    await renderAdmin();
+  } finally {
+    button.disabled = false;
+    button.innerHTML = idleLabel;
+  }
+}
+
+async function revoke(accessId, button) {
+  if (!window.confirm(t('admin.revokeConfirm'))) return;
+  button.disabled = true;
+  const idleLabel = button.innerHTML;
+  button.textContent = t('common.busy');
+  try {
+    if (demo) { notice(t('admin.revoked'), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_revoke_specialty_access', { p_access_id: accessId, p_reason: null });
+    if (error) throw error;
+    notice(t('admin.revoked'), 'ok');
+    await loadAdminData();
+    await renderAdmin();
+  } catch (error) {
+    notice(friendlyError(error, 'admin.revokeError'), 'error');
+    await renderAdmin();
+  } finally {
+    button.disabled = false;
+    button.innerHTML = idleLabel;
+  }
+}
+
+/* ------------------------------------------------------------------ boot */
+
+async function goToSection(section) {
+  notice(null);
+  if (section === 'account') { state.route = 'account'; return renderAccount(); }
+  if (state.isAdmin) {
+    state.route = 'admin';
+    return renderAdmin();
+  }
+  if (section === 'admin') return goToSection('home');
+  if (section === 'logbooks') { await loadTraineeData(); state.hubInstance = null; state.route = 'logbooks'; return renderLogbooks(); }
+  if (section === 'specialties') { await loadTraineeData(); state.hubInstance = null; state.route = 'specialties'; return renderSpecialties(); }
+  if (state.route !== 'home') await loadTraineeData();
+  window.scrollTo({ top: 0 });
+  state.route = 'home';
+  return renderHome();
+}
+
+function bindCommon() {
+  document.querySelector('#sign-out')?.addEventListener('click', async () => {
+    if (!window.confirm(t('account.signOutConfirm'))) return;
+    notice(null);
+    if (demo) { state.route = 'signup'; return renderSignup(); }
+    const { error } = await supabase.auth.signOut();
+    if (error) { notice(friendlyError(error, 'msg.network'), 'error'); return; }
+    state.user = null;
+    state.route = 'signup';
+    renderSignup();
+  });
+  document.querySelectorAll('[data-go]').forEach((link) => {
+    link.addEventListener('click', async (event) => {
+      event.preventDefault();
+      await goToSection(link.dataset.go);
+    });
+  });
+}
+
+async function loadSpecialties() {
+  if (demo) {
+    if (params.get('empty')) { state.specialties = []; return; }
+    state.specialties = [
+      { id: 'demo-gs', name_ar: 'الجراحة العامة', name_en: 'General Surgery' },
+      { id: 'demo-cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology' },
+      { id: 'demo-obgyn', name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' },
+      { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology' }
+    ];
+    return;
+  }
+  const { data, error } = await supabase.from('specialties').select('id,slug,name_ar,name_en').eq('is_active', true).order('name_en');
+  if (error) {
+    // Without this the sign-up form rendered an empty required select that could never
+    // be submitted, and the trainee had no way to tell what was wrong.
+    state.specialties = [];
+    notice(friendlyError(error, 'msg.specialtiesUnavailable'), 'error');
+    return;
+  }
+  state.specialties = data || [];
+}
+
+async function loadTraineeData() {
+  if (demo) {
+    if (params.get('empty')) { state.trainings = []; state.access = []; return; }
+    state.access = [{ id: 'a1', specialty_id: 'demo-obgyn', status: 'REQUESTED', requested_at: new Date().toISOString() }];
+    state.trainings = [{
+      id: 't1', status: 'ACTIVE', kind: 'DIRECT', specialty_id: 'demo-gs', starts_at: new Date().toISOString(),
+      specialties: { name_ar: 'الجراحة العامة', name_en: 'General Surgery' },
+      logbook_instances: { id: '11111111-1111-4111-8111-111111111111', logbook_template_versions: { template_definition: { renderer: 'HTML', html_path: '/logbooks/general-surgery/index.html' } } }
+    }];
+    return;
+  }
+  const [accessResult, trainingResult, traineeResult, documentResult] = await Promise.all([
+    supabase.from('trainee_specialty_access').select('id,status,specialty_id,requested_at,decided_at,decision_note,enrollment_id,specialties(name_ar,name_en)').order('requested_at', { ascending: false }),
+    supabase.from('training_enrollments').select('id,status,kind,specialty_id,starts_at,specialties(name_ar,name_en),logbook_instances(id,status,logbook_template_versions(template_definition))').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false }),
+    supabase.from('trainee_profiles').select('university_name,faculty_name,year_of_study,contact_phone').eq('profile_id', state.user.id).maybeSingle(),
+    supabase.from('verification_documents').select('id,document_type,status,object_path,created_at').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false })
+  ]);
+  const failed = [accessResult, trainingResult, traineeResult, documentResult].find((result) => result.error);
+  if (failed) notice(friendlyError(failed.error, 'msg.network'), 'error');
+  state.access = accessResult.data || [];
+  state.trainings = trainingResult.data || [];
+  state.documents = documentResult.data || [];
+  if (traineeResult.data) state.profile = { ...state.profile, ...traineeResult.data };
+}
+
+// The roadmap total lives in each specialty's content.json next to its logbook. Without
+// it the portal had to divide by a hard-coded 68, which understated every specialty that
+// has a different number of items. When the file cannot be read the meter shows counts
+// only instead of a made-up percentage.
+async function loadRoadmapTotals(trainings) {
+  const totals = {};
+  await Promise.all(trainings.map(async (training) => {
+    const instance = instanceOf(training);
+    const path = htmlPathOf(training);
+    if (!instance || !path) return;
+    try {
+      const response = await fetch(path.replace(/[^/]+$/, 'content.json'), { cache: 'force-cache' });
+      if (!response.ok) return;
+      const content = await response.json();
+      if (!Array.isArray(content?.roadmap)) return;
+      const trackable = content.roadmap.filter((row) => Array.isArray(row) && row[1] && row[1] !== '—');
+      if (trackable.length) totals[instance.id] = trackable.length;
+    } catch (error) {
+      /* no total: the meter falls back to counts */
+    }
+  }));
+  return totals;
+}
+
+// Which specialties can actually be approved right now: a published, assignable HTML
+// template must exist, otherwise the approve RPC refuses. Null means "unknown" and the
+// queue keeps its buttons rather than guessing.
+async function loadPublishableSpecialties() {
+  const { data, error } = await supabase
+    .from('logbook_template_versions')
+    .select('is_assignable,status,template_definition,logbook_templates(specialty_id,is_active)')
+    .eq('status', 'PUBLISHED');
+  if (error) return null;
+  const publishable = new Set();
+  (data || []).forEach((row) => {
+    const template = Array.isArray(row.logbook_templates) ? row.logbook_templates[0] : row.logbook_templates;
+    const definition = row.template_definition || {};
+    if (!template || template.is_active === false) return;
+    if (row.is_assignable !== true) return;
+    if ((definition.renderer || '') !== 'HTML') return;
+    publishable.add(template.specialty_id);
+  });
+  return publishable;
+}
+
+async function loadAdminData() {
+  if (demo) {
+    // Demo flags so every empty state can be reviewed on a phone without live rows.
+    if (params.get('empty')) { state.queue = []; return; }
+    // ?fail=1 renders the failed-read state, so the "nothing is lost, retry" screen can be
+    // reviewed on a phone the same way the empty states are.
+    if (params.get('fail')) { state.adminError = t('admin.loadFailed'); state.queue = []; return; }
+    state.catalogue = [
+      { id: 'demo-gs', name_ar: 'الجراحة العامة', name_en: 'General Surgery', path: '/logbooks/general-surgery/index.html', versionId: 'v1', status: 'PUBLISHED', isAssignable: true, templateActive: true },
+      { id: 'demo-cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology', path: '/logbooks/cardiology/index.html', versionId: 'v2', status: 'DRAFT', isAssignable: false, templateActive: false },
+      { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology', path: '', versionId: null, status: null, isAssignable: false, templateActive: null }
+    ];
+    state.queue = [
+      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-1', trainee_profiles: { university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5 }, documents: [{ id: 'demo-doc-1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] },
+      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-2', trainee_profiles: { university_name: 'طب طنطا', faculty_name: 'كلية الطب', year_of_study: 7 }, documents: [] },
+      { id: 'q3', status: 'APPROVED', requested_at: new Date(Date.now() - 30 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 26 * 3600e3).toISOString(), specialty_id: 'demo-ortho', specialties: { name_ar: 'جراحة العظام', name_en: 'Orthopedics' }, profiles: { full_name: 'أحمد سيد', email: 'a@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-3', trainee_profiles: { university_name: 'طب القاهرة', faculty_name: 'كلية الطب', year_of_study: 6, contact_phone: '+201000000000' }, documents: [{ id: 'demo-doc-3', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] }
+    ];
+    return;
+  }
+  const { data, error } = await supabase
+    .from('trainee_specialty_access')
+    .select('id,status,requested_at,decided_at,request_note,specialty_id,trainee_profile_id,specialties(name_ar,name_en),profiles!trainee_specialty_access_trainee_profile_id_fkey(full_name,email,account_status)')
+    .in('status', ['REQUESTED', 'APPROVED'])
+    .order('requested_at', { ascending: true });
+  if (error) {
+    // A failed read must never render as an empty queue. An admin who sees "no requests"
+    // stops checking, so the failure has to be loud and the retry explicit.
+    state.adminError = t('admin.loadFailed');
+    state.queue = [];
+    return;
+  }
+  state.adminError = null;
+  const rows = data || [];
+  const ids = [...new Set(rows.map((row) => row.trainee_profile_id).filter(Boolean))];
+  let traineeMap = {};
+  if (ids.length) {
+    const { data: trainees, error: traineesError } = await supabase.from('trainee_profiles').select('profile_id,university_name,faculty_name,year_of_study,contact_phone').in('profile_id', ids);
+    if (traineesError) state.adminError = t('admin.loadFailed');
+    traineeMap = Object.fromEntries((trainees || []).map((row) => [row.profile_id, row]));
+  }
+  let documents = [];
+  if (ids.length) {
+    const { data: documentRows, error: documentsError } = await supabase.from('verification_documents').select('id,trainee_profile_id,document_type,status,object_path,created_at').in('trainee_profile_id', ids).order('created_at', { ascending: false });
+    if (documentsError) state.adminError = t('admin.loadFailed');
+    documents = documentRows || [];
+  }
+  const { data: catalogueRows, error: catalogueError } = await supabase
+    .from('specialties')
+    .select('id,slug,name_ar,name_en,is_active,logbook_templates(id,slug,is_active,logbook_template_versions(id,version_number,status,is_assignable,template_definition))')
+    .order('name_en');
+  if (catalogueError) state.adminError = t('admin.loadFailed');
+  state.catalogue = (catalogueRows || []).map((row) => {
+    const templates = (Array.isArray(row.logbook_templates) ? row.logbook_templates : [row.logbook_templates]).filter(Boolean);
+    let best = null;
+    templates.forEach((template) => {
+      const versions = (Array.isArray(template.logbook_template_versions) ? template.logbook_template_versions : [template.logbook_template_versions]).filter(Boolean);
+      versions.forEach((version) => {
+        if (((version.template_definition || {}).renderer || '') !== 'HTML') return;
+        if (!best || Number(version.version_number) > Number(best.version.version_number)) best = { version, template };
+      });
+    });
+    return {
+      id: row.id,
+      name_ar: row.name_ar,
+      name_en: row.name_en,
+      path: best ? ((best.version.template_definition || {}).html_path || '') : '',
+      versionId: best ? best.version.id : null,
+      status: best ? best.version.status : null,
+      isAssignable: best ? best.version.is_assignable === true : false,
+      templateActive: best ? best.template.is_active !== false : null
+    };
+  });
+  state.publishable = await loadPublishableSpecialties();
+  state.queue = rows.map((row) => ({
+    ...row,
+    trainee_profiles: traineeMap[row.trainee_profile_id] || null,
+    documents: (documents || []).filter((doc) => doc.trainee_profile_id === row.trainee_profile_id)
+  }));
+}
+
+// Someone who signs in with Google never filled the form, so no pending payload exists and
+// nothing has created their trainee row. Without this the account signs in successfully and then
+// sits on a screen that says it has no profile.
+async function ensureTraineeProfile() {
+  if (!supabase || !state.user || state.isAdmin) return;
+  const { data, error } = await supabase
+    .from('trainee_profiles')
+    .select('profile_id')
+    .eq('profile_id', state.user.id)
+    .maybeSingle();
+  // A failed read is not proof the row is missing, so it must not trigger a second provision.
+  if (error || data) return;
+  const meta = state.user.user_metadata || {};
+  await supabase.rpc('provision_current_trainee', { p_full_name: meta.full_name || meta.name || '' });
+}
+
+// A confirmed signup lands on the portal with a session and nothing else. This applies the
+// payload the form stashed on the user's metadata, once, and leaves it in place if it fails so
+// the next boot can try again.
+async function finishPendingSignup() {
+  const meta = state.user?.user_metadata || {};
+  const pending = meta.pending_signup;
+  if (!pending || typeof pending !== 'object' || !supabase) return;
+  try {
+    await supabase.rpc('provision_current_trainee', { p_full_name: meta.full_name || '' });
+    const saved = await supabase.rpc('update_current_trainee_profile', {
+      p_full_name: meta.full_name || '',
+      p_university_name: pending.university_name || '',
+      p_faculty_name: pending.faculty_name || '',
+      p_year_of_study: pending.year_of_study || null
+    });
+    if (saved.error) throw saved.error;
+    if (pending.contact_phone) {
+      await supabase.rpc('set_my_contact_phone', { p_phone: pending.contact_phone });
+    }
+    if (pending.specialty_id) {
+      const request = await supabase.rpc('request_specialty_access', { p_specialty_id: pending.specialty_id, p_note: null });
+      // "already have access" is the good outcome for a retry, not a failure.
+      if (request.error && !/already have access/i.test(String(request.error.message || ''))) throw request.error;
+    }
+    await supabase.auth.updateUser({ data: { pending_signup: null } });
+    state.user = { ...state.user, user_metadata: { ...meta, pending_signup: null } };
+  } catch (error) {
+    notice(friendlyError(error, 'msg.profileNotSaved'), 'error');
+  }
+}
+
+async function boot() {
+  await loadSpecialties();
+  if (demo) {
+    if (params.get('as') === 'signup') { state.route = 'signup'; return renderSignup(); }
+    state.user = { id: 'demo', email: 'demo@mentoro' };
+    state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5, contact_phone: '01012345678' };
+    state.isAdmin = params.get('as') === 'admin';
+    if (state.isAdmin) {
+      await loadAdminData();
+      const tab = params.get('tab');
+      state.adminTab = tab === 'catalogue' ? 'catalogue' : tab === 'trainees' ? 'approved' : state.adminTab;
+      state.demoExpand = params.get('expand') || '';
+      state.route = 'admin';
+      return renderAdmin();
+    }
+    await loadTraineeData();
+    if (params.get('as') === 'account') { state.route = 'account'; return renderAccount(); }
+    state.route = 'home';
+    return renderHome();
+  }
+  if (!supabase) {
+    shell(`<div class="empty">${esc(t('msg.connection'))}</div>`);
+    return;
+  }
+  const { data: session } = await supabase.auth.getSession();
+  if (!session?.session) { state.route = 'signup'; return renderSignup(); }
+
+  state.user = session.session.user;
+  const hash = new URLSearchParams(String(location.hash || '').replace(/^#/, ''));
+  if (hash.get('type') === 'recovery' || params.get('recovery') === '1') return renderRecovery();
+  const [{ data: profile }, { data: roles }] = await Promise.all([
+    supabase.from('profiles').select('id,email,full_name,account_status').eq('id', state.user.id).maybeSingle(),
+    supabase.from('profile_roles').select('role').eq('user_id', state.user.id).is('revoked_at', null)
+  ]);
+  state.profile = profile || { full_name: state.user.email };
+  state.isAdmin = (roles || []).some((row) => ['ADMIN', 'SUPER_ADMIN'].includes(row.role));
+
+  if (state.isAdmin) { await loadAdminData(); state.route = 'admin'; return renderAdmin(); }
+  await ensureTraineeProfile();
+  await finishPendingSignup();
+  await loadTraineeData();
+  state.route = 'home';
+  return renderHome();
+}
+
+try { state.lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ar'; } catch (error) { state.lang = 'ar'; }
+// ?lang=en renders the English surface for review without touching the stored choice.
+const langParam = params.get('lang');
+if (langParam === 'en' || langParam === 'ar') state.lang = langParam;
+applyLang();
+// boot() used to run unguarded: any failure there left a blank #app with nothing said.
+boot().catch((error) => {
+  const message = friendlyError(error, 'msg.network');
+  notice(message, 'error');
+  shell(`<div class="empty">${esc(message)}</div>`);
+});

@@ -259,7 +259,8 @@ function save(options) {
     if (options && options.flushNow) postCloudState(true);
     else saveTimer = setTimeout(function () { postCloudState(false); }, 500);
   } else {
-    setStatus(previewMode ? "Saved in this browser only" : "Saved locally");
+    markSyncMeta(true);
+    setStatus("Not connected to the portal · changes are saved on this device only", true);
   }
 }
 
@@ -801,12 +802,25 @@ function receiveParentMessage(event) {
 }
 function startCloudBridge() {
   if (previewMode || !instanceId || !window.opener) {
-    setStatus("Standalone preview · browser storage only");
+    markSyncMeta(true);
+    setStatus("Opened without the portal · changes are saved on this device only", true);
     return;
   }
   setCloudLoading(true);
   setStatus("Connecting to assigned Neurology logbook…");
   window.opener.postMessage({ type: "MENTORO_LOGBOOK_READY", instanceId: instanceId }, window.location.origin);
+  [400, 1200, 2500].forEach(function (delay) {
+    setTimeout(function () {
+      if (!cloudReady && window.opener && !window.opener.closed) {
+        window.opener.postMessage({ type: "MENTORO_LOGBOOK_READY", instanceId: instanceId }, window.location.origin);
+      }
+    }, delay);
+  });
+  setTimeout(function () {
+    if (!cloudReady && window.opener) {
+      setStatus("Could not connect to the portal · reopen the logbook from the portal", true);
+    }
+  }, 4000);
   window.addEventListener("pagehide", function () {
     if (cloudDirty) postCloudState(true);
   });

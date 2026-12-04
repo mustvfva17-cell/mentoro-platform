@@ -1,0 +1,789 @@
+{
+  "specialty": "pulmonology",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-pulmonology-logbook-draft-v1 (authored by MENTORO engineering from the JRCPTB Curriculum for Respiratory Medicine Specialist Training 2022; clinical review pending)",
+  "roadmap": [
+    [
+      "Asthma diagnosis and reversibility testing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute severe asthma: assessment and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Life-threatening asthma and ITU referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Inhaled therapy technique and adherence",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Biologic therapy in severe eosinophilic asthma",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Occupational asthma recognition",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Asthma in pregnancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Monitoring with peak flow and FeNO",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "COPD diagnosis and spirometry interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Smoking cessation intervention",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Inhaler and nebuliser therapy in COPD",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute exacerbation of COPD: assessment and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Non-invasive ventilation in hypercapnic respiratory failure",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Long-term oxygen therapy assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pulmonary rehabilitation referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Alpha-1 antitrypsin deficiency",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Home NIV and ventilator setup",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Community-acquired pneumonia: severity scoring and antibiotics",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hospital-acquired pneumonia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pleural empyema and drainage",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tuberculosis: diagnosis, isolation and notification",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Latent TB screening and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bronchiectasis: assessment and airway clearance",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fungal lung disease in the immunocompromised",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Non-tuberculous mycobacterial infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "COVID-19 and viral pneumonia management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antimicrobial stewardship in respiratory infection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pleural effusion: transudate versus exudate",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pleural ultrasound and guided aspiration",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Chest drain insertion and management",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Malignant pleural effusion and pleurodesis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pneumothorax: aspiration, drainage and discharge",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pleural biopsy and medical thoracoscopy",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Mesothelioma diagnosis and support",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Interstitial lung disease classification",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "High-resolution CT patterns in ILD",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Idiopathic pulmonary fibrosis: diagnosis and antifibrotics",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypersensitivity pneumonitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Connective tissue disease associated ILD",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sarcoidosis: diagnosis and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pulmonary fibrosis MDT discussion",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Palliative care in advanced ILD",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Solitary pulmonary nodule assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Lung cancer referral pathway and staging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "EBUS and bronchoscopy: indications",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Histological diagnosis and molecular testing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Small cell lung cancer management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Targeted therapy and immunotherapy in lung cancer",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Paraneoplastic syndromes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Breaking bad news and shared decision making",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mesothelioma and occupational cancer",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Obstructive sleep apnoea: screening and diagnosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sleep study interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "CPAP initiation and adherence",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Obesity hypoventilation syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Restrictive ventilatory defects and neuromuscular weakness",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Driving and occupational advice in sleep apnoea",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pulmonary embolism: risk stratification and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pulmonary hypertension classification",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Right heart catheterisation findings",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Pulmonary hypertension therapy and monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chronic thromboembolic pulmonary hypertension",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anticoagulation decisions and duration",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cystic fibrosis: care and exacerbations",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Primary ciliary dyskinesia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Eosinophilic lung disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Occupational lung disease and compensation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Lung disease in the immunocompromised host",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anaphylaxis and drug-induced lung injury",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vocal cord dysfunction and inducible laryngeal obstruction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Type 1 and type 2 respiratory failure",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Arterial blood gas interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Oxygen prescription and target ranges",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Non-invasive ventilation setup and monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Invasive ventilation and weaning",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tracheostomy care and weaning",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Respiratory physiotherapy and secretion clearance",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Palliative management of breathlessness",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Spirometry performance and interpretation",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Arterial blood gas sampling",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Pleural aspiration",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Chest drain insertion",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Bronchoscopy observation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thoracic ultrasound",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Sputum and pleural fluid interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Allergy testing and skin prick testing",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Exercise testing and six-minute walk",
+      "Core",
+      "Observed",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "asthma",
+      "label": "Asthma",
+      "start": "Asthma diagnosis and reversibility testing",
+      "end": "COPD diagnosis and spirometry interpretation"
+    },
+    {
+      "id": "copd",
+      "label": "COPD & Chronic Airflow Limitation",
+      "start": "COPD diagnosis and spirometry interpretation",
+      "end": "Community-acquired pneumonia: severity scoring and antibiotics"
+    },
+    {
+      "id": "infection",
+      "label": "Respiratory Infection",
+      "start": "Community-acquired pneumonia: severity scoring and antibiotics",
+      "end": "Pleural effusion: transudate versus exudate"
+    },
+    {
+      "id": "pleural",
+      "label": "Pleural Disease",
+      "start": "Pleural effusion: transudate versus exudate",
+      "end": "Interstitial lung disease classification"
+    },
+    {
+      "id": "ild",
+      "label": "Interstitial Lung Disease",
+      "start": "Interstitial lung disease classification",
+      "end": "Solitary pulmonary nodule assessment"
+    },
+    {
+      "id": "cancer",
+      "label": "Lung Cancer & Nodules",
+      "start": "Solitary pulmonary nodule assessment",
+      "end": "Obstructive sleep apnoea: screening and diagnosis"
+    },
+    {
+      "id": "sleep",
+      "label": "Sleep & Ventilatory Disorders",
+      "start": "Obstructive sleep apnoea: screening and diagnosis",
+      "end": "Pulmonary embolism: risk stratification and treatment"
+    },
+    {
+      "id": "vascular",
+      "label": "Pulmonary Vascular Disease",
+      "start": "Pulmonary embolism: risk stratification and treatment",
+      "end": "Cystic fibrosis: care and exacerbations"
+    },
+    {
+      "id": "other",
+      "label": "Other Respiratory Conditions",
+      "start": "Cystic fibrosis: care and exacerbations",
+      "end": "Type 1 and type 2 respiratory failure"
+    },
+    {
+      "id": "failure",
+      "label": "Respiratory Failure & Ventilation",
+      "start": "Type 1 and type 2 respiratory failure",
+      "end": "Spirometry performance and interpretation"
+    },
+    {
+      "id": "procedures",
+      "label": "Procedures & Investigations",
+      "start": "Spirometry performance and interpretation",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, referral source and urgency triage",
+    "History including breathlessness, cough, sputum, haemoptysis and exposures",
+    "Smoking and occupational history",
+    "Examination including respiratory rate, oxygen saturation and chest signs",
+    "Spirometry and lung function review",
+    "Imaging and blood gas interpretation",
+    "Differential diagnosis and investigation plan",
+    "Treatment plan including inhaler technique and oxygen targets",
+    "Follow-up, pulmonary rehabilitation and escalation planning"
+  ],
+  "clinicalInterpretation": [
+    "Interpreting a blood gas in acute exacerbation of COPD",
+    "Recognising restrictive versus obstructive spirometry",
+    "Reading a high-resolution CT in suspected pulmonary fibrosis",
+    "Interpreting pleural fluid biochemistry in an exudative effusion",
+    "Correlating a lung nodule's CT features with malignancy risk"
+  ],
+  "emergencyTemplates": {
+    "Acute Severe Asthma": {
+      "redFlags": [
+        "Unable to complete sentences",
+        "Respiratory rate above 25 or pulse above 110",
+        "Peak flow below 50 percent of best",
+        "Silent chest, cyanosis or exhaustion"
+      ],
+      "investigations": [
+        "Immediate oxygen and nebulised bronchodilators",
+        "Blood gas if severe or life-threatening",
+        "Chest radiograph if atypical features",
+        "ITU referral for life-threatening features"
+      ],
+      "ddx": [
+        "Acute severe asthma",
+        "Anaphylaxis",
+        "Pneumothorax",
+        "Pulmonary embolism",
+        "Vocal cord dysfunction",
+        "Cardiac failure"
+      ]
+    },
+    "Tension Pneumothorax": {
+      "redFlags": [
+        "Hypoxia with unilateral absent breath sounds",
+        "Tracheal deviation and hypotension",
+        "Rapid deterioration after trauma",
+        "Distended neck veins"
+      ],
+      "investigations": [
+        "Clinical decompression without waiting for imaging",
+        "Chest radiograph after decompression",
+        "Observations and blood gas",
+        "Chest drain insertion"
+      ],
+      "ddx": [
+        "Tension pneumothorax",
+        "Massive pleural effusion",
+        "Pneumonia with consolidation",
+        "Flail chest",
+        "Diaphragmatic rupture"
+      ]
+    },
+    "Massive Haemoptysis": {
+      "redFlags": [
+        "More than 400 ml of blood in 24 hours",
+        "Respiratory distress with bleeding",
+        "Hypoxia or haemodynamic instability",
+        "Bleeding despite correction of coagulopathy"
+      ],
+      "investigations": [
+        "Secure the airway with anaesthetic support",
+        "Immediate CT angiography",
+        "Bronchoscopy for localisation",
+        "Cross-match and reverse anticoagulation"
+      ],
+      "ddx": [
+        "Bronchial carcinoma",
+        "Bronchiectasis",
+        "Tuberculosis",
+        "Pulmonary embolism with infarction",
+        "Arteriovenous malformation",
+        "Aspergilloma"
+      ]
+    },
+    "Hypercapnic Respiratory Failure": {
+      "redFlags": [
+        "Drowsiness with a raised carbon dioxide",
+        "pH below 7.35 with respiratory acidosis",
+        "New confusion in a COPD patient",
+        "Failure to improve with controlled oxygen"
+      ],
+      "investigations": [
+        "Arterial blood gas",
+        "Chest radiograph",
+        "Non-invasive ventilation within one hour",
+        "Review of oxygen prescription and controlled oxygen target"
+      ],
+      "ddx": [
+        "COPD exacerbation",
+        "Obesity hypoventilation",
+        "Neuromuscular weakness",
+        "Sedative effect",
+        "Pneumonia",
+        "Pneumothorax"
+      ]
+    },
+    "Pulmonary Embolism": {
+      "redFlags": [
+        "Sudden breathlessness with pleuritic pain",
+        "Hypoxia with a clear chest radiograph",
+        "Right heart strain on echocardiography",
+        "Recent surgery or immobility"
+      ],
+      "investigations": [
+        "CT pulmonary angiography",
+        "D-dimer if pretest probability low",
+        "ECG and troponin",
+        "Thrombolysis consideration if haemodynamically unstable"
+      ],
+      "ddx": [
+        "Pulmonary embolism",
+        "Pneumonia",
+        "Pneumothorax",
+        "Acute coronary syndrome",
+        "Aortic dissection",
+        "Pleurisy"
+      ]
+    },
+    "Pleural Empyema": {
+      "redFlags": [
+        "Fever with a pleural effusion",
+        "Purulent pleural fluid",
+        "Loculated effusion on ultrasound",
+        "Failure to improve on antibiotics alone"
+      ],
+      "investigations": [
+        "Diagnostic and therapeutic aspiration",
+        "Pleural fluid pH, protein, LDH, glucose and culture",
+        "Chest ultrasound to guide drainage",
+        "Chest drain insertion and surgical referral"
+      ],
+      "ddx": [
+        "Parapneumonic effusion",
+        "Empyema",
+        "Malignant effusion",
+        "Tuberculous pleurisy",
+        "Rheumatoid pleural disease"
+      ]
+    },
+    "Anaphylaxis in the Respiratory Clinic": {
+      "redFlags": [
+        "Stridor, wheeze and hypotension after a trigger",
+        "Rapid onset urticaria with airway compromise",
+        "Known drug or contrast allergy",
+        "Angioedema of the airway"
+      ],
+      "investigations": [
+        "Intramuscular adrenaline immediately",
+        "Airway assessment with anaesthetic support",
+        "Serial observations and oxygen",
+        "Mast cell tryptase within one hour"
+      ],
+      "ddx": [
+        "Anaphylaxis",
+        "Acute severe asthma",
+        "Vasovagal syncope",
+        "Hereditary angioedema",
+        "Panic attack"
+      ]
+    },
+    "Opioid-Induced Respiratory Depression": {
+      "redFlags": [
+        "Reduced respiratory rate with pinpoint pupils",
+        "Reduced consciousness after opioid administration",
+        "Falling oxygen saturation",
+        "Recent opioid dose increase or renal impairment"
+      ],
+      "investigations": [
+        "Airway support and oxygen",
+        "Naloxone titration with monitoring",
+        "Blood gas",
+        "Review of all sedative medication"
+      ],
+      "ddx": [
+        "Opioid toxicity",
+        "Hypercapnic respiratory failure",
+        "Stroke",
+        "Hypoglycaemia",
+        "Sedative co-ingestion"
+      ]
+    }
+  }
+}

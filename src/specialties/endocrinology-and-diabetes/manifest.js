@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "endocrinology-and-diabetes",
+  name: "Endocrinology & Diabetes",
+  sourceLabel: "Endocrinology and diabetes (JRCPTB curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/endocrinology-and-diabetes/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/endocrinology-and-diabetes/",
+  sourceArchive: "JRCPTB Curriculum for Endocrinology and Diabetes Mellitus Training (2022), scope of practice and capabilities in practice",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published JRCPTB endocrinology and diabetes curriculum; a consultant endocrinologist must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});

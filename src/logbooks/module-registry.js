@@ -15,6 +15,17 @@ import gastroenterology from "../specialties/gastroenterology/manifest.js";
 import obgyn from "../specialties/obgyn/manifest.js";
 import ent from "../specialties/ent/manifest.js";
 import ophthalmologyClinical from "../specialties/ophthalmology-clinical/manifest.js";
+import infectiousDiseases from "../specialties/infectious-diseases/manifest.js";
+import hematology from "../specialties/hematology/manifest.js";
+import rheumatology from "../specialties/rheumatology/manifest.js";
+import endocrinologyAndDiabetes from "../specialties/endocrinology-and-diabetes/manifest.js";
+import pulmonology from "../specialties/pulmonology/manifest.js";
+import nephrology from "../specialties/nephrology/manifest.js";
+import radiology from "../specialties/radiology/manifest.js";
+import psychiatry from "../specialties/psychiatry/manifest.js";
+import urology from "../specialties/urology/manifest.js";
+import dermatology from "../specialties/dermatology/manifest.js";
+import emergencyMedicine from "../specialties/emergency-medicine/manifest.js";
 import pediatricSurgery from "../specialties/pediatric-surgery/manifest.js";
 
 const modules = [
@@ -31,6 +42,17 @@ const modules = [
   ent,
   ophthalmologyClinical,
   pediatricSurgery,
+  dermatology,
+  urology,
+  psychiatry,
+  radiology,
+  nephrology,
+  pulmonology,
+  endocrinologyAndDiabetes,
+  rheumatology,
+  hematology,
+  infectiousDiseases,
+  emergencyMedicine,
 ];
 
 const byId = new Map(modules.map((module) => [module.id, module]));

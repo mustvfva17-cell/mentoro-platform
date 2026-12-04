@@ -1,0 +1,726 @@
+{
+  "specialty": "hematology",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-hematology-logbook-draft-v1 (authored by MENTORO engineering from the JRCPTB Haematology Training Curriculum 2021, updated June 2024; clinical review pending)",
+  "roadmap": [
+    [
+      "Microcytic anaemia and iron deficiency investigation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Iron deficiency: oral and intravenous replacement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Macrocytic anaemia and B12 or folate deficiency",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anaemia of chronic disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Haemolytic anaemia: laboratory pattern and causes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Autoimmune haemolytic anaemia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "G6PD deficiency and drug-induced haemolysis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Aplastic anaemia and bone marrow failure",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anaemia in pregnancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute myeloid leukaemia: diagnosis and induction",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute promyelocytic leukaemia and immediate treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute lymphoblastic leukaemia in adults",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chronic myeloid leukaemia and tyrosine kinase inhibitors",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chronic lymphocytic leukaemia: staging and treatment thresholds",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Minimal residual disease monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Leukaemia in pregnancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Supportive care in acute leukaemia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hodgkin lymphoma: staging and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Diffuse large B-cell lymphoma",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Indolent lymphomas and watch and wait",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Central nervous system prophylaxis in lymphoma",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Multiple myeloma: diagnosis and CRAB criteria",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Myeloma treatment and bone protection",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Amyloidosis and AL amyloid",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Waldenstrom macroglobulinaemia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "CAR T-cell therapy: indications and toxicity",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Myelodysplastic syndrome: diagnosis and prognostication",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hypomethylating agents in MDS",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Polycythaemia vera and hydroxycarbamide",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Essential thrombocythaemia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Primary myelofibrosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "JAK2 and other molecular testing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Transformation to acute leukaemia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bleeding history and screening tests",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Von Willebrand disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Haemophilia A and B: factor replacement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Inherited platelet disorders",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acquired coagulopathy and liver disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vitamin K antagonists and reversal",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Disseminated intravascular coagulation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thrombocytopenia: immune and other causes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thrombotic thrombocytopenic purpura",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Venous thromboembolism: diagnosis and anticoagulation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Direct oral anticoagulants: prescribing and reversal",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Heparin-induced thrombocytopenia",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antiphospholipid syndrome and thrombosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thrombophilia testing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cancer-associated thrombosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Perioperative anticoagulation planning",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anticoagulation in pregnancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Blood group and crossmatch interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Red cell transfusion thresholds and single-unit policy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Platelet and plasma transfusion",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Transfusion reactions: recognition and investigation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Special requirements and irradiated components",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Patient blood management and cell salvage",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Refusal of blood products and advance decisions",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sickle cell disease: baseline care and hydroxycarbamide",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute painful crisis management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acute chest syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Thalassaemia: transfusion programme and iron chelation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Haemoglobinopathy in pregnancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Newborn screening and genetic counselling",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Autologous and allogeneic transplant indications",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Conditioning regimens and graft source",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Graft versus host disease: recognition and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Engraftment and post-transplant monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infection prophylaxis after transplant",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Late effects and survivorship",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Full blood count and blood film interpretation",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Bone marrow aspirate and trephine observation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Lymph node biopsy and staging imaging",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Lumbar puncture and CNS prophylaxis",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Central venous access for chemotherapy",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Chemotherapy prescribing and intrathecal safety",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Coagulation screen interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Haematinics and iron studies interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Blood product prescribing and administration",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "anaemia",
+      "label": "Anaemia",
+      "start": "Microcytic anaemia and iron deficiency investigation",
+      "end": "Acute myeloid leukaemia: diagnosis and induction"
+    },
+    {
+      "id": "leukaemia",
+      "label": "Leukaemia",
+      "start": "Acute myeloid leukaemia: diagnosis and induction",
+      "end": "Hodgkin lymphoma: staging and treatment"
+    },
+    {
+      "id": "lymphoma-myeloma",
+      "label": "Lymphoma & Myeloma",
+      "start": "Hodgkin lymphoma: staging and treatment",
+      "end": "Myelodysplastic syndrome: diagnosis and prognostication"
+    },
+    {
+      "id": "mds-mpn",
+      "label": "Myelodysplasia & Myeloproliferative Disease",
+      "start": "Myelodysplastic syndrome: diagnosis and prognostication",
+      "end": "Bleeding history and screening tests"
+    },
+    {
+      "id": "coagulation",
+      "label": "Bleeding & Coagulation",
+      "start": "Bleeding history and screening tests",
+      "end": "Venous thromboembolism: diagnosis and anticoagulation"
+    },
+    {
+      "id": "thrombosis",
+      "label": "Thrombosis & Anticoagulation",
+      "start": "Venous thromboembolism: diagnosis and anticoagulation",
+      "end": "Blood group and crossmatch interpretation"
+    },
+    {
+      "id": "transfusion",
+      "label": "Transfusion Medicine",
+      "start": "Blood group and crossmatch interpretation",
+      "end": "Sickle cell disease: baseline care and hydroxycarbamide"
+    },
+    {
+      "id": "haemoglobinopathy",
+      "label": "Haemoglobinopathy",
+      "start": "Sickle cell disease: baseline care and hydroxycarbamide",
+      "end": "Autologous and allogeneic transplant indications"
+    },
+    {
+      "id": "transplant",
+      "label": "Stem Cell Transplantation & Cellular Therapy",
+      "start": "Autologous and allogeneic transplant indications",
+      "end": "Full blood count and blood film interpretation"
+    },
+    {
+      "id": "procedures",
+      "label": "Procedures & Investigations",
+      "start": "Full blood count and blood film interpretation",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, referral source and urgency triage",
+    "History including bleeding, bruising, infection and constitutional symptoms",
+    "Drug, transfusion and family history",
+    "Examination including lymph nodes, spleen, liver and skin",
+    "Full blood count and blood film review",
+    "Coagulation, haematinics and biochemistry interpretation",
+    "Bone marrow or imaging decision with the reasoning recorded",
+    "Treatment plan including supportive care and prophylaxis",
+    "Follow-up, MDT discussion and communication with the patient"
+  ],
+  "clinicalInterpretation": [
+    "Reading a blood film in suspected acute leukaemia",
+    "Interpreting a coagulation screen in suspected DIC",
+    "Interpreting iron studies in inflammation versus iron deficiency",
+    "Recognising the laboratory pattern of thrombotic thrombocytopenic purpura",
+    "Reading a myeloma panel including paraprotein and free light chains"
+  ],
+  "emergencyTemplates": {
+    "Febrile Neutropenia": {
+      "redFlags": [
+        "Temperature above 38 with neutrophils below 0.5",
+        "Rigors or hypotension",
+        "New infection focus with chemotherapy in the last 6 weeks",
+        "Mucositis or line infection"
+      ],
+      "investigations": [
+        "Immediate broad-spectrum intravenous antibiotics",
+        "Blood cultures from peripheral and line",
+        "Full blood count, CRP, lactate",
+        "Chest radiograph and urine culture"
+      ],
+      "ddx": [
+        "Bacterial sepsis",
+        "Fungal infection",
+        "Viral infection",
+        "Neutropenic fever without a focus",
+        "Line-related infection",
+        "Drug fever"
+      ]
+    },
+    "Tumour Lysis Syndrome": {
+      "redFlags": [
+        "Rising potassium, phosphate and urate after chemotherapy",
+        "Falling calcium with tetany",
+        "Acute kidney injury",
+        "High disease burden lymphoma or leukaemia"
+      ],
+      "investigations": [
+        "Urea, creatinine, potassium, phosphate, calcium, urate",
+        "ECG for hyperkalaemia",
+        "Urine output monitoring",
+        "Rasburicase and aggressive hydration"
+      ],
+      "ddx": [
+        "Tumour lysis syndrome",
+        "Acute kidney injury from other cause",
+        "Rhabdomyolysis",
+        "Hyperkalaemia of other cause",
+        "Spontaneous lysis"
+      ]
+    },
+    "Hyperviscosity Syndrome": {
+      "redFlags": [
+        "Visual disturbance with headache",
+        "Epistaxis and mucosal bleeding",
+        "Confusion or stroke-like symptoms",
+        "Very high paraprotein or IgM"
+      ],
+      "investigations": [
+        "Serum viscosity and paraprotein",
+        "Full blood count and blood film",
+        "Urgent plasmapheresis planning",
+        "Fundoscopy"
+      ],
+      "ddx": [
+        "Hyperviscosity in myeloma or Waldenstrom",
+        "Hyperleukocytosis in leukaemia",
+        "Stroke",
+        "Retinal vein occlusion",
+        "Severe dehydration"
+      ]
+    },
+    "Thrombotic Thrombocytopenic Purpura": {
+      "redFlags": [
+        "Microangiopathic haemolytic anaemia with thrombocytopenia",
+        "Neurological symptoms",
+        "Fever with renal impairment",
+        "Petechial rash"
+      ],
+      "investigations": [
+        "Blood film and LDH",
+        "ADAMTS13 level before treatment",
+        "Urgent plasma exchange referral",
+        "Renal function and urinalysis"
+      ],
+      "ddx": [
+        "TTP",
+        "Haemolytic uraemic syndrome",
+        "DIC",
+        "HELLP syndrome",
+        "Drug-induced microangiopathy"
+      ]
+    },
+    "Major Haemorrhage": {
+      "redFlags": [
+        "Uncontrolled bleeding with haemodynamic instability",
+        "Falling haemoglobin with tachycardia",
+        "Coagulopathy with oozing",
+        "Anticoagulated patient with bleeding"
+      ],
+      "investigations": [
+        "Activate major haemorrhage protocol",
+        "Cross-match and group and save",
+        "Full blood count, coagulation, fibrinogen",
+        "Reversal agents for anticoagulants"
+      ],
+      "ddx": [
+        "Trauma-related bleeding",
+        "Gastrointestinal haemorrhage",
+        "Post-partum haemorrhage",
+        "Surgical bleeding",
+        "Coagulopathy with bleeding"
+      ]
+    },
+    "Acute Chest Syndrome in Sickle Cell Disease": {
+      "redFlags": [
+        "Chest pain with fever and hypoxia",
+        "New infiltrate on chest radiograph",
+        "Falling oxygen saturation",
+        "Recent painful crisis"
+      ],
+      "investigations": [
+        "Chest radiograph and blood gas",
+        "Full blood count, CRP and blood cultures",
+        "Broad-spectrum antibiotics and oxygen",
+        "Urgent exchange transfusion discussion"
+      ],
+      "ddx": [
+        "Acute chest syndrome",
+        "Pneumonia",
+        "Pulmonary embolism",
+        "Fat embolism",
+        "Infarction from vaso-occlusion"
+      ]
+    },
+    "Transfusion Reaction": {
+      "redFlags": [
+        "Fever and rigors during transfusion",
+        "Hypotension or back pain",
+        "Urticaria with bronchospasm",
+        "Haemoglobinuria after transfusion"
+      ],
+      "investigations": [
+        "Stop the transfusion immediately",
+        "Recheck patient identity and unit",
+        "Repeat cross-match and direct antiglobulin test",
+        "Report to the transfusion laboratory"
+      ],
+      "ddx": [
+        "Acute haemolytic reaction",
+        "Febrile non-haemolytic reaction",
+        "Allergic reaction",
+        "Transfusion-associated circulatory overload",
+        "Bacterial contamination"
+      ]
+    },
+    "Spinal Cord Compression in Myeloma": {
+      "redFlags": [
+        "Back pain with new weakness",
+        "Bladder or bowel dysfunction",
+        "Band-like pain with sensory level",
+        "Known myeloma or malignancy"
+      ],
+      "investigations": [
+        "Emergency MRI of the whole spine",
+        "Neurological examination documentation",
+        "Dexamethasone immediately",
+        "Urgent oncology and spinal surgery discussion"
+      ],
+      "ddx": [
+        "Malignant cord compression",
+        "Disc prolapse",
+        "Epidural abscess",
+        "Spinal haematoma",
+        "Vertebral fracture"
+      ]
+    }
+  }
+}

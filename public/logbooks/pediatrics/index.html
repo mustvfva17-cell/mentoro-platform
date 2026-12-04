@@ -1195,7 +1195,7 @@ function postCloudState(flushNow=false){
     armAckTimer();
   }catch(_){syncStatus('Cloud connection unavailable',true);}
 }
-function save(options={}){if(readOnlyMode)return;if(licensedMode){if(!licenseStarted)return;void window.MentoroLicenseRuntime.saveState(currentCloudState()).then(()=>syncStatus('Saved on this device')).catch(error=>syncStatus(error?.message||'Local save failed. Export a backup and retry.',true));return;}const snapshot=JSON.stringify(currentCloudState());store.set('state',snapshot);if(instanceId&&!previewMode&&window.opener&&cloudReady){markSyncMeta(true);if(saveTimer)clearTimeout(saveTimer);if(options.flushNow)postCloudState(true);else saveTimer=setTimeout(()=>postCloudState(false),500);}else syncStatus('Saved in this browser only');}
+function save(options={}){if(readOnlyMode)return;if(licensedMode){if(!licenseStarted)return;void window.MentoroLicenseRuntime.saveState(currentCloudState()).then(()=>syncStatus('Saved on this device')).catch(error=>syncStatus(error?.message||'Local save failed. Export a backup and retry.',true));return;}const snapshot=JSON.stringify(currentCloudState());store.set('state',snapshot);if(instanceId&&!previewMode&&window.opener&&cloudReady){markSyncMeta(true);if(saveTimer)clearTimeout(saveTimer);if(options.flushNow)postCloudState(true);else saveTimer=setTimeout(()=>postCloudState(false),500);}else{markSyncMeta(true);syncStatus('Not connected to the portal · changes are saved on this device only',true);}}
 var activeGroup='presentations',activeTier='',activeStatus='',procTab='full',activePhase='04';
 var sessionQuery='',caseQuery='',procQuery='',discQuery='',emergencyQuery='';
 const phaseDefs = sourcePhaseDefs;
@@ -1391,10 +1391,12 @@ function receiveParentMessage(event){
  if(message.type==='MENTORO_LOGBOOK_LOAD_ERROR'){setCloudLoading(false);cloudReady=false;syncStatus(message.error||'Could not load cloud logbook',true);return;}
 }
 function startCloudBridge(){
- if(previewMode||!instanceId||!window.opener){syncStatus('Standalone preview · browser storage only');return;}
+ if(previewMode||!instanceId||!window.opener){markSyncMeta(true);syncStatus('Opened without the portal · changes are saved on this device only',true);return;}
  setCloudLoading(true);syncStatus('Connecting to assigned Pediatrics logbook…');
  window.addEventListener('message',receiveParentMessage);
  window.opener.postMessage({type:'MENTORO_LOGBOOK_READY',instanceId},window.location.origin);
+ [400,1200,2500].forEach(function(d){setTimeout(function(){if(!cloudReady&&window.opener&&!window.opener.closed){window.opener.postMessage({type:'MENTORO_LOGBOOK_READY',instanceId},window.location.origin);}},d);});
+ setTimeout(function(){if(!cloudReady&&window.opener){syncStatus('Could not connect to the portal · reopen the logbook from the portal',true);}},4000);
  window.addEventListener('pagehide',()=>{if(cloudDirty)postCloudState(true);});
 }
 document.getElementById('mentorReviewPanel')?.addEventListener('click',event=>{
@@ -1557,6 +1559,20 @@ html[data-theme=dark]{--mp-surface:#1c2638;--mp-text:#eef2f8;--mp-muted:#9aa7b8;
   function label(b) { var l = $(".nav-label", b); var t = (l ? l.textContent : b.textContent) || ""; return t.replace(/\s+/g, " ").trim() || b.getAttribute("title") || b.getAttribute("data-view"); }
   function goView(v) { var b = viewBtn(v); if (b) b.click(); closeSheet(); window.scrollTo(0, 0); }
   function currentView() { var b = viewButtons().filter(function (x) { return x.classList.contains("active") || x.getAttribute("aria-current") === "page"; })[0]; return b ? b.getAttribute("data-view") : "dashboard"; }
+  // Deep link: ?view=<section> opens the logbook on that section. It clicks the nav button
+  // the app already has, so it needs no knowledge of the app internals and no per-logbook
+  // change. No parameter (or an unknown one) leaves the logbook exactly as it boots today.
+  function requestedView() {
+    var raw = "";
+    try { raw = (new URLSearchParams(window.location.search).get("view") || "").trim(); } catch (e) { raw = ""; }
+    return raw && viewBtn(raw) ? raw : "";
+  }
+  function openRequestedView() {
+    var view = requestedView();
+    if (!view || !viewBtn(view)) return;
+    if (currentView() === view) return;
+    goView(view);
+  }
   function primaryLog() {
     var c = $("#quickAddHero") || $$(".hero button, .hero-panel button").filter(function (b) { return /exposure|log/i.test(b.textContent); })[0] || $("#quickAddButton") || $$(".quick-add > button")[0];
     return c;
@@ -1667,6 +1683,10 @@ html[data-theme=dark]{--mp-surface:#1c2638;--mp-text:#eef2f8;--mp-muted:#9aa7b8;
     apply(); mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
     if (mq.addEventListener) mq.addEventListener("change", apply);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+    // The app binds its own navigation and boots on its overview at a point this layer
+    // cannot see, so the deep link is retried a few times until the requested section is
+    // the active one. With no ?view= every attempt is a no-op and nothing changes.
+    [0, 120, 350, 800, 1500].forEach(function (delay) { window.setTimeout(openRequestedView, delay); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
