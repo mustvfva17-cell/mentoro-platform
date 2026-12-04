@@ -116,6 +116,18 @@ const STRINGS = {
     'account.signOutLede': 'تسجيل الخروج ينهي الجلسة على هذا الجهاز، ويحتاج تسجيل الدخول مرة أخرى.',
     'account.signOut': 'تسجيل الخروج',
     'account.signOutConfirm': 'تسجيل الخروج من هذا الجهاز؟',
+    'account.details': 'بياناتي', 'account.edit': 'تعديل البيانات', 'account.save': 'حفظ', 'account.cancel': 'إلغاء',
+    'account.saved': 'تم حفظ بياناتك.', 'account.saveFailed': 'لم تُحفظ البيانات، حاول مرة أخرى.',
+    'account.fillAll': 'اكتب الاسم والجامعة والكلية والسنة أولًا.', 'account.notProvided': 'غير مذكورة',
+    'account.phoneHint': 'رقم مصري للواتساب، 11 رقمًا يبدأ بـ 01. يمكن تغييره ولا يمكن حذفه.',
+    'account.specialties': 'التخصصات', 'account.specialtiesEmpty': 'لم تطلب أي تخصص بعد. اطلبه من تبويب التخصصات.',
+    'account.specialtiesNote': 'فتح التخصص أو سحبه قرار فريق المنصة. أنت تطلبه من تبويب التخصصات، والقرار يظهر هنا.',
+    'account.specialtyOpened': 'مفتوح لك، من تبويب اللوجبوك', 'account.specialtyRefused': 'مرفوض',
+    'account.documents': 'مستند الجامعة', 'account.docMissing': 'لم ترفع بطاقة جامعتك بعد. ترفعها من الرئيسية.',
+    'account.docLocked': 'بعد الإرسال لا يمكن تغييره؛ المراجعة لفريق mentoro.',
+    'account.adminNote': 'أدوات الإدارة في لوحة الإدارة. هذه الشاشة لحسابك وتسجيل الخروج.',
+    'field.faculty': 'الكلية', 'field.facultyPh': 'كلية الطب',
+    'docStatus.PENDING': 'قيد المراجعة', 'docStatus.APPROVED': 'معتمد', 'docStatus.REJECTED': 'مرفوض',
     'admin.incomplete': 'بيانات الجامعة غير مكتملة',
     'admin.emptyQueue': 'لا توجد طلبات جديدة الآن.', 'admin.emptyTrainees': 'لا يوجد متدربون معتمدون بعد.',
     'admin.revoke': 'إلغاء الوصول',
@@ -307,6 +319,18 @@ const STRINGS = {
     'account.signOutLede': 'Signing out ends the session on this device, and you will have to sign in again.',
     'account.signOut': 'Sign out',
     'account.signOutConfirm': 'Sign out of this device?',
+    'account.details': 'My details', 'account.edit': 'Edit details', 'account.save': 'Save', 'account.cancel': 'Cancel',
+    'account.saved': 'Your details are saved.', 'account.saveFailed': 'The details were not saved. Try again.',
+    'account.fillAll': 'Fill in your name, university, faculty and year first.', 'account.notProvided': 'Not provided',
+    'account.phoneHint': 'Egyptian WhatsApp number, 11 digits starting 01. It can be changed but not removed.',
+    'account.specialties': 'Specialties', 'account.specialtiesEmpty': 'You have not requested a specialty yet. Request one from the Specialties tab.',
+    'account.specialtiesNote': 'Opening or withdrawing a specialty is the platform team decision. You request it in the Specialties tab and the decision shows here.',
+    'account.specialtyOpened': 'Open for you, in the Logbooks tab', 'account.specialtyRefused': 'Refused',
+    'account.documents': 'University document', 'account.docMissing': 'You have not uploaded your university card yet. You upload it from the home screen.',
+    'account.docLocked': 'Once sent it cannot be changed; review belongs to the mentoro team.',
+    'account.adminNote': 'Admin tools live in the admin dashboard. This screen is your account and sign out.',
+    'field.faculty': 'Faculty', 'field.facultyPh': 'Faculty of Medicine',
+    'docStatus.PENDING': 'Under review', 'docStatus.APPROVED': 'Approved', 'docStatus.REJECTED': 'Refused',
     'admin.incomplete': 'University details incomplete',
     'admin.emptyQueue': 'No new requests right now.', 'admin.emptyTrainees': 'No approved trainees yet.',
     'admin.revoke': 'Revoke access',
@@ -525,6 +549,8 @@ function friendlyError(error, fallbackKey) {
   if (/already have access/i.test(message)) return t('msg.alreadyHasAccess');
   if (/only an active trainee|active trainee session required/i.test(message)) return t('msg.notTrainee');
   if (/not available|no longer available/i.test(message)) return t('msg.specialtyUnavailable');
+  if (/valid egyptian mobile number/i.test(message)) return t('field.phoneInvalid');
+  if (/complete your name/i.test(message)) return t('account.fillAll');
   if (/complete your name/i.test(message)) return t('msg.profileIncomplete');
   return t(fallbackKey);
 }
@@ -1291,13 +1317,108 @@ async function renderSpecialties() {
   bindRequestButtons();
 }
 
-// Signing out is a decision, so it lives on its own screen with the account behind it.
+// The account screen is the trainee's own record: every field the platform holds, the
+// ones they can change, and the ones that belong to somebody else. A field they cannot
+// change says so in words instead of looking like a form that failed to load.
 async function renderAccount() {
   state.route = 'account';
+  if (!demo && !state.isAdmin) await loadTraineeData();
   const name = state.profile?.full_name || state.user?.email || '';
   const email = state.user?.email || state.profile?.email || '';
   const role = state.isAdmin ? t('account.roleAdmin') : t('account.roleTrainee');
-  const study = state.isAdmin ? '' : profileLine(state.profile);
+  const editing = !state.isAdmin && state.accountEdit === true;
+  const shown = (field) => (field ? esc(field) : `<span class="sub">${esc(t('account.notProvided'))}</span>`);
+  const line = (label, body, dir = '') => `
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+          <span class="sub">${esc(label)}</span>
+          <b style="text-align:end;min-width:0;word-break:break-word"${dir ? ` dir="${dir}"` : ''}>${body}</b>
+        </div>`;
+  const yearValue = Number(state.profile?.year_of_study || 0);
+  const yearShown = yearValue ? yearLabel(yearValue) : '';
+  const phone = state.profile?.contact_phone || '';
+
+  const detailsCard = editing ? `
+    <section class="card" style="margin-top:14px">
+      <h2 >${esc(t('account.details'))}</h2>
+      <form class="form" id="account-form" style="margin-top:12px">
+        <div class="field">
+          <label for="acc-name">${esc(t('field.name'))}</label>
+          <input id="acc-name" name="fullName" type="text" autocomplete="name" required value="${esc(name)}" placeholder="${esc(t('field.namePh'))}">
+        </div>
+        <div class="field">
+          <label for="acc-university">${esc(t('field.university'))}</label>
+          <input id="acc-university" name="university" type="text" required value="${esc(state.profile?.university_name || '')}" placeholder="${esc(t('field.universityPh'))}">
+        </div>
+        <div class="field">
+          <label for="acc-faculty">${esc(t('field.faculty'))}</label>
+          <input id="acc-faculty" name="faculty" type="text" required value="${esc(state.profile?.faculty_name || '')}" placeholder="${esc(t('field.facultyPh'))}">
+        </div>
+        <div class="field">
+          <label for="acc-year">${esc(t('field.year'))}</label>
+          <select id="acc-year" name="year">
+            ${yearOptions(yearValue).map((option) => `<option value="${option}"${option === yearValue ? ' selected' : ''}>${esc(yearLabel(option))}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label for="acc-phone">${esc(t('field.phone'))}</label>
+          <input id="acc-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="11" value="${esc(phone)}" placeholder="${esc(t('field.phonePh'))}">
+          <span class="hint">${esc(t('account.phoneHint'))}</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary btn-block" type="submit">${esc(t('account.save'))}</button>
+          <button class="btn btn-ghost btn-block" type="button" id="account-cancel">${esc(t('account.cancel'))}</button>
+        </div>
+      </form>
+    </section>` : `
+    <section class="card" style="margin-top:14px">
+      <h2 >${esc(t('account.details'))}</h2>
+      <div style="display:grid;gap:10px;margin-top:12px">
+        ${line(t('field.name'), shown(state.profile?.full_name || name))}
+        ${line(t('field.university'), shown(state.profile?.university_name))}
+        ${line(t('field.faculty'), shown(state.profile?.faculty_name))}
+        ${line(t('field.year'), shown(yearShown))}
+        ${line(t('field.phone'), shown(phone), 'ltr')}
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button class="btn btn-ghost btn-block" type="button" id="account-edit">${esc(t('account.edit'))}</button>
+      </div>
+    </section>`;
+
+  const access = latestAccess();
+  const accessRows = state.isAdmin ? '' : state.specialties.map((specialty) => {
+    const training = trainingFor(specialty.id);
+    const request = access.get(specialty.id) || null;
+    if (!training && !request) return '';
+    const specialtyLabel = esc(specialtyName(specialty));
+    if (training) {
+      return `<div class="list-row">
+            <div class="mark">${esc(initial(specialtyLabel))}</div>
+            <div class="body"><b>${specialtyLabel}</b><span>${esc(t('account.specialtyOpened'))}</span></div>
+            <span class="chip chip--ok">${esc(t('chip.open'))}</span>
+          </div>`;
+    }
+    if (request.status === 'REJECTED') {
+      return `<div class="list-row">
+            <div class="mark mark--locked">${esc(initial(specialtyLabel))}</div>
+            <div class="body"><b>${specialtyLabel}</b><span>${esc(request.decision_note || t('home.rowRejected'))}</span></div>
+            <span class="chip chip--soft">${esc(t('account.specialtyRefused'))}</span>
+          </div>`;
+    }
+    return `<div class="list-row">
+            <div class="mark">${esc(initial(specialtyLabel))}</div>
+            <div class="body"><b>${specialtyLabel}</b><span>${esc(t('home.rowPending'))}</span></div>
+            <span class="chip chip--wait">${esc(t('chip.review'))}</span>
+          </div>`;
+  }).join('');
+
+  const docs = state.documents || [];
+  const documentRows = docs.map((row) => `
+        <div class="list-row">
+          <div class="mark">${esc(initial(t('doc.' + row.document_type) || t('doc.default')))}</div>
+          <div class="body"><b>${esc(t('doc.' + row.document_type))}</b><span>${esc(t('account.docLocked'))}</span></div>
+          ${row.status === 'APPROVED' ? `<span class="chip chip--ok">${esc(t('docStatus.APPROVED'))}</span>` : row.status === 'REJECTED' ? `<span class="chip chip--soft">${esc(t('docStatus.REJECTED'))}</span>` : `<span class="chip chip--wait">${esc(t('docStatus.PENDING'))}</span>`}
+        </div>`).join('');
+
   shell(`
     <h1 class="page">${esc(t('account.title'))}</h1>
     <section class="card" style="margin-top:14px">
@@ -1309,10 +1430,19 @@ async function renderAccount() {
         </div>
       </div>
       <div style="display:grid;gap:10px;margin-top:16px">
-        <div style="display:flex;justify-content:space-between;gap:12px"><span class="sub">${esc(t('account.role'))}</span><b>${esc(role)}</b></div>
-        ${study ? `<div style="display:flex;justify-content:space-between;gap:12px"><span class="sub">${esc(t('account.study'))}</span><b style="text-align:end">${esc(study)}</b></div>` : ''}
+        ${line(t('account.role'), esc(role))}
       </div>
     </section>
+    ${state.isAdmin ? `<section class="card" style="margin-top:14px"><p class="sub">${esc(t('account.adminNote'))}</p></section>` : detailsCard}
+    ${state.isAdmin ? '' : `<section class="card" style="margin-top:14px">
+      <h2 >${esc(t('account.specialties'))}</h2>
+      ${accessRows ? `<div class="list" style="margin-top:12px">${accessRows}</div>` : `<p class="sub" style="margin-top:8px">${esc(t('account.specialtiesEmpty'))}</p>`}
+      <p class="caption" style="margin-top:10px">${esc(t('account.specialtiesNote'))}</p>
+    </section>
+    <section class="card" style="margin-top:14px">
+      <h2 >${esc(t('account.documents'))}</h2>
+      ${docs.length ? `<div class="list" style="margin-top:12px">${documentRows}</div>` : `<p class="sub" style="margin-top:8px">${esc(t('account.docMissing'))}</p>`}
+    </section>`}
     <section class="card" style="margin-top:14px">
       <p class="sub">${esc(t('account.signOutLede'))}</p>
       <div class="actions">
@@ -1321,6 +1451,74 @@ async function renderAccount() {
     </section>
   `, { tabbar: tabbar('account') });
   bindCommon();
+
+  document.querySelector('#account-edit')?.addEventListener('click', () => {
+    state.accountEdit = true;
+    notice(null);
+    renderAccount();
+  });
+  document.querySelector('#account-cancel')?.addEventListener('click', () => {
+    state.accountEdit = false;
+    notice(null);
+    renderAccount();
+  });
+  document.querySelector('#account-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const fullName = String(document.querySelector('#acc-name')?.value || '').trim();
+    const university = String(document.querySelector('#acc-university')?.value || '').trim();
+    const faculty = String(document.querySelector('#acc-faculty')?.value || '').trim();
+    const year = Number(document.querySelector('#acc-year')?.value || 0);
+    const nextPhone = String(document.querySelector('#acc-phone')?.value || '').replace(/[^0-9]/g, '');
+    if (fullName.length < 2 || university.length < 2 || faculty.length < 2 || !year) {
+      notice(t('account.fillAll'), 'error');
+      return;
+    }
+    if (nextPhone && !/^01[0-9]{9}$/.test(nextPhone)) {
+      notice(t('field.phoneInvalid'), 'error');
+      return;
+    }
+    if (demo) {
+      state.profile = { ...state.profile, full_name: fullName, university_name: university, faculty_name: faculty, year_of_study: year, contact_phone: nextPhone || state.profile?.contact_phone || '' };
+      state.accountEdit = false;
+      notice(t('account.saved'), 'ok');
+      return renderAccount();
+    }
+    const saved = await supabase.rpc('update_current_trainee_profile', {
+      p_full_name: fullName,
+      p_university_name: university,
+      p_faculty_name: faculty,
+      p_year_of_study: year
+    });
+    if (saved.error) {
+      notice(friendlyError(saved.error, 'account.saveFailed'), 'error');
+      return;
+    }
+    if (nextPhone && nextPhone !== phone) {
+      const phoneSaved = await supabase.rpc('set_my_contact_phone', { p_phone: nextPhone });
+      if (phoneSaved.error) {
+        notice(friendlyError(phoneSaved.error, 'account.saveFailed'), 'error');
+        return;
+      }
+    }
+    state.accountEdit = false;
+    notice(t('account.saved'), 'ok');
+    await loadTraineeData();
+    await renderAccount();
+  });
+}
+
+// The usual medical years have names; anything else the profile can hold (1 to 12) falls
+// back to "year n" rather than inventing a name for it.
+function yearLabel(year) {
+  return ['4', '5', '6', '7'].includes(String(year)) ? t('year.' + year) : t('admin.yearLine', { n: year });
+}
+
+// The year of study the profile can hold is 1 to 12; the picker offers the usual
+// medical years and always includes whatever the profile already says.
+function yearOptions(current) {
+  const usual = [4, 5, 6, 7];
+  if (current && !usual.includes(current)) usual.push(current);
+  return usual.sort((a, b) => a - b);
 }
 
 // Tell the reviewer a request is waiting. Best effort: the request itself already
@@ -1804,7 +2002,7 @@ async function loadTraineeData() {
   const [accessResult, trainingResult, traineeResult, documentResult] = await Promise.all([
     supabase.from('trainee_specialty_access').select('id,status,specialty_id,requested_at,decided_at,decision_note,enrollment_id,specialties(name_ar,name_en)').order('requested_at', { ascending: false }),
     supabase.from('training_enrollments').select('id,status,kind,specialty_id,starts_at,specialties(name_ar,name_en),logbook_instances(id,status,logbook_template_versions(template_definition))').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false }),
-    supabase.from('trainee_profiles').select('university_name,faculty_name,year_of_study').eq('profile_id', state.user.id).maybeSingle(),
+    supabase.from('trainee_profiles').select('university_name,faculty_name,year_of_study,contact_phone').eq('profile_id', state.user.id).maybeSingle(),
     supabase.from('verification_documents').select('id,document_type,status,object_path,created_at').eq('trainee_profile_id', state.user.id).order('created_at', { ascending: false })
   ]);
   const failed = [accessResult, trainingResult, traineeResult, documentResult].find((result) => result.error);
@@ -1960,10 +2158,11 @@ async function boot() {
   if (demo) {
     if (params.get('as') === 'signup') { state.route = 'signup'; return renderSignup(); }
     state.user = { id: 'demo', email: 'demo@mentoro' };
-    state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', year_of_study: 5 };
+    state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', faculty_name: 'كلية الطب', year_of_study: 5, contact_phone: '01012345678' };
     state.isAdmin = params.get('as') === 'admin';
     if (state.isAdmin) { await loadAdminData(); state.route = 'admin'; return renderAdmin(); }
     await loadTraineeData();
+    if (params.get('as') === 'account') { state.route = 'account'; return renderAccount(); }
     state.route = 'home';
     return renderHome();
   }
