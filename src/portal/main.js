@@ -2480,7 +2480,10 @@ async function loadAdminData() {
     .select('id,slug,name_ar,name_en,is_active,logbook_templates(id,slug,is_active,logbook_template_versions(id,version_number,status,is_assignable,template_definition))')
     .order('name_en');
   if (catalogueError) state.adminError = t('admin.loadFailed');
-  state.catalogue = (catalogueRows || []).map((row) => {
+  // A specialty that is not active has been retired. It must not appear in the admin list at
+  // all, so a retired copy cannot be seen or re-opened from the UI by mistake. Active
+  // specialties, which is every specialty that is in use, are unaffected.
+  state.catalogue = (catalogueRows || []).filter((row) => row.is_active !== false).map((row) => {
     const templates = (Array.isArray(row.logbook_templates) ? row.logbook_templates : [row.logbook_templates]).filter(Boolean);
     let best = null;
     templates.forEach((template) => {
