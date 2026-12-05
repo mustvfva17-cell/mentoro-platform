@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c91f33">
-  <title>MENTORO · Rheumatology Logbook</title>
+  <title>MENTORO · Vascular Surgery Logbook</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./flow.css">
   <link rel="stylesheet" href="../shared/license.css">
   <script>
-    document.documentElement.dataset.specialty = "rheumatology";
+    document.documentElement.dataset.specialty = "vascular-surgery";
     try {
       const savedTheme = localStorage.getItem("mentoro_theme");
       document.documentElement.dataset.theme = savedTheme || "light";
@@ -19,8 +19,8 @@
 <body>
 <div class="app-shell">
   <aside class="sidebar">
-    <a class="brand" href="#" aria-label="MENTORO Rheumatology">
-      <img class="brand-logo" src="./mentoro_logo.png" alt="MENTORO logo"><small>Rheumatology logbook</small>
+    <a class="brand" href="#" aria-label="MENTORO Vascular Surgery">
+      <img class="brand-logo" src="./mentoro_logo.png" alt="MENTORO logo"><small>Vascular Surgery logbook</small>
     </a>
     <div class="nav-label">Workspace</div>
     <nav class="navigation">
@@ -41,7 +41,7 @@
 
   <main class="main-area" id="workspace">
     <header class="topbar">
-      <div><div class="crumb">MENTORO <span>/</span> Rheumatology</div><div class="mobile-title">Rheumatology logbook</div></div>
+      <div><div class="crumb">MENTORO <span>/</span> Vascular Surgery</div><div class="mobile-title">Vascular Surgery logbook</div></div>
       <div class="top-actions"><span id="syncStatus" class="sync-status">Local preview</span><button class="button secondary theme-toggle" id="themeButton">Dark mode</button><button class="button primary" id="quickAddButton">+ Log activity</button></div>
     </header>
 
@@ -49,7 +49,7 @@
     <div class="readonly-banner" id="readonlyBanner" hidden>This logbook is in read-only mode.</div>
 
     <section class="view active" id="view-dashboard">
-      <div class="eyebrow">Clinical logbook</div><h1>Rheumatology</h1>
+      <div class="eyebrow">Clinical logbook</div><h1>Vascular Surgery</h1>
       <p class="intro">A record of clinical exposure, meaningful cases, procedures, emergencies, and learning progress.</p>
       <div class="stat-grid">
         <article class="stat-card"><span>Sessions</span><strong id="statSessions">0</strong><small id="latestSession">No sessions yet</small></article>
@@ -58,7 +58,7 @@
         <article class="stat-card"><span>Roadmap coverage</span><strong id="statCoverage">0%</strong><small id="coverageText">0 items logged</small></article>
       </div>
       <div class="dashboard-grid">
-        <article class="panel hero-panel"><div class="eyebrow">MENTORO · Rheumatology</div><h2>Log what actually happened.</h2><p>Capture meaningful exposure as it happens. Link learning to the roadmap and review your progress over time.</p><div class="button-row"><button class="button primary" id="quickAddHero">+ Log today's exposure</button><button class="button secondary" data-go="roadmap">View roadmap</button></div></article>
+        <article class="panel hero-panel"><div class="eyebrow">MENTORO · Vascular Surgery</div><h2>Log what actually happened.</h2><p>Capture meaningful exposure as it happens. Link learning to the roadmap and review your progress over time.</p><div class="button-row"><button class="button primary" id="quickAddHero">+ Log today's exposure</button><button class="button secondary" data-go="roadmap">View roadmap</button></div></article>
         <article class="panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Latest saved records</p></div></div><div id="recentActivity" class="activity-list"><p class="muted">Nothing logged yet.</p></div></article>
       </div>
       <article class="panel"><div class="panel-heading"><div><h2>Next focus</h2><p>Open Core items in your clinical roadmap</p></div><button class="button secondary" data-go="roadmap">View roadmap</button></div><div id="nextFocus" class="focus-list"></div></article>
@@ -104,7 +104,7 @@
   </main>
 </div>
 
-<dialog id="entryDialog"><form id="entryForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">Rheumatology logbook</div><h2 id="dialogTitle">New entry</h2></div><button type="button" class="icon-button" id="dialogClose" aria-label="Close">×</button></div><div id="dialogFields" class="dialog-fields"></div><div class="dialog-actions"><button type="button" class="button secondary" id="dialogCancel">Cancel</button><button type="submit" class="button primary">Save entry</button></div></form></dialog>
+<dialog id="entryDialog"><form id="entryForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">Vascular Surgery logbook</div><h2 id="dialogTitle">New entry</h2></div><button type="button" class="icon-button" id="dialogClose" aria-label="Close">×</button></div><div id="dialogFields" class="dialog-fields"></div><div class="dialog-actions"><button type="button" class="button secondary" id="dialogCancel">Cancel</button><button type="submit" class="button primary">Save entry</button></div></form></dialog>
 
 <script src="../shared/license-runtime.js" defer></script>
 <script src="./app.js" defer></script>
