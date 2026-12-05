@@ -60,7 +60,16 @@ const STRINGS = {
     'home.request': 'اطلب الوصول', 'home.caption': '{university} · سنة {year}',
     'chip.approved': 'معتمد', 'chip.open': 'مفتوح', 'chip.review': 'قيد المراجعة',
     'admin.eyebrow': 'لوحة الإدارة', 'admin.title': 'الطلبات',
-    'admin.lede': 'كل طلب هنا ينتظر قرارك. الموافقة تفتح لوجبوك التخصص فورًا.',
+    'admin.lede': 'كل متدرب هنا في صف واحد. افتح ملفه لترى كل تخصصاته وتقرر في كل واحد على حدة.',
+    'admin.backToList': 'رجوع إلى الطلبات والمتدربين',
+    'admin.profileLede': 'كل تخصص على حدة، بحالته وأدواته.',
+    'admin.specialtiesHeading': 'التخصصات', 'admin.cardHeading': 'بطاقة الجامعة',
+    'admin.noSpecialties': 'لا تخصصات مسجّلة على هذا الحساب.',
+    'admin.accountVerified': 'الحساب موثّق', 'admin.accountPending': 'الحساب قيد التوثيق', 'admin.accountRejected': 'التوثيق مرفوض',
+    'admin.stateRequested': 'قيد المراجعة', 'admin.stateApproved': 'معتمد', 'admin.stateOpen': 'اللوجبوك مفتوح',
+    'admin.stateRejected': 'مرفوض', 'admin.stateRevoked': 'ملغى',
+    'admin.requestedWhen': 'طُلب {when}', 'admin.decidedWhen': 'القرار {when}', 'admin.reasonLine': 'السبب: {note}',
+    'admin.openProfile': 'افتح الملف',
     'admin.tabRequests': 'الطلبات · {n}', 'admin.tabTrainees': 'المتدربون · {n}',
     'admin.tabSpecialties': 'التخصصات · {n}', 'admin.specialtyTitle': 'التخصصات', 'admin.specialtyLede': 'كل تخصص وحالته. الفتح ينشر نسخة اللوجبوك ويجعلها قابلة للتخصيص، فيظهر زر الطلب للمتدربين.',
     'admin.specialtyOpen': 'افتح للمتدربين', 'admin.specialtyOpenConfirm': 'فتح {specialty} للمتدربين؟ سيصبح لوجبوكه متاحًا للطلب.',
@@ -298,7 +307,16 @@ const STRINGS = {
     'home.request': 'Request access', 'home.caption': '{university} · year {year}',
     'chip.approved': 'Approved', 'chip.open': 'Open', 'chip.review': 'Under review',
     'admin.eyebrow': 'Admin', 'admin.title': 'Requests',
-    'admin.lede': 'Everyone here is waiting on your decision. Approval opens the specialty logbook immediately.',
+    'admin.lede': 'One row per trainee. Open a profile to see every specialty they asked for and decide on each one.',
+    'admin.backToList': 'Back to requests and trainees',
+    'admin.profileLede': 'Every specialty on its own, with its state and its controls.',
+    'admin.specialtiesHeading': 'Specialties', 'admin.cardHeading': 'University card',
+    'admin.noSpecialties': 'No specialties on this account yet.',
+    'admin.accountVerified': 'Account verified', 'admin.accountPending': 'Account under verification', 'admin.accountRejected': 'Verification refused',
+    'admin.stateRequested': 'Under review', 'admin.stateApproved': 'Approved', 'admin.stateOpen': 'Logbook open',
+    'admin.stateRejected': 'Refused', 'admin.stateRevoked': 'Revoked',
+    'admin.requestedWhen': 'Requested {when}', 'admin.decidedWhen': 'Decided {when}', 'admin.reasonLine': 'Reason: {note}',
+    'admin.openProfile': 'Open profile',
     'admin.tabRequests': 'Requests · {n}', 'admin.tabTrainees': 'Trainees · {n}',
     'admin.tabSpecialties': 'Specialties · {n}', 'admin.specialtyTitle': 'Specialties', 'admin.specialtyLede': 'Every specialty and where it stands. Opening one publishes its logbook version and makes it assignable, so trainees can request it.',
     'admin.specialtyOpen': 'Open to trainees', 'admin.specialtyOpenConfirm': 'Open {specialty} to trainees? Its logbook becomes requestable.',
@@ -1977,8 +1995,12 @@ async function openSpecialty(specialtyId, button) {
 
 async function renderAdmin() {
   state.route = 'admin';
-  const queue = state.queue.filter((item) => item.status === 'REQUESTED');
-  const approved = state.queue.filter((item) => item.status === 'APPROVED');
+  state.profileId = null;
+  // One row per trainee, not one per specialty request. The counter used to count enrollment
+  // rows, so eight students with thirteen requests read as thirteen trainees.
+  const trainees = state.trainees || [];
+  const queue = trainees.filter((entry) => entry.pending.length).sort((a, b) => String(pendingSince(a)).localeCompare(String(pendingSince(b))));
+  const approved = trainees.filter((entry) => entry.approved.length).sort((a, b) => String(b.lastDecided || '').localeCompare(String(a.lastDecided || '')));
   const list = state.adminTab === 'queue' ? queue : approved;
   const cardCount = (state.cards || []).length;
 
@@ -1994,12 +2016,9 @@ async function renderAdmin() {
       <button class="tab ${state.adminTab === 'catalogue' ? 'is-active' : ''}" type="button" data-tab="catalogue">${esc(t('admin.tabSpecialties', { n: num(state.catalogue.filter((row) => !isSpecialtyOpen(row)).length) }))}</button>
     </div>
 
-    ${state.waFollowUp ? `<a class="card wa-card" href="${esc(state.waFollowUp.href)}" target="_blank" rel="noopener noreferrer" style="margin-top:14px;display:block;text-decoration:none">
-      <b>${esc(t('admin.waSend'))}</b>
-      <span class="sub">${esc(t('admin.waHint'))}</span>
-    </a>` : ''}
+    ${state.waFollowUp ? waFollowUpCard() : ''}
     ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'cards' ? cardsList()
-      : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? list.map((item) => (state.adminTab === 'queue' ? requestCard(item) : traineeCard(item))).join('')
+      : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? list.map((entry) => (state.adminTab === 'queue' ? traineeRequestCard(entry) : traineeRow(entry))).join('')
       : emptyState(state.adminTab === 'queue'
         ? {
             icon: ICON.inbox,
@@ -2017,11 +2036,105 @@ async function renderAdmin() {
   `, { tabbar: tabbar('admin') });
 
   bindCommon();
+  bindAdminEvents();
+  if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
+}
+
+// The outcome message stays one tap away after a decision, on whichever screen is showing.
+function waFollowUpCard() {
+  return `<a class="card wa-card" href="${esc(state.waFollowUp.href)}" target="_blank" rel="noopener noreferrer" style="margin-top:14px;display:block;text-decoration:none">
+      <b>${esc(t('admin.waSend'))}</b>
+      <span class="sub">${esc(t('admin.waHint'))}</span>
+    </a>`;
+}
+
+async function openTrainee(traineeId) {
+  if (!traineeById(traineeId)) return;
+  state.profileId = traineeId;
+  state.route = 'trainee';
+  window.scrollTo({ top: 0 });
+  await renderTraineeProfile();
+}
+
+// A decision reloads the data and re-renders whatever the admin is looking at: the list, or
+// the trainee profile they decided from.
+async function refreshAdminView() {
+  if (state.route === 'trainee' && state.profileId) return renderTraineeProfile();
+  return renderAdmin();
+}
+
+// One trainee: who they are, their university card, and every specialty they asked for with
+// the decision controls for each. This is the screen the list opens into, so a trainee with
+// several specialties is one person with several decisions instead of several people.
+async function renderTraineeProfile() {
+  const trainee = traineeById(state.profileId);
+  if (!trainee) return renderAdmin();
+  state.route = 'trainee';
+  const profile = trainee.profile || {};
+  const details = trainee.trainee || {};
+  const name = profile.full_name || profile.email || '';
+  const accountStatus = profile.account_status || '';
+  const statusChip = accountStatus === 'VERIFIED'
+    ? `<span class="chip chip--ok">${esc(t('admin.accountVerified'))}</span>`
+    : accountStatus === 'REJECTED'
+      ? `<span class="chip chip--red">${esc(t('admin.accountRejected'))}</span>`
+      : `<span class="chip chip--soft">${esc(t('admin.accountPending'))}</span>`;
+  const groups = specialtyGroupsOf(trainee);
+
+  shell(`
+    <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
+    <button class="link-quiet" type="button" data-back-admin>${esc(t('admin.backToList'))}</button>
+    <h1 class="page" style="margin-top:8px">${esc(name)}</h1>
+    <p class="lede">${esc(t('admin.profileLede'))}</p>
+
+    <section class="card card--lead">
+      <div class="profile-head">
+        <div class="mark">${esc(initial(name))}</div>
+        <div class="body">
+          <b>${esc(name)}</b>
+          <span>${esc(profileLine(details) || t('admin.incomplete'))}</span>
+        </div>
+      </div>
+      <div class="req-meta" style="margin-top:12px">
+        ${profile.email ? `<span class="sub" dir="ltr">${esc(profile.email)}</span>` : ''}
+        ${details.contact_phone ? `<span class="sub" dir="ltr">${esc(details.contact_phone)}</span>` : ''}
+        ${statusChip}
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>${esc(t('admin.specialtiesHeading'))}</h2>
+      <span>${esc(countPhrase('specialties', trainee.access.length))}</span>
+    </div>
+    ${groups.length
+      ? groups.map((group) => specialtyGroupCard(group, trainee)).join('')
+      : `<div class="empty"><p class="empty-title">${esc(t('admin.noSpecialties'))}</p></div>`}
+
+    <div class="section-head"><h2>${esc(t('admin.cardHeading'))}</h2></div>
+    ${(trainee.documents || []).length
+      ? `<ul class="doc-list">${trainee.documents.map((doc) => documentRow(doc, trainee)).join('')}</ul><p class="hint">${esc(t('admin.imageHint'))}</p>`
+      : `<p class="hint">${esc(t('admin.noDocs'))}</p>`}
+    ${state.waFollowUp ? waFollowUpCard() : ''}
+    ${noticeMarkup()}
+  `, { tabbar: tabbar('admin') });
+
+  bindCommon();
+  bindAdminEvents();
+}
+
+function bindAdminEvents() {
   document.querySelectorAll('[data-tab]').forEach((button) => {
     button.addEventListener('click', async () => {
       state.adminTab = button.dataset.tab;
+      state.profileId = null;
       await renderAdmin();
     });
+  });
+  document.querySelectorAll('[data-open-trainee]').forEach((button) => {
+    button.addEventListener('click', () => openTrainee(button.dataset.openTrainee));
+  });
+  document.querySelectorAll('[data-back-admin]').forEach((button) => {
+    button.addEventListener('click', () => { state.profileId = null; renderAdmin(); });
   });
   document.querySelectorAll('[data-review-doc]').forEach((button) => {
     button.addEventListener('click', () => reviewDocument(button.dataset.reviewDoc, button.dataset.trainee, button.dataset.decision, button));
@@ -2043,7 +2156,7 @@ async function renderAdmin() {
     button.addEventListener('click', () => revoke(button.dataset.revoke, button));
   });
   document.querySelectorAll('[data-goto-cards]').forEach((button) => {
-    button.addEventListener('click', async () => { state.adminTab = 'cards'; await renderAdmin(); });
+    button.addEventListener('click', async () => { state.adminTab = 'cards'; state.profileId = null; await renderAdmin(); });
   });
   document.querySelectorAll('[data-id-card]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -2058,7 +2171,6 @@ async function renderAdmin() {
   document.querySelectorAll('[data-view-doc]').forEach((button) => {
     button.addEventListener('click', () => openVerificationImage(button.dataset.viewDoc, button));
   });
-  if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
 }
 
 // Ask Storage for a 60-second signed URL and open it in a new tab. The URL is never
@@ -2122,7 +2234,7 @@ function cardsList() {
       </div>
       <p class="sub">${esc(profileLine(trainee) || t('admin.incomplete'))}</p>
       <p class="sub" dir="ltr" style="text-align:start">${esc(profile.email || '')}${trainee.contact_phone ? ' · ' + esc(trainee.contact_phone) : ''}</p>
-      <ul class="doc-list">${item.documents.map((doc) => documentRow(doc, item)).join('')}</ul>
+      <ul class="doc-list">${item.documents.map((doc) => documentRow(doc, { id: item.trainee_profile_id, profile })).join('')}</ul>
       <p class="hint">${esc(t('admin.imageHint'))}</p>
     </article>`;
   }).join('');
@@ -2139,53 +2251,176 @@ function cardState(item) {
 // A specialty is approved only for a verified trainee. One switch, so the rule is easy to find.
 const REQUIRE_VERIFIED_FOR_SPECIALTY = true;
 
-function requestCard(item) {
-  const specialty = item.specialties || {};
-  const profile = item.profiles || {};
-  const trainee = item.trainee_profiles || {};
+// The access table keeps one row per specialty a trainee asked for, so every admin screen
+// groups those rows by the person. Nothing is collapsed: a specialty asked for twice keeps
+// both rows and both sets of controls, so no decision is hidden behind another one.
+function groupTrainees(rows) {
+  const byId = new Map();
+  (rows || []).forEach((row) => {
+    const id = row.trainee_profile_id;
+    if (!id) return;
+    if (!byId.has(id)) byId.set(id, { id, profile: null, trainee: null, documents: [], access: [] });
+    const entry = byId.get(id);
+    entry.access.push(row);
+    if (!entry.profile && row.profiles) entry.profile = row.profiles;
+    if (!entry.trainee && row.trainee_profiles) entry.trainee = row.trainee_profiles;
+    if (!entry.documents.length && (row.documents || []).length) entry.documents = row.documents;
+  });
+  return [...byId.values()].map((entry) => {
+    const pending = entry.access.filter((row) => row.status === 'REQUESTED');
+    const approved = entry.access.filter((row) => row.status === 'APPROVED');
+    return {
+      ...entry,
+      pending,
+      approved,
+      lastDecided: approved.reduce((latest, row) => (!latest || String(row.decided_at || '') > String(latest) ? row.decided_at : latest), null)
+    };
+  });
+}
+
+const traineeById = (id) => (state.trainees || []).find((entry) => entry.id === id) || null;
+
+// Oldest request first, so the queue stays a queue of people rather than of specialties.
+const pendingSince = (entry) => entry.pending.reduce((earliest, row) => (!earliest || String(row.requested_at || '') < earliest ? row.requested_at : earliest), null) || '';
+
+// One card per trainee waiting on a decision. A trainee with one pending specialty keeps the
+// one-tap approve and reject they had; a trainee with several opens into their profile, where
+// each specialty is decided on its own.
+function traineeRequestCard(trainee) {
+  const profile = trainee.profile || {};
+  const details = trainee.trainee || {};
   const name = profile.full_name || profile.email || '';
-  const meta = profileLine(trainee);
-  const cardNow = cardState(item);
+  const cardNow = cardState({ profiles: profile, documents: trainee.documents });
   const cardOk = cardNow === 'ok';
-  const published = !state.publishable || state.publishable.has(item.specialty_id);
-  const canApprove = published && (cardOk || !REQUIRE_VERIFIED_FOR_SPECIALTY);
-  const repeatRequest = item.request_note === 'REPEAT_REQUEST';
+  const single = trainee.pending.length === 1 ? trainee.pending[0] : null;
+  const published = single ? (!state.publishable || state.publishable.has(single.specialty_id)) : true;
+  const canApprove = Boolean(single) && published && (cardOk || !REQUIRE_VERIFIED_FOR_SPECIALTY);
+  const repeat = trainee.pending.some((row) => row.request_note === 'REPEAT_REQUEST');
+  const phone = details.contact_phone;
   return `<article class="card req-card">
     <div class="req-head">
       <b>${esc(name)}</b>
-      <span class="chip chip--wait">${esc(specialtyName(specialty))}</span>
+      <span class="chip chip--wait">${esc(countPhrase('requests', trainee.pending.length))}</span>
     </div>
-    <p class="sub">${esc(meta || t('admin.incomplete'))}</p>
-    ${repeatRequest ? `<div class="req-meta" style="margin-top:8px"><span class="chip chip--red">${esc(t('admin.reRequest'))}</span></div>` : ''}
-    <p class="sub" dir="ltr" style="text-align:start">${esc(profile.email || '')}${trainee.contact_phone ? ' · ' + esc(trainee.contact_phone) : ''}</p>
+    <p class="sub">${esc(profileLine(details) || t('admin.incomplete'))}</p>
+    <div class="req-meta" style="margin-top:8px">
+      ${trainee.pending.map((row) => `<span class="chip chip--wait">${esc(specialtyName(row.specialties || {}))}</span>`).join('')}
+      ${repeat ? `<span class="chip chip--red">${esc(t('admin.reRequest'))}</span>` : ''}
+    </div>
+    <p class="sub" dir="ltr" style="text-align:start;margin-top:8px">${esc(profile.email || '')}${phone ? ' · ' + esc(phone) : ''}</p>
     <div class="req-meta" style="margin-top:8px">
       <span class="sub">${esc(t('admin.cardStatus'))}</span>
       <span class="chip chip--${cardOk ? 'ok' : cardNow === 'rejected' ? 'red' : 'soft'}">${esc(t(cardOk ? 'admin.cardOk' : cardNow === 'pending' ? 'admin.cardPending' : cardNow === 'rejected' ? 'admin.cardRejected' : 'admin.cardNone'))}</span>
       ${cardOk ? '' : `<button class="link-quiet" type="button" data-goto-cards>${esc(t('admin.cardGo'))}</button>`}
     </div>
-    <div class="req-actions">
+    ${single ? `<div class="req-actions">
       ${canApprove
-        ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(item.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
+        ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(single.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
         : `<button class="btn btn-blocked btn-sm" type="button" disabled aria-disabled="true">${esc(t('admin.approve'))}</button>`}
-      <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(item.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
+      <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(single.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
     </div>
-    ${!published ? `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>` : !canApprove ? `<p class="hint hint--warn">${esc(t('admin.approveNeedsCard'))}</p>` : ''}
-    ${trainee.contact_phone
-      ? `<a class="link-quiet" href="${esc(waLink(trainee.contact_phone, waText('NUDGE', { name, specialty: specialtyName(specialty) })))}" target="_blank" rel="noopener noreferrer">${esc(t('admin.waNudge'))}</a>`
+    <button class="link-quiet" type="button" data-open-trainee="${esc(trainee.id)}" style="margin-top:10px">${esc(t('admin.openProfile'))}</button>`
+      : `<div class="req-actions"><button class="btn btn-primary btn-sm" type="button" data-open-trainee="${esc(trainee.id)}">${esc(t('admin.openProfile'))}</button></div>`}
+    ${single && !published ? `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>` : single && !canApprove ? `<p class="hint hint--warn">${esc(t('admin.approveNeedsCard'))}</p>` : ''}
+    ${phone
+      ? `<a class="link-quiet" href="${esc(waLink(phone, waText('NUDGE', { name, specialty: specialtyName(trainee.pending[0].specialties || {}) })))}" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:8px">${esc(t('admin.waNudge'))}</a>`
       : `<p class="hint">${esc(t('admin.waNoPhone'))}</p>`}
   </article>`;
+}
+
+// One row per approved trainee, with every specialty they hold. The controls live in the
+// profile they open into.
+function traineeRow(trainee) {
+  const profile = trainee.profile || {};
+  const name = profile.full_name || profile.email || '';
+  const chips = trainee.approved.map((row) => `<span class="chip chip--ok">${esc(specialtyName(row.specialties || {}))}</span>`).join('');
+  return `<div class="list-row list-row--trainee">
+    <div class="mark">${esc(initial(name))}</div>
+    <div class="body">
+      <b>${esc(name)}</b>
+      <span>${esc(countPhrase('specialties', trainee.approved.length))}${trainee.lastDecided ? ' · ' + esc(t('admin.decidedWhen', { when: relativeTime(trainee.lastDecided) })) : ''}</span>
+    </div>
+    <button class="link-quiet" type="button" data-open-trainee="${esc(trainee.id)}">${esc(t('admin.openProfile'))}</button>
+    <div class="req-meta" style="flex:1 0 100%">${chips}</div>
+  </div>`;
+}
+
+const ACCESS_ORDER = { REQUESTED: 0, APPROVED: 1, REJECTED: 2, REVOKED: 3 };
+
+function specialtyGroupsOf(trainee) {
+  const map = new Map();
+  trainee.access.forEach((row) => {
+    const key = row.specialty_id || row.id;
+    if (!map.has(key)) map.set(key, { specialty: row.specialties || {}, rows: [] });
+    map.get(key).rows.push(row);
+  });
+  return [...map.values()].sort((a, b) => {
+    const rank = (group) => Math.min(...group.rows.map((row) => ACCESS_ORDER[row.status] ?? 9));
+    return rank(a) - rank(b) || specialtyName(a.specialty).localeCompare(specialtyName(b.specialty));
+  });
+}
+
+function accessChip(row) {
+  if (row.status === 'REQUESTED') return `<span class="chip chip--wait">${esc(t('admin.stateRequested'))}</span>`;
+  if (row.status === 'APPROVED') return `<span class="chip chip--ok">${esc(t(row.enrollment_id ? 'admin.stateOpen' : 'admin.stateApproved'))}</span>`;
+  if (row.status === 'REVOKED') return `<span class="chip chip--soft">${esc(t('admin.stateRevoked'))}</span>`;
+  return `<span class="chip chip--red">${esc(t('admin.stateRejected'))}</span>`;
+}
+
+function specialtyGroupCard(group, trainee) {
+  return `<article class="card req-card">
+    <div class="req-head"><b>${esc(specialtyName(group.specialty))}</b></div>
+    ${group.rows.map((row) => accessRow(row, trainee, group.specialty)).join('')}
+  </article>`;
+}
+
+// Every control the admin had per request, kept per specialty: approve, reject, revoke, the
+// WhatsApp message, and the reason a decision carried.
+function accessRow(row, trainee, specialty) {
+  const profile = trainee.profile || {};
+  const details = trainee.trainee || {};
+  const name = profile.full_name || profile.email || '';
+  const cardOk = cardState({ profiles: profile, documents: trainee.documents }) === 'ok';
+  const published = !state.publishable || state.publishable.has(row.specialty_id);
+  const canApprove = published && (cardOk || !REQUIRE_VERIFIED_FOR_SPECIALTY);
+  const when = [
+    row.requested_at ? t('admin.requestedWhen', { when: relativeTime(row.requested_at) }) : '',
+    row.decided_at ? t('admin.decidedWhen', { when: relativeTime(row.decided_at) }) : ''
+  ].filter(Boolean).join(' · ');
+  const phone = details.contact_phone;
+  const wa = phone
+    ? (row.status === 'REQUESTED' ? waLink(phone, waText('NUDGE', { name, specialty: specialtyName(specialty) }))
+      : row.status === 'APPROVED' ? waLink(phone, waText('APPROVE', { name, specialty: specialtyName(specialty) }))
+        : '')
+    : '';
+  return `<div class="access-row">
+    <div class="access-meta">
+      ${accessChip(row)}
+      <span class="access-note">${esc(when)}</span>
+    </div>
+    ${row.decision_note ? `<p class="access-note">${esc(t('admin.reasonLine', { note: row.decision_note }))}</p>` : ''}
+    ${row.status === 'REQUESTED' ? `<div class="req-actions">
+      ${canApprove
+        ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(row.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
+        : `<button class="btn btn-blocked btn-sm" type="button" disabled aria-disabled="true">${esc(t('admin.approve'))}</button>`}
+      <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(row.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
+    </div>` : ''}
+    ${row.status === 'APPROVED' ? `<div class="req-actions"><button class="btn btn-ghost btn-sm btn-danger" type="button" data-revoke="${esc(row.id)}">${esc(t('admin.revoke'))}</button></div>` : ''}
+    ${row.status === 'REQUESTED' && !published ? `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>` : row.status === 'REQUESTED' && !canApprove ? `<p class="hint hint--warn">${esc(t('admin.approveNeedsCard'))}</p>` : ''}
+    ${wa ? `<a class="link-quiet" href="${esc(wa)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px">${esc(t('admin.waNudge'))}</a>` : ''}
+  </div>`;
 }
 
 // A verification document is its own decision, and it is the one that turns an account
 // from PENDING_VERIFICATION into VERIFIED. It used to be visible on the card and
 // undecidable anywhere, so a trainee could hold an open logbook and a card that said
 // قيد المراجعة forever.
-function documentRow(doc, item) {
-  const awaiting = ['PENDING_VERIFICATION', 'REJECTED'].includes((item.profiles || {}).account_status);
+function documentRow(doc, trainee) {
+  const awaiting = ['PENDING_VERIFICATION', 'REJECTED'].includes((trainee.profile || {}).account_status);
   const chip = `<span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span>`;
   const view = doc.object_path ? `<button class="link-quiet" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.viewImage'))}</button>` : '';
   const decide = doc.status === 'PENDING' && awaiting
-    ? `<button class="btn btn-ghost btn-sm" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(item.trainee_profile_id)}" data-decision="APPROVE">${esc(t('admin.docApprove'))}</button><button class="btn btn-ghost btn-sm btn-danger" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(item.trainee_profile_id)}" data-decision="REJECT">${esc(t('admin.docReject'))}</button>`
+    ? `<button class="btn btn-ghost btn-sm" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(trainee.id)}" data-decision="APPROVE">${esc(t('admin.docApprove'))}</button><button class="btn btn-ghost btn-sm btn-danger" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(trainee.id)}" data-decision="REJECT">${esc(t('admin.docReject'))}</button>`
     : '';
   return `<li class="doc-row"><span class="doc-name">${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="doc-actions">${chip}${view}</span>${decide ? `<span class="doc-buttons">${decide}</span>` : ''}</li>`;
 }
@@ -2210,31 +2445,16 @@ async function reviewDocument(documentId, traineeProfileId, decision, button) {
     if (error) throw error;
     notice(decision === 'APPROVE' ? t('admin.docApproved') : t('admin.docRejected'), 'ok');
     await loadAdminData();
-    await renderAdmin();
+    await refreshAdminView();
   } catch (error) {
     // The user sees Arabic, but a failure nobody can read is a failure nobody can fix:
     // the admin document review shipped with a missing id and the generic copy hid it.
     console.error('document review failed', error);
     notice(friendlyError(error, 'admin.docFailed'), 'error');
-    await renderAdmin();
+    await refreshAdminView();
   } finally {
     button.disabled = false;
   }
-}
-
-function traineeCard(item) {
-  const specialty = item.specialties || {};
-  const profile = item.profiles || {};
-  const name = profile.full_name || profile.email || '';
-  return `<div class="list-row list-row--trainee${(item.documents || []).length ? ' list-row--docs' : ''}">
-    <div class="mark">${esc(initial(name))}</div>
-    <div class="body"><b>${esc(name)}</b><span>${esc(t('admin.afterSpecialty', { specialty: specialtyName(specialty), when: relativeTime(item.decided_at) }))}</span></div>
-    <span class="doc-actions">
-      ${item.trainee_profiles?.contact_phone ? `<a class="link-quiet" href="${esc(waLink(item.trainee_profiles.contact_phone, waText('APPROVE', { name, specialty: specialtyName(specialty) })))}" target="_blank" rel="noopener noreferrer">${esc(t('admin.waNudge'))}</a>` : ''}
-      <button class="link-quiet" type="button" data-revoke="${esc(item.id)}">${esc(t('admin.revoke'))}</button>
-    </span>
-    ${(item.documents || []).length ? `<ul class="doc-list">${item.documents.map((doc) => documentRow(doc, item)).join('')}</ul>` : ''}
-  </div>`;
 }
 
 async function decide(accessId, decision, button) {
@@ -2268,10 +2488,10 @@ async function decide(accessId, decision, button) {
       : '';
     await loadAdminData();
     state.waFollowUp = href ? { href } : null;
-    await renderAdmin();
+    await refreshAdminView();
   } catch (error) {
     notice(friendlyError(error, 'admin.decideError'), 'error');
-    await renderAdmin();
+    await refreshAdminView();
   } finally {
     button.disabled = false;
     button.innerHTML = idleLabel;
@@ -2289,10 +2509,10 @@ async function revoke(accessId, button) {
     if (error) throw error;
     notice(t('admin.revoked'), 'ok');
     await loadAdminData();
-    await renderAdmin();
+    await refreshAdminView();
   } catch (error) {
     notice(friendlyError(error, 'admin.revokeError'), 'error');
-    await renderAdmin();
+    await refreshAdminView();
   } finally {
     button.disabled = false;
     button.innerHTML = idleLabel;
@@ -2431,33 +2651,59 @@ async function loadPublishableSpecialties() {
 async function loadAdminData() {
   if (demo) {
     // Demo flags so every empty state can be reviewed on a phone without live rows.
-    if (params.get('empty')) { state.queue = []; state.cards = []; return; }
+    if (params.get('empty')) { state.queue = []; state.trainees = []; state.cards = []; return; }
     // ?fail=1 renders the failed-read state, so the "nothing is lost, retry" screen can be
     // reviewed on a phone the same way the empty states are.
-    if (params.get('fail')) { state.adminError = t('admin.loadFailed'); state.queue = []; return; }
+    if (params.get('fail')) { state.adminError = t('admin.loadFailed'); state.queue = []; state.trainees = []; return; }
     state.catalogue = [
       { id: 'demo-gs', name_ar: 'الجراحة العامة', name_en: 'General Surgery', path: '/logbooks/general-surgery/index.html', versionId: 'v1', status: 'PUBLISHED', isAssignable: true, templateActive: true },
       { id: 'demo-cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology', path: '/logbooks/cardiology/index.html', versionId: 'v2', status: 'DRAFT', isAssignable: false, templateActive: false },
       { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology', path: '', versionId: null, status: null, isAssignable: false, templateActive: null }
     ];
     state.cards = [{ trainee_profile_id: 'demo-w1', hasRequest: false, trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5 }, profiles: { full_name: 'مصطفى محمد', email: 'mustvfva17@gmail.com', account_status: 'PENDING_VERIFICATION' }, documents: [{ id: 'demo-doc-w', trainee_profile_id: 'demo-w1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo/x.png' }] }];
+    // Four trainees, seven access rows: the list has to read as four people, and one of them
+    // (محمد) holds two pending specialties so the profile screen has something real to show.
+    const mohamed = { full_name: 'محمد عبد الرحمن', email: 'm@example.com', account_status: 'PENDING_VERIFICATION' };
+    const mohamedTrainee = { university_name: 'طب المنصورة', year_of_study: 5, contact_phone: '01012345678' };
+    const mohamedDocs = [{ id: 'demo-doc-1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }];
+    const sara = { full_name: 'سارة إبراهيم', email: 's@example.com', account_status: 'VERIFIED' };
+    const saraTrainee = { university_name: 'طب طنطا', year_of_study: 7 };
+    const ahmed = { full_name: 'أحمد سيد', email: 'a@example.com', account_status: 'PENDING_VERIFICATION' };
+    const ahmedTrainee = { university_name: 'طب القاهرة', year_of_study: 6, contact_phone: '+201000000000' };
+    const mona = { full_name: 'منى فتحي', email: 'mona@example.com', account_status: 'VERIFIED' };
+    const monaTrainee = { university_name: 'طب المنصورة', year_of_study: 8, graduation_year: '2024', contact_phone: '01098765432' };
+    const row = (id, status, traineeId, specialty, specialtyId, profile, details, documents, extra = {}) => ({
+      id, status, specialty_id: specialtyId, specialties: specialty, profiles: profile, trainee_profile_id: traineeId,
+      trainee_profiles: details, documents, request_note: null, decision_note: null, enrollment_id: null, ...extra
+    });
+    const obgyn = { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' };
+    const cardio = { name_ar: 'القلب والأوعية', name_en: 'Cardiology' };
+    const pedsurg = { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' };
+    const ortho = { name_ar: 'جراحة العظام', name_en: 'Orthopedics' };
+    const gs = { name_ar: 'الجراحة العامة', name_en: 'General Surgery' };
     state.queue = [
-      { id: 'q1', status: 'REQUESTED', requested_at: new Date(Date.now() - 4 * 3600e3).toISOString(), specialty_id: 'demo-obgyn', specialties: { name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' }, profiles: { full_name: 'محمد عبد الرحمن', email: 'm@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-1', trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5 }, documents: [{ id: 'demo-doc-1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] },
-      { id: 'q2', status: 'REQUESTED', requested_at: new Date(Date.now() - 9 * 3600e3).toISOString(), specialty_id: 'demo-cardio', specialties: { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' }, profiles: { full_name: 'سارة إبراهيم', email: 's@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-2', trainee_profiles: { university_name: 'طب طنطا', year_of_study: 7 }, documents: [] },
-      { id: 'q3', status: 'APPROVED', requested_at: new Date(Date.now() - 30 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 26 * 3600e3).toISOString(), specialty_id: 'demo-ortho', specialties: { name_ar: 'جراحة العظام', name_en: 'Orthopedics' }, profiles: { full_name: 'أحمد سيد', email: 'a@example.com', account_status: 'PENDING_VERIFICATION' }, trainee_profile_id: 'demo-tp-3', trainee_profiles: { university_name: 'طب القاهرة', year_of_study: 6, contact_phone: '+201000000000' }, documents: [{ id: 'demo-doc-3', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo-trainee/university-id.png' }] }
+      row('q1', 'REQUESTED', 'demo-tp-1', obgyn, 'demo-obgyn', mohamed, mohamedTrainee, mohamedDocs, { requested_at: new Date(Date.now() - 4 * 3600e3).toISOString() }),
+      row('q1b', 'REQUESTED', 'demo-tp-1', cardio, 'demo-cardio', mohamed, mohamedTrainee, mohamedDocs, { requested_at: new Date(Date.now() - 2 * 3600e3).toISOString() }),
+      row('q2', 'REQUESTED', 'demo-tp-2', pedsurg, 'demo-pedsurg', sara, saraTrainee, [], { requested_at: new Date(Date.now() - 9 * 3600e3).toISOString() }),
+      row('q3', 'APPROVED', 'demo-tp-3', ortho, 'demo-ortho', ahmed, ahmedTrainee, mohamedDocs, { requested_at: new Date(Date.now() - 30 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 26 * 3600e3).toISOString(), enrollment_id: 'demo-enr-3' }),
+      row('q4', 'APPROVED', 'demo-tp-4', gs, 'demo-gs', mona, monaTrainee, [], { requested_at: new Date(Date.now() - 80 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 70 * 3600e3).toISOString(), enrollment_id: 'demo-enr-4' }),
+      row('q4b', 'APPROVED', 'demo-tp-4', cardio, 'demo-cardio', mona, monaTrainee, [], { requested_at: new Date(Date.now() - 50 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 40 * 3600e3).toISOString(), enrollment_id: 'demo-enr-5' }),
+      row('q4c', 'REJECTED', 'demo-tp-4', pedsurg, 'demo-pedsurg', mona, monaTrainee, [], { requested_at: new Date(Date.now() - 44 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 20 * 3600e3).toISOString(), decision_note: 'التخصص ممتلئ حاليًا، ونفتحه لك في الدفعة القادمة.' })
     ];
+    state.trainees = groupTrainees(state.queue);
     return;
   }
   const { data, error } = await supabase
     .from('trainee_specialty_access')
-    .select('id,status,requested_at,decided_at,request_note,specialty_id,trainee_profile_id,specialties(name_ar,name_en),profiles!trainee_specialty_access_trainee_profile_id_fkey(full_name,email,account_status)')
-    .in('status', ['REQUESTED', 'APPROVED'])
-    .order('requested_at', { ascending: true });
+    .select('id,status,requested_at,decided_at,request_note,decision_note,enrollment_id,specialty_id,trainee_profile_id,specialties(name_ar,name_en),profiles!trainee_specialty_access_trainee_profile_id_fkey(full_name,email,account_status)')
+    .in('status', ['REQUESTED', 'APPROVED', 'REJECTED', 'REVOKED'])
+    .order('requested_at', { ascending: false });
   if (error) {
     // A failed read must never render as an empty queue. An admin who sees "no requests"
     // stops checking, so the failure has to be loud and the retry explicit.
     state.adminError = t('admin.loadFailed');
     state.queue = [];
+    state.trainees = [];
     return;
   }
   state.adminError = null;
@@ -2516,11 +2762,11 @@ async function loadAdminData() {
       supabase.from('profiles').select('id,full_name,email,account_status').in('id', cardIds)
     ]);
     if (cardTrainees.error || cardProfiles.error) state.adminError = t('admin.loadFailed');
-    const traineeById = Object.fromEntries((cardTrainees.data || []).map((row) => [row.profile_id, row]));
+    const traineeByProfile = Object.fromEntries((cardTrainees.data || []).map((row) => [row.profile_id, row]));
     const profileById = Object.fromEntries((cardProfiles.data || []).map((row) => [row.id, row]));
     state.cards = cardIds.map((id) => ({
       trainee_profile_id: id,
-      trainee_profiles: traineeById[id] || null,
+      trainee_profiles: traineeByProfile[id] || null,
       profiles: profileById[id] || null,
       hasRequest: ids.includes(id),
       documents: (pendingDocs || []).filter((doc) => doc.trainee_profile_id === id)
@@ -2532,6 +2778,8 @@ async function loadAdminData() {
     trainee_profiles: traineeMap[row.trainee_profile_id] || null,
     documents: (documents || []).filter((doc) => doc.trainee_profile_id === row.trainee_profile_id)
   }));
+  // The list and the counters work on people, so the rows are grouped once here.
+  state.trainees = groupTrainees(state.queue);
 }
 
 // Someone who signs in with Google never filled the form, so no pending payload exists and
