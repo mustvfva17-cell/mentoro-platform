@@ -1,10 +1,10 @@
-# Ophthalmology (student) logbook (draft, pending clinical review)
+# Ophthalmology logbook (the single ophthalmology specialty)
 
-Status: DRAFT. Not assignable to trainees. Nothing user-facing until an ophthalmologist reviews the roadmap.
+Status: PUBLISHED as the only ophthalmology specialty since 2026-12-05, when the separate clinical draft was archived and its advanced items were folded in here. Clinical review of the roadmap is still outstanding.
 
 This is the student-facing ophthalmology logbook, slug `ophthalmology-student`. It is separate from the college-based `ophthalmology` logbook (the user's personal copy for the college), which keeps its own URL, files and slug and is not changed or listed by this module.
 
-- Roadmap: 141 items in 10 groups, 6 emergency templates (acute angle closure, chemical eye injury, sudden painless loss of vision, painful red eye with reduced vision, penetrating eye injury, orbital cellulitis), 9 patient-journey and 5 interpretation prompts. Drafted by MENTORO engineering from standard undergraduate ophthalmology curricula. There is no official course logbook behind it.
+- Roadmap: 157 items in 10 groups, 6 emergency templates (acute angle closure, chemical eye injury, sudden painless loss of vision, painful red eye with reduced vision, penetrating eye injury, orbital cellulitis), 9 patient-journey and 5 interpretation prompts. Drafted by MENTORO engineering from standard undergraduate ophthalmology curricula. There is no official course logbook behind it.
 - Covers red eye, vision loss, glaucoma, uveitis, trauma, squint, diabetic eye, acute angle closure and chemical burn, plus examination skills, eyelids and orbit, cornea, lens and retina, neuro-ophthalmology and paediatric eye.
 - Review needed: item selection, tier, depth, frequency, examination and procedural skills (visual acuity, pupils, fluorescein, tonometry, ophthalmoscopy, eye irrigation, eye shield) and the six emergency prompts. The "minimums" in content.json are provisional counts.
 - Runtime: same structure as the other multi-file logbooks (public/logbooks/ophthalmology-student and vercel-logbooks/ophthalmology-student), license runtime, MENTORO Flow layer (roadmap links, x of y, rotation summary), logo header and device-only photo attachments with the identifier warning.

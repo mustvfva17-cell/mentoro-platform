@@ -665,7 +665,7 @@ async function initialize() {
     const response = await fetch("./content.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Ophthalmology (student) clinical catalogue could not be loaded.");
     content = await response.json();
-    if (!Array.isArray(content.roadmap) || content.roadmap.length !== 141) throw new Error("Ophthalmology (student) roadmap catalogue is incomplete.");
+    if (!Array.isArray(content.roadmap) || content.roadmap.length !== 157) throw new Error("Ophthalmology (student) roadmap catalogue is incomplete.");
     if (!content.emergencyTemplates || Object.keys(content.emergencyTemplates).length !== 6) throw new Error("Ophthalmology (student) emergency catalogue is incomplete.");
     if (!Array.isArray(content.groups) || content.groups.length !== 10) throw new Error("Ophthalmology (student) roadmap groups are incomplete.");
     roadmapItems = buildRoadmap();

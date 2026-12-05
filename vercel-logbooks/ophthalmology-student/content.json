@@ -1,6 +1,6 @@
 {
  "specialty": "ophthalmology-student",
- "catalogueVersion": 1,
+ "catalogueVersion": 2,
  "sourceArchive": "mentoro-ophthalmology-student-logbook-draft-v1 (authored by MENTORO engineering from standard undergraduate ophthalmology curricula; clinical review pending)",
  "roadmap": [
   [
@@ -124,6 +124,12 @@
    "Repeated"
   ],
   [
+   "Transient visual loss (amaurosis fugax) and visual aura",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
    "Ophthalmic history taking",
    "Core",
    "Performed under supervision",
@@ -214,6 +220,12 @@
    "Single"
   ],
   [
+   "Ocular ultrasound (B-scan) basics",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
    "Interpreting visual field tests",
    "Expanded",
    "Discussion",
@@ -229,6 +241,18 @@
    "Amsler grid",
    "Expanded",
    "Performed under supervision",
+   "Single"
+  ],
+  [
+   "Lacrimal syringing and tear film assessment",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Ocular swabs and corneal scrapes",
+   "Advanced",
+   "Observed",
    "Single"
   ],
   [
@@ -310,6 +334,12 @@
    "Single"
   ],
   [
+   "Enucleation, evisceration and anophthalmic socket care",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
    "Bacterial conjunctivitis",
    "Core",
    "Observed",
@@ -349,6 +379,12 @@
    "Pterygium and pinguecula",
    "Expanded",
    "Observed",
+   "Single"
+  ],
+  [
+   "Conjunctival surface lesions: naevus and ocular surface squamous neoplasia",
+   "Advanced",
+   "Discussion",
    "Single"
   ],
   [
@@ -460,6 +496,12 @@
    "Single"
   ],
   [
+   "Sympathetic ophthalmia",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
    "Aqueous production and drainage, and the angle",
    "Core",
    "Discussion",
@@ -550,6 +592,24 @@
    "Single"
   ],
   [
+   "Pre-senile cataract: steroid, diabetic, traumatic and uveitic",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Biometry and intraocular lens power calculation",
+   "Expanded",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Dislocated lens and lens-induced glaucoma",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
    "Cataract surgery: steps and complications",
    "Core",
    "Observed",
@@ -616,6 +676,18 @@
    "Single"
   ],
   [
+   "Choroidal naevus versus choroidal melanoma",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Lymphoma and metastatic disease of the eye",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
    "Inherited retinal disease (retinitis pigmentosa)",
    "Advanced",
    "Discussion",
@@ -676,6 +748,12 @@
    "Single"
   ],
   [
+   "Horner syndrome and other pupil abnormalities",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
    "Nystagmus",
    "Expanded",
    "Observed",
@@ -719,6 +797,12 @@
   ],
   [
    "Contact lens and spectacle basics",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Refractive surgery: principles and counselling",
    "Expanded",
    "Discussion",
    "Single"
@@ -826,6 +910,12 @@
    "Single"
   ],
   [
+   "Guiding a person with visual impairment",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
    "Infection control in the eye clinic",
    "Core",
    "Discussion",
@@ -848,6 +938,12 @@
    "Core",
    "Discussion",
    "Repeated"
+  ],
+  [
+   "Consenting a patient for an ocular procedure",
+   "Expanded",
+   "Discussion",
+   "Single"
   ]
  ],
  "groups": [
@@ -1100,6 +1196,7 @@
   "Eye injury": 3,
   "Squint noticed by parents": 3,
   "Visual symptoms in a diabetic patient": 3,
+  "Transient visual loss (amaurosis fugax) and visual aura": 3,
   "Ophthalmic history taking": 5,
   "Visual acuity testing with pinhole (Snellen, LogMAR)": 5,
   "Colour vision testing (Ishihara)": 5,
@@ -1114,24 +1211,39 @@
   "Red reflex and direct ophthalmoscopy": 5,
   "Assessment of the optic disc": 3,
   "Interpreting fundus photographs": 3,
+  "Ocular ultrasound (B-scan) basics": 1,
+  "Lacrimal syringing and tear film assessment": 1,
+  "Ocular swabs and corneal scrapes": 1,
   "Instilling eye drops and applying a shield or pad": 5,
   "Blepharitis": 3,
   "Stye (hordeolum) and chalazion": 3,
+  "Enucleation, evisceration and anophthalmic socket care": 1,
   "Bacterial conjunctivitis": 3,
   "Viral conjunctivitis": 3,
   "Allergic conjunctivitis": 3,
   "Dry eye disease": 3,
+  "Conjunctival surface lesions: naevus and ocular surface squamous neoplasia": 1,
   "Subconjunctival haemorrhage": 3,
   "Corneal abrasion": 3,
+  "Sympathetic ophthalmia": 1,
   "Primary open-angle glaucoma": 3,
   "Cataract: symptoms and assessment": 3,
+  "Pre-senile cataract: steroid, diabetic, traumatic and uveitic": 1,
+  "Biometry and intraocular lens power calculation": 1,
+  "Dislocated lens and lens-induced glaucoma": 1,
   "Diabetic retinopathy: grading": 3,
+  "Choroidal naevus versus choroidal melanoma": 3,
+  "Lymphoma and metastatic disease of the eye": 1,
+  "Horner syndrome and other pupil abnormalities": 3,
   "Squint (strabismus) in children": 3,
   "Paediatric eye screening and red reflex": 5,
   "Refractive errors: myopia, hypermetropia, astigmatism, presbyopia": 3,
+  "Refractive surgery: principles and counselling": 1,
   "Applying an eye shield and urgent referral": 5,
   "Recognising eye emergencies and triage": 3,
   "Diabetic eye screening": 3,
-  "Referral pathways and safety-netting": 3
+  "Guiding a person with visual impairment": 5,
+  "Referral pathways and safety-netting": 3,
+  "Consenting a patient for an ocular procedure": 1
  }
 }

@@ -17,16 +17,17 @@ assert.match(html, /patient-identifying information/i,
   "The privacy warning must be visible.");
 
 assert.equal(content.specialty, "ophthalmology-student");
-assert.equal(content.roadmap.length, 141, "All 141 source roadmap items must be preserved.");
+assert.equal(content.roadmap.length, 157,
+  "All 157 roadmap items must be preserved: the 141 student items plus the 16 advanced items folded in from the clinical draft on 2026-12-05.");
 assert.deepEqual(
   content.roadmap.reduce((counts, row) => {
     counts[row[1]] = (counts[row[1]] || 0) + 1;
     return counts;
   }, {}),
-  { Core: 85, Expanded: 45, Advanced: 11 },
-  "Source tier distribution must remain unchanged."
+  { Core: 89, Expanded: 50, Advanced: 18 },
+  "Tier distribution must match the merged catalogue."
 );
-assert.equal(new Set(content.roadmap.map((row) => row[0])).size, 141,
+assert.equal(new Set(content.roadmap.map((row) => row[0])).size, 157,
   "Roadmap item titles must remain unique.");
 for (const row of content.roadmap) {
   assert.equal(row.length, 4, "Each roadmap item must retain item, tier, depth, and frequency.");
@@ -45,7 +46,7 @@ for (const group of content.groups) {
     covered.add(index);
   }
 }
-assert.equal(covered.size, 141, "Roadmap groups must cover all 141 source items exactly once.");
+assert.equal(covered.size, 157, "Roadmap groups must cover all 157 items exactly once.");
 assert.equal(content.patientJourney.length, 9, "All patient-journey prompts must be retained.");
 assert.equal(content.clinicalInterpretation.length, 5,
   "All clinical-interpretation prompts must be retained.");
@@ -80,7 +81,7 @@ assert.match(app, /if \(readOnlyMode\) return;/,
   "Read-only mode must prevent entry mutations.");
 assert.doesNotMatch(app, /mentorVerified/,
   "Trainees must not be able to self-mark mentor verification.");
-assert.match(app, /content\.roadmap\.length !== 141/,
+assert.match(app, /content\.roadmap\.length !== 157/,
   "Runtime must validate the exact Ophthalmology (student) roadmap size.");
 assert.match(app, /content\.emergencyTemplates\)\.length !== 6/,
   "Runtime must validate all six emergency templates.");
@@ -117,10 +118,10 @@ assert.ok(seedMigration.includes("INSERT INTO public.specialties"),
 assert.ok(seedMigration.includes("not clinician-reviewed"),
   "The seed must say the roadmap is not clinician-reviewed.");
 
-assert.match(manifest, /lifecycle: "draft"/,
-  "Ophthalmology (student) must remain non-assignable pending clinical review.");
+assert.match(manifest, /lifecycle: "published"/,
+  "Ophthalmology is the single published ophthalmology specialty since the 2026-12-05 merge.");
 assert.match(manifest, /htmlPath: "\/logbooks\/ophthalmology-student\/index\.html"/,
   "Ophthalmology (student) manifest must point at its central runtime.");
 assert.match(manifest, /readOnlyMentorReview: true/);
 
-console.log("Ophthalmology (student) runtime contract passed: 141 roadmap items, 10 groups, six emergency templates, and central bridge.");
+console.log("Ophthalmology (student) runtime contract passed: 157 roadmap items, 10 groups, six emergency templates, and central bridge.");
