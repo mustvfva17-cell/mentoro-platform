@@ -14,7 +14,7 @@ Logbooks must not receive patient-identifying information. Keep the "do not ente
 - `public/logbooks/<slug>/` is the integrated logbook shown inside the platform. It saves to the cloud through an origin-checked postMessage bridge.
 - `vercel-logbooks/<slug>/` is the licensed standalone a trainee receives. It is local-first behind a license wall. Each folder is its own Vercel project root with its own `api/license/config.mjs` and `vercel.json`.
 - Slugs: `anesthesia-icu`, `cardiology`, `general-surgery`, `medical-oncology`, `neurology`, `ophthalmology`, `orthopedics`, `pediatrics`. The database slug for anaesthesia is `anaesthesia-critical-care`; the license form and admin link map use that one.
-- Slugs: `anesthesia-icu`, `cardiology`, `general-surgery`, `medical-oncology`, `neurology`, `ophthalmology`, `gastroenterology`, `obgyn`, `ent`, `pediatrics`. The database slug for anaesthesia is `anaesthesia-critical-care`; the license form and admin link map use that one.
+- Slugs: `anesthesia-icu`, `cardiology`, `general-surgery`, `medical-oncology`, `neurology`, `ophthalmology`, `gastroenterology`, `obgyn`, `ent`, `ophthalmology-student` (student-facing; the college `ophthalmology` copy is separate and untouched), `pediatrics`. The database slug for anaesthesia is `anaesthesia-critical-care`; the license form and admin link map use that one.
 
 ## Parity guards (run by `npm run check:contracts`, which CI runs)
 - `scripts/check-logbook-ui-parity.mjs`: for the four multi-file logbooks, `style.css` and `content.json` are identical in both trees; for general-surgery, medical-oncology and pediatrics the first `<style>` block of `index.html` is identical. The interface may differ only in the storage layer (bridge vs license and local storage).
@@ -34,7 +34,7 @@ Logbooks must not receive patient-identifying information. Keep the "do not ente
 - Merging a migration does not apply it. Applying needs Supabase access, and rollback-only tests live in `supabase/tests/`.
 
 ## Supabase projects
-- Production is `mentoro-prod` (ref `lyrptruumedvrqaufmbu`). Development is `mentoro-dev` (ref `ocsgokwtfwhgeintsokr`, see `docs/IMPLEMENTATION_STATUS.md`), pinned only for the preview branch named in `api/license/config.js`.
+- Production is `mentoro-prod` (ref `lyrptruumedvrqaufmbu`). Development is `mentoro-dev` (ref `ocsgokwtfwhgeintsokr`, see `docs/IMPLEMENTATION_STATUS.md`). No dev URL or key ships in code; a Preview that should use Development must set its own environment variables in Vercel.
 - The browser reads `VITE_SUPABASE_*`. `api/license/admin.js` prefers `VITE_*` then `SUPABASE_*`; `api/license/config.js` prefers `SUPABASE_*` then `VITE_*`, the standalone `config.mjs` reads `SUPABASE_*` only; `api/keepalive.js` touches both. Both sets in a Vercel environment must point at the same project. Do not edit Vercel environment variables without the owner's go-ahead.
 - `api/keepalive.js` runs daily from `vercel.json` crons and touches every configured project so a free project does not pause.
 

@@ -305,6 +305,7 @@ html.dark .mobile-brand span{border-color:var(--line)}html.dark .modal-top,html.
     <div class="nav-title">Tools</div>
     <button data-view="emergency" title="Emergency"><span class="ico">!</span>Emergency</button>
     <button data-view="progress" title="Progress"><span class="ico">↗</span>Progress</button>
+    <button data-view="summary" title="Rotation summary"><span class="ico">&#9636;</span>Rotation summary</button>
   </nav>
   <div class="side-bottom"><div class="journey"><b>MENTORO</b><p>Observe · Discuss · Participate · Reflect · Improve</p></div><button class="btn" onclick="exportLogbook()">Export backup</button><button class="btn" onclick="window.print()">Print / Save PDF</button></div>
 </aside>
@@ -403,6 +404,7 @@ html.dark .mobile-brand span{border-color:var(--line)}html.dark .modal-top,html.
     <div class="card pad"><div class="section-head" style="margin:0 0 9px"><div><h2>4. Clinical Setting</h2><p>Most frequent setting and where I want more exposure</p></div></div><div class="checks"><label><input type="checkbox" name="settingOverall" value="OPD">OPD</label><label><input type="checkbox" name="settingOverall" value="Ward">Ward</label><label><input type="checkbox" name="settingOverall" value="ER">ER</label><label><input type="checkbox" name="settingOverall" value="OR">OR</label><label><input type="checkbox" name="settingOverall" value="Procedure">Procedure</label></div><div class="form-grid" style="margin-top:10px"><div class="field"><label>Most frequent setting</label><input id="refFrequentSetting"></div><div class="field"><label>Want more exposure to</label><input id="refWantExposure"></div></div><div class="field" style="margin-top:10px"><label>My Next-Step Plan</label><textarea id="refNext"></textarea></div><button class="btn primary" style="margin-top:10px" onclick="saveReflection()">Save reflection</button><span id="reflectionStatus" class="helper-save">Saved locally</span></div>
   </div>
 </section>
+<section id="summary" class="view"></section>
 </main>
 </div>
 </div>
@@ -1043,6 +1045,9 @@ function applyStateObject(source){
  data.roadmap=source.roadmap&&typeof source.roadmap==='object'?source.roadmap:{};
  data.emergency=Array.isArray(source.emergency)?source.emergency:[];
  data.reflection=source.reflection&&typeof source.reflection==='object'?source.reflection:{};
+ let idsChanged=false;
+ ['sessions','cases','procedures','emergency'].forEach(key=>{data[key]=data[key].map(item=>{const row=item&&typeof item==='object'&&!Array.isArray(item)?item:{};if(typeof row.id!=='string'||!row.id.trim()){row.id=makeId();idsChanged=true;}return row;});});
+ return idsChanged;
 }
 function persistLocalState(){
  store.set('mentoro_v4_sessions',JSON.stringify(data.sessions));store.set('mentoro_v4_cases',JSON.stringify(data.cases));store.set('mentoro_v4_procedures',JSON.stringify(data.procedures));store.set('mentoro_v4_roadmap',JSON.stringify(data.roadmap));store.set('mentoro_v4_emergency',JSON.stringify(data.emergency));store.set('mentoro_v4_reflection',JSON.stringify(data.reflection));
@@ -1113,6 +1118,7 @@ function licensedLogbookNormalizeState(value){
   });
   return { state, changed };
 }
+function makeId(){return window.crypto&&typeof window.crypto.randomUUID==='function'?window.crypto.randomUUID():'mtr-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)}
 var data = licensedMode ? licensedLogbookEmptyState() : {
  sessions:JSON.parse(store.get('mentoro_v4_sessions')||store.get('mentoro_v3_sessions')||'[]'),
  cases:JSON.parse(store.get('mentoro_v4_cases')||store.get('mentoro_v3_cases')||'[]'),
@@ -1130,6 +1136,7 @@ function migrateRoadmap(){
 migrateRoadmap();
 // Older versions used a third 'Started' state. The current product intentionally has only two roadmap states.
 Object.keys(data.roadmap||{}).forEach(k=>{if(data.roadmap[k]==='started')data.roadmap[k]='done'});
+['sessions','cases','procedures','emergency'].forEach(key=>{data[key]=(Array.isArray(data[key])?data[key]:[]).map(item=>{const row=item&&typeof item==='object'&&!Array.isArray(item)?item:{};if(typeof row.id!=='string'||!row.id.trim())row.id=makeId();return row;});});
 save();
 var activeGroup='presentations',activeTier='',activeStatus='',procTab='full',activePhase='04';
 var sessionQuery='',caseQuery='',procQuery='',discQuery='',emergencyQuery='';
@@ -1195,7 +1202,7 @@ function save(){
  store.set('mentoro_v4_sessions',JSON.stringify(data.sessions));store.set('mentoro_v4_cases',JSON.stringify(data.cases));store.set('mentoro_v4_procedures',JSON.stringify(data.procedures));store.set('mentoro_v4_roadmap',JSON.stringify(data.roadmap));store.set('mentoro_v4_emergency',JSON.stringify(data.emergency));store.set('mentoro_v4_reflection',JSON.stringify(data.reflection));
  if(instanceId&&!previewMode){if(window.opener&&htmlCloudReady)markSyncMeta(true);htmlCloudDirty=true;notifyCloudStateChanged();}
 }
-function labelView(v){return v==='dashboard'?'Overview':v==='cases'?'Clinical Cases':v==='emergency'?'Emergency':v==='progress'?'Progress':v.charAt(0).toUpperCase()+v.slice(1)}
+function labelView(v){return v==='summary'?'Rotation summary':v==='dashboard'?'Overview':v==='cases'?'Clinical Cases':v==='emergency'?'Emergency':v==='progress'?'Progress':v.charAt(0).toUpperCase()+v.slice(1)}
 function closeQuickAdd(){const m=document.getElementById('quickMenu');if(m)m.classList.remove('open');const b=document.querySelector('.quick-add > button');if(b)b.setAttribute('aria-expanded','false')}
 function toggleQuickAdd(){const m=document.getElementById('quickMenu');if(!m)return;const open=m.classList.toggle('open');const b=document.querySelector('.quick-add > button');if(b)b.setAttribute('aria-expanded',open?'true':'false')}
 function quickOpen(kind){closeQuickAdd();openModal(kind)}
@@ -1212,7 +1219,7 @@ function renderRoad(){
  const g=roadmapItems.find(r=>r.group===activeGroup);document.getElementById('roadGroupTitle').textContent=g?.groupLabel||'';document.getElementById('roadGroupMeta').textContent=`${rows.length} shown · ${items.length} total`;
  renderRoadPhase(); renderRoadGroups();
  const groupSelect=document.getElementById('roadGroupSelect'); if(groupSelect)groupSelect.value=activeGroup;
- document.getElementById('roadRows').innerHTML=rows.map(r=>{const st=roadStatus(r.id);const cls=r.tier==='Core'?'core':r.tier==='Expanded'?'expanded':r.tier==='Advanced'?'advanced':'';return `<tr><td><span class="item-title">${esc(r.item)}</span></td><td>${r.tier==='—'?'—':`<span class="tag ${cls}">${esc(r.tier)}</span>`}</td><td>${esc(r.depth)}</td><td>${esc(r.freq)}</td><td><div class="coverage"><button class="checkbtn ${st==='done'?'done':''}" aria-label="${st==='done'?'Logged':'Not logged'}: ${esc(r.item)}" title="Click to toggle status" onclick="toggleRoad('${esc(r.id)}')">${st==='done'?'✓':'○'}</button><span class="${st?'':'muted'}">${st==='done'?'Logged':'Not logged'}</span></div></td></tr>`}).join('')||`<tr><td colspan="5" class="empty">No items match this filter.</td></tr>`;
+ document.getElementById('roadRows').innerHTML=rows.map(r=>{const st=roadStatus(r.id);const cls=r.tier==='Core'?'core':r.tier==='Expanded'?'expanded':r.tier==='Advanced'?'advanced':'';return `<tr><td><span class="item-title">${esc(r.item)}</span></td><td>${r.tier==='—'?'—':`<span class="tag ${cls}">${esc(r.tier)}</span>`}</td><td>${esc(r.depth)}</td><td>${esc(r.freq)}</td><td><div class="coverage"><button class="checkbtn ${st==='done'?'done':''}" aria-label="${st==='done'?'Logged':'Not logged'}: ${esc(r.item)}" title="Click to toggle status" data-road-toggle="${esc(r.id)}" onclick="toggleRoad('${esc(r.id)}')">${st==='done'?'✓':'○'}</button><span class="${st?'':'muted'}">${st==='done'?'Logged':'Not logged'}</span></div></td></tr>`}).join('')||`<tr><td colspan="5" class="empty">No items match this filter.</td></tr>`;
 }
 function setRoadPhase(id){activePhase=id;const p=phaseDefs.find(x=>x.id===id);activeGroup=p?.groups[0]||'presentations';activeTier='';activeStatus='';resetRoadFilters();renderRoad();}
 function setRoadGroup(id){activeGroup=id;activePhase=phaseDefs.find(p=>p.groups.includes(id))?.id||activePhase;activeTier='';activeStatus='';resetRoadFilters();renderRoad();}
@@ -1251,8 +1258,24 @@ function applyTheme(){const dark=store.get('mentoro_theme','light')==='dark';doc
 function toggleTheme(){const dark=document.documentElement.classList.toggle('dark');store.set('mentoro_theme',dark?'dark':'light');const state=document.getElementById('themeState');if(state)state.textContent=dark?'On':'Off';document.querySelectorAll('.theme-toggle').forEach(b=>{b.textContent=dark?'☀':'◐';b.title=dark?'Light mode':'Dark mode'});}
 function toggleMoreSheet(force){const el=document.getElementById('moreSheet');if(!el)return;const open=force===undefined?!el.classList.contains('open'):force;el.classList.toggle('open',open);el.setAttribute('aria-hidden',open?'false':'true');}
 function moreGo(v){toggleMoreSheet(false);go(v);}
-function render(){renderDashboard();renderRoad();renderRows();renderReflection();setProcTab(procTab);}
-function removeItem(kind,i){if(!confirm('Remove this entry?'))return;data[kind].splice(i,1);save();render();}
+let mentorHtmlReviews = [];
+const mentorHtmlReviewMessages = Object.create(null);
+const mentorHtmlReviewPending = new Set();
+
+window.MentoroLogbook={
+ get data(){return data},
+ get content(){const minimums={};roadmapItems.forEach(r=>{if(r.freq==='Repeated')minimums[r.item]=String(r.depth).startsWith('Performed')?5:3;});return {places:['OPD','Ward','ER','OR','Elective','Emergency','Procedure'],minimums};},
+ get reviews(){return mentorHtmlReviews},
+ get readOnly(){return false},
+ items:()=>roadmapItems,
+ allEntries:()=>{const rows=[];data.sessions.forEach(item=>rows.push({type:'session',item}));data.cases.forEach(item=>rows.push({type:'case',item}));data.procedures.forEach(item=>rows.push({type:item.kind==='discussion'?'discussion':'procedure',item}));data.emergency.forEach(item=>rows.push({type:'emergency',item}));return rows;},
+ esc:esc,
+ newId:()=>(window.crypto&&crypto.randomUUID?crypto.randomUUID():'e-'+Date.now().toString(36)+Math.random().toString(36).slice(2)),
+ save:()=>save(),
+ render:()=>render()
+};
+function render(){renderDashboard();renderRoad();renderRows();renderReflection();setProcTab(procTab);if(window.MentoroExtras)window.MentoroExtras.render();}
+function removeItem(kind,i){if(!confirm('Remove this entry?'))return;data[kind].splice(i,1);if(window.MentoroExtras)window.MentoroExtras.sync();save();render();}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 function openExposureModal(){
  const modal=document.getElementById('modal'),form=document.getElementById('modalForm'),title=document.getElementById('modalTitle');
@@ -1278,7 +1301,7 @@ function openExposureModal(){
  const list=document.getElementById('exposurePickList'); const search=document.getElementById('exposureSearch'); const count=document.getElementById('selectedCount');
  function draw(){const q=(search.value||'').toLowerCase().trim(); const items=roadmapItems.filter(r=>!q||r.item.toLowerCase().includes(q)||r.groupLabel.toLowerCase().includes(q)).slice(0,30); list.innerHTML=items.map(r=>`<label class="pick-item"><input type="checkbox" value="${esc(r.id)}" ${selected.includes(r.id)?'checked':''}><span><b>${esc(r.item)}</b><span>${esc(r.groupLabel)}${r.tier!=='—'?' · '+esc(r.tier):''}</span></span></label>`).join('')||'<div class="empty" style="padding:12px">No matching items.</div>'; count.textContent=`${selected.length} item${selected.length===1?'':'s'} selected`; list.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',()=>{if(cb.checked&&!selected.includes(cb.value))selected.push(cb.value);else selected=selected.filter(x=>x!==cb.value);draw();})); }
  draw(); search.addEventListener('input',draw); document.querySelectorAll('#exposureTypes .type-choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#exposureTypes .type-choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedType=b.dataset.type;}));
- form.onsubmit=e=>{e.preventDefault(); const fd=new FormData(form); const ids=selected.slice(); ids.forEach(id=>{data.roadmap[id]='done'}); const base={date:fd.get('date'),mentor:fd.get('mentor'),note:fd.get('note'),linkedRoadmap:ids,source:'quick-exposure'}; if(selectedType==='Procedure / OR'){data.procedures.push({kind:'procedure',date:base.date,procedure:base.note||'Procedure / OR exposure',setting:fd.get('setting')||'',role:'Observed',mentor:base.mentor,linkedRoadmap:ids,quick:true});} else if(selectedType==='Teaching / discussion'){data.procedures.push({kind:'discussion',date:base.date,topic:base.note||'Teaching / discussion',why:'',points:base.note||'',takeaways:'',reflection:'',mentor:base.mentor,linkedRoadmap:ids,quick:true});} else if(selectedType==='Emergency case'){data.emergency.push({template:'Emergency case',date:base.date,complaint:base.note||'',mentor:base.mentor,linkedRoadmap:ids,quick:true});} else {data.sessions.push({date:base.date,duration:'',mentor:base.mentor,types:fd.get('setting')?[fd.get('setting')]:[],focus:base.note||'Clinical encounter',cases:'',exposure:'',confidenceAreas:[],confidence:'',teaching:'',confirmed:'',initials:'',linkedRoadmap:ids,quick:true});} save();render();closeModal();};
+ form.onsubmit=e=>{e.preventDefault(); const fd=new FormData(form); const ids=selected.slice(); ids.forEach(id=>{data.roadmap[id]='done'}); const base={id:makeId(),date:fd.get('date'),mentor:fd.get('mentor'),note:fd.get('note'),linkedRoadmap:ids,roadmapIds:ids,source:'quick-exposure'}; if(selectedType==='Procedure / OR'){data.procedures.push({id:base.id,kind:'procedure',date:base.date,procedure:base.note||'Procedure / OR exposure',setting:fd.get('setting')||'',role:'Observed',mentor:base.mentor,linkedRoadmap:ids,roadmapIds:ids,quick:true});} else if(selectedType==='Teaching / discussion'){data.procedures.push({id:base.id,kind:'discussion',date:base.date,topic:base.note||'Teaching / discussion',why:'',points:base.note||'',takeaways:'',reflection:'',mentor:base.mentor,linkedRoadmap:ids,roadmapIds:ids,quick:true});} else if(selectedType==='Emergency case'){data.emergency.push({id:base.id,template:'Emergency case',date:base.date,complaint:base.note||'',mentor:base.mentor,linkedRoadmap:ids,roadmapIds:ids,quick:true});} else {data.sessions.push({id:base.id,date:base.date,duration:'',mentor:base.mentor,types:fd.get('setting')?[fd.get('setting')]:[],focus:base.note||'Clinical encounter',cases:'',exposure:'',confidenceAreas:[],confidence:'',teaching:'',confirmed:'',initials:'',linkedRoadmap:ids,roadmapIds:ids,quick:true});} save();render();closeModal();};
 }
 function openModal(kind,editIndex=null){const modal=document.getElementById('modal'),form=document.getElementById('modalForm'),title=document.getElementById('modalTitle');modal.classList.add('open');const today=new Date().toISOString().slice(0,10);const existing=editIndex===null?null:(kind==='session'?data.sessions[editIndex]:kind==='case'?data.cases[editIndex]:kind==='procedure'||kind==='discussion'?data.procedures[editIndex]:null);let html='';
  if(kind==='session'){title.textContent=existing?'Edit session':'Log session';html=`<div class="form-grid"><div class="modal-section" style="grid-column:1/-1">Session details</div><div class="field"><label>Date</label><input name="date" type="date" value="${today}" required></div><div class="field"><label>Duration</label><input name="duration"></div><div class="field full"><label>Mentor</label><input name="mentor"></div><div class="field full"><label>Session Type</label><div class="checks"><label><input type="checkbox" name="types" value="OPD">OPD</label><label><input type="checkbox" name="types" value="Ward">Ward</label><label><input type="checkbox" name="types" value="ER">ER</label><label><input type="checkbox" name="types" value="OR">OR</label><label><input type="checkbox" name="types" value="Procedure">Procedure</label><label><input type="checkbox" name="types" value="Case Discussion">Case Discussion</label><label><input type="checkbox" name="types" value="Mixed">Mixed</label></div></div><div class="field full"><label>Main Focus</label><input name="focus"></div><div class="field full"><label>Cases Encountered</label><textarea name="cases"></textarea></div><div class="field full"><label>Procedures / OR Exposure</label><textarea name="exposure"></textarea></div><div class="field full"><label>Today I became more confident in</label><div class="checks"><label><input type="checkbox" name="confidenceAreas" value="Recognizing presentations">Recognizing presentations</label><label><input type="checkbox" name="confidenceAreas" value="History taking">History taking</label><label><input type="checkbox" name="confidenceAreas" value="Examination">Examination</label><label><input type="checkbox" name="confidenceAreas" value="Differential diagnosis">Differential diagnosis</label><label><input type="checkbox" name="confidenceAreas" value="Investigations">Investigations</label><label><input type="checkbox" name="confidenceAreas" value="Management">Management</label><label><input type="checkbox" name="confidenceAreas" value="Clinical reasoning">Clinical reasoning</label></div></div><div class="field"><label>Confidence 1–5</label><select name="confidence"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div class="field"><label>Mentor Review</label><input name="teaching" placeholder="Teaching point from today"></div><div class="field full"><label>If a supervised activity occurred</label><div class="checks"><label><input type="checkbox" name="confirmed" value="Confirmed">Confirmed</label></div></div><div class="field"><label>Mentor initials</label><input name="initials"></div></div>`;
@@ -1288,9 +1311,10 @@ function openModal(kind,editIndex=null){const modal=document.getElementById('mod
  }
  form.innerHTML=html+`<input type="hidden" name="photoIds"><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">${existing?'Save changes':'Save'}</button></div>`;
  if(existing){[...form.elements].forEach(el=>{const v=existing[el.name];if(v===undefined)return;if(el.type==='checkbox'){el.checked=Array.isArray(v)?v.includes(el.value):Boolean(v)}else if(el.type==='radio'){el.checked=String(v)===String(el.value)}else{el.value=v}})}
- form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form);const o={};fd.forEach((v,k)=>{if(k==='types'||k==='confidenceAreas')return;if(o[k]) o[k]=Array.isArray(o[k])?[...o[k],v]:[o[k],v]; else o[k]=v});o.types=fd.getAll('types');o.confidenceAreas=fd.getAll('confidenceAreas');if(kind==='session'){if(existing)data.sessions[editIndex]=o;else data.sessions.push(o)}else if(kind==='case'){if(existing)data.cases[editIndex]=o;else data.cases.push(o)}else if(kind==='procedure'){o.kind='procedure';if(existing)data.procedures[editIndex]=o;else data.procedures.push(o)}else{o.kind='discussion';if(existing)data.procedures[editIndex]=o;else data.procedures.push(o)}save();render();closeModal();};
+ if(window.MentoroExtras)window.MentoroExtras.decorateDialog(kind,existing,form);
+ form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form);const o={};fd.forEach((v,k)=>{if(k==='types'||k==='confidenceAreas'||k==='roadmapIds')return;if(o[k]) o[k]=Array.isArray(o[k])?[...o[k],v]:[o[k],v]; else o[k]=v});o.types=fd.getAll('types');o.confidenceAreas=fd.getAll('confidenceAreas');o.roadmapIds=fd.getAll('roadmapIds');o.id=existing?existing.id:makeId();if(kind==='session'){if(existing)data.sessions[editIndex]=o;else data.sessions.push(o)}else if(kind==='case'){if(existing)data.cases[editIndex]=o;else data.cases.push(o)}else if(kind==='procedure'){o.kind='procedure';if(existing)data.procedures[editIndex]=o;else data.procedures.push(o)}else{o.kind='discussion';if(existing)data.procedures[editIndex]=o;else data.procedures.push(o)}if(window.MentoroExtras)window.MentoroExtras.sync();save();render();closeModal();};
 }
-function openEmergency(name,editIndex=null){const modal=document.getElementById('modal'),form=document.getElementById('modalForm'),title=document.getElementById('modalTitle');modal.classList.add('open');const existing=editIndex===null?null:data.emergency[editIndex];title.textContent=existing?`Edit ${name}`:name;const d=emergencyData[name];const inv=emergencyInvestigations[name]||[];form.innerHTML=`<input type="hidden" name="photoIds"><div class="form-grid"><div class="field"><label>Chief Complaint</label><input name="complaint"></div><div class="field"><label>Date</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field full"><label>Initial Assessment — Red Flags</label><div class="checks">${d.redFlags.map((x,i)=>`<label><input type="checkbox" name="redFlags" value="${esc(x)}">${esc(x)}</label>`).join('')}<label><input name="redOther">Other</label></div></div><div class="field full"><label>Differential Diagnosis</label><div class="checks">${d.ddx.map(x=>`<label><input type="checkbox" name="ddx" value="${esc(x)}">${esc(x)}</label>`).join('')}<label><input name="ddxOther">Other</label></div></div><div class="field full"><label>Initial Investigations</label><div class="checks">${inv.map(x=>`<label><input type="checkbox" name="investigations" value="${esc(x)}">${esc(x)}</label>`).join('')}</div><textarea name="investigationsOther" style="margin-top:7px" placeholder="Other"></textarea></div><div class="field full"><label>Key findings</label><textarea name="findings"></textarea></div><div class="field full"><label>Surgical Decision</label><div class="checks"><label><input type="radio" name="decision" value="Observe">Observe</label><label><input type="radio" name="decision" value="Admit">Admit</label><label><input type="radio" name="decision" value="Operative management">Operative management</label><label><input type="radio" name="decision" value="Further evaluation">Further evaluation</label></div></div><div class="field full"><label>Why?</label><textarea name="why"></textarea></div><div class="field full"><label>Initial Management</label><textarea name="management"></textarea></div><div class="field full"><label>If Operative / Procedure — link to Section 09</label><div class="checks"><label><input type="radio" name="role" value="Observed">Observed</label><label><input type="radio" name="role" value="Assisted">Assisted</label><label><input type="radio" name="role" value="Performed under supervision">Performed under supervision</label></div></div><div class="field full"><label>Key Learning Point</label><textarea name="learning"></textarea></div><div class="field"><label>Mentor initials</label><input name="mentor"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">${existing?'Save changes':'Save'}</button></div>`;if(existing){[...form.elements].forEach(el=>{const v=existing[el.name];if(v===undefined)return;if(el.type==='checkbox'){el.checked=Array.isArray(v)?v.includes(el.value):Boolean(v)}else if(el.type==='radio'){el.checked=String(v)===String(el.value)}else el.value=v})}form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form),o=Object.fromEntries(fd.entries());o.redFlags=fd.getAll('redFlags');o.ddx=fd.getAll('ddx');o.investigations=fd.getAll('investigations');o.template=name;if(existing)data.emergency[editIndex]=o;else data.emergency.push(o);save();render();closeModal();};}
+function openEmergency(name,editIndex=null){const modal=document.getElementById('modal'),form=document.getElementById('modalForm'),title=document.getElementById('modalTitle');modal.classList.add('open');const existing=editIndex===null?null:data.emergency[editIndex];title.textContent=existing?`Edit ${name}`:name;const d=emergencyData[name];const inv=emergencyInvestigations[name]||[];form.innerHTML=`<input type="hidden" name="photoIds"><div class="form-grid"><div class="field"><label>Chief Complaint</label><input name="complaint"></div><div class="field"><label>Date</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field full"><label>Initial Assessment — Red Flags</label><div class="checks">${d.redFlags.map((x,i)=>`<label><input type="checkbox" name="redFlags" value="${esc(x)}">${esc(x)}</label>`).join('')}<label><input name="redOther">Other</label></div></div><div class="field full"><label>Differential Diagnosis</label><div class="checks">${d.ddx.map(x=>`<label><input type="checkbox" name="ddx" value="${esc(x)}">${esc(x)}</label>`).join('')}<label><input name="ddxOther">Other</label></div></div><div class="field full"><label>Initial Investigations</label><div class="checks">${inv.map(x=>`<label><input type="checkbox" name="investigations" value="${esc(x)}">${esc(x)}</label>`).join('')}</div><textarea name="investigationsOther" style="margin-top:7px" placeholder="Other"></textarea></div><div class="field full"><label>Key findings</label><textarea name="findings"></textarea></div><div class="field full"><label>Surgical Decision</label><div class="checks"><label><input type="radio" name="decision" value="Observe">Observe</label><label><input type="radio" name="decision" value="Admit">Admit</label><label><input type="radio" name="decision" value="Operative management">Operative management</label><label><input type="radio" name="decision" value="Further evaluation">Further evaluation</label></div></div><div class="field full"><label>Why?</label><textarea name="why"></textarea></div><div class="field full"><label>Initial Management</label><textarea name="management"></textarea></div><div class="field full"><label>If Operative / Procedure — link to Section 09</label><div class="checks"><label><input type="radio" name="role" value="Observed">Observed</label><label><input type="radio" name="role" value="Assisted">Assisted</label><label><input type="radio" name="role" value="Performed under supervision">Performed under supervision</label></div></div><div class="field full"><label>Key Learning Point</label><textarea name="learning"></textarea></div><div class="field"><label>Mentor initials</label><input name="mentor"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">${existing?'Save changes':'Save'}</button></div>`;if(existing){[...form.elements].forEach(el=>{const v=existing[el.name];if(v===undefined)return;if(el.type==='checkbox'){el.checked=Array.isArray(v)?v.includes(el.value):Boolean(v)}else if(el.type==='radio'){el.checked=String(v)===String(el.value)}else el.value=v})}form.onsubmit=e=>{e.preventDefault();const fd=new FormData(form),o=Object.fromEntries(fd.entries());o.redFlags=fd.getAll('redFlags');o.ddx=fd.getAll('ddx');o.investigations=fd.getAll('investigations');o.id=existing?existing.id:makeId();o.template=name;if(existing)data.emergency[editIndex]=o;else data.emergency.push(o);save();render();closeModal();};}
 function saveReflection(){data.reflection={};['refAreas','refLimited','refPresentations','refConditions','refSkills','refInvestigations','refPriority','refMostDepth','refDeeper','refMostlyObserved','refFrequentSetting','refWantExposure','refNext'].forEach(id=>{const el=document.getElementById(id);if(el)data.reflection[id]=el.value});const depth=document.querySelector('input[name="depthOverall"]:checked');data.reflection.depthOverall=depth?.value||'';data.reflection.breadth={};['breadthPresentations','breadthConditions','breadthSkills','breadthInvestigations'].forEach(n=>{data.reflection.breadth[n]=document.querySelector(`input[name="${n}"]:checked`)?.value||''});data.reflection.settings=[...document.querySelectorAll('input[name="settingOverall"]:checked')].map(x=>x.value);save();const n=document.getElementById('reflectionStatus');if(n){n.textContent='Saved';setTimeout(()=>n.textContent='Saved locally',900)}}
 document.getElementById('roadSearch').addEventListener('input',renderRoad);document.querySelectorAll('#tierFilters .filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tierFilters .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeTier=b.dataset.tier;renderRoad()}));document.querySelectorAll('#statusFilters .status-filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#statusFilters .status-filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeStatus=b.dataset.status;renderRoad()}));document.getElementById('roadGroupSelect')?.addEventListener('change',e=>setRoadGroup(e.target.value));
 [['sessionSearch','session'],['caseSearch','case'],['procSearch','proc'],['discussionSearch','disc'],['emergencySearch','emergency']].forEach(([id,type])=>document.getElementById(id)?.addEventListener('input',e=>{const v=e.target.value.toLowerCase().trim();if(type==='session')sessionQuery=v;if(type==='case')caseQuery=v;if(type==='proc')procQuery=v;if(type==='disc')discQuery=v;if(type==='emergency')emergencyQuery=v;renderRows()}));
@@ -1303,9 +1327,6 @@ function setCloudNotice(text,kind='info'){
  note.textContent=text;note.style.display='block';note.hidden=false;note.classList.toggle('error',kind==='error');if(kind==='error')note.style.borderColor='var(--danger)';
 }
 
-let mentorHtmlReviews = [];
-const mentorHtmlReviewMessages = Object.create(null);
-const mentorHtmlReviewPending = new Set();
 
 function renderMentorReviewPanel() {
   if (!readonlyMode || !instanceId || !window.opener) return;
@@ -1527,7 +1548,7 @@ window.addEventListener('message',event=>{
   // What this device held before the cloud copy arrived (the instance-scoped local copy loaded at start-up).
   const localBefore=JSON.parse(JSON.stringify(currentCloudState()));
   if(msg.hasCloudState&&incoming&&typeof incoming==='object'){
-   applyStateObject(incoming);
+   const idsBackfilled=applyStateObject(incoming);
    const cloudFingerprint=stateFingerprint(currentCloudState());
    const recovery=readonlyMode?null:planRecovery(localBefore,currentCloudState());
    if(recovery&&recovery.action==='adopt')applyStateObject(localBefore);
@@ -1542,6 +1563,7 @@ window.addEventListener('message',event=>{
    if(!readonlyMode){
     if(recovery&&recovery.action==='adopt'){showSyncNotice('recoveryNotice','Edits from your previous session were found on this device and are being saved to the cloud.');htmlCloudDirty=true;notifyCloudStateChanged({force:true});}
     offerBackupRestore();
+    if(idsBackfilled&&!recovery)save();
    }
   }else{
    htmlCloudReady=true;setCloudLoading(false);
@@ -1969,6 +1991,40 @@ html[data-theme=dark]{--mp-surface:#1c2638;--mp-text:#eef2f8;--mp-muted:#9aa7b8;
 @media (min-width:761px){.mp-pill{left:auto;right:16px}}
 @media (min-width:761px){.mp-ov{align-items:center}.mp-card{border-radius:24px}}
 [data-theme=dark] .mp-card,[data-theme=dark] .mp-ghost,[data-theme=dark] .mp-pill{background:#1c2638;color:#eef2f8;border-color:#35425a}
+
+/* MENTORO Safety */
+.mfs-wrap{position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.mfs-box{background:#fff;color:#1a2233;border-radius:16px;max-width:420px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.mfs-box h2{margin:0 0 10px;font-size:20px}.mfs-box p{margin:0 0 10px}
+.mfs-row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.mfs-btn{border:1px solid #cfd6e2;background:#fff;color:#1a2233;border-radius:10px;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer;min-height:44px}
+.mfs-btn.primary{background:#c91f33;border-color:#c91f33;color:#fff}.mfs-btn.danger{background:#9e1b2c;border-color:#9e1b2c;color:#fff}
+.mfs-btn:focus-visible,.mfs-link:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.mfs-link{background:none;border:0;color:#7a1626;text-decoration:underline;font:inherit;font-size:12px;cursor:pointer;padding:8px 4px;text-align:left}
+.mfs-in-side{display:block;margin:0 0 6px}.mfs-floating{position:fixed;left:8px;bottom:8px;z-index:50;background:#fff;border:1px solid #cfd6e2;border-radius:8px}
+html.mf .mfs-link{display:none}
+html.dark .mfs-box{background:#1c2331;color:#e7ebf3}html.dark .mfs-btn{background:#263045;color:#e7ebf3;border-color:#3a4660}
+.sidebar{overflow-y:auto}
+@media(min-width:761px){.mp-pill{left:auto;right:20px;bottom:20px}}
+
+/* MENTORO Progress */
+.mx-picker{display:grid;gap:6px;margin:6px 0}.mx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mx-chip{display:inline-flex;align-items:center;gap:6px;background:#eef2f8;border:1px solid #cfd6e2;border-radius:99px;padding:5px 6px 5px 10px;font-size:13px}
+.mx-x{border:0;background:#dfe5ef;border-radius:50%;width:24px;height:24px;cursor:pointer;line-height:1;font-size:16px}
+.mx-results{display:grid;gap:4px}.mx-hit{text-align:left;border:1px solid #cfd6e2;background:#fff;border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.mx-hint{color:#5b6677;font-size:12px}
+.mx-prog{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mx-badge{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:650;background:#eef1f6;color:#3a4558}.mx-badge.ok{background:#dff3e6;color:#17623a}.mx-badge.warn{background:#fdf0d5;color:#7a5200}
+.mx-covers{font-size:13px;margin:6px 0}
+.mx-stats{margin-bottom:14px}
+.mx-bars{display:grid;gap:8px;margin-top:10px}.mx-bar{display:grid;grid-template-columns:minmax(120px,220px) 1fr 52px;gap:10px;align-items:center;font-size:13px}
+.mx-track{height:10px;background:#e8ecf3;border-radius:99px;overflow:hidden}.mx-track i{display:block;height:100%;background:#c91f33}
+.mx-list{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}.mx-list small{color:#5b6677}
+.mx-final blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid #c91f33;background:#f6f7fa}
+.mx-sign{display:flex;justify-content:space-between;gap:20px;margin-top:22px;color:#5b6677;font-size:13px;flex-wrap:wrap}
+.mx-actions{margin:14px 0}
+@media(max-width:560px){.mx-bar{grid-template-columns:1fr 52px}.mx-bar .mx-track{grid-column:1/-1;order:3}}
+@media print{#view-summary .mx-actions{display:none}}
 </style>
 <script id="mentoro-flow-js">
 /* MENTORO Flow: shared mobile layer. Source of truth: shared/logbook-flow/flow.js. Generated copies: do not edit by hand.
@@ -2039,6 +2095,7 @@ html[data-theme=dark]{--mp-surface:#1c2638;--mp-text:#eef2f8;--mp-muted:#9aa7b8;
       if (/exportLogbook/.test(oc)) items.push({ text: "Export backup", run: function () { b.click(); } });
       if (/window\.print/.test(oc)) items.push({ text: "Print / Save PDF", run: function () { b.click(); } });
     });
+    if (window.MentoroSafety) items.push({ text: "Clear data on this device", hint: "Removes this logbook's entries from this phone", run: function () { window.MentoroSafety.openClear(); } });
     if (window.MentoroPhotos) items.push({ text: "Photos", hint: "On this device", run: function () { window.MentoroPhotos.openGallery(); } });
     var th = $("#themeButton") || $("#themeToggle");
     if (th) items.push({ text: "Light / dark mode", run: function () { th.click(); } });
@@ -2374,6 +2431,278 @@ html[data-theme=dark]{--mp-surface:#1c2638;--mp-text:#eef2f8;--mp-muted:#9aa7b8;
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+/* MENTORO Safety: first-open patient-data notice and "Clear data on this device". Source of truth: shared/logbook-flow/flow.js.
+   Clearing removes this logbook's entries, drafts and photos from this browser. It keeps the license activation, so the
+   device slot is not used up. Data already saved to the MENTORO cloud (central workspace) is not touched. */
+(function () {
+  "use strict";
+  var ACK_KEY = "mentoro_safety_notice_ack_v1";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function modal(id, title, paragraphs, buttons, labelledBy) {
+    var wrap = el("div", "mfs-wrap"); wrap.id = id;
+    var box = el("div", "mfs-box"); box.setAttribute("role", id === "mfs-clear" ? "alertdialog" : "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", id + "-title");
+    var h = el("h2", "", title); h.id = id + "-title"; box.appendChild(h);
+    paragraphs.forEach(function (p) { box.appendChild(el("p", "", p)); });
+    var row = el("div", "mfs-row"); buttons.forEach(function (b) { row.appendChild(b); }); box.appendChild(row);
+    wrap.appendChild(box); document.body.appendChild(wrap);
+    var first = box.querySelector("button"); if (first) first.focus();
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = box.querySelectorAll("button"); if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    });
+    return wrap;
+  }
+  function btn(text, cls, fn) { var b = el("button", "mfs-btn " + (cls || ""), text); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function acked() { try { return localStorage.getItem(ACK_KEY) === "1"; } catch (e) { return true; } }
+  function showNotice() {
+    if (document.getElementById("mfs-notice") || acked()) return;
+    var w;
+    w = modal("mfs-notice", "Before you start", [
+      "Never type a patient's name, ID number, phone number or hospital number into this logbook. Describe the case without anything that could identify the person.",
+      "Your entries stay on this device. You can wipe them any time from the menu: Clear data on this device."
+    ], [btn("I understand", "primary", function () { try { localStorage.setItem(ACK_KEY, "1"); } catch (e) {} w.remove(); })]);
+  }
+  function waitThenNotice() {
+    if (acked()) return;
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (acked() || tries > 1500) return clearInterval(iv);
+      if (document.getElementById("mentoroLicenseGate")) return;
+      clearInterval(iv); showNotice();
+    }, 400);
+  }
+  function wipe() {
+    var jobs = [];
+    try {
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf("mentoro_") === 0 && k !== "mentoro_theme" && k !== ACK_KEY) localStorage.removeItem(k); });
+    } catch (e) {}
+    try { sessionStorage.clear(); } catch (e) {}
+    if (window.indexedDB) {
+      jobs.push(new Promise(function (resolve) {
+        var r = indexedDB.open("mentoro-local-logbooks");
+        r.onerror = function () { resolve(); };
+        r.onupgradeneeded = function () { try { r.transaction.abort(); } catch (e) {} };
+        r.onsuccess = function () {
+          var db = r.result;
+          if (!db.objectStoreNames.contains("records")) { db.close(); return resolve(); }
+          var tx = db.transaction("records", "readwrite"), st = tx.objectStore("records");
+          var cur = st.openCursor();
+          cur.onsuccess = function () {
+            var c = cur.result; if (!c) return;
+            var key = String(c.key);
+            if (key.indexOf("license:") !== 0 && key.indexOf("installation:") !== 0) c.delete();
+            c.continue();
+          };
+          tx.oncomplete = function () { db.close(); resolve(); };
+          tx.onerror = tx.onabort = function () { db.close(); resolve(); };
+        };
+      }));
+      var names = [];
+      var listed = indexedDB.databases ? indexedDB.databases().then(function (l) { (l || []).forEach(function (d) { if (d.name && d.name.indexOf("mentoro_photos:") === 0) names.push(d.name); }); }).catch(function () {}) : Promise.resolve();
+      jobs.push(listed.then(function () {
+        if (!names.length) names.push("mentoro_photos:" + location.pathname.replace(/[^\w]+/g, "_") + ":device");
+        return Promise.all(names.map(function (n) { return new Promise(function (resolve) { var d = indexedDB.deleteDatabase(n); d.onsuccess = d.onerror = d.onblocked = function () { resolve(); }; }); }));
+      }));
+    }
+    return Promise.all(jobs);
+  }
+  function openClear() {
+    if (document.getElementById("mfs-clear")) return;
+    var w;
+    var go = btn("Yes, clear this device", "danger", function () {
+      go.disabled = true; go.textContent = "Clearing\u2026";
+      wipe().then(function () { location.reload(); }, function () { location.reload(); });
+    });
+    w = modal("mfs-clear", "Clear data on this device?", [
+      "This removes this logbook's entries, drafts and photos from this phone or browser. It cannot be undone.",
+      "Your license stays active. Anything already saved to the MENTORO cloud is not removed. Export a backup first if you need a copy."
+    ], [btn("Cancel", "", function () { w.remove(); }), go]);
+    w.addEventListener("keydown", function (e) { if (e.key === "Escape") w.remove(); });
+  }
+  function addDesktopButton() {
+    if (document.getElementById("mfsClearButton")) return;
+    var host = document.querySelector(".sidebar-foot") || document.querySelector(".side-bottom");
+    var b = el("button", "mfs-link", "Clear data on this device"); b.type = "button"; b.id = "mfsClearButton";
+    b.addEventListener("click", openClear);
+    if (host) { b.className += " mfs-in-side"; host.insertBefore(b, host.firstChild); } else { b.className += " mfs-floating"; document.body.appendChild(b); }
+  }
+  window.MentoroSafety = { openClear: openClear, showNotice: showNotice };
+  function start() { addDesktopButton(); waitThenNotice(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+/* MENTORO Progress: roadmap linkage, minimum counts, mentor sign-off and the rotation summary.
+   Source of truth: shared/logbook-flow/flow.js. Works with logbooks that expose window.MentoroLogbook (see app.js); does nothing elsewhere.
+   Server rules: the saved state may only use sessions, cases, procedures, roadmap, emergency and reflection. So links live on the entries
+   (entry.roadmapIds) and a small marker per linked item lives in roadmap["~<id>"] = { date, n }. Sign-off reuses the existing per-entry mentor review:
+   a roadmap item is signed off when enough of its linked entries are VERIFIED by the mentor. */
+(function () {
+  "use strict";
+  var FINAL_TOPIC = "End-of-rotation evaluation";
+  function L() { return window.MentoroLogbook || null; }
+  function h(s) { var l = L(); return l ? l.esc(s) : String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function trackable() { var l = L(); return l ? l.items().filter(function (i) { return i.tier !== "\u2014" && i.tier !== "-"; }) : []; }
+  function minOf(item) { var l = L(); var m = l && l.content && l.content.minimums; var n = m && m[item.item]; return typeof n === "number" && n > 1 ? n : 0; }
+  function entries() { return L().allEntries(); }
+  function typeKey(row) { return row.type + "::" + row.item.id; }
+  function isFinalEval(row) { return row.item && row.item.finalEvaluation === true; }
+  function links() {
+    var map = {};
+    entries().forEach(function (row) {
+      (Array.isArray(row.item.roadmapIds) ? row.item.roadmapIds : []).forEach(function (id) { (map[id] = map[id] || []).push(row); });
+    });
+    return map;
+  }
+  function latestReviews() {
+    var m = {}; (L().reviews || []).forEach(function (r) { m[String(r.item_type) + "::" + String(r.item_id)] = r; }); return m;
+  }
+  function verified(row, rev) { var r = rev[typeKey(row)]; return !!(r && r.is_current === true && r.decision === "VERIFIED"); }
+  function progress(item, lk, rev) {
+    var rows = lk[item.id] || [], need = minOf(item);
+    var ver = rows.filter(function (r) { return verified(r, rev); }).length;
+    var dates = rows.map(function (r) { return r.item.date || ""; }).filter(Boolean).sort();
+    return { n: rows.length, min: need, verified: ver, last: dates.length ? dates[dates.length - 1] : "",
+      met: rows.length > 0 && (!need || rows.length >= need), signed: rows.length > 0 && ver >= (need || 1) };
+  }
+  /* Keeps the roadmap in step with the entries. Items ticked by hand are never un-ticked. */
+  function sync() {
+    var l = L(); if (!l || l.readOnly) return;
+    var lk = links(), road = l.data.roadmap;
+    trackable().forEach(function (item) {
+      var p = progress(item, lk, {}), marker = "~" + item.id, old = road[marker];
+      var manual = road[item.id] === "done" && !(old && old.auto);
+      if (p.n > 0) {
+        road[marker] = { date: p.last, n: p.n, auto: !manual && p.met };
+        if (p.met) road[item.id] = "done"; else if (old && old.auto) delete road[item.id];
+      } else if (old) {
+        if (old.auto) delete road[item.id];
+        delete road[marker];
+      }
+    });
+  }
+  function pickerHtml(selected, text) {
+    var chips = selected.map(function (id) { var it = L().items().filter(function (i) { return i.id === id; })[0]; return it ? chip(it) : ""; }).join("");
+    return '<div class="mx-picker" data-mx-picker><label>Roadmap items this covers<input type="search" data-mx-search placeholder="Type to search the roadmap\u2026" autocomplete="off" aria-label="Search roadmap items to link"></label>' +
+      '<div class="mx-chips" data-mx-chips>' + chips + '</div><div class="mx-results" data-mx-results role="listbox" aria-label="Matching roadmap items"></div>' +
+      '<small class="mx-hint">Linking ticks the roadmap item, records the date and counts toward its minimum.</small></div>';
+  }
+  function chip(it) {
+    return '<span class="mx-chip" data-id="' + h(it.id) + '">' + h(it.item) + '<input type="hidden" name="roadmapIds" value="' + h(it.id) + '"><button type="button" class="mx-x" aria-label="Remove ' + h(it.item) + '">\u00d7</button></span>';
+  }
+  function decorateDialog(type, existing, container) {
+    var l = L(); if (!l || !container || container.querySelector("[data-mx-picker]")) return;
+    var ids = existing && Array.isArray(existing.roadmapIds) ? existing.roadmapIds : [];
+    var wrap = document.createElement("div"); wrap.innerHTML = pickerHtml(ids, "");
+    var form = container; var anchor = form.querySelector('input[name="photoIds"]');
+    if (anchor && anchor.parentNode === form) form.insertBefore(wrap.firstChild, anchor.nextSibling); else form.appendChild(wrap.firstChild);
+    var picker = form.querySelector("[data-mx-picker]"), search = picker.querySelector("[data-mx-search]"), res = picker.querySelector("[data-mx-results]"), chips = picker.querySelector("[data-mx-chips]");
+    function selectedIds() { return [].map.call(chips.querySelectorAll(".mx-chip"), function (c) { return c.dataset.id; }); }
+    function show() {
+      var q = search.value.toLowerCase().trim(); res.innerHTML = "";
+      if (q.length < 2) return;
+      var have = selectedIds(), words = q.split(/\s+/);
+      var hits = trackable().filter(function (i) { var t = i.item.toLowerCase(); return have.indexOf(i.id) < 0 && words.every(function (w) { return t.indexOf(w) >= 0; }); }).slice(0, 8);
+      hits.forEach(function (it) { var b = document.createElement("button"); b.type = "button"; b.className = "mx-hit"; b.setAttribute("role", "option"); b.textContent = it.item + " (" + it.tier + ")"; b.addEventListener("click", function () { var d = document.createElement("div"); d.innerHTML = chip(it); chips.appendChild(d.firstChild); search.value = ""; res.innerHTML = ""; search.focus(); }); res.appendChild(b); });
+      if (!hits.length) res.innerHTML = '<small class="mx-hint">No matching roadmap item.</small>';
+    }
+    search.addEventListener("input", show);
+    search.addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); });
+    chips.addEventListener("click", function (e) { var x = e.target.closest(".mx-x"); if (x) x.parentNode.remove(); });
+  }
+  /* Roadmap rows: x of y, last date, sign-off. */
+  function decorateRoadmap() {
+    var l = L(); var body = document.getElementById("roadRows"); if (!l || !body) return;
+    var lk = links(), rev = latestReviews(), items = {}; trackable().forEach(function (i) { items[i.id] = i; });
+    [].forEach.call(body.querySelectorAll("[data-road-toggle]"), function (btn) {
+      var it = items[btn.dataset.roadToggle], row = btn.closest("tr"); if (!it || !row) return;
+      var cell = row.cells[0]; if (!cell || cell.querySelector(".mx-prog")) return;
+      var p = progress(it, lk, rev); if (!p.n && !p.min) return;
+      var s = document.createElement("div"); s.className = "mx-prog";
+      var txt = p.min ? (Math.min(p.n, p.min) + " of " + p.min + " done (provisional target)") : (p.n + " linked");
+      if (p.last) txt += " \u00b7 last " + p.last;
+      s.innerHTML = '<span class="mx-badge ' + (p.met ? "ok" : "warn") + '">' + h(txt) + "</span>" +
+        (p.n && Array.isArray(l.reviews) ? '<span class="mx-badge ' + (p.signed ? "ok" : "") + '">' + (p.signed ? "Mentor signed off" : "Awaiting mentor sign-off") + "</span>" : "");
+      cell.appendChild(s);
+    });
+    // Items with a minimum but nothing logged yet still show the target.
+    [].forEach.call(body.querySelectorAll("[data-road-toggle]"), function (btn) {
+      var it = items[btn.dataset.roadToggle], row = btn.closest("tr"); if (!it || !row || row.cells[0].querySelector(".mx-prog")) return;
+      var need = minOf(it); if (!need) return;
+      var s = document.createElement("div"); s.className = "mx-prog"; s.innerHTML = '<span class="mx-badge warn">0 of ' + need + ' done (provisional target)</span>'; row.cells[0].appendChild(s);
+    });
+  }
+  /* Mentor panel: show which roadmap items each entry covers, so a verification also signs those items off. */
+  function decorateReview() {
+    var l = L(); var panel = document.getElementById("mentorReviewPanel"); if (!l || !panel || panel.hidden) return;
+    var items = {}; trackable().forEach(function (i) { items[i.id] = i; });
+    var byId = {}; entries().forEach(function (r) { byId[r.item.id] = r; });
+    [].forEach.call(panel.querySelectorAll("[data-review-submit]"), function (btn) {
+      var card = btn.closest("[data-review-card]"); if (!card || card.querySelector(".mx-covers")) return;
+      var row = byId[btn.dataset.reviewId]; if (!row) return;
+      var names = (row.item.roadmapIds || []).map(function (id) { return items[id] ? items[id].item : ""; }).filter(Boolean);
+      var p = document.createElement("p"); p.className = "mx-covers";
+      p.innerHTML = isFinalEval(row) ? "<strong>End-of-rotation evaluation.</strong> Your decision and note are shown on the trainee's summary page." : (names.length ? "<strong>Covers roadmap:</strong> " + names.map(h).join("; ") + ". Verifying counts toward sign-off." : "Not linked to a roadmap item.");
+      card.insertBefore(p, card.querySelector(".review-prior, .muted") || card.lastChild);
+    });
+  }
+  function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
+  function renderSummary() {
+    var l = L(); var host = (document.getElementById("view-summary") || document.getElementById("summary")); if (!l || !host) return;
+    var lk = links(), rev = latestReviews(), all = trackable();
+    var rows = entries().filter(function (r) { return !isFinalEval(r); });
+    var cnt = { session: 0, case: 0, procedure: 0, discussion: 0, emergency: 0 }, ver = 0, dates = [];
+    rows.forEach(function (r) { cnt[r.type] = (cnt[r.type] || 0) + 1; if (verified(r, rev)) ver++; if (r.item.date) dates.push(r.item.date); });
+    dates.sort();
+    var done = all.filter(function (i) { return l.data.roadmap[i.id] === "done"; });
+    var core = all.filter(function (i) { return i.tier === "Core"; }), coreDone = core.filter(function (i) { return l.data.roadmap[i.id] === "done"; });
+    var groups = {}; all.forEach(function (i) { var g = groups[i.group] = groups[i.group] || { label: i.groupLabel, total: 0, done: 0 }; g.total++; if (l.data.roadmap[i.id] === "done") g.done++; });
+    var mins = all.filter(function (i) { return minOf(i); }), minsOpen = mins.filter(function (i) { return !progress(i, lk, rev).met; });
+    var signed = all.filter(function (i) { return progress(i, lk, rev).signed; });
+    var missing = core.filter(function (i) { return l.data.roadmap[i.id] !== "done"; });
+    var fin = l.allEntries().filter(isFinalEval)[0], finRev = fin ? rev[typeKey(fin)] : null;
+    var html = '<div class="eyebrow">End of rotation</div><h1>Rotation summary</h1><p class="intro">Totals, what is still missing, and the mentor\'s final evaluation. Print or save this page as PDF for your portfolio.</p>';
+    html += '<div class="stat-grid mx-stats">' + [["Sessions", cnt.session], ["Clinical cases", cnt.case], ["Procedures", cnt.procedure], ["Discussions", cnt.discussion], ["Emergencies", cnt.emergency], ["Entries verified by mentor", ver + " of " + rows.length]].map(function (s) { return '<article class="stat-card"><span>' + h(s[0]) + "</span><strong>" + h(s[1]) + "</strong></article>"; }).join("") + "</div>";
+    html += '<article class="panel"><div class="panel-heading"><div><h2>Roadmap coverage</h2><p>' + done.length + " of " + all.length + " items done (" + pct(done.length, all.length) + "%). Core: " + coreDone.length + " of " + core.length + " (" + pct(coreDone.length, core.length) + "%). Signed off by mentor: " + signed.length + ".</p></div></div>" +
+      (dates.length ? "<p class=\"muted\">First entry " + h(dates[0]) + " \u00b7 latest entry " + h(dates[dates.length - 1]) + "</p>" : "") +
+      '<div class="mx-bars">' + Object.keys(groups).map(function (k) { var g = groups[k]; return '<div class="mx-bar"><span>' + h(g.label) + '</span><div class="mx-track" role="img" aria-label="' + h(g.label + ": " + g.done + " of " + g.total) + '"><i style="width:' + pct(g.done, g.total) + '%"></i></div><b>' + g.done + "/" + g.total + "</b></div>"; }).join("") + "</div></article>";
+    html += '<article class="panel"><div class="panel-heading"><div><h2>Still missing</h2><p>' + missing.length + " Core items not done" + (minsOpen.length ? " \u00b7 " + minsOpen.length + " minimum counts not reached" : "") + ".</p></div></div>" +
+      (missing.length ? '<ul class="mx-list">' + missing.slice(0, 30).map(function (i) { return "<li>" + h(i.item) + " <small>" + h(i.groupLabel) + "</small></li>"; }).join("") + (missing.length > 30 ? "<li><small>and " + (missing.length - 30) + " more in the roadmap</small></li>" : "") + "</ul>" : '<p class="muted">All Core items are done.</p>') +
+      (minsOpen.length ? "<h3>Minimum counts not reached</h3><ul class=\"mx-list\">" + minsOpen.slice(0, 30).map(function (i) { var p = progress(i, lk, rev); return "<li>" + h(i.item) + " <b>" + p.n + " of " + minOf(i) + "</b></li>"; }).join("") + "</ul>" : "") + "</article>";
+    var finBody;
+    if (fin) {
+      finBody = finRev && finRev.is_current ? '<p><strong>Mentor decision: ' + h(finRev.decision.replace("_", " ").toLowerCase()) + "</strong></p>" + (finRev.feedback ? "<blockquote>" + h(finRev.feedback) + "</blockquote>" : "") : "<p class=\"muted\">Requested " + h(fin.item.date || "") + ". Waiting for your mentor to review it in the mentor view.</p>";
+    } else if (!Array.isArray(l.reviews)) finBody = '<p class="muted">Mentor sign-off is not available in this logbook yet. Print or save this page as PDF and ask your mentor to sign it.</p>';
+    else finBody = '<p class="muted">Ask your mentor for a final evaluation when the rotation ends. This saves a request your mentor can review, with a note.</p>' + (l.readOnly ? "" : '<button class="button primary" type="button" data-mx-final>Request final evaluation</button>');
+    html += '<article class="panel mx-final"><div class="panel-heading"><div><h2>Mentor final evaluation</h2><p>Completed by your mentor.</p></div></div>' + finBody +
+      '<div class="mx-sign"><span>Mentor signature: ____________________</span><span>Date: ____________</span></div></article>';
+    html += '<p class="mx-actions"><button class="button secondary" type="button" data-mx-print>Print / Save PDF</button></p>';
+    host.innerHTML = html;
+  }
+  function requestFinal() {
+    var l = L(); if (!l || l.readOnly) return;
+    if (l.allEntries().some(isFinalEval)) return;
+    var today = new Date().toISOString().slice(0, 10);
+    l.data.procedures.push({ id: l.newId(), kind: "discussion", finalEvaluation: true, date: today, topic: FINAL_TOPIC, why: "Final evaluation requested at the end of the rotation.", takeaways: "See the rotation summary page.", reflection: "", mentor: "" });
+    l.save(); l.render();
+  }
+  var busy = false;
+  function render() { if (busy) return; busy = true; try { if (L()) { decorateRoadmap(); decorateReview(); if ((document.getElementById("view-summary") || document.getElementById("summary")) && (document.getElementById("view-summary") || document.getElementById("summary")).classList.contains("active")) renderSummary(); } } finally { busy = false; } }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-mx-final]")) requestFinal();
+    if (e.target.closest("[data-mx-print]")) window.print();
+  });
+  function watch() {
+    ["roadRows", "mentorReviewPanel"].forEach(function (id) { var n = document.getElementById(id); if (!n || n.dataset.mxWatch) return; n.dataset.mxWatch = "1"; new MutationObserver(function () { render(); }).observe(n, { childList: true, subtree: true }); });
+    var s = (document.getElementById("view-summary") || document.getElementById("summary")); if (s && !s.dataset.mxWatch) { s.dataset.mxWatch = "1"; new MutationObserver(function () { if (s.classList.contains("active") && !s.children.length) renderSummary(); }).observe(s, { attributes: true, attributeFilter: ["class"] }); }
+    render();
+  }
+  window.MentoroExtras = { sync: sync, decorateDialog: decorateDialog, render: function () { watch(); render(); } };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(watch, 300); }); else setTimeout(watch, 300);
 })();
 </script>
 <!--mentoro-flow:end-->

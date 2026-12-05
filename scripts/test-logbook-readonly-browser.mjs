@@ -69,6 +69,7 @@ try {
     { template: 'gastroenterology', path: '/logbooks/gastroenterology/index.html' },
     { template: 'obgyn', path: '/logbooks/obgyn/index.html' },
     { template: 'ent', path: '/logbooks/ent/index.html' },
+    { template: 'ophthalmology-student', path: '/logbooks/ophthalmology-student/index.html' },
     { template: 'ophthalmology-clinical', path: '/logbooks/ophthalmology-clinical/index.html' },
     { template: 'infectious-diseases', path: '/logbooks/infectious-diseases/index.html' },
     { template: 'hematology', path: '/logbooks/hematology/index.html' },
@@ -86,6 +87,7 @@ try {
 
   for (const testCase of cases) {
     const context = await browser.newContext();
+    await context.addInitScript(() => { try { localStorage.setItem('mentoro_safety_notice_ack_v1', '1'); } catch (_) {} }); // the first-open patient-data notice has its own test
     try {
       const parent = await context.newPage();
       const harnessUrl = `${baseUrl}/tests/browser/logbook-readonly-harness.html?template=${testCase.template}`;
@@ -126,7 +128,7 @@ try {
           Boolean(banner && !banner.hidden);
         return Boolean(readOnly && mentorPanel && !mentorPanel.hidden);
       }, null, { timeout: 3000 });
-      const guardedButtonSelector = ['cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-clinical', 'pediatric-surgery', 'dermatology', 'urology', 'psychiatry', 'radiology', 'nephrology', 'pulmonology', 'endocrinology-and-diabetes', 'rheumatology', 'hematology', 'infectious-diseases'].includes(testCase.template)
+      const guardedButtonSelector = ['cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-student', 'ophthalmology-clinical', 'pediatric-surgery', 'dermatology', 'urology', 'psychiatry', 'radiology', 'nephrology', 'pulmonology', 'endocrinology-and-diabetes', 'rheumatology', 'hematology', 'infectious-diseases'].includes(testCase.template)
         ? '[data-road-toggle], [data-theory-toggle], [data-edit], [data-remove], [data-emergency-template], [data-add]'
         : 'button[title="Read-only logbook"]';
       const result = await logbook.evaluate((selector) => {

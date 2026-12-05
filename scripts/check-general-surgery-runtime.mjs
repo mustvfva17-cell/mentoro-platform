@@ -32,6 +32,11 @@ assert.match(html, /MENTORO_LOGBOOK_MENTOR_REVIEW_RESULT/,
 assert.match(html, /if\(readonlyMode\)return;/,
   'Read-only mode must continue to block local save mutations.');
 
+assert.match(html, /get reviews\(\)\{return mentorHtmlReviews\}/,
+  'The central runtime must expose mentor reviews to the shared progress layer.');
+assert.match(html, /const idsBackfilled=applyStateObject\(incoming\);[\s\S]*?if\(idsBackfilled&&!recovery\)save\(\);/,
+  'IDs backfilled from a cloud load must sync back to the cloud copy.');
+
 console.log('General Surgery runtime contract passed: backup export and cloud bridge are present.');
 
 
@@ -57,6 +62,18 @@ assert.ok(standaloneMenuStart >= 0 &&
 console.log('Standalone General Surgery scripts passed syntax validation.');
 
 for (const [label, source] of [['central', html], ['standalone', standaloneHtml]]) {
+  assert.ok(source.includes("function makeId(){"), `${label} must mint stable entry IDs.`);
+  assert.ok(source.includes("o.id=existing?existing.id:makeId();if(kind==='session')"),
+    `${label} entry forms must keep the existing ID on edit and mint one on create.`);
+  assert.ok(source.includes("o.id=existing?existing.id:makeId();o.template=name;"),
+    `${label} emergency forms must keep the existing ID on edit and mint one on create.`);
+  assert.ok(source.includes("const base={id:makeId(),date:fd.get('date')"),
+    `${label} quick-exposure entries must carry a stable ID.`);
+  assert.ok(source.includes("id:base.id,kind:'procedure'") && source.includes("id:base.id,kind:'discussion'") &&
+    source.includes("id:base.id,template:'Emergency case'") && source.includes("id:base.id,date:base.date,"),
+    `${label} every quick-exposure write must reuse the entry ID.`);
+  assert.ok(source.includes("if(typeof row.id!=='string'||!row.id.trim())row.id=makeId();"),
+    `${label} must backfill IDs for entries saved before mentor review existed.`);
   assert.ok(source.includes('.modal-body input[type="checkbox"]'),
     `${label} General Surgery forms must size checkbox controls independently from text inputs.`);
   assert.ok(source.includes('.modal-body input[type="radio"]'),

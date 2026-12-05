@@ -1,0 +1,46 @@
+{
+  "anesthesia-icu": {
+    "total": 157,
+    "core": 69
+  },
+  "cardiology": {
+    "total": 117,
+    "core": 60
+  },
+  "general-surgery": {
+    "total": 140,
+    "core": 67
+  },
+  "medical-oncology": {
+    "total": 130,
+    "core": 61
+  },
+  "neurology": {
+    "total": 115,
+    "core": 52
+  },
+  "orthopedics": {
+    "total": 143,
+    "core": 71
+  },
+  "gastroenterology": {
+    "total": 145,
+    "core": 77
+  },
+  "obgyn": {
+    "total": 177,
+    "core": 98
+  },
+  "ent": {
+    "total": 175,
+    "core": 96
+  },
+  "ophthalmology-student": {
+    "total": 141,
+    "core": 85
+  },
+  "pediatrics": {
+    "total": 137,
+    "core": 63
+  }
+}

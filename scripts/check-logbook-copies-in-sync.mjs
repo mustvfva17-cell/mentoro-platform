@@ -35,6 +35,7 @@ const standaloneProjects = [
   'gastroenterology',
   'obgyn',
   'ent',
+  'ophthalmology-student',
   'ophthalmology-clinical',
   'pediatric-surgery',
   'pediatrics',
@@ -63,6 +64,7 @@ assertIdentical(
     'vercel-logbooks/gastroenterology/shared/license-runtime.js',
     'vercel-logbooks/obgyn/shared/license-runtime.js',
     'vercel-logbooks/ent/shared/license-runtime.js',
+    'vercel-logbooks/ophthalmology-student/shared/license-runtime.js',
     'vercel-logbooks/ophthalmology-clinical/shared/license-runtime.js',
     'vercel-logbooks/pediatric-surgery/shared/license-runtime.js',
     'public/logbooks/shared/license-runtime.js',
@@ -92,6 +94,7 @@ assertIdentical(
     'vercel-logbooks/gastroenterology/shared/license.css',
     'vercel-logbooks/obgyn/shared/license.css',
     'vercel-logbooks/ent/shared/license.css',
+    'vercel-logbooks/ophthalmology-student/shared/license.css',
     'vercel-logbooks/ophthalmology-clinical/shared/license.css',
     'vercel-logbooks/pediatric-surgery/shared/license.css',
     'public/logbooks/shared/license.css',
@@ -119,7 +122,8 @@ const mirrored = {
   orthopedics: ['content.json', 'style.css'],
   gastroenterology: ['content.json', 'style.css'],
   obgyn: ['content.json', 'style.css'],
-  ent: ['content.json', 'style.css']
+  ent: ['content.json', 'style.css'],
+  'ophthalmology-student': ['content.json', 'style.css']
 };
 for (const [specialty, files] of Object.entries(mirrored)) {
   for (const file of files) {

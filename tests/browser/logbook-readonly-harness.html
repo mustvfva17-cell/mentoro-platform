@@ -24,6 +24,7 @@
     const gastroenterology = params.get('template') === 'gastroenterology';
     const obgyn = params.get('template') === 'obgyn';
     const ent = params.get('template') === 'ent';
+    const ophthalmologyStudent = params.get('template') === 'ophthalmology-student';
     const ophthalmologyClinical = params.get('template') === 'ophthalmology-clinical';
     const infectiousDiseases = params.get('template') === 'infectious-diseases';
     const hematology = params.get('template') === 'hematology';
@@ -51,6 +52,8 @@
               ? '/logbooks/gastroenterology/index.html'
               : obgyn
               ? '/logbooks/obgyn/index.html'
+              : ophthalmologyStudent
+              ? '/logbooks/ophthalmology-student/index.html'
               : ent
               ? '/logbooks/ent/index.html'
             : pediatricSurgery

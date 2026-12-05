@@ -1116,5 +1116,48 @@
     "Transverse myelitis"
    ]
   }
+ },
+ "places": [
+  "Fracture clinic / OPD",
+  "Ward",
+  "ER / Trauma",
+  "Theatre",
+  "Plaster room",
+  "Physiotherapy / Rehabilitation",
+  "Teaching"
+ ],
+ "minimums": {
+  "Acute limb injury (pain, swelling, deformity)": 3,
+  "Suspected fracture in the emergency department": 3,
+  "Acute low back pain with red flags": 3,
+  "Shoulder pain": 3,
+  "Knee pain and swelling": 3,
+  "Primary survey and trauma assessment of the injured limb": 3,
+  "Neurovascular assessment of an injured limb": 3,
+  "Fracture description and classification": 3,
+  "Analgesia and splintage in the emergency setting": 3,
+  "Clavicle fracture": 3,
+  "Distal radius fracture (Colles)": 3,
+  "Neck of femur fracture in an elderly patient": 3,
+  "Ankle fracture (Weber classification)": 3,
+  "Greenstick and buckle fractures": 3,
+  "Osteoarthritis of the knee": 3,
+  "Ankle sprain": 3,
+  "Crutch and walking-frame training": 3,
+  "Orthopedic history (mechanism, pain, function, red flags)": 3,
+  "General principles: look, feel, move, special tests": 3,
+  "Shoulder examination": 3,
+  "Elbow, wrist and hand examination": 3,
+  "Spine examination and straight leg raise": 3,
+  "Hip examination and Thomas test": 3,
+  "Knee examination (effusion, ligaments, menisci)": 3,
+  "Peripheral neurovascular examination of the limbs": 3,
+  "Application of a back slab or splint": 5,
+  "Application and removal of a cast": 5,
+  "Sling, collar and brace application": 5,
+  "Wound irrigation, dressing and suturing (basic)": 5,
+  "Postoperative round and wound check": 3,
+  "Systematic X-ray reading: adequacy, alignment, bone, cartilage, soft tissue": 3,
+  "Two views and adjacent joints in trauma imaging": 3
  }
 }

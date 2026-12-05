@@ -123,7 +123,8 @@ const ADAPTERS = {
   'rheumatology': cardiologyAdapter,
   'hematology': cardiologyAdapter,
   'infectious-diseases': cardiologyAdapter,
-  'emergency-medicine': cardiologyAdapter
+  'emergency-medicine': cardiologyAdapter,
+  'ophthalmology-student': cardiologyAdapter
 };
 const adapter = ADAPTERS[SLUG];
 if (!adapter) throw new Error(`no bridge-reload adapter for "${SLUG}" (known: ${Object.keys(ADAPTERS).join(', ')})`);
@@ -359,6 +360,7 @@ const outcomes = await Promise.all(Object.entries(scenarios).map(async ([name, r
   const results = [];
   const check = (label, ok, detail) => results.push({ label, ok: Boolean(ok), detail });
   const context = await browser.newContext();
+  await context.addInitScript(() => { try { localStorage.setItem('mentoro_safety_notice_ack_v1', '1'); } catch (_) {} }); // the first-open patient-data notice has its own test
   await context.addInitScript((selector) => {
     window.__bridgeStatusNode = () => document.querySelector(selector);
   }, STATUS_SELECTOR);

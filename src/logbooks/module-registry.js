@@ -14,6 +14,7 @@ import orthopedics from "../specialties/orthopedics/manifest.js";
 import gastroenterology from "../specialties/gastroenterology/manifest.js";
 import obgyn from "../specialties/obgyn/manifest.js";
 import ent from "../specialties/ent/manifest.js";
+import ophthalmologyStudent from "../specialties/ophthalmology-student/manifest.js";
 import ophthalmologyClinical from "../specialties/ophthalmology-clinical/manifest.js";
 import infectiousDiseases from "../specialties/infectious-diseases/manifest.js";
 import hematology from "../specialties/hematology/manifest.js";
@@ -40,6 +41,7 @@ const modules = [
   gastroenterology,
   obgyn,
   ent,
+  ophthalmologyStudent,
   ophthalmologyClinical,
   pediatricSurgery,
   dermatology,

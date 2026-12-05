@@ -66,6 +66,7 @@
       if (/exportLogbook/.test(oc)) items.push({ text: "Export backup", run: function () { b.click(); } });
       if (/window\.print/.test(oc)) items.push({ text: "Print / Save PDF", run: function () { b.click(); } });
     });
+    if (window.MentoroSafety) items.push({ text: "Clear data on this device", hint: "Removes this logbook's entries from this phone", run: function () { window.MentoroSafety.openClear(); } });
     if (window.MentoroPhotos) items.push({ text: "Photos", hint: "On this device", run: function () { window.MentoroPhotos.openGallery(); } });
     var th = $("#themeButton") || $("#themeToggle");
     if (th) items.push({ text: "Light / dark mode", run: function () { th.click(); } });
@@ -400,5 +401,108 @@
       var pill = btn("Photos", "mp-pill", gallery); pill.setAttribute("aria-label", "Photos on this device"); document.body.appendChild(pill);
     }
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+
+/* MENTORO Safety: first-open patient-data notice and "Clear data on this device". Source of truth: shared/logbook-flow/flow.js.
+   Clearing removes this logbook's entries, drafts and photos from this browser. It keeps the license activation, so the
+   device slot is not used up. Data already saved to the MENTORO cloud (central workspace) is not touched. */
+(function () {
+  "use strict";
+  var ACK_KEY = "mentoro_safety_notice_ack_v1";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function modal(id, title, paragraphs, buttons, labelledBy) {
+    var wrap = el("div", "mfs-wrap"); wrap.id = id;
+    var box = el("div", "mfs-box"); box.setAttribute("role", id === "mfs-clear" ? "alertdialog" : "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", id + "-title");
+    var h = el("h2", "", title); h.id = id + "-title"; box.appendChild(h);
+    paragraphs.forEach(function (p) { box.appendChild(el("p", "", p)); });
+    var row = el("div", "mfs-row"); buttons.forEach(function (b) { row.appendChild(b); }); box.appendChild(row);
+    wrap.appendChild(box); document.body.appendChild(wrap);
+    var first = box.querySelector("button"); if (first) first.focus();
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = box.querySelectorAll("button"); if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    });
+    return wrap;
+  }
+  function btn(text, cls, fn) { var b = el("button", "mfs-btn " + (cls || ""), text); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function acked() { try { return localStorage.getItem(ACK_KEY) === "1"; } catch (e) { return true; } }
+  function showNotice() {
+    if (document.getElementById("mfs-notice") || acked()) return;
+    var w;
+    w = modal("mfs-notice", "Before you start", [
+      "Never type a patient's name, ID number, phone number or hospital number into this logbook. Describe the case without anything that could identify the person.",
+      "Your entries stay on this device. You can wipe them any time from the menu: Clear data on this device."
+    ], [btn("I understand", "primary", function () { try { localStorage.setItem(ACK_KEY, "1"); } catch (e) {} w.remove(); })]);
+  }
+  function waitThenNotice() {
+    if (acked()) return;
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (acked() || tries > 1500) return clearInterval(iv);
+      if (document.getElementById("mentoroLicenseGate")) return;
+      clearInterval(iv); showNotice();
+    }, 400);
+  }
+  function wipe() {
+    var jobs = [];
+    try {
+      Object.keys(localStorage).forEach(function (k) { if (k.indexOf("mentoro_") === 0 && k !== "mentoro_theme" && k !== ACK_KEY) localStorage.removeItem(k); });
+    } catch (e) {}
+    try { sessionStorage.clear(); } catch (e) {}
+    if (window.indexedDB) {
+      jobs.push(new Promise(function (resolve) {
+        var r = indexedDB.open("mentoro-local-logbooks");
+        r.onerror = function () { resolve(); };
+        r.onupgradeneeded = function () { try { r.transaction.abort(); } catch (e) {} };
+        r.onsuccess = function () {
+          var db = r.result;
+          if (!db.objectStoreNames.contains("records")) { db.close(); return resolve(); }
+          var tx = db.transaction("records", "readwrite"), st = tx.objectStore("records");
+          var cur = st.openCursor();
+          cur.onsuccess = function () {
+            var c = cur.result; if (!c) return;
+            var key = String(c.key);
+            if (key.indexOf("license:") !== 0 && key.indexOf("installation:") !== 0) c.delete();
+            c.continue();
+          };
+          tx.oncomplete = function () { db.close(); resolve(); };
+          tx.onerror = tx.onabort = function () { db.close(); resolve(); };
+        };
+      }));
+      var names = [];
+      var listed = indexedDB.databases ? indexedDB.databases().then(function (l) { (l || []).forEach(function (d) { if (d.name && d.name.indexOf("mentoro_photos:") === 0) names.push(d.name); }); }).catch(function () {}) : Promise.resolve();
+      jobs.push(listed.then(function () {
+        if (!names.length) names.push("mentoro_photos:" + location.pathname.replace(/[^\w]+/g, "_") + ":device");
+        return Promise.all(names.map(function (n) { return new Promise(function (resolve) { var d = indexedDB.deleteDatabase(n); d.onsuccess = d.onerror = d.onblocked = function () { resolve(); }; }); }));
+      }));
+    }
+    return Promise.all(jobs);
+  }
+  function openClear() {
+    if (document.getElementById("mfs-clear")) return;
+    var w;
+    var go = btn("Yes, clear this device", "danger", function () {
+      go.disabled = true; go.textContent = "Clearing\u2026";
+      wipe().then(function () { location.reload(); }, function () { location.reload(); });
+    });
+    w = modal("mfs-clear", "Clear data on this device?", [
+      "This removes this logbook's entries, drafts and photos from this phone or browser. It cannot be undone.",
+      "Your license stays active. Anything already saved to the MENTORO cloud is not removed. Export a backup first if you need a copy."
+    ], [btn("Cancel", "", function () { w.remove(); }), go]);
+    w.addEventListener("keydown", function (e) { if (e.key === "Escape") w.remove(); });
+  }
+  function addDesktopButton() {
+    if (document.getElementById("mfsClearButton")) return;
+    var host = document.querySelector(".sidebar-foot") || document.querySelector(".side-bottom");
+    var b = el("button", "mfs-link", "Clear data on this device"); b.type = "button"; b.id = "mfsClearButton";
+    b.addEventListener("click", openClear);
+    if (host) { b.className += " mfs-in-side"; host.insertBefore(b, host.firstChild); } else { b.className += " mfs-floating"; document.body.appendChild(b); }
+  }
+  window.MentoroSafety = { openClear: openClear, showNotice: showNotice };
+  function start() { addDesktopButton(); waitThenNotice(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

@@ -328,7 +328,7 @@ let activeGroup = "presentations";
 function setView(view) {
   activeView = view;
   document.querySelectorAll(".view").forEach((section) => section.classList.toggle("active", section.id === "view-" + view));
-  document.querySelectorAll("[data-view]").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
+  document.querySelectorAll("[data-view]").forEach((button) => { const on = button.dataset.view === view; button.classList.toggle("active", on); if (on) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current"); });
   window.scrollTo({ top: 0, behavior: "instant" });
   render();
 }
@@ -394,7 +394,7 @@ function renderRecordList(containerId, type) {
     const detail = [item.date, item.setting, item.role, item.mentor].filter(Boolean).join(" · ");
     return "<article class=\"record-card\"><div class=\"record-main\"><strong>" + esc(title) + "</strong><div class=\"record-meta\"><small>" + esc(detail || item.template || "Saved activity") + "</small></div>" +
       (item.learning || item.reflection || item.takeaways ? "<small>" + esc(item.learning || item.reflection || item.takeaways).slice(0, 180) + "</small>" : "") +
-      "</div><div class=\"record-actions\"><button class=\"mini-button\" data-edit=\"" + esc(item.id) + "\" data-type=\"" + type + "\" " + (readOnlyMode ? "disabled" : "") + ">Edit</button><button class=\"mini-button danger\" data-remove=\"" + esc(item.id) + "\" data-type=\"" + type + "\" " + (readOnlyMode ? "disabled" : "") + ">Remove</button></div></article>";
+      "</div><div class=\"record-actions\"><button class=\"mini-button\" aria-label=\"Edit " + esc(title) + "\" data-edit=\"" + esc(item.id) + "\" data-type=\"" + type + "\" " + (readOnlyMode ? "disabled" : "") + ">Edit</button><button class=\"mini-button danger\" aria-label=\"Remove " + esc(title) + "\" data-remove=\"" + esc(item.id) + "\" data-type=\"" + type + "\" " + (readOnlyMode ? "disabled" : "") + ">Remove</button></div></article>";
   }).join("");
 }
 function renderDashboard() {
@@ -426,7 +426,7 @@ function renderEmergencyTemplates() {
 function renderEmergencyRows() {
   const root = document.getElementById("emergencyRows");
   root.innerHTML = data.emergency.length ? data.emergency.slice().reverse().map((item) =>
-    "<article class=\"record-card\"><div class=\"record-main\"><strong>" + esc(item.template || "Emergency case") + "</strong><small>" + esc([item.date, item.complaint, item.decision].filter(Boolean).join(" · ")) + "</small></div><div class=\"record-actions\"><button class=\"mini-button\" data-edit=\"" + esc(item.id) + "\" data-type=\"emergency\" " + (readOnlyMode ? "disabled" : "") + ">Edit</button><button class=\"mini-button danger\" data-remove=\"" + esc(item.id) + "\" data-type=\"emergency\" " + (readOnlyMode ? "disabled" : "") + ">Remove</button></div></article>"
+    "<article class=\"record-card\"><div class=\"record-main\"><strong>" + esc(item.template || "Emergency case") + "</strong><small>" + esc([item.date, item.complaint, item.decision].filter(Boolean).join(" · ")) + "</small></div><div class=\"record-actions\"><button class=\"mini-button\" aria-label=\"Edit " + esc(item.template || "emergency case") + "\" data-edit=\"" + esc(item.id) + "\" data-type=\"emergency\" " + (readOnlyMode ? "disabled" : "") + ">Edit</button><button class=\"mini-button danger\" aria-label=\"Remove " + esc(item.template || "emergency case") + "\" data-remove=\"" + esc(item.id) + "\" data-type=\"emergency\" " + (readOnlyMode ? "disabled" : "") + ">Remove</button></div></article>"
   ).join("") : "<div class=\"empty-state\">No emergency records yet.</div>";
 }
 function render() {
@@ -453,6 +453,11 @@ function renderReflection() {
     if (form.elements[key] && form.elements[key].value !== (data.reflection[key] || "")) form.elements[key].value = data.reflection[key] || "";
   });
 }
+function placeList(current) {
+  const list = content && Array.isArray(content.places) && content.places.length ? content.places.slice() : ["OPD", "Ward", "ER", "Clinic", "Teaching"];
+  if (current && list.indexOf(current) < 0) list.push(current);
+  return list;
+}
 function getCollectionsByType(type) {
   if (type === "session") return data.sessions;
   if (type === "case") return data.cases;
@@ -478,11 +483,11 @@ function openEntryDialog(type, existing) {
   html += '<input type="hidden" name="photoIds" value="' + esc(existing && existing.photoIds || "") + '">';
   if (type === "session") {
     html += '<div class="field-grid">' + input("Date", "date", existing && existing.date || today, "date") + input("Duration", "duration", existing && existing.duration || "") +
-      input("Mentor", "mentor", existing && existing.mentor || "") + select("Setting", "setting", ["OPD", "Ward", "ER", "CCU", "Cath lab", "Clinic", "Teaching"], existing && existing.setting || "Ward") + '</div>' +
+      input("Mentor", "mentor", existing && existing.mentor || "") + select("Setting", "setting", placeList(existing && existing.setting), existing && existing.setting || placeList()[0]) + '</div>' +
       input("Main focus", "focus", existing && existing.focus || "") + textarea("Cases encountered (de-identified)", "cases", existing && existing.cases || "") +
       textarea("Procedures / exposure", "exposure", existing && existing.exposure || "") + textarea("Key teaching point", "teaching", existing && existing.teaching || "");
   } else if (type === "case") {
-    html += '<div class="field-grid">' + input("Date", "date", existing && existing.date || today, "date") + input("Setting", "setting", existing && existing.setting || "Ward") + '</div>' +
+    html += '<div class="field-grid">' + input("Date", "date", existing && existing.date || today, "date") + select("Setting", "setting", placeList(existing && existing.setting), existing && existing.setting || placeList()[0]) + '</div>' +
       input("Clinical presentation", "presentation", existing && existing.presentation || "") + input("Working diagnosis", "dx", existing && existing.dx || "") +
       textarea("Key clinical findings", "findings", existing && existing.findings || "") + textarea("Clinical reasoning / plan discussed", "decision", existing && existing.decision || "") +
       textarea("Learning points", "learning", existing && existing.learning || "") + input("Mentor", "mentor", existing && existing.mentor || "");
@@ -509,6 +514,7 @@ function openEntryDialog(type, existing) {
   const form = document.getElementById("entryForm");
   form.dataset.type = type;
   form.dataset.editId = existing ? existing.id : "";
+  if (window.MentoroExtras) window.MentoroExtras.decorateDialog(type, existing, fields);
   if (!dialog.open) dialog.showModal();
 }
 function closeEntryDialog() {
@@ -526,7 +532,7 @@ function saveDialogEntry(event) {
   const fd = new FormData(form);
   const item = {};
   fd.forEach((value, key) => {
-    if (["redFlags", "ddx", "investigations"].includes(key)) return;
+    if (["redFlags", "ddx", "investigations", "roadmapIds"].includes(key)) return;
     item[key] = String(value);
   });
   if (type === "emergency") {
@@ -534,12 +540,14 @@ function saveDialogEntry(event) {
     item.ddx = fd.getAll("ddx");
     item.investigations = fd.getAll("investigations");
   }
+  item.roadmapIds = fd.getAll("roadmapIds");
   item.id = editId || newId();
   if (type === "procedure" || type === "discussion") item.kind = type;
   const collection = getCollectionsByType(type);
   const index = editId ? collection.findIndex((entry) => entry.id === editId) : -1;
   if (index >= 0) collection[index] = item;
   else collection.push(item);
+  if (window.MentoroExtras) window.MentoroExtras.sync();
   save();
   render();
   closeEntryDialog();
@@ -550,6 +558,7 @@ function removeEntry(type, id) {
   const index = collection.findIndex((item) => item.id === id);
   if (index < 0) return;
   collection.splice(index, 1);
+  if (window.MentoroExtras) window.MentoroExtras.sync();
   save();
   render();
 }
@@ -598,7 +607,7 @@ function applyReadOnly() {
   document.querySelectorAll("button").forEach((button) => {
     if (button.hasAttribute("data-view") || button.hasAttribute("data-go") || button.id === "themeButton" ||
         button.id === "dialogClose" || button.id === "dialogCancel" || button.hasAttribute("data-review-submit") ||
-        button.hasAttribute("data-road-toggle") || button.id === "printButton") return;
+        button.hasAttribute("data-road-toggle") || button.hasAttribute("data-mx-print") || button.id === "printButton") return;
     button.disabled = true;
   });
   document.querySelectorAll("input,textarea,select").forEach((control) => {
@@ -628,6 +637,7 @@ function render() {
   document.getElementById("emergencyCount").textContent = counts.emergencies + " entries";
   renderReflection();
   renderMentorReviews();
+  if (window.MentoroExtras) window.MentoroExtras.render();
   applyReadOnly();
 }
 function bindEvents() {
@@ -860,5 +870,18 @@ async function initialize() {
     document.getElementById("workspace").innerHTML = '<div class="empty-state" role="alert">' + esc(error.message || "Gastroenterology & Hepatology logbook could not start") + "</div>";
   }
 }
+// Read access for the shared progress layer (roadmap linkage, minimum counts, sign-off, rotation summary).
+window.MentoroLogbook = {
+  get data() { return data; },
+  get content() { return content; },
+  get reviews() { return mentorReviews; },
+  get readOnly() { return readOnlyMode; },
+  items: () => roadmapItems,
+  allEntries: () => allEntries(),
+  esc: esc,
+  newId: newId,
+  save: () => save(),
+  render: () => render()
+};
 initialize();
 })();

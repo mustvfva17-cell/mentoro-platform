@@ -3,7 +3,7 @@ import { listSpecialtyModules } from '../src/logbooks/module-registry.js';
 
 const modules = listSpecialtyModules();
 const ids = modules.map((module) => module.id);
-assert.equal(modules.length, 24, 'The central registry must contain twenty-four specialty modules.');
+assert.equal(modules.length, 25, 'The central registry must contain twenty-five specialty modules.');
 assert.equal(new Set(ids).size, ids.length, 'Specialty IDs must be unique.');
 
 const htmlModules = modules.filter((module) => module.renderer === 'HTML');
@@ -24,6 +24,7 @@ assert.deepEqual(
     '/logbooks/gastroenterology/index.html',
     '/logbooks/obgyn/index.html',
     '/logbooks/ent/index.html',
+    '/logbooks/ophthalmology-student/index.html',
     '/logbooks/ophthalmology-clinical/index.html',
     '/logbooks/pediatric-surgery/index.html',
     '/logbooks/dermatology/index.html',
@@ -56,6 +57,7 @@ const orthopedics = modules.find((module) => module.id === 'orthopedics');
 const gastroenterology = modules.find((module) => module.id === 'gastroenterology');
 const obgyn = modules.find((module) => module.id === 'obgyn');
 const ent = modules.find((module) => module.id === 'ent');
+const ophthalmologyStudent = modules.find((module) => module.id === 'ophthalmology-student');
 const ophthalmology = modules.find((module) => module.id === 'ophthalmology');
 const ophthalmologyClinical = modules.find((module) => module.id === 'ophthalmology-clinical');
 assert.ok(anesthesia, 'Anesthesia & Critical Care must be registered.');
@@ -81,26 +83,33 @@ assert.ok(orthopedics, 'Orthopedics must be registered.');
 assert.ok(gastroenterology, 'Gastroenterology must be registered.');
 assert.ok(obgyn, 'Obstetrics & Gynecology must be registered.');
 assert.ok(ent, 'Ear, Nose & Throat must be registered.');
+assert.ok(ophthalmologyStudent, 'Ophthalmology (student) must be registered.');
 assert.equal(orthopedics.lifecycle, 'draft', 'Orthopedics must remain draft pending clinical review.');
 assert.equal(gastroenterology.lifecycle, 'draft', 'Gastroenterology must remain draft pending clinical review.');
 assert.equal(obgyn.lifecycle, 'draft', 'Obstetrics & Gynecology must remain draft pending clinical review.');
 assert.equal(ent.lifecycle, 'draft', 'Ear, Nose & Throat must remain draft pending clinical review.');
+assert.equal(ophthalmologyStudent.lifecycle, 'draft', 'Ophthalmology (student) must remain draft pending clinical review.');
 assert.equal(orthopedics.renderer, 'HTML');
 assert.equal(gastroenterology.renderer, 'HTML');
 assert.equal(obgyn.renderer, 'HTML');
 assert.equal(ent.renderer, 'HTML');
+assert.equal(ophthalmologyStudent.renderer, 'HTML');
 assert.equal(orthopedics.htmlPath, '/logbooks/orthopedics/index.html');
 assert.equal(gastroenterology.htmlPath, '/logbooks/gastroenterology/index.html');
 assert.equal(obgyn.htmlPath, '/logbooks/obgyn/index.html');
 assert.equal(ent.htmlPath, '/logbooks/ent/index.html');
+assert.equal(ophthalmologyStudent.htmlPath, '/logbooks/ophthalmology-student/index.html');
+assert.notEqual(ophthalmologyStudent.htmlPath, modules.find((module) => module.id === 'ophthalmology').htmlPath, 'The student logbook must not share the college ophthalmology route.');
 assert.equal(orthopedics.supportsMentorReview, true);
 assert.equal(gastroenterology.supportsMentorReview, true);
 assert.equal(obgyn.supportsMentorReview, true);
 assert.equal(ent.supportsMentorReview, true);
+assert.equal(ophthalmologyStudent.supportsMentorReview, true);
 assert.equal(orthopedics.readOnlyMentorReview, true);
 assert.equal(gastroenterology.readOnlyMentorReview, true);
 assert.equal(obgyn.readOnlyMentorReview, true);
 assert.equal(ent.readOnlyMentorReview, true);
+assert.equal(ophthalmologyStudent.readOnlyMentorReview, true);
 
 for (const module of modules.filter((candidate) => candidate.renderer !== 'HTML')) {
   assert.equal(module.htmlPath, undefined,

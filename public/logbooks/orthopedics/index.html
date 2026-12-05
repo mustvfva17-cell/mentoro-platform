@@ -17,13 +17,14 @@
   </script>
 </head>
 <body>
+<a class="skip-link" href="#workspace">Skip to main content</a>
 <div class="app-shell">
   <aside class="sidebar">
     <a class="brand" href="#" aria-label="MENTORO Orthopedics">
-      <img class="brand-logo" src="./mentoro_logo.png" alt="MENTORO logo"><small>Orthopedics logbook</small>
+      <img class="brand-logo" src="./mentoro_logo.png" alt="MENTORO"><small>Orthopedics logbook</small>
     </a>
     <div class="nav-label">Workspace</div>
-    <nav class="navigation">
+    <nav class="navigation" aria-label="Logbook sections">
       <button class="nav-item active" data-view="dashboard">Overview</button>
       <button class="nav-item" data-view="roadmap">Clinical roadmap</button>
       <button class="nav-item" data-view="sessions">Sessions</button>
@@ -31,6 +32,7 @@
       <button class="nav-item" data-view="procedures">Procedures & discussions</button>
       <button class="nav-item" data-view="emergency">Emergency</button>
       <button class="nav-item" data-view="progress">Reflection</button>
+      <button class="nav-item" data-view="summary">Rotation summary</button>
     </nav>
     <div class="sidebar-foot">
       <p>Observe · Discuss · Participate · Reflect · Improve</p>
@@ -39,14 +41,14 @@
     </div>
   </aside>
 
-  <main class="main-area" id="workspace">
+  <main class="main-area" id="workspace" tabindex="-1">
     <header class="topbar">
       <div><div class="crumb">MENTORO <span>/</span> Orthopedics</div><div class="mobile-title">Orthopedics logbook</div></div>
-      <div class="top-actions"><span id="syncStatus" class="sync-status">Local preview</span><button class="button secondary theme-toggle" id="themeButton">Dark mode</button><button class="button primary" id="quickAddButton">+ Log activity</button></div>
+      <div class="top-actions"><span id="syncStatus" class="sync-status" role="status" aria-live="polite">Local preview</span><button class="button secondary theme-toggle" id="themeButton">Dark mode</button><button class="button primary" id="quickAddButton">+ Log activity</button></div>
     </header>
 
-    <div class="privacy-banner">Do not enter patient-identifying information, including names, hospital IDs, phone numbers, or addresses.</div>
-    <div class="readonly-banner" id="readonlyBanner" hidden>This logbook is in read-only mode.</div>
+    <div class="privacy-banner" role="note">Do not enter patient-identifying information, including names, hospital IDs, phone numbers, or addresses.</div>
+    <div class="readonly-banner" id="readonlyBanner" role="status" hidden>This logbook is in read-only mode.</div>
 
     <section class="view active" id="view-dashboard">
       <div class="eyebrow">Clinical logbook</div><h1>Orthopedics</h1>
@@ -67,9 +69,9 @@
     <section class="view" id="view-roadmap">
       <div class="eyebrow">Clinical curriculum</div><h1>Clinical roadmap</h1><p class="intro">Mark an item as logged only after you have encountered or discussed it.</p>
       <article class="panel">
-        <div class="toolbar"><input id="roadSearch" class="control search-control" type="search" placeholder="Search presentations, skills, investigations…"><select id="roadTier" class="control"><option value="">All tiers</option><option>Core</option><option>Expanded</option><option>Advanced</option></select><select id="roadStatus" class="control"><option value="">All statuses</option><option value="todo">Not logged</option><option value="done">Logged</option></select></div>
-        <div class="toolbar"><select id="roadGroup" class="control group-control"></select><span id="roadCount" class="muted"></span></div>
-        <div class="table-wrap"><table><thead><tr><th>Roadmap item</th><th>Tier</th><th>Depth</th><th>Frequency</th><th>Status</th></tr></thead><tbody id="roadRows"></tbody></table></div>
+        <div class="toolbar"><input id="roadSearch" class="control search-control" aria-label="Search the clinical roadmap" type="search" placeholder="Search presentations, skills, investigations…"><select id="roadTier" aria-label="Filter by tier" class="control"><option value="">All tiers</option><option>Core</option><option>Expanded</option><option>Advanced</option></select><select id="roadStatus" aria-label="Filter by status" class="control"><option value="">All statuses</option><option value="todo">Not logged</option><option value="done">Logged</option></select></div>
+        <div class="toolbar"><select id="roadGroup" aria-label="Filter by group" class="control group-control"></select><span id="roadCount" class="muted"></span></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Roadmap item</th><th scope="col">Tier</th><th scope="col">Depth</th><th scope="col">Frequency</th><th scope="col">Status</th></tr></thead><tbody id="roadRows"></tbody></table></div>
       </article>
     </section>
 
@@ -100,11 +102,13 @@
       <article class="panel form-panel"><form id="reflectionForm"><label>Areas where I feel more confident<textarea name="confident" rows="3"></textarea></label><label>Areas where exposure is still limited<textarea name="limited" rows="3"></textarea></label><label>Clinical topics I want to understand in greater depth<textarea name="deeper" rows="3"></textarea></label><label>My next learning priorities<textarea name="next" rows="3"></textarea></label><div class="button-row"><button class="button primary" type="submit">Save reflection</button><span id="reflectionStatus" class="muted"></span></div></form></article>
     </section>
 
+    <section class="view" id="view-summary"></section>
+
     <section class="panel review-panel" id="mentorReviewPanel" hidden></section>
   </main>
 </div>
 
-<dialog id="entryDialog"><form id="entryForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">Orthopedics logbook</div><h2 id="dialogTitle">New entry</h2></div><button type="button" class="icon-button" id="dialogClose" aria-label="Close">×</button></div><div id="dialogFields" class="dialog-fields"></div><div class="dialog-actions"><button type="button" class="button secondary" id="dialogCancel">Cancel</button><button type="submit" class="button primary">Save entry</button></div></form></dialog>
+<dialog id="entryDialog" aria-labelledby="dialogTitle"><form id="entryForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">Orthopedics logbook</div><h2 id="dialogTitle">New entry</h2></div><button type="button" class="icon-button" id="dialogClose" aria-label="Close">×</button></div><div id="dialogFields" class="dialog-fields"></div><div class="dialog-actions"><button type="button" class="button secondary" id="dialogCancel">Cancel</button><button type="submit" class="button primary">Save entry</button></div></form></dialog>
 
 <script src="../shared/license-runtime.js" defer></script>
 <script src="./app.js" defer></script>

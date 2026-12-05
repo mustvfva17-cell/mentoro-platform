@@ -5,21 +5,24 @@ import { readFile, readdir } from 'node:fs/promises';
 // the number in so the RPC never has to trust a browser. This check keeps the copy
 // honest: every catalogue has a row, every row matches the file, and no row is stale.
 
-const migrationPath = new URL(
-  '../supabase/migrations/20261204060000_add_training_record_certificates.sql',
-  import.meta.url
-);
+const migrationDirectory = new URL('../supabase/migrations/', import.meta.url);
 const logbooksDirectory = new URL('../public/logbooks/', import.meta.url);
-
-const migration = await readFile(migrationPath, 'utf8');
-const seedBlock = migration.match(/FROM \(VALUES([\s\S]*?)\) AS c\(path, total\)/);
-if (!seedBlock) {
-  throw new Error('Curriculum roadmap seed was not found in the training-record migration.');
-}
+const migrationFiles = (await readdir(migrationDirectory))
+  .filter((file) => file.endsWith('.sql'))
+  .sort();
 
 const seeded = new Map();
-for (const match of seedBlock[1].matchAll(/\('\/logbooks\/([a-z0-9-]+)\/index\.html',\s*(\d+)\)/g)) {
-  seeded.set(match[1], Number(match[2]));
+for (const file of migrationFiles) {
+  const source = await readFile(new URL(file, migrationDirectory), 'utf8');
+  for (const block of source.matchAll(/FROM \(VALUES([\s\S]*?)\) AS c\(path, total\)/g)) {
+    for (const match of block[1].matchAll(/\('\/logbooks\/([a-z0-9-]+)\/index\.html',\s*(\d+)\)/g)) {
+      seeded.set(match[1], Number(match[2]));
+    }
+  }
+}
+
+if (seeded.size === 0) {
+  throw new Error('Curriculum roadmap seed was not found in any migration.');
 }
 
 const entries = await readdir(logbooksDirectory, { withFileTypes: true });

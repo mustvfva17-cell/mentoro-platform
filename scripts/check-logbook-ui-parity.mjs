@@ -3,7 +3,7 @@
 // This check fails when their user interface drifts apart.
 import { readFileSync } from 'node:fs';
 
-const multiFile = ['anesthesia-icu', 'cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-clinical', 'pediatric-surgery',
+const multiFile = ['anesthesia-icu', 'cardiology', 'neurology', 'ophthalmology', 'orthopedics', 'gastroenterology', 'obgyn', 'ent', 'ophthalmology-student', 'ophthalmology-clinical', 'pediatric-surgery',
   'dermatology',
   'emergency-medicine',
   'urology',

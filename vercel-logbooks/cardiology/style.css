@@ -10,3 +10,23 @@
 .brand-logo{display:block;width:132px;height:113.68px;max-height:124px;object-fit:contain}
 .brand small{margin-top:0}
 @media(max-width:760px){.brand-logo{width:96px}}
+
+/* Mobile (<=760px): wrap the roadmap filters and stack roadmap rows as cards
+   (item on top, tier/depth/frequency as chips) instead of a horizontally
+   clipped table. Parity with the single-file logbooks and Anesthesia & ICU. */
+@media(max-width:760px){
+.toolbar{align-items:stretch}
+.toolbar .control{flex:1 1 0;min-width:0}
+.toolbar .search-control,.toolbar .group-control{flex:1 1 100%;min-width:0}
+.table-wrap{border:0;overflow:visible}
+.table-wrap table{min-width:0}
+.table-wrap thead{display:none}
+.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}
+.table-wrap tr{border:1px solid var(--line);border-radius:12px;margin-bottom:9px;padding:12px 13px;background:var(--surface)}
+.table-wrap td{border-bottom:0;padding:0}
+.table-wrap td:first-child strong{display:block;font-size:13px;line-height:1.35;margin-bottom:9px}
+.table-wrap td:nth-child(2),.table-wrap td:nth-child(3),.table-wrap td:nth-child(4){display:inline-block;width:auto;margin:0 6px 0 0;font-size:10px}
+.table-wrap td:nth-child(3),.table-wrap td:nth-child(4){background:var(--surface-2);border-radius:99px;padding:4px 9px;color:var(--muted)}
+.table-wrap td:nth-child(5){margin-top:11px}
+.table-wrap td .status-toggle{width:100%;min-height:40px}
+}

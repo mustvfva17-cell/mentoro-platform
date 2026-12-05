@@ -4,19 +4,11 @@ import { LOGBOOK_ENTRY_TYPES, collectTemplatePayload, getTemplateFields, renderP
 import { createClient } from '@supabase/supabase-js';
 import { startEnrollmentLifecycleMonitor } from './enrollment-lifecycle-monitor.js';
 import { listSpecialtyModules } from './logbooks/module-registry.js';
+import { slugFromHtmlPath, computeProgress, renderPortfolio } from './portfolio.js';
 
 const app = document.querySelector('#app');
-// The dedicated license-pilot Preview must authenticate against Development
-// as well as call the Development license Edge Function. This host check is
-// false on the Production domain and on every unrelated Preview deployment.
-const isLicensePilotPreview =
-  window.location.hostname === 'mentoro-platform-git-fix-licensed-pilot-142a3e-mustvfva17-3787.vercel.app';
-const supabaseUrl = isLicensePilotPreview
-  ? 'https://ocsgokwtfwhgeintsokr.supabase.co'
-  : import.meta.env.VITE_SUPABASE_URL;
-const supabaseKey = isLicensePilotPreview
-  ? 'sb_publishable_9Za7C-wblrwqXIPPT2dT-w_2DWWg1nT'
-  : import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 const REGISTERED_HTML_LOGBOOK_PATHS = new Set(
   listSpecialtyModules()
@@ -602,6 +594,10 @@ async function renderDashboard(user) {
           <div class="section-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>Applications</h2></div><span class="count-badge">${applications.length}</span></div>
           <div class="list-stack">${applications.length ? applications.map(applicationCard).join('') : '<div class="empty-state"><strong>No applications yet</strong><p>When you apply for a training, its status will appear here.</p></div>'}</div>
         </section>
+        <section class="section-block" id="portfolioSection">
+          <div class="section-heading"><div><p class="eyebrow">CLINICAL LEARNING</p><h2>My progress</h2></div><p>Every logbook you have, in one place.</p></div>
+          <div id="portfolio"><div class="loading-panel"><span class="spinner"></span><p>Loading your progress…</p></div></div>
+        </section>
         <section class="section-block">
           <div class="section-heading"><div><p class="eyebrow">CLINICAL LEARNING</p><h2>My logbooks</h2></div><span class="count-badge">${enrollments.length}</span></div>
           <div class="logbook-grid">${enrollments.length ? enrollments.map(logbookCard).join('') : '<div class="empty-state"><strong>Your logbooks will appear here</strong><p>Every confirmed training enrollment receives its own independent logbook.</p></div>'}</div>
@@ -609,6 +605,7 @@ async function renderDashboard(user) {
       </main>`, user);
     bindProfileForm(user);
     bindVerificationUpload(user, latestDoc);
+    void loadPortfolio(enrollments);
     await loadOfferings(user, isVerified);
     bindEntryForms(user);
   } catch (error) {
@@ -1012,6 +1009,30 @@ function latestEntryReview(entry) {
   )[0] || null;
 }
 
+async function loadPortfolio(enrollments) {
+  const host = document.getElementById('portfolio');
+  if (!host) return;
+  const rows = await Promise.all((enrollments || []).map(async (enrollment) => {
+    const relation = enrollment.logbook_instances;
+    const instance = Array.isArray(relation) ? relation[0] : relation;
+    const versionRelation = instance?.logbook_template_versions;
+    const version = Array.isArray(versionRelation) ? versionRelation[0] : versionRelation;
+    const definition = version?.template_definition || {};
+    const slug = definition.renderer === 'HTML' ? slugFromHtmlPath(definition.html_path) : '';
+    const title = enrollment.training_offerings?.specialties?.name_en || enrollment.training_offerings?.title || 'Logbook';
+    const status = String(enrollment.status || '').replaceAll('_', ' ').toLowerCase();
+    if (!instance?.id || !slug) return null;
+    try {
+      const { data, error } = await supabase.rpc('get_my_logbook_html_state', { p_instance_id: instance.id });
+      if (error) throw error;
+      const progress = computeProgress(slug, data?.state);
+      return { title, status, progress, note: progress ? '' : 'Progress totals are not available for this logbook.' };
+    } catch (_error) {
+      return { title, status, progress: null, note: 'Could not load progress right now. Open the logbook to see it.' };
+    }
+  }));
+  if (document.getElementById('portfolio') === host) host.innerHTML = renderPortfolio(rows.filter(Boolean));
+}
 function logbookCard(enrollment) {
   const offering = enrollment.training_offerings || {};
   const mentor = offering.mentor_profiles || {};

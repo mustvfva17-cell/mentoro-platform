@@ -13,7 +13,8 @@ const check = process.argv.includes("--check");
 const css = fs.readFileSync(path.join(root, "shared/logbook-flow/flow.css"), "utf8");
 const js = fs.readFileSync(path.join(root, "shared/logbook-flow/flow.js"), "utf8");
 const trees = ["public/logbooks", "vercel-logbooks"];
-const multi = ["anesthesia-icu", "cardiology", "neurology", "ophthalmology", "orthopedics", "gastroenterology", "obgyn", "ent", "ophthalmology-clinical", "pediatric-surgery",
+// The college ophthalmology logbook is a private copy and is deliberately NOT synced: it keeps its own Flow files unchanged.
+const multi = ["anesthesia-icu", "cardiology", "neurology", "orthopedics", "gastroenterology", "obgyn", "ent", "ophthalmology-student", "ophthalmology-clinical", "pediatric-surgery",
   "dermatology",
   "emergency-medicine",
   "urology",
