@@ -274,3 +274,18 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .pw-wrap input { flex: 1 1 auto; min-width: 0; }
 .pw-toggle { flex: 0 0 auto; font-family: var(--font-body); font-size: var(--fs-2); color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 0 12px; min-height: 50px; cursor: pointer; }
 .wa-card { border: 1px solid var(--line-strong); }
+
+/* Admin: the list is one row per trainee, and a trainee opens into a profile with one block
+   per specialty. Same tokens as the request card, so the two screens read as one surface. */
+.profile-head { display: flex; gap: 12px; align-items: center; }
+.profile-head .mark { width: 44px; height: 44px; border-radius: 12px; background: #F2EFE8; color: var(--ink-soft); display: grid; place-items: center; font-size: var(--fs-4); font-weight: 600; flex: 0 0 auto; }
+.profile-head .body { min-width: 0; }
+.profile-head .body b { display: block; font-size: var(--fs-5); font-weight: 600; }
+.profile-head .body span { display: block; font-size: var(--fs-2); color: var(--muted); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 0 10px; }
+.section-head h2 { font-size: var(--fs-6); }
+.section-head span { font-size: var(--fs-2); color: var(--muted); }
+.access-row { display: grid; gap: 8px; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--line); }
+.req-card > .access-row:first-of-type { padding-top: 0; margin-top: 8px; border-top: 0; }
+.access-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.access-note { font-size: var(--fs-2); color: var(--muted); margin: 0; }
