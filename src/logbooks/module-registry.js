@@ -28,6 +28,9 @@ import urology from "../specialties/urology/manifest.js";
 import dermatology from "../specialties/dermatology/manifest.js";
 import emergencyMedicine from "../specialties/emergency-medicine/manifest.js";
 import pediatricSurgery from "../specialties/pediatric-surgery/manifest.js";
+import neurosurgery from "../specialties/neurosurgery/manifest.js";
+import cardiothoracicSurgery from "../specialties/cardiothoracic-surgery/manifest.js";
+import vascularSurgery from "../specialties/vascular-surgery/manifest.js";
 
 const modules = [
   generalSurgery,
@@ -55,6 +58,9 @@ const modules = [
   hematology,
   infectiousDiseases,
   emergencyMedicine,
+  neurosurgery,
+  cardiothoracicSurgery,
+  vascularSurgery,
 ];
 
 const byId = new Map(modules.map((module) => [module.id, module]));

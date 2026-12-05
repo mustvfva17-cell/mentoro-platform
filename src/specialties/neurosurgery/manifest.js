@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "neurosurgery",
+  name: "Neurosurgery",
+  sourceLabel: "Neurosurgery (ISCP curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/neurosurgery/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/neurosurgery/",
+  sourceArchive: "ISCP Neurosurgery curriculum (August 2021), its syllabus topic list, critical conditions and index procedures",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published curriculum; a consultant neurosurgeon must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});

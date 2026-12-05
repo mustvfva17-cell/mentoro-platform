@@ -3,7 +3,7 @@ import { listSpecialtyModules } from '../src/logbooks/module-registry.js';
 
 const modules = listSpecialtyModules();
 const ids = modules.map((module) => module.id);
-assert.equal(modules.length, 25, 'The central registry must contain twenty-five specialty modules.');
+assert.equal(modules.length, 28, 'The central registry must contain twenty-eight specialty modules.');
 assert.equal(new Set(ids).size, ids.length, 'Specialty IDs must be unique.');
 
 const htmlModules = modules.filter((module) => module.renderer === 'HTML');
@@ -37,7 +37,10 @@ assert.deepEqual(
     '/logbooks/rheumatology/index.html',
     '/logbooks/hematology/index.html',
     '/logbooks/infectious-diseases/index.html',
-    '/logbooks/emergency-medicine/index.html'
+    '/logbooks/emergency-medicine/index.html',
+    '/logbooks/neurosurgery/index.html',
+    '/logbooks/cardiothoracic-surgery/index.html',
+    '/logbooks/vascular-surgery/index.html'
   ]),
   'Only currently integrated HTML runtime pages may be registered.'
 );
@@ -58,6 +61,9 @@ const gastroenterology = modules.find((module) => module.id === 'gastroenterolog
 const obgyn = modules.find((module) => module.id === 'obgyn');
 const ent = modules.find((module) => module.id === 'ent');
 const ophthalmologyStudent = modules.find((module) => module.id === 'ophthalmology-student');
+const neurosurgery = modules.find((module) => module.id === 'neurosurgery');
+const cardiothoracicSurgery = modules.find((module) => module.id === 'cardiothoracic-surgery');
+const vascularSurgery = modules.find((module) => module.id === 'vascular-surgery');
 const ophthalmology = modules.find((module) => module.id === 'ophthalmology');
 const ophthalmologyClinical = modules.find((module) => module.id === 'ophthalmology-clinical');
 assert.ok(anesthesia, 'Anesthesia & Critical Care must be registered.');
@@ -89,6 +95,15 @@ assert.equal(gastroenterology.lifecycle, 'draft', 'Gastroenterology must remain 
 assert.equal(obgyn.lifecycle, 'draft', 'Obstetrics & Gynecology must remain draft pending clinical review.');
 assert.equal(ent.lifecycle, 'draft', 'Ear, Nose & Throat must remain draft pending clinical review.');
 assert.equal(ophthalmologyStudent.lifecycle, 'published', 'Ophthalmology is the single published ophthalmology specialty since the 2026-12-05 merge.');
+assert.ok(neurosurgery, 'Neurosurgery must be registered.');
+assert.equal(neurosurgery.lifecycle, 'draft', 'Neurosurgery must remain draft pending clinical review.');
+assert.equal(neurosurgery.htmlPath, '/logbooks/neurosurgery/index.html');
+assert.ok(cardiothoracicSurgery, 'Cardiothoracic Surgery must be registered.');
+assert.equal(cardiothoracicSurgery.lifecycle, 'draft', 'Cardiothoracic Surgery must remain draft pending clinical review.');
+assert.equal(cardiothoracicSurgery.htmlPath, '/logbooks/cardiothoracic-surgery/index.html');
+assert.ok(vascularSurgery, 'Vascular Surgery must be registered.');
+assert.equal(vascularSurgery.lifecycle, 'draft', 'Vascular Surgery must remain draft pending clinical review.');
+assert.equal(vascularSurgery.htmlPath, '/logbooks/vascular-surgery/index.html');
 assert.equal(orthopedics.renderer, 'HTML');
 assert.equal(gastroenterology.renderer, 'HTML');
 assert.equal(obgyn.renderer, 'HTML');
@@ -116,4 +131,4 @@ for (const module of modules.filter((candidate) => candidate.renderer !== 'HTML'
     `${module.id} must not claim an HTML runtime before one is ported.`);
 }
 
-console.log('Specialty registry contract passed: twenty-four modules, twenty-four registered HTML runtimes.');
+console.log('Specialty registry contract passed: twenty-eight modules, twenty-eight registered HTML runtimes.');

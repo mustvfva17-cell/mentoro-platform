@@ -49,7 +49,10 @@ const standaloneProjects = [
   'endocrinology-and-diabetes',
   'rheumatology',
   'hematology',
-  'infectious-diseases'
+  'infectious-diseases',
+  'neurosurgery',
+  'cardiothoracic-surgery',
+  'vascular-surgery'
 ];
 
 // 1. Licensing runtime (activation, device binding, offline grace). The standalone copies carry the
@@ -78,7 +81,10 @@ assertIdentical(
     'vercel-logbooks/endocrinology-and-diabetes/shared/license-runtime.js',
     'vercel-logbooks/rheumatology/shared/license-runtime.js',
     'vercel-logbooks/hematology/shared/license-runtime.js',
-    'vercel-logbooks/infectious-diseases/shared/license-runtime.js'
+    'vercel-logbooks/infectious-diseases/shared/license-runtime.js',
+    'vercel-logbooks/neurosurgery/shared/license-runtime.js',
+    'vercel-logbooks/cardiothoracic-surgery/shared/license-runtime.js',
+    'vercel-logbooks/vascular-surgery/shared/license-runtime.js'
   ],
   'Licensing runtime'
 );
@@ -108,7 +114,10 @@ assertIdentical(
     'vercel-logbooks/endocrinology-and-diabetes/shared/license.css',
     'vercel-logbooks/rheumatology/shared/license.css',
     'vercel-logbooks/hematology/shared/license.css',
-    'vercel-logbooks/infectious-diseases/shared/license.css'
+    'vercel-logbooks/infectious-diseases/shared/license.css',
+    'vercel-logbooks/neurosurgery/shared/license.css',
+    'vercel-logbooks/cardiothoracic-surgery/shared/license.css',
+    'vercel-logbooks/vascular-surgery/shared/license.css'
   ],
   'Licensing stylesheet'
 );
@@ -123,7 +132,10 @@ const mirrored = {
   gastroenterology: ['content.json', 'style.css'],
   obgyn: ['content.json', 'style.css'],
   ent: ['content.json', 'style.css'],
-  'ophthalmology-student': ['content.json', 'style.css']
+  'ophthalmology-student': ['content.json', 'style.css'],
+  'neurosurgery': ['content.json', 'style.css'],
+  'cardiothoracic-surgery': ['content.json', 'style.css'],
+  'vascular-surgery': ['content.json', 'style.css']
 };
 for (const [specialty, files] of Object.entries(mirrored)) {
   for (const file of files) {

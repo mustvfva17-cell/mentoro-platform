@@ -1,0 +1,909 @@
+{
+ "specialty": "neurosurgery",
+ "catalogueVersion": 1,
+ "sourceArchive": "mentoro-neurosurgery-logbook-draft-v1 (authored by MENTORO engineering from the ISCP Neurosurgery curriculum (August 2021), its syllabus topic list, critical conditions and index procedures; clinical review pending)",
+ "roadmap": [
+  [
+   "Headache: acute and chronic assessment",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Weakness and paralysis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Dizziness, unsteadiness and falls",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Pain and sensory loss",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Hearing disorder",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Visual disorder in neurosurgical practice",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Language and speech disturbance",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Swallowing disorders",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Sphincter and sexual dysfunction",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Movement disorder",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Memory and cognitive disorders",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Behavioural disorders",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Impaired consciousness and seizures",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Neurological examination: a structured approach",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Glasgow Coma Scale and conscious level assessment",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Cranial nerve examination",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Fundoscopy and papilloedema",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Pupillary assessment and brainstem signs",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Neuroimaging: CT head interpretation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Neuroimaging: MRI brain and spine interpretation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Catheter and CT angiography in neurosurgery",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Lumbar puncture and CSF interpretation",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "EEG and video telemetry",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Nerve conduction studies and EMG",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Neuropsychological assessment",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Neuro-navigation and intraoperative imaging",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pre-operative workup and consent in neurosurgery",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Cranial trauma: assessment and classification",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Early and surgical management of the head-injured patient",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Extradural haematoma",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Acute subdural haematoma",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Chronic subdural haematoma: burr hole evacuation",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Traumatic subarachnoid and intracerebral haemorrhage",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Skull fractures and CSF leak",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Diffuse axonal injury and prognostication",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Neuro-intensive care of the head-injured patient",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Intracranial pressure monitoring",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "General management of the spinal injury patient",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Cervical spine fractures",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Thoracolumbar fractures",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Spinal cord injury: rehabilitation and long-term care",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Rehabilitation following head injury",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Spontaneous intracerebral haemorrhage",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Aneurysmal subarachnoid haemorrhage",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Intracranial aneurysms: clipping and coiling",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Vascular malformations: AVM and cavernoma",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Intracranial dural arteriovenous fistulae",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Occlusive cerebrovascular disease and carotid disease",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cerebral ischaemia and moyamoya disease",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cerebral vasospasm and delayed ischaemic deficit",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Neurovascular multidisciplinary decision-making",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "General principles of neuro-oncology",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Intrinsic tumours: glioma classification and management",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Meningiomas: convexity and falcine",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Cerebellopontine angle tumours and vestibular schwannoma",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Sellar and suprasellar mass lesions",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pituitary adenoma: endocrine and visual presentation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Intraventricular and pineal region tumours",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Skull base tumours and approaches",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Brainstem tumours",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Brain metastases and metastatic spinal disease",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Neuro-oncology multidisciplinary meeting, radiotherapy and chemotherapy principles",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Advanced microsurgical techniques for intrinsic tumours",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hydrocephalus: classification and assessment",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "External ventricular drain insertion",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Ventriculoperitoneal shunt insertion and revision",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Endoscopic third ventriculostomy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Normal pressure hydrocephalus",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Idiopathic intracranial hypertension",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Arachnoid cysts",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Chiari malformation and syringomyelia",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Shunt malfunction and shunt infection",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Lumbar radiculopathy and disc herniation",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Lumbar spinal stenosis and decompression",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Cervical myeloradiculopathy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Degenerative disc disease and fusion",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Spondylolisthesis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cauda equina syndrome",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Spinal epidural abscess",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Vertebral osteomyelitis and discitis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Intradural extramedullary and intramedullary tumours",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Malignant extradural spinal cord compression",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Spinal deformity and complex fusion",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Spinal instrumentation principles",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Epilepsy: medical and surgical assessment",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Epilepsy surgery",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Movement disorders and deep brain stimulation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Trigeminal neuralgia and hemifacial spasm",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Chronic pain: spinal cord stimulation and intrathecal therapy",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Spasticity management",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Peripheral nerve compression",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Surgery for mental illness",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Paediatric head and spinal injury",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Paediatric hydrocephalus and shunt management",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Paediatric brain tumours",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Paediatric neuro-oncology multidisciplinary meeting",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Congenital spinal disorders and tethered cord",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Craniofacial disorders and craniosynostosis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Paediatric intracranial vascular disorders",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Paediatric epilepsy surgery",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Paediatric spasticity and movement disorders",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Emergency paediatric neurosurgery",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Patient positioning and theatre setup in neurosurgery",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Craniotomy: approach and closure",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Endoscopic and transsphenoidal approaches",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Lumbar decompression: approach and technique",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Insertion of an intracranial pressure monitor",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Neurosurgical emergencies: triage and referral",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "WHO surgical safety checklist, consent and documentation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Post-operative care and complication recognition in neurosurgery",
+   "Core",
+   "Observed",
+   "Repeated"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "presentations",
+   "label": "Neurosurgical Presentations",
+   "start": "Headache: acute and chronic assessment",
+   "end": "Neurological examination: a structured approach"
+  },
+  {
+   "id": "assessment",
+   "label": "Assessment, Examination & Investigation",
+   "start": "Neurological examination: a structured approach",
+   "end": "Cranial trauma: assessment and classification"
+  },
+  {
+   "id": "trauma",
+   "label": "Neurotrauma",
+   "start": "Cranial trauma: assessment and classification",
+   "end": "Spontaneous intracerebral haemorrhage"
+  },
+  {
+   "id": "vascular",
+   "label": "Neurovascular",
+   "start": "Spontaneous intracerebral haemorrhage",
+   "end": "General principles of neuro-oncology"
+  },
+  {
+   "id": "tumour",
+   "label": "Neuro-oncology",
+   "start": "General principles of neuro-oncology",
+   "end": "Hydrocephalus: classification and assessment"
+  },
+  {
+   "id": "csf",
+   "label": "CSF, Hydrocephalus & CSF Dynamics",
+   "start": "Hydrocephalus: classification and assessment",
+   "end": "Lumbar radiculopathy and disc herniation"
+  },
+  {
+   "id": "spine",
+   "label": "Spine",
+   "start": "Lumbar radiculopathy and disc herniation",
+   "end": "Epilepsy: medical and surgical assessment"
+  },
+  {
+   "id": "functional",
+   "label": "Functional, Epilepsy & Pain",
+   "start": "Epilepsy: medical and surgical assessment",
+   "end": "Paediatric head and spinal injury"
+  },
+  {
+   "id": "paeds",
+   "label": "Paediatric Neurosurgery",
+   "start": "Paediatric head and spinal injury",
+   "end": "Patient positioning and theatre setup in neurosurgery"
+  },
+  {
+   "id": "procedures",
+   "label": "Theatre, Procedures & Emergencies",
+   "start": "Patient positioning and theatre setup in neurosurgery",
+   "end": null
+  }
+ ],
+ "patientJourney": [
+  "Referral source, urgency and triage of the neurosurgical patient",
+  "History and neurological examination with red-flag screening",
+  "Targeted imaging and investigation selection",
+  "Differential diagnosis and multidisciplinary discussion",
+  "Operative or conservative decision, consent and risk discussion",
+  "Pre-operative optimisation, positioning and theatre preparation",
+  "Observing or assisting the definitive procedure",
+  "Post-operative ward and critical care review",
+  "Rehabilitation, follow-up, recurrence surveillance and safety-netting"
+ ],
+ "clinicalInterpretation": [
+  "Reading an urgent CT head for a surgically significant bleed",
+  "Interpreting MRI for a ring-enhancing lesion: tumour, abscess or demyelination",
+  "Recognising hydrocephalus on imaging and correlating it with symptoms",
+  "Interpreting a pituitary hormone panel alongside a sellar mass",
+  "Correlating CSF results with suspected meningitis or shunt infection"
+ ],
+ "emergencyTemplates": {
+  "Acute Extradural Haematoma": {
+   "redFlags": [
+    "Head injury with a lucid interval",
+    "Deteriorating conscious level",
+    "Fixed dilated pupil",
+    "Bradycardia and hypertension"
+   ],
+   "investigations": [
+    "Urgent non-contrast CT head",
+    "Full blood count and clotting",
+    "Group and save",
+    "Glasgow Coma Scale monitoring"
+   ],
+   "ddx": [
+    "Extradural haematoma",
+    "Acute subdural haematoma",
+    "Diffuse axonal injury",
+    "Cerebral contusion"
+   ]
+  },
+  "Acute Subdural Haematoma": {
+   "redFlags": [
+    "Low Glasgow Coma Scale after injury",
+    "Anticoagulation or antiplatelet therapy",
+    "Elderly patient with a minor fall",
+    "Midline shift on imaging"
+   ],
+   "investigations": [
+    "Urgent CT head",
+    "Clotting screen and reversal plan",
+    "Group and save",
+    "Cervical spine imaging"
+   ],
+   "ddx": [
+    "Acute subdural haematoma",
+    "Extradural haematoma",
+    "Traumatic subarachnoid haemorrhage",
+    "Contusion with oedema"
+   ]
+  },
+  "Aneurysmal Subarachnoid Haemorrhage": {
+   "redFlags": [
+    "Sudden severe thunderclap headache",
+    "Neck stiffness and photophobia",
+    "Transient loss of consciousness",
+    "Third nerve palsy"
+   ],
+   "investigations": [
+    "Non-contrast CT head within six hours",
+    "Lumbar puncture if CT is negative and suspicion persists",
+    "CT angiography",
+    "Electrolytes and ECG"
+   ],
+   "ddx": [
+    "Aneurysmal subarachnoid haemorrhage",
+    "Perimesencephalic haemorrhage",
+    "Meningitis",
+    "Cortical vein thrombosis"
+   ]
+  },
+  "Acute Hydrocephalus": {
+   "redFlags": [
+    "Deteriorating conscious level",
+    "Headache with vomiting",
+    "Upward gaze palsy",
+    "Shunt in situ with fever"
+   ],
+   "investigations": [
+    "CT head",
+    "Shunt series radiographs where a shunt is present",
+    "CSF sampling if infection is suspected",
+    "Electrolytes"
+   ],
+   "ddx": [
+    "Acute hydrocephalus",
+    "Shunt malfunction",
+    "Posterior fossa mass",
+    "Meningitis"
+   ]
+  },
+  "Metastatic Spinal Cord Compression": {
+   "redFlags": [
+    "New back pain with known malignancy",
+    "Progressive leg weakness",
+    "Bladder or bowel dysfunction",
+    "Band-like thoracic pain"
+   ],
+   "investigations": [
+    "Whole spine MRI within 24 hours",
+    "CT chest, abdomen and pelvis for primary",
+    "Bloods including calcium",
+    "Tissue diagnosis if unknown primary"
+   ],
+   "ddx": [
+    "Metastatic cord compression",
+    "Spinal epidural abscess",
+    "Vertebral fracture",
+    "Disc prolapse"
+   ]
+  },
+  "Pituitary Apoplexy": {
+   "redFlags": [
+    "Sudden severe headache with visual loss",
+    "Ophthalmoplegia",
+    "Reduced conscious level",
+    "Hypotension and hyponatraemia"
+   ],
+   "investigations": [
+    "Urgent pituitary hormone profile",
+    "CT or MRI sellar imaging",
+    "Serum sodium",
+    "Visual field assessment"
+   ],
+   "ddx": [
+    "Pituitary apoplexy",
+    "Subarachnoid haemorrhage",
+    "Meningitis",
+    "Carotid dissection"
+   ]
+  },
+  "Penetrating Head Injury": {
+   "redFlags": [
+    "Retained foreign body",
+    "CSF leak from a wound",
+    "Focal neurological deficit",
+    "Deteriorating conscious level"
+   ],
+   "investigations": [
+    "CT head with bone windows",
+    "CT angiography for vascular injury",
+    "Group and save and clotting",
+    "Wound swab and cultures"
+   ],
+   "ddx": [
+    "Penetrating brain injury",
+    "Depressed skull fracture",
+    "Traumatic aneurysm",
+    "Intracranial infection"
+   ]
+  },
+  "Spinal Epidural Abscess": {
+   "redFlags": [
+    "Fever with progressive back pain",
+    "New neurological deficit",
+    "Recent spinal procedure or bacteraemia",
+    "Bladder dysfunction"
+   ],
+   "investigations": [
+    "Urgent MRI whole spine",
+    "Blood cultures before antibiotics",
+    "Inflammatory markers",
+    "Echocardiography for endocarditis"
+   ],
+   "ddx": [
+    "Spinal epidural abscess",
+    "Discitis",
+    "Metastatic cord compression",
+    "Meningitis"
+   ]
+  }
+ }
+}
