@@ -1,0 +1,706 @@
+{
+ "specialty": "vascular-surgery",
+ "catalogueVersion": 1,
+ "sourceArchive": "mentoro-vascular-surgery-logbook-draft-v1 (authored by MENTORO engineering from the ISCP Vascular Surgery curriculum (August 2021), its syllabus, critical conditions and key topics; clinical review pending)",
+ "roadmap": [
+  [
+   "Intermittent claudication",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Rest pain and chronic limb-threatening ischaemia",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Leg ulceration: arterial, venous and mixed",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Acute limb ischaemia",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Abdominal and peripheral pulsatile mass",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Transient ischaemic attack and amaurosis fugax",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Leg swelling and suspected deep vein thrombosis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Varicose veins and chronic venous insufficiency",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Diabetic foot infection and tissue loss",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Hyperhidrosis and thoracic outlet symptoms",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Vascular history and pulse examination",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Ankle brachial pressure index and toe pressures",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Duplex ultrasound of arteries and veins",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "CT angiography and MR angiography",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Vein mapping for bypass and access",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Exercise testing and segmental pressure measurement",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cardiovascular risk assessment and best medical therapy",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Pre-operative optimisation and frailty assessment",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Consent and shared decision-making in vascular surgery",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Peripheral arterial disease: conservative and medical management",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Supervised exercise and smoking cessation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Endovascular angioplasty and stenting",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Infrainguinal bypass surgery",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Popliteal and tibial disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hybrid revascularisation",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Above and below knee amputation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Minor amputation and debridement",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Graft surveillance and graft failure",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Revascularisation decision-making in limb salvage",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Abdominal aortic aneurysm: surveillance and elective repair",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Elective open abdominal aortic aneurysm repair",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Endovascular aneurysm repair",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Ruptured abdominal aortic aneurysm",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Endoleak and endovascular follow-up",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Thoracic and thoracoabdominal aortic aneurysm",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Aortic dissection: type A and type B",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Aortic graft infection",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Aorto-iliac occlusive disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Carotid artery disease: assessment and timing of intervention",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Carotid endarterectomy",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Carotid artery stenting",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Carotid dissection and fibromuscular dysplasia",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Vertebral and subclavian artery disease",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Perioperative stroke and cranial nerve injury",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Varicose veins: endovenous and open treatment",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Deep vein thrombosis: anticoagulation and thrombus removal",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Post-thrombotic syndrome and venous ulcer management",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Inferior vena cava filters",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Lymphoedema assessment and management",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Venous thromboembolism prophylaxis in surgical patients",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Pelvic venous disease",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Arteriovenous fistula creation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Arteriovenous graft and peritoneal dialysis access",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Dialysis access surveillance and complications",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Central venous access and tunnelled lines",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Vascular exposure: groin, thigh and arm",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Diabetic foot sepsis: urgent assessment and debridement",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Multidisciplinary diabetic foot service",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Charcot foot and deformity",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Wound care, offloading and negative pressure therapy",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Vascular injury: assessment and repair",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Iatrogenic vascular injury and pseudoaneurysm",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Femoral false aneurysm: thrombin injection and surgery",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute compartment syndrome",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Vascular graft infection and debridement",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Vasospastic and arteritic conditions",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Bleeding arteriovenous fistula",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Surgical safety checklist and theatre conduct",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Suturing and anastomosis technique under supervision",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Open and endovascular instrument handling",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Amputation stump care and rehabilitation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Anticoagulation and antiplatelet management around surgery",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Vascular emergencies: triage and referral",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Outpatient vascular clinic and follow-up",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Vascular registry, audit and outcome reporting",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "presentations",
+   "label": "Vascular Presentations",
+   "start": "Intermittent claudication",
+   "end": "Vascular history and pulse examination"
+  },
+  {
+   "id": "assessment",
+   "label": "Assessment & Investigation",
+   "start": "Vascular history and pulse examination",
+   "end": "Peripheral arterial disease: conservative and medical management"
+  },
+  {
+   "id": "pad",
+   "label": "Peripheral Arterial Disease",
+   "start": "Peripheral arterial disease: conservative and medical management",
+   "end": "Abdominal aortic aneurysm: surveillance and elective repair"
+  },
+  {
+   "id": "aortic",
+   "label": "Aortic Disease",
+   "start": "Abdominal aortic aneurysm: surveillance and elective repair",
+   "end": "Carotid artery disease: assessment and timing of intervention"
+  },
+  {
+   "id": "carotid",
+   "label": "Carotid & Cerebrovascular Disease",
+   "start": "Carotid artery disease: assessment and timing of intervention",
+   "end": "Varicose veins: endovenous and open treatment"
+  },
+  {
+   "id": "venous",
+   "label": "Venous & Lymphatic Disease",
+   "start": "Varicose veins: endovenous and open treatment",
+   "end": "Arteriovenous fistula creation"
+  },
+  {
+   "id": "access",
+   "label": "Dialysis Access & Vascular Exposure",
+   "start": "Arteriovenous fistula creation",
+   "end": "Diabetic foot sepsis: urgent assessment and debridement"
+  },
+  {
+   "id": "diabetic",
+   "label": "Diabetic Foot & Limb Salvage",
+   "start": "Diabetic foot sepsis: urgent assessment and debridement",
+   "end": "Vascular injury: assessment and repair"
+  },
+  {
+   "id": "trauma",
+   "label": "Trauma, Infection & Acute Vascular Emergencies",
+   "start": "Vascular injury: assessment and repair",
+   "end": "Surgical safety checklist and theatre conduct"
+  },
+  {
+   "id": "procedures",
+   "label": "Theatre, Procedures & Emergencies",
+   "start": "Surgical safety checklist and theatre conduct",
+   "end": null
+  }
+ ],
+ "patientJourney": [
+  "Referral, urgency and triage of the vascular patient",
+  "History, pulse examination and cardiovascular risk assessment",
+  "Non-invasive assessment: ankle brachial index, toe pressures and duplex",
+  "Cross-sectional imaging and revascularisation planning",
+  "Multidisciplinary decision, consent and risk discussion",
+  "Pre-operative optimisation and anaesthetic planning",
+  "Observing or assisting the open or endovascular procedure",
+  "Post-operative monitoring, graft surveillance and wound care",
+  "Secondary prevention, follow-up and long-term limb or graft surveillance"
+ ],
+ "clinicalInterpretation": [
+  "Interpreting ankle brachial indices in a patient with diabetes and calcified vessels",
+  "Reading a CT angiogram to plan infrainguinal bypass",
+  "Interpreting duplex findings in a failing arteriovenous fistula",
+  "Recognising critical limb-threatening ischaemia from toe pressure and clinical findings",
+  "Interpreting inflammatory markers and blood cultures in suspected graft infection"
+ ],
+ "emergencyTemplates": {
+  "Ruptured Abdominal Aortic Aneurysm": {
+   "redFlags": [
+    "Sudden abdominal or back pain with collapse",
+    "Pulsatile abdominal mass with hypotension",
+    "Known aneurysm with new pain",
+    "Reduced conscious level with pallor"
+   ],
+   "investigations": [
+    "Bedside ultrasound or CT angiography in the stable patient",
+    "Cross-match and clotting",
+    "Full blood count and lactate",
+    "ECG and cardiac assessment"
+   ],
+   "ddx": [
+    "Ruptured abdominal aortic aneurysm",
+    "Renal colic",
+    "Acute pancreatitis",
+    "Aortic dissection",
+    "Mesenteric ischaemia"
+   ]
+  },
+  "Acute Limb Ischaemia": {
+   "redFlags": [
+    "Sudden severe limb pain",
+    "Pallor, pulselessness and paraesthesia",
+    "Fixed mottling or paralysis",
+    "Atrial fibrillation"
+   ],
+   "investigations": [
+    "Ankle brachial index and duplex",
+    "CT angiography",
+    "ECG and cardiac monitoring",
+    "Creatine kinase and renal function"
+   ],
+   "ddx": [
+    "Acute limb ischaemia",
+    "Acute compartment syndrome",
+    "Cauda equina syndrome",
+    "Deep vein thrombosis",
+    "Cellulitis"
+   ]
+  },
+  "Fulminant Diabetic Foot Sepsis": {
+   "redFlags": [
+    "Spreading erythema with systemic upset",
+    "Crepitus or gas in the tissues",
+    "Loss of sensation with a deep ulcer",
+    "Rapid deterioration in a diabetic patient"
+   ],
+   "investigations": [
+    "Urgent surgical exploration and debridement",
+    "Blood cultures and wound swabs",
+    "Blood glucose, ketones and lactate",
+    "Plain radiograph or MRI for osteomyelitis"
+   ],
+   "ddx": [
+    "Diabetic foot sepsis",
+    "Necrotising fasciitis",
+    "Osteomyelitis",
+    "Acute Charcot foot",
+    "Cellulitis"
+   ]
+  },
+  "Femoral False Aneurysm": {
+   "redFlags": [
+    "Expanding pulsatile groin swelling",
+    "Recent arterial puncture",
+    "Bruit over the swelling",
+    "Distal ischaemia or skin compromise"
+   ],
+   "investigations": [
+    "Duplex ultrasound",
+    "CT angiography for extent",
+    "Full blood count",
+    "Assessment of distal pulses"
+   ],
+   "ddx": [
+    "Femoral false aneurysm",
+    "Haematoma",
+    "Groin abscess",
+    "True aneurysm",
+    "Lymphocele"
+   ]
+  },
+  "Crescendo Transient Ischaemic Attack": {
+   "redFlags": [
+    "Repeated transient hemiparesis",
+    "Amaurosis fugax with carotid bruit",
+    "Symptoms within the last 48 hours",
+    "Crescendo pattern over hours"
+   ],
+   "investigations": [
+    "Urgent carotid duplex",
+    "CT or MR angiography of the head and neck",
+    "ECG and cardiac monitoring",
+    "Bloods including lipids and HbA1c"
+   ],
+   "ddx": [
+    "Carotid territory transient ischaemic attack",
+    "Atrial fibrillation with embolus",
+    "Intracranial stenosis",
+    "Hypoglycaemia",
+    "Migraine aura"
+   ]
+  },
+  "Aortic Graft Infection": {
+   "redFlags": [
+    "Fever with a history of aortic graft",
+    "Pulsatile mass or bleeding from a groin wound",
+    "Back pain with systemic upset",
+    "Raised inflammatory markers after graft surgery"
+   ],
+   "investigations": [
+    "CT angiography with gas and fluid assessment",
+    "Blood cultures",
+    "Labelled white cell scan",
+    "Inflammatory markers"
+   ],
+   "ddx": [
+    "Aortic graft infection",
+    "Aorto-enteric fistula",
+    "Retroperitoneal haematoma",
+    "Discitis",
+    "Mycotic aneurysm"
+   ]
+  },
+  "Acute Compartment Syndrome": {
+   "redFlags": [
+    "Pain out of proportion to injury",
+    "Pain on passive stretch",
+    "Tense swollen compartment",
+    "Paraesthesia in the distribution of a nerve"
+   ],
+   "investigations": [
+    "Compartment pressure measurement",
+    "Creatine kinase and renal function",
+    "Duplex to confirm perfusion",
+    "Urine myoglobin"
+   ],
+   "ddx": [
+    "Acute compartment syndrome",
+    "Acute limb ischaemia",
+    "Deep vein thrombosis",
+    "Cellulitis",
+    "Rhabdomyolysis"
+   ]
+  },
+  "Bleeding Arteriovenous Fistula": {
+   "redFlags": [
+    "Brisk bleeding from a dialysis access puncture",
+    "Aneurysmal access with thinning skin",
+    "Failed compression at home",
+    "Signs of hypovolaemia"
+   ],
+   "investigations": [
+    "Direct pressure and assessment of bleeding",
+    "Full blood count and cross-match",
+    "Duplex of the access",
+    "Assessment of distal perfusion"
+   ],
+   "ddx": [
+    "Bleeding arteriovenous fistula",
+    "Access aneurysm rupture",
+    "Infected access with bleeding",
+    "Coagulopathy"
+   ]
+  }
+ }
+}

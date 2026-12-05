@@ -1,0 +1,791 @@
+{
+ "specialty": "cardiothoracic-surgery",
+ "catalogueVersion": 1,
+ "sourceArchive": "mentoro-cardiothoracic-surgery-logbook-draft-v1 (authored by MENTORO engineering from the ISCP Cardiothoracic Surgery curriculum (August 2021), its syllabus, critical conditions and index procedures; clinical review pending)",
+ "roadmap": [
+  [
+   "Chest pain: cardiac and thoracic causes",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Breathlessness and exertional dyspnoea",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Haemoptysis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Dysphagia and oesophageal symptoms",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Palpitations and syncope",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Peripheral oedema and fluid overload",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Fever and infective endocarditis",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Weight loss and an incidental lung lesion",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Clubbing and signs of thoracic malignancy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cardiac history and examination",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "ECG interpretation in surgical patients",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Echocardiography: transthoracic and transoesophageal",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Coronary angiography and cardiac catheterisation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "CT chest and staging of thoracic disease",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Lung function tests and cardiopulmonary exercise testing",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "EBUS, mediastinoscopy and tissue diagnosis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cardiac surgical risk scoring",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Thoracic surgical risk assessment and fitness for resection",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Consent and shared decision-making in cardiothoracic surgery",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Coronary artery disease: indications for surgery",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Isolated first-time coronary artery bypass grafting",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Conduit selection: left internal mammary, radial and vein",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Off-pump and minimally invasive coronary surgery",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Combined valve and coronary surgery",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Redo coronary surgery",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Acute coronary syndrome: timing of surgery",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Post-operative complications after coronary surgery",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Cardiac rehabilitation and secondary prevention",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Aortic stenosis: assessment and timing of intervention",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Isolated aortic valve replacement",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Aortic regurgitation and aortic root disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Mitral regurgitation: repair versus replacement",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Mitral stenosis and mixed valve disease",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Transcatheter aortic valve implantation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Infective endocarditis: indications for surgery",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Prosthetic valve dysfunction and thrombosis",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Anticoagulation and prosthetic valve follow-up",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Ascending aortic aneurysm and root replacement",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Acute type A aortic dissection",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Pericardial effusion, tamponade and pericardiectomy",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Atrial fibrillation: surgical ablation",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cardiac tumours and masses",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Heart failure surgery, transplantation and ventricular assist devices",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Cardiopulmonary bypass: principles and conduct",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Myocardial protection and cardioplegia",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Lung cancer: staging and multidisciplinary decision",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Anatomical lung resection: lobectomy",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Video-assisted thoracoscopic surgery principles",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Segmentectomy and sleeve resection",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pneumonectomy: indications and risks",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Benign lung disease and lung volume reduction",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pulmonary metastases and metastasectomy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Lung transplantation: assessment and follow-up",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Enhanced recovery after thoracic surgery",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Pneumothorax: management and surgery",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Pleural effusion: assessment and drainage",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Empyema and decortication",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Malignant pleural disease and mesothelioma",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Pleural biopsy and pleurodesis",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Chest drain insertion and management",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Chest wall tumours and rib resection",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Rib fractures, flail chest and surgical fixation",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Oesophageal cancer: staging and resection",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Oesophagectomy: approaches and complications",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Oesophageal perforation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Achalasia and oesophageal motility disorders",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Hiatus hernia and reflux surgery",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Mediastinal masses and thymoma",
+   "Core",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Tracheal disease and airway surgery",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Mediastinal lymph node dissection",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Post-operative cardiac intensive care",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Low cardiac output after cardiac surgery",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Respiratory failure after thoracic surgery",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Extracorporeal membrane oxygenation",
+   "Advanced",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Blood conservation and transfusion in cardiac surgery",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Arrhythmias after cardiac surgery",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Wound infection and sternal dehiscence",
+   "Core",
+   "Observed",
+   "Single"
+  ],
+  [
+   "Nutrition and airway management after oesophagectomy",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Operating theatre conduct and the surgical safety checklist",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Sternotomy and chest closure technique",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Harvesting of conduits under supervision",
+   "Core",
+   "Performed under supervision",
+   "Repeated"
+  ],
+  [
+   "Thoracotomy and lung isolation",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Video-thoracoscopic access and instrument handling",
+   "Expanded",
+   "Discussion",
+   "Single"
+  ],
+  [
+   "Chest trauma: emergency thoracotomy and resuscitation",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Cardiac tamponade: recognition and drainage",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Tension pneumothorax and massive haemothorax",
+   "Core",
+   "Observed",
+   "Repeated"
+  ],
+  [
+   "Aortic dissection: emergency transfer and initial management",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Oesophageal perforation: emergency management",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Endocarditis: emergency surgical decision-making",
+   "Core",
+   "Discussion",
+   "Repeated"
+  ],
+  [
+   "Cardiopulmonary arrest after cardiac surgery",
+   "Core",
+   "Observed",
+   "Repeated"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "presentations",
+   "label": "Cardiothoracic Presentations",
+   "start": "Chest pain: cardiac and thoracic causes",
+   "end": "Cardiac history and examination"
+  },
+  {
+   "id": "assessment",
+   "label": "Assessment & Investigation",
+   "start": "Cardiac history and examination",
+   "end": "Coronary artery disease: indications for surgery"
+  },
+  {
+   "id": "coronary",
+   "label": "Coronary Surgery",
+   "start": "Coronary artery disease: indications for surgery",
+   "end": "Aortic stenosis: assessment and timing of intervention"
+  },
+  {
+   "id": "valve",
+   "label": "Valve Surgery",
+   "start": "Aortic stenosis: assessment and timing of intervention",
+   "end": "Ascending aortic aneurysm and root replacement"
+  },
+  {
+   "id": "aorta",
+   "label": "Aorta, Pericardium & Other Cardiac",
+   "start": "Ascending aortic aneurysm and root replacement",
+   "end": "Lung cancer: staging and multidisciplinary decision"
+  },
+  {
+   "id": "lung",
+   "label": "Lung Resection",
+   "start": "Lung cancer: staging and multidisciplinary decision",
+   "end": "Pneumothorax: management and surgery"
+  },
+  {
+   "id": "pleura",
+   "label": "Pleura & Chest Wall",
+   "start": "Pneumothorax: management and surgery",
+   "end": "Oesophageal cancer: staging and resection"
+  },
+  {
+   "id": "oesophagus",
+   "label": "Oesophagus & Mediastinum",
+   "start": "Oesophageal cancer: staging and resection",
+   "end": "Post-operative cardiac intensive care"
+  },
+  {
+   "id": "perioperative",
+   "label": "Perioperative Care & Critical Illness",
+   "start": "Post-operative cardiac intensive care",
+   "end": "Operating theatre conduct and the surgical safety checklist"
+  },
+  {
+   "id": "procedures",
+   "label": "Theatre, Procedures & Emergencies",
+   "start": "Operating theatre conduct and the surgical safety checklist",
+   "end": null
+  }
+ ],
+ "patientJourney": [
+  "Referral, urgency and multidisciplinary triage of the cardiothoracic patient",
+  "History, examination and cardiac or thoracic red-flag screening",
+  "Investigation selection: imaging, echocardiography, lung function and tissue diagnosis",
+  "Staging, risk assessment and fitness for surgery",
+  "Multidisciplinary decision, consent and shared decision-making",
+  "Pre-operative optimisation and anaesthetic planning",
+  "Observing or assisting the definitive operation",
+  "Critical care recovery and post-operative complication management",
+  "Rehabilitation, surveillance imaging and long-term follow-up"
+ ],
+ "clinicalInterpretation": [
+  "Reading an ECG for ischaemia, arrhythmia and post-operative change",
+  "Interpreting a transthoracic echocardiogram report in aortic stenosis",
+  "Reading a staging CT chest for resectability of a lung tumour",
+  "Interpreting cardiopulmonary exercise testing before major resection",
+  "Recognising tamponade physiology on echocardiography after cardiac surgery"
+ ],
+ "emergencyTemplates": {
+  "Acute Type A Aortic Dissection": {
+   "redFlags": [
+    "Tearing chest pain radiating to the back",
+    "Blood pressure difference between arms",
+    "New aortic regurgitation murmur",
+    "Focal neurological deficit or limb ischaemia"
+   ],
+   "investigations": [
+    "CT angiography of the whole aorta",
+    "ECG and troponin",
+    "Cross-match and clotting",
+    "Bedside echocardiography"
+   ],
+   "ddx": [
+    "Acute type A dissection",
+    "Acute coronary syndrome",
+    "Pulmonary embolism",
+    "Pericarditis"
+   ]
+  },
+  "Cardiac Tamponade": {
+   "redFlags": [
+    "Hypotension with distended neck veins",
+    "Muffled heart sounds",
+    "Pulsus paradoxus",
+    "Tachycardia after chest trauma or cardiac surgery"
+   ],
+   "investigations": [
+    "Bedside echocardiography",
+    "ECG with low voltage or electrical alternans",
+    "Chest radiograph",
+    "Blood gas and lactate"
+   ],
+   "ddx": [
+    "Cardiac tamponade",
+    "Tension pneumothorax",
+    "Massive pulmonary embolism",
+    "Right ventricular infarction"
+   ]
+  },
+  "Tension Pneumothorax": {
+   "redFlags": [
+    "Severe respiratory distress",
+    "Absent breath sounds with hyperresonance",
+    "Tracheal deviation away from the affected side",
+    "Hypotension with distended neck veins"
+   ],
+   "investigations": [
+    "Clinical diagnosis followed by immediate decompression",
+    "Chest radiograph after decompression",
+    "Blood gas",
+    "CT chest once stable"
+   ],
+   "ddx": [
+    "Tension pneumothorax",
+    "Massive haemothorax",
+    "Cardiac tamponade",
+    "Flail chest"
+   ]
+  },
+  "Massive Haemothorax": {
+   "redFlags": [
+    "Shock after chest trauma",
+    "Absent breath sounds with dullness to percussion",
+    "Draining more than 1500 ml of blood",
+    "Ongoing bleeding through a chest drain"
+   ],
+   "investigations": [
+    "Chest radiograph",
+    "Focused assessment with sonography for trauma",
+    "Cross-match and clotting",
+    "CT chest when stable"
+   ],
+   "ddx": [
+    "Massive haemothorax",
+    "Tension pneumothorax",
+    "Cardiac tamponade",
+    "Aortic injury"
+   ]
+  },
+  "Low Cardiac Output After Cardiac Surgery": {
+   "redFlags": [
+    "Rising lactate with cool peripheries",
+    "Oliguria",
+    "Worsening mixed venous saturation",
+    "Increasing inotrope requirement"
+   ],
+   "investigations": [
+    "Bedside echocardiography",
+    "Arterial blood gas and lactate",
+    "ECG and cardiac enzymes",
+    "Chest radiograph and drain output"
+   ],
+   "ddx": [
+    "Low cardiac output after cardiac surgery",
+    "Tamponade",
+    "Bleeding",
+    "Graft or valve failure",
+    "Vasoplegic syndrome"
+   ]
+  },
+  "Native or Prosthetic Valve Endocarditis": {
+   "redFlags": [
+    "Persistent fever with a new murmur",
+    "Embolic phenomena",
+    "Heart failure from valve destruction",
+    "Prosthetic valve with paravalvular leak"
+   ],
+   "investigations": [
+    "Three sets of blood cultures before antibiotics",
+    "Transthoracic and transoesophageal echocardiography",
+    "Inflammatory markers",
+    "ECG for conduction disease"
+   ],
+   "ddx": [
+    "Infective endocarditis",
+    "Prosthetic valve thrombosis",
+    "Line-related bacteraemia",
+    "Non-infective endocarditis"
+   ]
+  },
+  "Respiratory Failure After Thoracic Surgery": {
+   "redFlags": [
+    "Rising oxygen requirement",
+    "Retained secretions with weak cough",
+    "Air leak with surgical emphysema",
+    "Bronchial anastomotic dehiscence"
+   ],
+   "investigations": [
+    "Arterial blood gas",
+    "Chest radiograph",
+    "CT chest",
+    "Bronchoscopy"
+   ],
+   "ddx": [
+    "Respiratory failure after thoracic surgery",
+    "Pneumonia",
+    "Bronchopleural fistula",
+    "Pulmonary embolism",
+    "Atelectasis"
+   ]
+  },
+  "Oesophageal Perforation": {
+   "redFlags": [
+    "Severe chest or epigastric pain after endoscopy",
+    "Surgical emphysema",
+    "Fever and sepsis",
+    "Pleural effusion with particulate matter"
+   ],
+   "investigations": [
+    "CT chest with oral contrast",
+    "Water-soluble contrast swallow",
+    "Blood gas and lactate",
+    "Broad-spectrum cultures"
+   ],
+   "ddx": [
+    "Oesophageal perforation",
+    "Myocardial infarction",
+    "Acute pancreatitis",
+    "Boerhaave syndrome"
+   ]
+  }
+ }
+}

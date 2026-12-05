@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "cardiothoracic-surgery",
+  name: "Cardiothoracic Surgery",
+  sourceLabel: "Cardiothoracic Surgery (ISCP curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/cardiothoracic-surgery/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/cardiothoracic-surgery/",
+  sourceArchive: "ISCP Cardiothoracic Surgery curriculum (August 2021), its syllabus, critical conditions and index procedures",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published curriculum; a consultant cardiothoracic surgeon must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});
