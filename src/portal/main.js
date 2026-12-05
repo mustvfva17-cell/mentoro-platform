@@ -661,7 +661,7 @@ function friendlyError(error, fallbackKey) {
 
 function shell(body, { tabbar = null } = {}) {
   app.innerHTML = `
-    <div class="shell">
+    <div class="shell${tabbar ? ' shell--nav' : ''}">
       <header class="topbar">
         <div class="topbar-in">
           <a class="brand" href="./" aria-label="mentoro"><img src="/mentoro_lockup.png" alt="mentoro"></a>
@@ -1039,6 +1039,7 @@ function tabbar(active) {
         { key: 'account', label: t('nav.account'), icon: ICON.account }
       ];
   return `<nav class="tabbar">
+    <a class="nav-brand" href="./" aria-label="mentoro"><img src="/mentoro_lockup.png" alt="mentoro"></a>
     ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}" data-go="${item.key}"><span class="ic">${item.icon}</span>${esc(item.label)}</a>`).join('')}
   </nav>`;
 }
