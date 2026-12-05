@@ -52,7 +52,7 @@ BEGIN
       jsonb_build_object(
         'renderer', 'HTML',
         'html_path', '/logbooks/psychiatry/index.html',
-        'source', 'MENTORO engineering draft from the the Royal College of Psychiatrists Core Psychiatry Training Curriculum, version 1.0 (August 2022): the high level outcomes and key capabilities, and the curriculum's required experience across the lifespan, in emergency settings, and in two psychotherapeutic modalities (no official course logbook source) (no official course logbook source)',
+        'source', 'MENTORO engineering draft from the the Royal College of Psychiatrists Core Psychiatry Training Curriculum, version 1.0 (August 2022): the high level outcomes and key capabilities, and the curriculum''s required experience across the lifespan, in emergency settings, and in two psychotherapeutic modalities (no official course logbook source) (no official course logbook source)',
         'sections', jsonb_build_array(
           'Overview','Clinical Roadmap','Sessions','Clinical Cases',
           'Procedures & Discussions','Emergency','Reflection','Mentor Review'
@@ -61,7 +61,7 @@ BEGIN
         'readiness', 'DRAFT: consultant psychiatrist review of Tier, Depth, Frequency, procedural expectations and emergency prompts is required before assignment',
         'versionLabel', 'HTML-v1'
       ),
-      'Source: drafted by MENTORO engineering from the the Royal College of Psychiatrists Core Psychiatry Training Curriculum, version 1.0 (August 2022): the high level outcomes and key capabilities, and the curriculum's required experience across the lifespan, in emergency settings, and in two psychotherapeutic modalities (no official course logbook source); there is no official course logbook behind it. An ophthalmologist must review the roadmap items, tiers, depth, frequency, examination technique, procedures and the eight emergency prompts before publication. Emergency prompts are learning aids, not treatment protocols.'
+      'Source: drafted by MENTORO engineering from the the Royal College of Psychiatrists Core Psychiatry Training Curriculum, version 1.0 (August 2022): the high level outcomes and key capabilities, and the curriculum''s required experience across the lifespan, in emergency settings, and in two psychotherapeutic modalities (no official course logbook source); there is no official course logbook behind it. An ophthalmologist must review the roadmap items, tiers, depth, frequency, examination technique, procedures and the eight emergency prompts before publication. Emergency prompts are learning aids, not treatment protocols.'
     );
   END IF;
 END;
