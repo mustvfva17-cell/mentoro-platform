@@ -289,3 +289,60 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .req-card > .access-row:first-of-type { padding-top: 0; margin-top: 8px; border-top: 0; }
 .access-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .access-note { font-size: var(--fs-2); color: var(--muted); margin: 0; }
+
+/* ---------------------------------------------------------------- desktop
+   Above 900px the phone column becomes a real workspace: the bottom tab bar turns into a
+   sidebar on the reading side, and cards and lists fill the width. Below 900px none of
+   this applies, so the phone layout is exactly the one above. Logical properties keep it
+   right in both Arabic (RTL) and English. */
+.tabbar .nav-brand { display: none; }
+
+@media (min-width: 901px) {
+  .shell { width: 100%; max-width: none; }
+
+  /* Signed-out pages (sign up, sign in, recovery): a centred card under a full-width bar. */
+  .topbar-in { padding: 0 40px; min-height: 64px; }
+  main { width: 100%; max-width: 520px; margin: 40px auto 64px; padding: 36px 40px 40px; flex: 0 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-card); }
+  .auth-head { padding-top: 6px; }
+
+  /* Signed-in pages: sidebar + header + content grid. */
+  .shell--nav { display: grid; grid-template-columns: 252px minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 100vh; }
+  .shell--nav .topbar { grid-column: 2; grid-row: 1; }
+  .shell--nav .topbar .brand { display: none; }
+  .shell--nav .topbar-in { justify-content: flex-end; }
+  .shell--nav main { grid-column: 2; grid-row: 2; align-self: start; max-width: 1180px; margin: 0 auto; padding: 36px 40px 72px; background: transparent; border: 0; border-radius: 0; box-shadow: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: start; align-content: start; }
+  .shell--nav main > * { grid-column: 1 / -1; }
+  .shell--nav main > .card, .shell--nav main > .req { grid-column: auto; margin: 0 0 24px !important; }
+  .shell--nav main > .card--lead { grid-column: 1 / -1; }
+  .shell--nav main > .list-row { grid-column: auto; margin: 0 0 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-card); }
+  .shell--nav main > .list-row:last-child { border-bottom: 1px solid var(--line); }
+  .shell--nav main > .card--lead .actions { grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; gap: 12px; }
+  .shell--nav main > .card--lead .btn-block { width: auto; min-width: 200px; }
+  .shell--nav main .lede { margin-bottom: 8px; max-width: 70ch; }
+  .shell--nav main .empty { max-width: 640px; margin-inline: auto; }
+  .shell--nav h1.page { font-size: 32px; }
+
+  .tabbar { position: sticky; top: 0; left: auto; transform: none; width: auto; height: 100vh; grid-column: 1; grid-row: 1 / -1; align-self: start; display: flex; flex-direction: column; gap: 4px; padding: 22px 16px; background: var(--surface); backdrop-filter: none; border-top: 0; border-inline-end: 1px solid var(--line); }
+  .tabbar .nav-brand { display: block; padding: 6px 12px 26px; }
+  .tabbar .nav-brand img { width: 120px; }
+  .tabbar a { display: flex; flex-direction: row; align-items: center; justify-items: initial; gap: 12px; padding: 11px 12px; border-radius: var(--r-sm); font-size: var(--fs-4); }
+  .tabbar a:hover { background: #F6F3EC; color: var(--ink); }
+  .tabbar a.is-active { background: var(--warn-bg); color: var(--red); }
+  .tabbar .ic { flex: 0 0 auto; }
+
+  .toast-slot { bottom: 24px; left: auto; right: auto; inset-inline-end: 24px; transform: none; width: min(420px, calc(100vw - 48px)); padding: 0; }
+
+  /* Lists become card grids so a long specialty list is not one narrow column. */
+  .shell--nav .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  .shell--nav .list > .list-row, .shell--nav .list > .hub-section, .shell--nav .list > .entry-row { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-card); }
+  .shell--nav .list > .list-row:last-child, .shell--nav .list > .hub-section:last-child, .shell--nav .list > .entry-row:last-child { border-bottom: 1px solid var(--line); }
+  .shell--nav .list > .hub-section { padding: 16px; }
+  .shell--nav .list > .hub-section:hover { background: #FCFBF8; border-color: var(--line-strong); }
+
+  /* Admin tabs sit in one row at their natural width. */
+  .shell--nav .tabs { grid-template-columns: repeat(4, auto); justify-content: start; width: fit-content; max-width: 100%; }
+  .shell--nav .tab { padding: 0 22px; white-space: nowrap; }
+  .shell--nav .tabs .tab:only-child { grid-column: 1 / -1; }
+  .shell--nav .actions { grid-template-columns: none; }
+}
+@media (min-width: 1280px) { .shell--nav { grid-template-columns: 272px minmax(0, 1fr); } }
