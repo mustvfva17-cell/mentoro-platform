@@ -9,3 +9,7 @@
 # /portal.html was the portal's old address; notification links and old
 # bookmarks still point at it.
 /portal             /                 301
+
+# /mentors is the public doctors page. Cloudflare Pages resolves it to mentors.html the
+# same way it resolves /workspace, so it needs no rule here (and a rule would 308 against
+# that resolution). Vercel has no such convention, so vercel.json rewrites it.

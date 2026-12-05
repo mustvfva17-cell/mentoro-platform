@@ -10,13 +10,16 @@ import { resolve } from 'node:path';
 //   verify.html    the public training-record check, reached at /verify and
 //                  /verify/<code> (a Pages Function serves it under a code,
 //                  vercel.json rewrites it on Vercel)
+//   mentors.html   the public doctors page, reached at /mentors (Cloudflare Pages
+//                  resolves the extensionless path; vercel.json rewrites it)
 export default defineConfig({
   build: {
     rollupOptions: {
       input: {
         portal: resolve(__dirname, 'index.html'),
         workspace: resolve(__dirname, 'workspace.html'),
-        verify: resolve(__dirname, 'verify.html')
+        verify: resolve(__dirname, 'verify.html'),
+        mentors: resolve(__dirname, 'mentors.html')
       }
     }
   }

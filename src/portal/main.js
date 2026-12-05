@@ -70,6 +70,19 @@ const STRINGS = {
     'admin.stateRejected': 'مرفوض', 'admin.stateRevoked': 'ملغى',
     'admin.requestedWhen': 'طُلب {when}', 'admin.decidedWhen': 'القرار {when}', 'admin.reasonLine': 'السبب: {note}',
     'admin.openProfile': 'افتح الملف',
+    'admin.mentorsTitle': 'الأطباء', 'admin.mentorsLede': 'كل طبيب هنا يظهر على صفحة الأطباء العامة ما دامت حالته ظاهرة.',
+    'admin.mentorsLink': 'الأطباء', 'admin.mentorsBack': 'رجوع إلى الطلبات والمتدربين',
+    'admin.mentorsEmpty': 'لا أطباء مسجلون بعد', 'admin.mentorsEmptyHint': 'أضف طبيبًا، وتظهر بياناته على الصفحة العامة بعد ضبطها.',
+    'admin.mentorAdd': 'إضافة طبيب', 'admin.mentorEdit': 'تعديل بيانات الطبيب', 'admin.mentorSave': 'حفظ', 'admin.mentorCancel': 'إلغاء',
+    'admin.mentorPublicToggle': 'ظاهر على صفحة الأطباء', 'admin.mentorPublicChip': 'ظاهر', 'admin.mentorHiddenChip': 'مخفي',
+    'admin.mentorName': 'الاسم (بالإنجليزية)', 'admin.mentorNameAr': 'الاسم (بالعربية)',
+    'admin.mentorTitleField': 'الدرجة أو الوظيفة', 'admin.mentorInstitution': 'جهة العمل (بالإنجليزية)', 'admin.mentorInstitutionAr': 'جهة العمل (بالعربية)',
+    'admin.mentorSpecialty': 'التخصص', 'admin.mentorNoSpecialty': 'بدون تخصص',
+    'admin.mentorBio': 'نبذة قصيرة', 'admin.mentorAvailability': 'سطر التوفر', 'admin.mentorAvailabilityHint': 'سطر واحد قصير، مثل: السبت والثلاثاء، ٥–٨ م.',
+    'admin.mentorPhoto': 'الصورة', 'admin.mentorPhotoHint': 'JPG أو PNG أو WebP · 4 ميجابايت كحد أقصى.',
+    'admin.mentorNameRequired': 'اكتب الاسم أولًا.', 'admin.mentorSaved': 'حُفظت بيانات الطبيب.', 'admin.mentorSaveFailed': 'لم تُحفظ البيانات. حاول مرة أخرى.',
+    'admin.mentorPhotoFailed': 'حُفظت البيانات، لكن الصورة لم تُرفع. افتح التعديل وجرّب مرة أخرى.',
+    'admin.mentorPhotoType': 'الصورة يجب أن تكون JPG أو PNG أو WebP.', 'admin.mentorPhotoSize': 'الصورة أكبر من 4 ميجابايت.',
     'admin.tabRequests': 'الطلبات · {n}', 'admin.tabTrainees': 'المتدربون · {n}',
     'admin.tabSpecialties': 'التخصصات · {n}', 'admin.specialtyTitle': 'التخصصات', 'admin.specialtyLede': 'كل تخصص وحالته. الفتح ينشر نسخة اللوجبوك ويجعلها قابلة للتخصيص، فيظهر زر الطلب للمتدربين.',
     'admin.specialtyOpen': 'افتح للمتدربين', 'admin.specialtyOpenConfirm': 'فتح {specialty} للمتدربين؟ سيصبح لوجبوكه متاحًا للطلب.',
@@ -317,6 +330,19 @@ const STRINGS = {
     'admin.stateRejected': 'Refused', 'admin.stateRevoked': 'Revoked',
     'admin.requestedWhen': 'Requested {when}', 'admin.decidedWhen': 'Decided {when}', 'admin.reasonLine': 'Reason: {note}',
     'admin.openProfile': 'Open profile',
+    'admin.mentorsTitle': 'Doctors', 'admin.mentorsLede': 'Every doctor here appears on the public doctors page while their profile is visible.',
+    'admin.mentorsLink': 'Doctors', 'admin.mentorsBack': 'Back to requests and trainees',
+    'admin.mentorsEmpty': 'No doctors yet', 'admin.mentorsEmptyHint': 'Add a doctor and their details appear on the public page.',
+    'admin.mentorAdd': 'Add a doctor', 'admin.mentorEdit': 'Edit doctor', 'admin.mentorSave': 'Save', 'admin.mentorCancel': 'Cancel',
+    'admin.mentorPublicToggle': 'Visible on the doctors page', 'admin.mentorPublicChip': 'Visible', 'admin.mentorHiddenChip': 'Hidden',
+    'admin.mentorName': 'Name (English)', 'admin.mentorNameAr': 'Name (Arabic)',
+    'admin.mentorTitleField': 'Title or role', 'admin.mentorInstitution': 'Institution (English)', 'admin.mentorInstitutionAr': 'Institution (Arabic)',
+    'admin.mentorSpecialty': 'Specialty', 'admin.mentorNoSpecialty': 'No specialty',
+    'admin.mentorBio': 'Short bio', 'admin.mentorAvailability': 'Availability line', 'admin.mentorAvailabilityHint': 'One short line, e.g. Sat and Tue, 5-8 pm.',
+    'admin.mentorPhoto': 'Photo', 'admin.mentorPhotoHint': 'JPG, PNG or WebP, up to 4 MB.',
+    'admin.mentorNameRequired': 'Enter the name first.', 'admin.mentorSaved': 'Doctor saved.', 'admin.mentorSaveFailed': 'Not saved. Try again.',
+    'admin.mentorPhotoFailed': 'Saved, but the photo did not upload. Open Edit and try again.',
+    'admin.mentorPhotoType': 'The photo must be a JPG, PNG or WebP.', 'admin.mentorPhotoSize': 'The photo is larger than 4 MB.',
     'admin.tabRequests': 'Requests · {n}', 'admin.tabTrainees': 'Trainees · {n}',
     'admin.tabSpecialties': 'Specialties · {n}', 'admin.specialtyTitle': 'Specialties', 'admin.specialtyLede': 'Every specialty and where it stands. Opening one publishes its logbook version and makes it assignable, so trainees can request it.',
     'admin.specialtyOpen': 'Open to trainees', 'admin.specialtyOpenConfirm': 'Open {specialty} to trainees? Its logbook becomes requestable.',
@@ -530,6 +556,8 @@ const state = {
   queue: [],
   documents: [],
   adminTab: 'queue',
+  adminMentors: null,
+  mentorDraft: null,
   hubInstance: null,
   publishable: null,
   notice: null
@@ -686,7 +714,7 @@ function render() {
   if (state.route === 'signup') return renderSignup('signup');
   if (state.route === 'login') return renderSignup('login');
   // An admin has no trainee dashboard: their own trainee rows are not what they came for.
-  if (state.isAdmin) return state.route === 'account' ? renderAccount() : renderAdmin();
+  if (state.isAdmin) return state.route === 'account' ? renderAccount() : state.route === 'mentors' ? renderMentors() : renderAdmin();
   if (state.route === 'logbooks') return renderLogbooks();
   if (state.route === 'specialties') return renderSpecialties();
   if (state.route === 'account') return renderAccount();
@@ -2009,6 +2037,7 @@ async function renderAdmin() {
     <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
     <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : t('admin.title'))}</h1>
     <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : t('admin.lede'))}</p>
+    <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" data-open-mentors>${esc(t('admin.mentorsLink'))}</button></div>
 
     <div class="tabs">
       <button class="tab ${state.adminTab === 'queue' ? 'is-active' : ''}" type="button" data-tab="queue">${esc(t('admin.tabRequests', { n: num(queue.length) }))}</button>
@@ -2130,6 +2159,9 @@ function bindAdminEvents() {
       state.profileId = null;
       await renderAdmin();
     });
+  });
+  document.querySelectorAll('[data-open-mentors]').forEach((button) => {
+    button.addEventListener('click', () => openMentors());
   });
   document.querySelectorAll('[data-open-trainee]').forEach((button) => {
     button.addEventListener('click', () => openTrainee(button.dataset.openTrainee));
@@ -2555,6 +2587,215 @@ function bindCommon() {
       await goToSection(link.dataset.go);
     });
   });
+}
+
+
+/* ---------------------------------------------------------------- doctors
+   One screen that owns the public doctors page: the list of every mentor record, and a form
+   that adds one or corrects one. It is deliberately not a tab - the admin tabs are about
+   trainees, and a fifth tab would have pushed the four that exist onto a second row on a
+   phone. Everything a doctor's card shows comes from this form, and nothing is pre-filled
+   with a guess: an empty field stays empty on the page. */
+
+async function openMentors() {
+  state.route = 'mentors';
+  state.mentorDraft = null;
+  window.scrollTo({ top: 0 });
+  await renderMentors();
+}
+
+async function loadMentors() {
+  if (demo) {
+    if (params.get('empty')) { state.adminMentors = []; return; }
+    if (!(state.specialties || []).some((item) => item.id === 'demo-ortho')) {
+      state.specialties = (state.specialties || []).concat([
+        { id: 'demo-ortho', name_ar: 'جراحة العظام', name_en: 'Orthopedics' },
+        { id: 'demo-oph', name_ar: 'طب العيون', name_en: 'Ophthalmology' }
+      ]);
+    }
+    state.adminMentors = [
+      { profile_id: 'demo-m1', display_name: 'Dr Ibrahim Mandour', display_name_ar: 'د. إبراهيم مندور', professional_title: null, institution: null, institution_ar: null, specialty_id: 'demo-ortho', specialty_name_ar: 'جراحة العظام', specialty_name_en: 'Orthopedics', bio: null, photo_path: null, availability_note: null, profile_status: 'APPROVED', is_public: true },
+      { profile_id: 'demo-m2', display_name: 'Dr Abdel Moneim El-Hosy', display_name_ar: 'د. عبد المنعم الحصي', professional_title: null, institution: 'Royal Eye Center', institution_ar: 'المركز الملكي', specialty_id: 'demo-oph', specialty_name_ar: 'طب العيون', specialty_name_en: 'Ophthalmology', bio: null, photo_path: null, availability_note: null, profile_status: 'APPROVED', is_public: true }
+    ];
+    return;
+  }
+  const { data, error } = await supabase.rpc('admin_list_mentors');
+  if (error) {
+    state.adminMentors = null;
+    notice(friendlyError(error, 'admin.loadFailed'), 'error');
+    return;
+  }
+  state.adminMentors = data || [];
+}
+
+function mentorName(row) {
+  return state.lang === 'ar' ? (row.display_name_ar || row.display_name || '') : (row.display_name || row.display_name_ar || '');
+}
+
+function mentorCard(row) {
+  const name = mentorName(row);
+  const other = state.lang === 'ar' ? row.display_name : row.display_name_ar;
+  const institution = state.lang === 'ar' ? (row.institution_ar || row.institution) : (row.institution || row.institution_ar);
+  const specialty = state.lang === 'ar' ? (row.specialty_name_ar || row.specialty_name_en) : (row.specialty_name_en || row.specialty_name_ar);
+  const chip = row.is_public && row.profile_status === 'APPROVED'
+    ? `<span class="chip chip--ok">${esc(t('admin.mentorPublicChip'))}</span>`
+    : `<span class="chip chip--soft">${esc(t('admin.mentorHiddenChip'))}</span>`;
+  const line = [other && other !== name ? other : '', specialty].filter(Boolean).join(' · ');
+  return `<section class="card" style="margin-top:12px">
+      <div class="profile-head">
+        <div class="mark">${esc(initial(name))}</div>
+        <div class="body"><b>${esc(name)}</b><span>${esc(line)}</span></div>
+      </div>
+      ${institution ? `<p class="sub" style="margin-top:10px">${esc(institution)}</p>` : ''}
+      <div class="req-meta" style="margin-top:10px">${chip}</div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn btn-ghost btn-block" type="button" data-edit-mentor="${esc(row.profile_id)}">${esc(t('admin.mentorEdit'))}</button>
+      </div>
+    </section>`;
+}
+
+function mentorForm(draft) {
+  const isNew = !draft.profile_id;
+  const options = [`<option value="">${esc(t('admin.mentorNoSpecialty'))}</option>`]
+    .concat((state.specialties || []).map((item) => `<option value="${esc(item.id)}" ${draft.specialty_id === item.id ? 'selected' : ''}>${esc(specialtyName(item))}</option>`))
+    .join('');
+  return `<section class="card card--lead" style="margin-top:14px;max-width:720px">
+      <h2>${esc(isNew ? t('admin.mentorAdd') : t('admin.mentorEdit'))}</h2>
+      <form class="form" id="mentor-form" style="margin-top:12px" novalidate>
+        <div class="field"><label for="mentor-name">${esc(t('admin.mentorName'))}</label>
+          <input id="mentor-name" name="display_name" dir="ltr" autocomplete="off" value="${esc(draft.display_name || '')}" required></div>
+        <div class="field"><label for="mentor-name-ar">${esc(t('admin.mentorNameAr'))}</label>
+          <input id="mentor-name-ar" name="display_name_ar" autocomplete="off" value="${esc(draft.display_name_ar || '')}"></div>
+        <div class="field"><label for="mentor-title">${esc(t('admin.mentorTitleField'))}</label>
+          <input id="mentor-title" name="professional_title" autocomplete="off" value="${esc(draft.professional_title || '')}"></div>
+        <div class="field"><label for="mentor-institution">${esc(t('admin.mentorInstitution'))}</label>
+          <input id="mentor-institution" name="institution" dir="ltr" autocomplete="off" value="${esc(draft.institution || '')}"></div>
+        <div class="field"><label for="mentor-institution-ar">${esc(t('admin.mentorInstitutionAr'))}</label>
+          <input id="mentor-institution-ar" name="institution_ar" autocomplete="off" value="${esc(draft.institution_ar || '')}"></div>
+        <div class="field"><label for="mentor-specialty">${esc(t('admin.mentorSpecialty'))}</label>
+          <select id="mentor-specialty" name="specialty_id">${options}</select></div>
+        <div class="field"><label for="mentor-bio">${esc(t('admin.mentorBio'))}</label>
+          <textarea id="mentor-bio" name="bio" rows="3">${esc(draft.bio || '')}</textarea></div>
+        <div class="field"><label for="mentor-availability">${esc(t('admin.mentorAvailability'))}</label>
+          <input id="mentor-availability" name="availability_note" autocomplete="off" value="${esc(draft.availability_note || '')}">
+          <span class="hint">${esc(t('admin.mentorAvailabilityHint'))}</span></div>
+        <div class="field"><label for="mentor-photo">${esc(t('admin.mentorPhoto'))}</label>
+          <input id="mentor-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          <span class="hint">${esc(t('admin.mentorPhotoHint'))}</span></div>
+        <label class="check"><input type="checkbox" name="is_public" ${draft.is_public ? 'checked' : ''}> ${esc(t('admin.mentorPublicToggle'))}</label>
+        <div class="actions" style="margin-top:6px">
+          <button class="btn btn-primary btn-block" type="submit">${esc(t('admin.mentorSave'))}</button>
+          <button class="btn btn-ghost btn-block" type="button" data-cancel-mentor>${esc(t('admin.mentorCancel'))}</button>
+        </div>
+      </form>
+    </section>`;
+}
+
+async function renderMentors() {
+  state.route = 'mentors';
+  if (!state.adminMentors) await loadMentors();
+  const mentors = state.adminMentors || [];
+  shell(`
+    <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
+    <button class="link-quiet" type="button" data-back-admin>${esc(t('admin.mentorsBack'))}</button>
+    <h1 class="page" style="margin-top:8px">${esc(t('admin.mentorsTitle'))}</h1>
+    <p class="lede">${esc(t('admin.mentorsLede'))}</p>
+    ${state.mentorDraft
+      ? mentorForm(state.mentorDraft)
+      : `<div style="margin-top:14px"><button class="btn btn-primary btn-block" type="button" data-new-mentor>${esc(t('admin.mentorAdd'))}</button></div>
+        ${mentors.length
+          ? mentors.map(mentorCard).join('')
+          : emptyState({ icon: ICON.account, title: t('admin.mentorsEmpty'), hint: t('admin.mentorsEmptyHint') })}`}
+    ${noticeMarkup()}
+  `, { tabbar: tabbar('admin') });
+  bindCommon();
+  bindMentorEvents();
+}
+
+function bindMentorEvents() {
+  document.querySelectorAll('[data-back-admin]').forEach((button) => {
+    button.addEventListener('click', () => { state.mentorDraft = null; state.route = 'admin'; renderAdmin(); });
+  });
+  document.querySelectorAll('[data-new-mentor]').forEach((button) => {
+    button.addEventListener('click', () => { state.mentorDraft = { is_public: true }; renderMentors(); });
+  });
+  document.querySelectorAll('[data-edit-mentor]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const row = (state.adminMentors || []).find((item) => item.profile_id === button.dataset.editMentor);
+      if (!row) return;
+      state.mentorDraft = { ...row };
+      window.scrollTo({ top: 0 });
+      renderMentors();
+    });
+  });
+  document.querySelectorAll('[data-cancel-mentor]').forEach((button) => {
+    button.addEventListener('click', () => { state.mentorDraft = null; renderMentors(); });
+  });
+  document.querySelector('#mentor-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    saveMentor(event.currentTarget);
+  });
+}
+
+// The record is saved first, so a new doctor exists before the photo has somewhere to go;
+// the photo is then uploaded under that doctor's id and written back onto the record. A
+// failed upload keeps the record and says so, instead of losing both.
+async function saveMentor(form) {
+  const data = new FormData(form);
+  const draft = state.mentorDraft || {};
+  const payload = {
+    p_profile_id: draft.profile_id || null,
+    p_display_name: String(data.get('display_name') || '').trim(),
+    p_display_name_ar: String(data.get('display_name_ar') || '').trim(),
+    p_professional_title: String(data.get('professional_title') || '').trim(),
+    p_institution: String(data.get('institution') || '').trim(),
+    p_institution_ar: String(data.get('institution_ar') || '').trim(),
+    p_specialty_id: String(data.get('specialty_id') || '').trim() || null,
+    p_bio: String(data.get('bio') || '').trim(),
+    p_availability_note: String(data.get('availability_note') || '').trim(),
+    p_photo_path: draft.photo_path || null,
+    p_is_public: data.get('is_public') === 'on'
+  };
+  if (!payload.p_display_name) { notice(t('admin.mentorNameRequired'), 'error'); return; }
+  const file = form.querySelector('input[name="photo"]')?.files?.[0] || null;
+  if (file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { notice(t('admin.mentorPhotoType'), 'error'); return; }
+    if (file.size > 4 * 1024 * 1024) { notice(t('admin.mentorPhotoSize'), 'error'); return; }
+  }
+  const submit = form.querySelector('button[type="submit"]');
+  const idle = submit ? submit.textContent : '';
+  if (submit) { submit.disabled = true; submit.textContent = t('common.busy'); }
+  try {
+    if (demo) {
+      notice(t('admin.mentorSaved'), 'ok');
+      state.mentorDraft = null;
+      state.adminMentors = null;
+      await renderMentors();
+      return;
+    }
+    const { data: savedId, error } = await supabase.rpc('admin_upsert_mentor', payload);
+    if (error) throw error;
+    const mentorId = savedId || payload.p_profile_id;
+    if (file && mentorId) {
+      const extension = (String(file.name).split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      const path = `${mentorId}/photo-${Date.now()}.${extension}`;
+      const upload = await supabase.storage.from('mentor-photos').upload(path, file, { contentType: file.type, upsert: true });
+      if (upload.error) {
+        notice(t('admin.mentorPhotoFailed'), 'error');
+      } else {
+        const withPhoto = await supabase.rpc('admin_upsert_mentor', { ...payload, p_profile_id: mentorId, p_photo_path: path });
+        if (withPhoto.error) notice(t('admin.mentorPhotoFailed'), 'error');
+      }
+    }
+    notice(t('admin.mentorSaved'), 'ok');
+    state.mentorDraft = null;
+    state.adminMentors = null;
+    await renderMentors();
+  } catch (error) {
+    notice(friendlyError(error, 'admin.mentorSaveFailed'), 'error');
+  } finally {
+    if (submit && document.body.contains(submit)) { submit.disabled = false; submit.textContent = idle; }
+  }
 }
 
 async function loadSpecialties() {
