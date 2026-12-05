@@ -88,7 +88,7 @@ assert.equal(orthopedics.lifecycle, 'draft', 'Orthopedics must remain draft pend
 assert.equal(gastroenterology.lifecycle, 'draft', 'Gastroenterology must remain draft pending clinical review.');
 assert.equal(obgyn.lifecycle, 'draft', 'Obstetrics & Gynecology must remain draft pending clinical review.');
 assert.equal(ent.lifecycle, 'draft', 'Ear, Nose & Throat must remain draft pending clinical review.');
-assert.equal(ophthalmologyStudent.lifecycle, 'draft', 'Ophthalmology (student) must remain draft pending clinical review.');
+assert.equal(ophthalmologyStudent.lifecycle, 'published', 'Ophthalmology is the single published ophthalmology specialty since the 2026-12-05 merge.');
 assert.equal(orthopedics.renderer, 'HTML');
 assert.equal(gastroenterology.renderer, 'HTML');
 assert.equal(obgyn.renderer, 'HTML');
