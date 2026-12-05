@@ -1,0 +1,11 @@
+# Cloudflare Pages only. Vercel uses the rewrites in vercel.json instead.
+#
+# /workspace is deliberately NOT listed here. Pages already resolves
+# /workspace to workspace.html and 308s /workspace.html back to /workspace, so
+# a rewrite rule between those two URLs makes the pair chase each other and the
+# browser gives up with ERR_TOO_MANY_REDIRECTS. Vercel has no extensionless
+# convention, so the rewrite stays in vercel.json where it is needed.
+#
+# /portal.html was the portal's old address; notification links and old
+# bookmarks still point at it.
+/portal             /                 301

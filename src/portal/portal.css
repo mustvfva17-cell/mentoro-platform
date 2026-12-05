@@ -1,0 +1,276 @@
+/* Mentoro portal — Arabic-first trainee and admin surface.
+   Tokens follow the mentoro-med page so the two read as one company. */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --ink: #101E36;
+  --ink-soft: #24334E;
+  --paper: #FAFAF8;
+  --surface: #FFFFFF;
+  --red: #A92332;
+  --red-dark: #8F1E2A;
+  /* The brand red and the primary action were the same token, so on the admin queue the
+     approve button competed with the wordmark. --action is the one place a primary
+     action takes its colour from; brand surfaces keep --red either way. */
+  --action: #1B2430;
+  --action-dark: #101E36;
+  --muted: #5B6472;
+  --line: #E6E3DC;
+  --line-strong: #D3CFC5;
+  --ok: #2E6B4F;
+  --ok-bg: #EAF1EC;
+  --warn-bg: #F8E9EB;
+  --error: #B14A5E;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --shadow: 0 18px 40px -24px rgba(16, 30, 54, .28);
+  --shadow-card: 0 1px 2px rgba(16, 30, 54, .04), 0 10px 24px -18px rgba(16, 30, 54, .25);
+  --font-display: 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'Noto Sans Arabic', system-ui, sans-serif;
+  --pad: 20px;
+  /* One type ramp, role-named by step, so Arabic and English differ in one place only.
+     Arabic carries more ascender and descender per glyph, so its ramp sits a step and a
+     half above the Latin one at every size instead of only at body copy. */
+  --fs-1: 11.5px;   /* captions, chips, tab labels, meter meta */
+  --fs-2: 12.5px;   /* hints, quiet meta */
+  --fs-3: 13.5px;   /* card sub, list row secondary */
+  --fs-4: 15px;     /* body, lede, buttons, inputs */
+  --fs-5: 16.5px;   /* card and section titles */
+  --fs-6: 19px;     /* lead card title */
+  --fs-7: 26px;     /* page title */
+}
+
+:root[lang="ar"] {
+  --fs-1: 12.5px;
+  --fs-2: 13.5px;
+  --fs-3: 14.5px;
+  --fs-4: 16px;
+  --fs-5: 17.5px;
+  --fs-6: 20.5px;
+  --fs-7: 28px;
+}
+/* Arabic headings need more leading than the 1.25 a Latin display face can take. */
+:root[lang="ar"] h1, :root[lang="ar"] h2, :root[lang="ar"] h3 { line-height: 1.38; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--fs-4); line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; margin: 0; }
+p { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+.shell { width: min(430px, 100%); margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
+
+.topbar { position: sticky; top: 0; z-index: 20; background: rgba(250,250,248,.94); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+.topbar-in { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 var(--pad); }
+.brand img { width: 104px; }
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+.avatar { width: 34px; height: 34px; border-radius: 999px; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-3); font-weight: 600; }
+.avatar--soft { background: #F2EFE8; color: var(--ink-soft); }
+
+main { padding: 22px var(--pad) 104px; flex: 1; }
+.eyebrow { font-size: var(--fs-1); font-weight: 600; color: var(--red); margin-bottom: 6px; }
+h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
+.lede { color: var(--muted); font-size: var(--fs-4); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 0 12px; }
+.section-head h2 { font-size: var(--fs-5); }
+.section-head span { font-size: var(--fs-2); color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 18px 16px; box-shadow: var(--shadow-card); }
+.card + .card { margin-top: 12px; }
+.card--lead { border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.card--lead::before { content: ""; display: block; width: 34px; height: 3px; border-radius: 99px; background: var(--red); margin-bottom: 14px; }
+.card h2 { font-size: var(--fs-6); margin-bottom: 4px; }
+.card .sub { color: var(--muted); font-size: var(--fs-3); line-height: 1.65; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.stack { display: grid; gap: 10px; }
+
+.chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; font-size: var(--fs-1); font-weight: 600; padding: 3px 9px; }
+.chip--ok { background: var(--ok-bg); color: var(--ok); }
+.chip--soft { background: #F2EFE8; color: var(--ink-soft); }
+.chip--red { background: var(--warn-bg); color: var(--red); }
+/* Waiting on a decision is not a failure: it used to share the red chip with refusals. */
+.chip--wait { background: #EDF1F7; color: #2B4A6F; }
+.dot { width: 6px; height: 6px; border-radius: 99px; background: currentColor; }
+
+.progress { margin: 14px 0 8px; }
+.track { height: 8px; border-radius: 99px; background: #EDEAE3; overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 99px; background: var(--red); }
+.meter-meta { display: flex; justify-content: space-between; font-size: var(--fs-1); color: var(--muted); margin-top: 7px; }
+.meter-meta b { color: var(--ink); font-weight: 600; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: var(--fs-4); font-weight: 600; min-height: 50px; padding: 0 16px; border-radius: var(--r-sm); border: 1px solid transparent; text-decoration: none; }
+.btn-primary { background: var(--action); color: #fff; }
+.btn-primary:disabled { opacity: .6; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-block { width: 100%; }
+.btn-sm { min-height: 40px; font-size: var(--fs-3); padding: 0 12px; }
+.btn-blocked { background: #F2EFE8; color: var(--muted); border-color: var(--line); }
+.btn-google { background: #fff; color: var(--ink); border-color: var(--line-strong); font-weight: 600; }
+.btn-google:hover { background: #FAFAF8; }
+.btn-google:disabled { opacity: .6; }
+.btn-google .g-mark { width: 18px; height: 18px; flex: 0 0 18px; }
+.auth-or { display: flex; align-items: center; gap: 12px; margin: 2px 0; color: var(--muted); font-size: var(--fs-2); }
+.auth-or::before, .auth-or::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--line); }
+.btn-danger { color: var(--red); border-color: #E3C9CD; }
+.btn-danger:hover { background: #FBF3F4; }
+.btn-quiet { background: transparent; border: 0; color: var(--muted); font-size: var(--fs-2); font-weight: 600; padding: 8px 4px; }
+.actions { display: grid; gap: 8px; margin-top: 16px; }
+
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.list-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.list-row:last-child { border-bottom: 0; }
+.list-row .mark { width: 36px; height: 36px; border-radius: 10px; background: #F2EFE8; color: var(--ink-soft); display: grid; place-items: center; font-size: var(--fs-3); font-weight: 600; flex: 0 0 auto; }
+.list-row .mark--locked { background: transparent; border: 1px dashed var(--line-strong); color: var(--muted); }
+.list-row .body { flex: 1; min-width: 0; }
+.list-row .body b { display: block; font-size: var(--fs-3); font-weight: 600; }
+.list-row .body span { display: block; font-size: var(--fs-2); color: var(--muted); }
+
+.form { display: grid; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: var(--fs-2); font-weight: 600; color: var(--ink-soft); }
+.field input, .field select, .field textarea { font-family: var(--font-body); font-size: var(--fs-4); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 12px; min-height: 50px; width: 100%; }
+.field input[dir="ltr"] { text-align: left; }
+.field .hint { font-size: var(--fs-1); color: var(--muted); }
+.field select { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5 6 6.5l5-5' stroke='%235B6472' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"); background-repeat: no-repeat; background-position: left 14px center; padding-left: 38px; }
+.check { display: flex; gap: 9px; align-items: flex-start; font-size: var(--fs-2); color: var(--ink-soft); line-height: 1.55; }
+.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--red); flex: 0 0 auto; }
+.form-note { font-size: var(--fs-1); color: var(--muted); text-align: center; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #F2EFE8; border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 18px 0 16px; }
+.tab { min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: var(--fs-3); font-weight: 600; }
+.tab.is-active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(16,30,54,.12); }
+
+.req { display: grid; gap: 10px; }
+.req + .req { margin-top: 12px; }
+.req-top { display: flex; gap: 11px; align-items: flex-start; }
+.req-top .who { flex: 1; min-width: 0; }
+.req-top .who b { display: block; font-size: var(--fs-4); }
+.req-top .who span { display: block; font-size: var(--fs-1); color: var(--muted); }
+.req-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.req-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.link-quiet { background: transparent; border: 0; color: var(--ink-soft); font-size: var(--fs-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.tabbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(430px, 100%); z-index: 30; background: rgba(255,255,255,.97); backdrop-filter: saturate(140%) blur(10px); border-top: 1px solid var(--line); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 9px 6px calc(12px + env(safe-area-inset-bottom)); }
+.tabbar a, .tabbar button { display: grid; justify-items: center; gap: 3px; text-decoration: none; color: var(--muted); font-size: var(--fs-1); font-weight: 600; padding: 6px 0; background: transparent; border: 0; }
+.tabbar .is-active { color: var(--red); }
+.tabbar .ic { width: 22px; height: 22px; display: grid; place-items: center; font-size: var(--fs-4); }
+.tabbar .ic svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar .is-active .ic svg { stroke-width: 2.1; }
+
+.auth-head { padding: 30px 0 8px; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.auth-head img { width: 128px; }
+.auth-head h1 { font-size: var(--fs-7); }
+.auth-head p { color: var(--muted); font-size: var(--fs-3); max-width: 300px; }
+.auth-body { margin-top: 18px; }
+.auth-foot { margin-top: 16px; text-align: center; font-size: var(--fs-2); color: var(--muted); }
+.auth-foot button { background: transparent; border: 0; color: var(--red); font-weight: 600; font-size: var(--fs-2); }
+.caption { font-size: var(--fs-1); color: var(--muted); text-align: center; padding: 14px 0 0; }
+.notice { margin-top: 14px; padding: 11px 13px; border-radius: var(--r-sm); font-size: var(--fs-3); border: 1px solid var(--line); background: var(--surface); }
+/* One fixed slot for every message, above the tab bar, so a failure is never parked
+   below the fold of a long queue or a long specialty list. */
+.toast-slot { position: fixed; bottom: calc(84px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(430px, 100%); padding: 0 var(--pad); z-index: 40; pointer-events: none; }
+.toast-slot .notice { margin: 0; box-shadow: var(--shadow); pointer-events: auto; background: var(--surface); }
+.hint--warn { color: var(--muted); border-inline-start: 2px solid var(--line-strong, #D9D2C6); padding-inline-start: 9px; }
+.notice--error { border-color: #EFC7CD; background: var(--warn-bg); color: #8F1E2A; }
+.notice--ok { border-color: #CBE3D5; background: var(--ok-bg); color: var(--ok); }
+.empty { padding: 22px 16px; text-align: center; color: var(--muted); font-size: var(--fs-3); background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
+
+.id-card { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: #FCFBF8; padding: 12px 13px; display: grid; gap: 10px; }
+.id-card dl { display: grid; gap: 8px; margin: 0; }
+.id-card dl div { display: flex; justify-content: space-between; gap: 10px; font-size: var(--fs-2); }
+.id-card dt { color: var(--muted); }
+.id-card dd { margin: 0; font-weight: 600; }
+.id-card .doc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.id-card .doc-list li { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-2); color: var(--ink-soft); }
+
+/* language switch: same single-button control as the mentoro-med page */
+.lang-btn { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: var(--fs-2); font-weight: 600; letter-spacing: .02em; }
+.lang-btn:hover { border-color: var(--ink); }
+
+/* English: IBM Plex Sans carries the headings, and the select arrow moves to the right */
+[dir="ltr"] h1, [dir="ltr"] h2, [dir="ltr"] h3 { font-family: var(--font-body); letter-spacing: -0.01em; }
+[dir="ltr"] .field select { background-position: right 14px center; padding-left: 12px; padding-right: 38px; }
+[dir="ltr"] .card--lead::before { margin-left: 0; }
+[dir="ltr"] .req-actions { grid-template-columns: 1fr auto; }
+
+.doc-actions { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+/* An approved trainee can still be holding an open university document, so the
+   document row has to sit under the name instead of squeezing beside it. In English
+   the two row links are wider than the Arabic ones and used to run over the name. */
+.list-row--trainee { flex-wrap: wrap; row-gap: 8px; }
+.list-row--trainee .body { flex: 1 1 140px; }
+.list-row--trainee .doc-actions { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; }
+.list-row--docs .doc-list { flex: 1 0 100%; }
+.list-row--docs .doc-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.list-row--docs .doc-list li { font-size: var(--fs-2); color: var(--ink-soft); }
+/* A document decision is two real taps, not two quiet links: the label and its
+   state read on one line, the buttons get their own row at thumb size. */
+.doc-list li.doc-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.doc-list li.doc-row .doc-name { font-size: var(--fs-2); color: var(--ink-soft); }
+.doc-list li.doc-row .doc-buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.doc-list li.doc-row .doc-buttons .btn { flex: 1 1 0; min-width: 0; }
+.doc-list li.doc-row .doc-actions { gap: 8px; }
+.id-card .hint { font-size: var(--fs-1); color: var(--muted); }
+
+/* A decision card: the name, the specialty, the study line, the card, two actions.
+   Everything that did not help a decision (avatar, "4 hours ago", the email chip) is gone. */
+.req-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.req-head b { font-family: var(--font-display); font-size: var(--fs-5); font-weight: 700; }
+.req-card .sub { margin-top: 3px; }
+.req-card .link-quiet { justify-self: start; margin-top: 10px; }
+
+/* Empty states: a mark, a title, one sentence of what happens next, and the way on. */
+.empty { padding: 26px 18px 24px; text-align: center; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
+.empty-mark { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 12px; border-radius: 999px; background: #F2EFE8; color: var(--ink-soft); }
+.empty-mark svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.empty b { display: block; font-family: var(--font-display); font-size: var(--fs-5); font-weight: 700; color: var(--ink); }
+.empty p { margin: 6px auto 0; max-width: 30ch; color: var(--muted); font-size: var(--fs-3); line-height: 1.7; }
+.empty-action { margin-top: 14px; display: flex; justify-content: center; }
+
+/* The logbook hub: progress first, then the sections it is made of, then what was logged. */
+.hub-progress { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.hub-progress b { font-family: var(--font-display); font-size: var(--fs-6); font-weight: 700; }
+.hub-progress span { color: var(--muted); font-size: var(--fs-2); }
+.hub-sections { margin-top: 4px; }
+.hub-section { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: start; font-family: inherit; color: inherit; }
+.hub-section:active { background: #F6F3EC; }
+.hub-section .chev { margin-inline-start: 6px; color: var(--line-strong); font-size: var(--fs-5); }
+.hub-section:last-child { border-bottom: 0; }
+.hub-section .name { font-size: var(--fs-4); font-weight: 600; }
+.hub-section .count { font-size: var(--fs-3); color: var(--muted); font-variant-numeric: tabular-nums; }
+.hub-section .count b { color: var(--ink); font-weight: 600; }
+.entry-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--line); }
+.entry-row:last-child { border-bottom: 0; }
+.entry-row .what { font-size: var(--fs-3); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry-row .when { font-size: var(--fs-1); color: var(--muted); white-space: nowrap; }
+.hub-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+
+/* First-paint skeleton. Static enough to read as "loading", quiet enough not to flash. */
+.boot { min-height: 100vh; }
+.boot-bar { height: 58px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 var(--pad); }
+.boot-body { padding: 26px var(--pad); display: grid; gap: 14px; }
+.skel { display: block; background: linear-gradient(90deg, #EFEDE7 25%, #F6F4EF 37%, #EFEDE7 63%); background-size: 400% 100%; animation: skel 1.5s ease-in-out infinite; border-radius: var(--r-sm); }
+.skel--brand { width: 96px; height: 20px; }
+.skel--title { width: 52%; height: 30px; margin-top: 8px; }
+.skel--line { width: 76%; height: 13px; }
+.skel--card { height: 132px; border-radius: var(--r-md); }
+@keyframes skel { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+
+/* The study line belongs next to the greeting, not floating under the last card. */
+.who-line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* Password field: the show/hide control sits inside the field, not next to the label. */
+.pw-wrap { display: flex; gap: 8px; align-items: stretch; }
+.pw-wrap input { flex: 1 1 auto; min-width: 0; }
+.pw-toggle { flex: 0 0 auto; font-family: var(--font-body); font-size: var(--fs-2); color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 0 12px; min-height: 50px; cursor: pointer; }
+.wa-card { border: 1px solid var(--line-strong); }

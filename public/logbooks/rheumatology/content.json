@@ -1,0 +1,683 @@
+{
+  "specialty": "rheumatology",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-rheumatology-logbook-draft-v1 (authored by MENTORO engineering from the JRCPTB Curriculum for Rheumatology Training 2022; clinical review pending)",
+  "roadmap": [
+    [
+      "Rheumatoid arthritis: diagnosis and early treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Rheumatoid arthritis: disease activity scoring and treat-to-target",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Rheumatoid arthritis: extra-articular manifestations",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Axial spondyloarthritis and sacroiliitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Psoriatic arthritis patterns",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Reactive arthritis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Juvenile idiopathic arthritis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Remission assessment and drug tapering",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hand and foot examination in inflammatory arthritis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Work and disability advice in inflammatory arthritis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Systemic lupus erythematosus: diagnosis and organ assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Lupus nephritis monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Systemic sclerosis: limited and diffuse patterns",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Raynaud phenomenon assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Inflammatory myopathy: diagnosis and malignancy screening",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sjogren syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mixed connective tissue disease and overlap syndromes",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Antiphospholipid syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Interstitial lung disease in connective tissue disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Giant cell arteritis: diagnosis and steroid treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Polymyalgia rheumatica",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "ANCA-associated vasculitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Takayasu arteritis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Polyarteritis nodosa",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "IgA vasculitis and hypersensitivity vasculitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Behcet disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Immunosuppression and infection prophylaxis in vasculitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Gout: diagnosis and acute treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Urate-lowering therapy and prophylaxis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Calcium pyrophosphate deposition disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Joint aspiration and crystal analysis",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Gout in chronic kidney disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Osteoarthritis: diagnosis and conservative management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Intra-articular steroid injection",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Hip and knee replacement referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fibromyalgia and central sensitisation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Regional pain syndromes and shoulder pathology",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Back pain assessment and red flags",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fracture risk assessment tools",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "DEXA interpretation and treatment thresholds",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bisphosphonate therapy and its complications",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Glucocorticoid-induced osteoporosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Osteomalacia and vitamin D deficiency",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fragility fracture pathway and fracture liaison",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tendinopathy assessment and management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bursitis and injection technique",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Carpal tunnel syndrome",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dupuytren contracture and hand conditions",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Ultrasound in soft tissue rheumatology",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Methotrexate prescribing and monitoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hydroxychloroquine and its ocular risk",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Biologic therapy screening before starting",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anti-TNF and infection risk",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Steroid therapy and steroid-sparing strategies",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sick day rules for immunosuppressed patients",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vaccination in immunosuppressed patients",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Shared decision making about DMARD therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fever of unknown origin and the rheumatology contribution",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Amyloidosis assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Sarcoidosis joint involvement",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Osteomyelitis and bone infection referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pain management in rheumatic disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Fatigue and sleep in chronic rheumatic disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Joint examination: a structured approach",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Joint aspiration",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Intra-articular and soft tissue injection",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Autoantibody testing and interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Inflammatory marker interpretation",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Musculoskeletal ultrasound",
+      "Expanded",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Cervical spine imaging in rheumatoid arthritis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bone density reporting",
+      "Core",
+      "Observed",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "inflammatory-arthritis",
+      "label": "Inflammatory Arthritis",
+      "start": "Rheumatoid arthritis: diagnosis and early treatment",
+      "end": "Systemic lupus erythematosus: diagnosis and organ assessment"
+    },
+    {
+      "id": "connective-tissue",
+      "label": "Connective Tissue Disease",
+      "start": "Systemic lupus erythematosus: diagnosis and organ assessment",
+      "end": "Giant cell arteritis: diagnosis and steroid treatment"
+    },
+    {
+      "id": "vasculitis",
+      "label": "Vasculitis",
+      "start": "Giant cell arteritis: diagnosis and steroid treatment",
+      "end": "Gout: diagnosis and acute treatment"
+    },
+    {
+      "id": "crystal",
+      "label": "Crystal Arthropathy",
+      "start": "Gout: diagnosis and acute treatment",
+      "end": "Osteoarthritis: diagnosis and conservative management"
+    },
+    {
+      "id": "oa-pain",
+      "label": "Osteoarthritis & Regional Pain",
+      "start": "Osteoarthritis: diagnosis and conservative management",
+      "end": "Fracture risk assessment tools"
+    },
+    {
+      "id": "bone",
+      "label": "Osteoporosis & Metabolic Bone Disease",
+      "start": "Fracture risk assessment tools",
+      "end": "Tendinopathy assessment and management"
+    },
+    {
+      "id": "soft-tissue",
+      "label": "Soft Tissue & Sports Rheumatology",
+      "start": "Tendinopathy assessment and management",
+      "end": "Methotrexate prescribing and monitoring"
+    },
+    {
+      "id": "drugs",
+      "label": "Drugs, Biologics & Monitoring",
+      "start": "Methotrexate prescribing and monitoring",
+      "end": "Fever of unknown origin and the rheumatology contribution"
+    },
+    {
+      "id": "systemic",
+      "label": "Systemic & Extra-Articular Features",
+      "start": "Fever of unknown origin and the rheumatology contribution",
+      "end": "Joint examination: a structured approach"
+    },
+    {
+      "id": "procedures",
+      "label": "Procedures & Investigations",
+      "start": "Joint examination: a structured approach",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, referral source and urgency triage",
+    "History of joint involvement, morning stiffness and systemic symptoms",
+    "Drug history including DMARDs, biologics and steroids",
+    "Examination of joints, spine, skin, eyes and nails",
+    "Functional assessment and impact on work and daily life",
+    "Investigations including inflammatory markers and autoantibodies",
+    "Imaging selection and interpretation",
+    "Differential diagnosis and treatment plan",
+    "Monitoring plan, safety advice and multi-disciplinary referral"
+  ],
+  "clinicalInterpretation": [
+    "Interpreting rheumatoid factor and anti-CCP in early arthritis",
+    "Reading a DEXA report alongside fracture risk",
+    "Interpreting ANCA results in suspected vasculitis",
+    "Recognising the features of macrophage activation syndrome in blood results",
+    "Correlating ultrasound synovitis with clinical disease activity"
+  ],
+  "emergencyTemplates": {
+    "Septic Arthritis": {
+      "redFlags": [
+        "Hot swollen joint with fever",
+        "Inability to weight bear",
+        "Rapid onset over hours",
+        "Immunosuppression or prosthetic joint"
+      ],
+      "investigations": [
+        "Urgent joint aspiration before antibiotics",
+        "Gram stain and culture of synovial fluid",
+        "Full blood count, CRP and blood cultures",
+        "Orthopaedic discussion for washout"
+      ],
+      "ddx": [
+        "Septic arthritis",
+        "Crystal arthropathy",
+        "Reactive arthritis",
+        "Prosthetic joint infection",
+        "Haemarthrosis"
+      ]
+    },
+    "Giant Cell Arteritis with Visual Loss": {
+      "redFlags": [
+        "Sudden painless visual loss",
+        "Jaw claudication and scalp tenderness",
+        "Headache with a raised ESR or CRP",
+        "Amaurosis fugax"
+      ],
+      "investigations": [
+        "Immediate high-dose intravenous corticosteroids",
+        "ESR, CRP and full blood count",
+        "Temporal artery ultrasound or biopsy",
+        "Ophthalmology review"
+      ],
+      "ddx": [
+        "Giant cell arteritis",
+        "Retinal artery occlusion",
+        "Ischaemic optic neuropathy",
+        "Migraine",
+        "Trigeminal neuralgia"
+      ]
+    },
+    "Scleroderma Renal Crisis": {
+      "redFlags": [
+        "New hypertension in systemic sclerosis",
+        "Rising creatinine with microangiopathic haemolysis",
+        "Headache and visual disturbance",
+        "Diffuse skin disease with rapid progression"
+      ],
+      "investigations": [
+        "Urgent blood pressure control with ACE inhibitor",
+        "Urea, creatinine and blood film",
+        "Urinalysis and protein-creatinine ratio",
+        "Renal and rheumatology joint review"
+      ],
+      "ddx": [
+        "Scleroderma renal crisis",
+        "Malignant hypertension",
+        "Thrombotic microangiopathy",
+        "Glomerulonephritis",
+        "Renal artery stenosis"
+      ]
+    },
+    "ANCA Vasculitis with Alveolar Haemorrhage": {
+      "redFlags": [
+        "Haemoptysis with falling haemoglobin",
+        "Hypoxia with diffuse alveolar shadowing",
+        "Rising creatinine with active urine sediment",
+        "Sinusitis with systemic illness"
+      ],
+      "investigations": [
+        "Urgent ANCA testing and chest imaging",
+        "Full blood count, renal function and urinalysis",
+        "Bronchoscopy if needed to confirm bleeding",
+        "Immediate immunosuppression with specialist input"
+      ],
+      "ddx": [
+        "ANCA-associated vasculitis",
+        "Anti-GBM disease",
+        "Lupus with pulmonary haemorrhage",
+        "Infection",
+        "Pulmonary embolism"
+      ]
+    },
+    "Adrenal Crisis on Long-Term Steroids": {
+      "redFlags": [
+        "Hypotension in a patient on long-term corticosteroids",
+        "Vomiting with abdominal pain during intercurrent illness",
+        "Sodium low with potassium high",
+        "Sudden withdrawal of steroid therapy"
+      ],
+      "investigations": [
+        "Immediate intramuscular hydrocortisone",
+        "Urea, electrolytes and glucose",
+        "Cortisol before treatment if it will not delay",
+        "Fluid resuscitation"
+      ],
+      "ddx": [
+        "Adrenal crisis",
+        "Sepsis",
+        "Hypovolaemia",
+        "Vasculitis flare",
+        "Gastroenteritis"
+      ]
+    },
+    "Cervical Myelopathy in Rheumatoid Arthritis": {
+      "redFlags": [
+        "New weakness or numbness in the hands",
+        "Unsteady gait or falls",
+        "Neck pain with paraesthesia",
+        "Long-standing erosive rheumatoid arthritis"
+      ],
+      "investigations": [
+        "Urgent cervical spine MRI",
+        "Neurological examination and documentation",
+        "Neurosurgical referral",
+        "Plain films including flexion and extension views"
+      ],
+      "ddx": [
+        "Atlantoaxial subluxation",
+        "Cervical disc prolapse",
+        "Spinal cord tumour",
+        "Multiple sclerosis",
+        "Cervical spondylotic myelopathy"
+      ]
+    },
+    "Macrophage Activation Syndrome": {
+      "redFlags": [
+        "Persistent fever with cytopenias",
+        "Falling ESR despite active inflammation",
+        "Very high ferritin",
+        "Hepatosplenomegaly and coagulopathy"
+      ],
+      "investigations": [
+        "Full blood count, ferritin, triglycerides, fibrinogen",
+        "Liver function and coagulation",
+        "Bone marrow if diagnosis uncertain",
+        "Urgent rheumatology and haematology input"
+      ],
+      "ddx": [
+        "Macrophage activation syndrome",
+        "Sepsis",
+        "Lymphoma",
+        "Adult-onset Still disease",
+        "Haemophagocytic lymphohistiocytosis"
+      ]
+    },
+    "Acute Hot Joint with Suspected Crystal Disease": {
+      "redFlags": [
+        "Very painful joint with overlying erythema",
+        "Fever with a single swollen joint",
+        "Recent diuretic use or renal impairment",
+        "Previous gout with a different pattern"
+      ],
+      "investigations": [
+        "Joint aspiration with polarised microscopy",
+        "Full blood count and CRP",
+        "Urate level and renal function",
+        "Septic screen if fever present"
+      ],
+      "ddx": [
+        "Gout",
+        "Calcium pyrophosphate deposition disease",
+        "Septic arthritis",
+        "Reactive arthritis",
+        "Palindromic rheumatism"
+      ]
+    }
+  }
+}

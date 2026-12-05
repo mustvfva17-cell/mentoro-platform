@@ -113,6 +113,17 @@ const ADAPTERS = {
   ent: cardiologyAdapter,
   'ophthalmology-clinical': cardiologyAdapter,
   'pediatric-surgery': cardiologyAdapter,
+  'dermatology': cardiologyAdapter,
+  'urology': cardiologyAdapter,
+  'psychiatry': cardiologyAdapter,
+  'radiology': cardiologyAdapter,
+  'nephrology': cardiologyAdapter,
+  'pulmonology': cardiologyAdapter,
+  'endocrinology-and-diabetes': cardiologyAdapter,
+  'rheumatology': cardiologyAdapter,
+  'hematology': cardiologyAdapter,
+  'infectious-diseases': cardiologyAdapter,
+  'emergency-medicine': cardiologyAdapter,
   'ophthalmology-student': cardiologyAdapter
 };
 const adapter = ADAPTERS[SLUG];

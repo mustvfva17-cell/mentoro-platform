@@ -488,7 +488,7 @@ function renderAuth() {
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: window.location.origin }
+        options: { redirectTo: window.location.origin + '/workspace' }
       });
       if (error) throw error;
     } catch (error) {
@@ -497,6 +497,9 @@ function renderAuth() {
     }
   });
 
+  const yearSelect = form.querySelector('#profile-year');
+  const gradField = form.querySelector('#profile-grad-field');
+  yearSelect?.addEventListener('change', () => { if (gradField) gradField.hidden = Number(yearSelect.value) !== 8; });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -520,7 +523,7 @@ function renderAuth() {
         if (isDedicatedMentor) userMetadata.mentoro_account_intent = 'MENTOR';
         const { data: result, error } = await supabase.auth.signUp({
           email, password: pass,
-          options: { data: userMetadata, emailRedirectTo: window.location.origin }
+          options: { data: userMetadata, emailRedirectTo: window.location.origin + '/workspace' }
         });
         if (error) throw error;
         if (result.session) {
@@ -558,7 +561,7 @@ async function renderDashboard(user) {
       supabase.from('verification_documents').select('id,status,document_type,created_at,review_note').eq('trainee_profile_id', user.id).order('created_at', { ascending: false }).limit(1),
       supabase.from('training_applications').select('id,status,created_at,applicant_note,training_offerings(title,description,delivery_mode,specialties(name_en,name_ar),mentor_profiles(display_name,professional_title)),training_slots(starts_at,ends_at)').eq('trainee_profile_id', user.id).order('created_at', { ascending: false }),
       supabase.from('training_enrollments').select('id,status,starts_at,ends_at,training_offerings(title,mentor_profiles(display_name,professional_title),specialties(name_en,name_ar)),logbook_instances(id,status,template_version_id,logbook_template_versions(id,version_number,status,schema_definition,template_definition),logbook_entries(id,title,entry_date,status,entry_type,payload,created_at,submitted_at,entry_reviews(decision,feedback,reviewed_at)))').eq('trainee_profile_id', user.id).order('created_at', { ascending: false }),
-      supabase.from('trainee_profiles').select('university_name,faculty_name,year_of_study').eq('profile_id', user.id).maybeSingle()
+      supabase.from('trainee_profiles').select('university_name,year_of_study,graduation_year').eq('profile_id', user.id).maybeSingle()
     ]);
     if (applicationsResult.error) throw applicationsResult.error;
     if (enrollmentsResult.error) throw enrollmentsResult.error;
@@ -711,8 +714,7 @@ function mentorApplicationCard(item) {
   const deliveryMode = (item.delivery_mode || 'IN_PERSON').replaceAll('_', ' ');
   const education = [
     item.university_name,
-    item.faculty_name,
-    item.year_of_study ? `Year ${item.year_of_study}` : null
+    item.year_of_study ? (YEAR_LABELS[item.year_of_study - 1] || `Year ${item.year_of_study}`) : null
   ].filter(Boolean).join(' · ');
   return '<article class="activity-card mentor-application-card" data-application-card>' +
     '<div class="activity-main">' +
@@ -741,8 +743,7 @@ function mentorApplicationCard(item) {
 function mentorLogbookEntryCard(item) {
   const education = [
     item.university_name,
-    item.faculty_name,
-    item.year_of_study ? `Year ${item.year_of_study}` : null
+    item.year_of_study ? (YEAR_LABELS[item.year_of_study - 1] || `Year ${item.year_of_study}`) : null
   ].filter(Boolean).join(' · ');
   const previousReview = item.previous_review_feedback
     ? '<p class="mentor-applicant-note"><strong>Previous feedback:</strong> ' + esc(item.previous_review_feedback) + '</p>'
@@ -931,6 +932,8 @@ function bindMentorApplicationActions(user) {
   }));
 }
 
+const YEAR_LABELS = ['First year', 'Second year', 'Third year', 'Fourth year', 'Fifth year', 'Internship, year one', 'Internship, year two', 'Graduate'];
+
 function profilePanel(profile, traineeDetails) {
   const year = Number(traineeDetails.year_of_study || 1);
   return `
@@ -940,8 +943,8 @@ function profilePanel(profile, traineeDetails) {
         <div class="admin-form-grid">
           <div class="field"><label for="profile-full-name">Full name</label><input id="profile-full-name" name="fullName" value="${esc(profile.full_name || '')}" minlength="2" maxlength="160" autocomplete="name" required></div>
           <div class="field"><label for="profile-university">University</label><input id="profile-university" name="university" value="${esc(traineeDetails.university_name || '')}" maxlength="200" required></div>
-          <div class="field"><label for="profile-faculty">Faculty</label><input id="profile-faculty" name="faculty" value="${esc(traineeDetails.faculty_name || '')}" maxlength="200" required></div>
-          <div class="field"><label for="profile-year">Year of study</label><select id="profile-year" name="year" required>${Array.from({ length: 12 }, (_, i) => i + 1).map((value) => '<option value="' + value + '"' + (value === year ? ' selected' : '') + '>Year ' + value + '</option>').join('')}</select></div>
+          <div class="field"><label for="profile-year">Year of study</label><select id="profile-year" name="year" required>${YEAR_LABELS.map((label, i) => '<option value="' + (i + 1) + '"' + (i + 1 === year ? ' selected' : '') + '>' + label + '</option>').join('')}</select></div>
+          <div class="field" id="profile-grad-field"${year === 8 ? '' : ' hidden'}><label for="profile-grad-year">Graduation year</label><input id="profile-grad-year" name="gradYear" inputmode="numeric" maxlength="4" value="${esc(traineeDetails.graduation_year || '')}" placeholder="2025"></div>
         </div>
         <div class="profile-actions"><p class="workspace-note">Your email and verification status are managed securely by MENTORO.</p><button class="button button--secondary button--small" type="submit">Save profile</button></div>
       </form>
@@ -956,12 +959,18 @@ function bindProfileForm(user) {
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const button = form.querySelector('button[type="submit"]');
+    const yearCode = Number(data.get('year'));
+    const gradYear = yearCode === 8 ? Number(String(data.get('gradYear') || '').trim()) || null : null;
+    if (yearCode === 8 && !(gradYear >= 1990 && gradYear <= 2100)) {
+      message('Enter the graduation year with four digits, like 2025.', 'error');
+      return;
+    }
     setBusy(button, true, 'Saving…');
     const { error } = await supabase.rpc('update_current_trainee_profile', {
       p_full_name: String(data.get('fullName') || '').trim(),
       p_university_name: String(data.get('university') || '').trim(),
-      p_faculty_name: String(data.get('faculty') || '').trim(),
-      p_year_of_study: Number(data.get('year'))
+      p_year_of_study: yearCode,
+      p_graduation_year: gradYear
     });
     if (error) {
       message(errorText(error), 'error');

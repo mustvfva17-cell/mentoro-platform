@@ -29,10 +29,10 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
       mentorRolesResult, mentorResult, specialtyResult, templateVersionResult, traineeProfileResult
     ] = await Promise.all([
       supabase.from('verification_documents')
-        .select('id,trainee_profile_id,object_path,document_type,status,created_at,review_note,trainee_profiles(university_name,faculty_name,year_of_study,profiles(full_name,email,account_status))')
+        .select('id,trainee_profile_id,object_path,document_type,status,created_at,review_note,trainee_profiles(university_name,year_of_study,graduation_year,profiles(full_name,email,account_status))')
         .eq('status', 'PENDING').order('created_at', { ascending: true }).limit(100),
       supabase.from('training_applications')
-        .select('id,status,created_at,applicant_note,trainee_profiles(university_name,faculty_name,year_of_study,profiles(full_name,email)),training_offerings(title,delivery_mode,mentor_profiles(display_name,professional_title),specialties(name_en)),training_slots(starts_at,ends_at,capacity)')
+        .select('id,status,created_at,applicant_note,trainee_profiles(university_name,year_of_study,graduation_year,profiles(full_name,email)),training_offerings(title,delivery_mode,mentor_profiles(display_name,professional_title),specialties(name_en)),training_slots(starts_at,ends_at,capacity)')
         .eq('status', 'MENTOR_APPROVED').order('created_at', { ascending: true }).limit(100),
       supabase.from('training_offerings')
         .select('id,title,status,delivery_mode,mentor_profile_id,template_version_id,mentor_profiles(display_name,professional_title),specialties(name_en),training_slots(id,starts_at,ends_at,status,capacity)')
@@ -50,7 +50,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
         .select('id,template_id,version_number,status,is_assignable,schema_definition,template_definition,source_notes,created_at,logbook_templates!inner(id,slug,title,description,specialty_id,is_active)')
         .order('version_number', { ascending: false }),
       supabase.from('trainee_profiles')
-        .select('profile_id,university_name,faculty_name,year_of_study,profiles!inner(full_name,email,account_status)')
+        .select('profile_id,university_name,year_of_study,graduation_year,profiles!inner(full_name,email,account_status)')
         .order('created_at', { ascending: false }).limit(500)
     ]);
     for (const result of [
@@ -164,6 +164,13 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
         '</section>' +
         '<section data-admin-section="licenses" class="section-block" id="admin-license-management"><div class="section-heading"><div><p class="eyebrow">PRODUCT ACCESS</p><h2>Standalone logbook licenses</h2></div><span class="status-chip status-chip--neutral">Device limit set per license</span></div>' +
           '<p class="workspace-note">Issue a specialty-specific code for a trainee. The code is shown only once; keep it private and send it directly to the trainee. Each device stores its own local progress and must be backed up separately.</p>' +
+          '<form id="admin-gate-form" class="admin-form-card"><div class="section-heading"><h3>Logbook device gate</h3><span class="status-chip status-chip--neutral" id="admin-gate-state">Loading…</span></div>' +
+          '<p class="workspace-note">When the gate is on for a specialty, its logbook opens only from the portal and only on the trainee\'s allowed devices. A copied link shows a lock screen. Turn the gate off to open everything again at once.</p>' +
+          '<div class="admin-form-grid">' +
+            '<div class="field"><label for="gate-mode">Gate</label><select id="gate-mode" name="mode"><option value="off">Off (everything open)</option><option value="enforce">On for the specialties below</option></select></div>' +
+            '<div class="field"><label for="gate-default-limit">Default devices per trainee</label><input id="gate-default-limit" name="defaultDeviceLimit" type="number" min="1" max="10" value="2"><small>Applies to trainees who open the logbook for the first time. Change one trainee below under Devices allowed.</small></div>' +
+            '<div class="field admin-form-wide"><label for="gate-specialties">Specialties the gate protects</label><input id="gate-specialties" name="specialties" maxlength="600" placeholder="cardiology"><small>Specialty names separated by commas, e.g. cardiology, neurology. Leave empty for none.</small></div>' +
+          '</div><button class="button button--primary" type="submit" id="admin-gate-save">Save gate settings</button></form>' +
           '<form id="admin-license-issue-form" class="admin-form-card">' +
             '<div class="admin-form-grid">' +
               '<div class="field"><label for="license-trainee-label">Trainee / customer name</label><input id="license-trainee-label" name="traineeLabel" maxlength="120" required placeholder="Trainee full name"></div>' +
@@ -187,7 +194,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
             const profile = trainee.profiles || {};
             return '<article class="activity-card admin-verification-card" data-verification-card>' +
               '<div class="activity-main"><span class="specialty-label">University ID · ' + escape(doc.document_type || 'DOCUMENT') + '</span><h3>' + escape(profile.full_name || profile.email || 'Trainee') + '</h3>' +
-              '<p>' + escape([trainee.university_name, trainee.faculty_name, trainee.year_of_study ? 'Year ' + trainee.year_of_study : null].filter(Boolean).join(' · ') || 'Trainee academic details not provided') + '</p>' +
+              '<p>' + escape([trainee.university_name, trainee.year_of_study ? (['First year', 'Second year', 'Third year', 'Fourth year', 'Fifth year', 'Internship, year one', 'Internship, year two', 'Graduate'][trainee.year_of_study - 1] || 'Year ' + trainee.year_of_study) + (trainee.year_of_study === 8 && trainee.graduation_year ? ' ' + trainee.graduation_year : '') : null].filter(Boolean).join(' · ') || 'Trainee academic details not provided') + '</p>' +
               '<small>Submitted ' + escape(formatDate(doc.created_at)) + '</small>' +
               (doc.documentPreviewUrl
                 ? '<p><a class="button button--secondary button--small admin-document-link" href="' + escape(doc.documentPreviewUrl) + '" target="_blank" rel="noopener noreferrer">Open private document · link expires in 5 min</a></p>'
@@ -516,6 +523,45 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
       issuedPanel.hidden = false;
       issuedPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+
+    const gateForm = document.querySelector('#admin-gate-form');
+    function fillGateForm(settings) {
+      if (!gateForm || !settings) return;
+      gateForm.querySelector('[name="mode"]').value = settings.mode === 'enforce' ? 'enforce' : 'off';
+      gateForm.querySelector('[name="defaultDeviceLimit"]').value = settings.defaultDeviceLimit || 2;
+      gateForm.querySelector('[name="specialties"]').value = (settings.specialties || []).join(', ');
+      const chip = document.querySelector('#admin-gate-state');
+      if (chip) {
+        const on = settings.mode === 'enforce' && (settings.specialties || []).length > 0;
+        chip.textContent = on ? 'On: ' + settings.specialties.join(', ') : 'Off';
+        chip.className = 'status-chip ' + (on ? 'status-chip--success' : 'status-chip--neutral');
+      }
+    }
+    async function loadGateSettings() {
+      if (!gateForm) return;
+      try {
+        const result = await callLicenseAdmin('get-gate-settings');
+        fillGateForm(result.settings);
+      } catch (error) {
+        const chip = document.querySelector('#admin-gate-state');
+        if (chip) chip.textContent = 'Unavailable';
+      }
+    }
+    gateForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.querySelector('#admin-gate-save');
+      const specialties = gateForm.querySelector('[name="specialties"]').value
+        .split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+      await runLicenseAction(button, 'Saving…', 'set-gate-settings', {
+        mode: gateForm.querySelector('[name="mode"]').value,
+        defaultDeviceLimit: Number(gateForm.querySelector('[name="defaultDeviceLimit"]').value),
+        specialties
+      }, async (result) => {
+        fillGateForm(result.settings);
+        showMessage('Gate settings saved.', 'success');
+      });
+    });
+    loadGateSettings();
 
     async function runLicenseAction(button, label, action, payload, onDone) {
       busy(button, true, label);

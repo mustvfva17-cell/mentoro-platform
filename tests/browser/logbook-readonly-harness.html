@@ -26,6 +26,17 @@
     const ent = params.get('template') === 'ent';
     const ophthalmologyStudent = params.get('template') === 'ophthalmology-student';
     const ophthalmologyClinical = params.get('template') === 'ophthalmology-clinical';
+    const infectiousDiseases = params.get('template') === 'infectious-diseases';
+    const hematology = params.get('template') === 'hematology';
+    const rheumatology = params.get('template') === 'rheumatology';
+    const endocrinologyAndDiabetes = params.get('template') === 'endocrinology-and-diabetes';
+    const pulmonology = params.get('template') === 'pulmonology';
+    const nephrology = params.get('template') === 'nephrology';
+    const radiology = params.get('template') === 'radiology';
+    const psychiatry = params.get('template') === 'psychiatry';
+    const urology = params.get('template') === 'urology';
+    const dermatology = params.get('template') === 'dermatology';
+    const emergencyMedicine = params.get('template') === 'emergency-medicine';
     const pediatricSurgery = params.get('template') === 'pediatric-surgery';
     const path = anesthesia
       ? '/logbooks/anesthesia-icu/index.html'
@@ -47,6 +58,28 @@
               ? '/logbooks/ent/index.html'
             : pediatricSurgery
               ? '/logbooks/pediatric-surgery/index.html'
+            : dermatology
+              ? '/logbooks/dermatology/index.html'
+            : emergencyMedicine
+              ? '/logbooks/emergency-medicine/index.html'
+            : urology
+              ? '/logbooks/urology/index.html'
+            : psychiatry
+              ? '/logbooks/psychiatry/index.html'
+            : radiology
+              ? '/logbooks/radiology/index.html'
+            : nephrology
+              ? '/logbooks/nephrology/index.html'
+            : pulmonology
+              ? '/logbooks/pulmonology/index.html'
+            : endocrinologyAndDiabetes
+              ? '/logbooks/endocrinology-and-diabetes/index.html'
+            : rheumatology
+              ? '/logbooks/rheumatology/index.html'
+            : hematology
+              ? '/logbooks/hematology/index.html'
+            : infectiousDiseases
+              ? '/logbooks/infectious-diseases/index.html'
             : ophthalmologyClinical
               ? '/logbooks/ophthalmology-clinical/index.html'
             : ophthalmology

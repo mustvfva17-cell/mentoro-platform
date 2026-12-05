@@ -1,0 +1,972 @@
+{
+  "specialty": "dermatology",
+  "catalogueVersion": 1,
+  "sourceArchive": "mentoro-dermatology-logbook-draft-v1 (authored by MENTORO engineering from the UK Dermatology Training Curriculum 2021, updated June 2024; clinical review pending)",
+  "roadmap": [
+    [
+      "Chronic plaque psoriasis: assessment and topical treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Psoriasis: when to step up to phototherapy or systemic therapy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Generalised pustular psoriasis",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Atopic eczema: severity assessment and emollient with topical corticosteroid regimen",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Eczema herpeticum: recognition and immediate treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acne vulgaris: topical and oral treatment, and when to refer",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Hidradenitis suppurativa: staging and medical management",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neutrophilic dermatoses: pyoderma gangrenosum and Sweet syndrome",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Lichen planus: cutaneous, mucosal and drug-induced variants",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pityriasis rosea and pityriasis rubra pilaris",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Granulomatous disease: sarcoidosis and granuloma annulare",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Erythroderma: causes, acute assessment and inpatient management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Leg ulcer assessment: venous, arterial and mixed aetiology",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chronic venous insufficiency and compression therapy",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cutaneous lupus erythematosus: subtypes and systemic screening",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Systemic lupus erythematosus: skin findings and the referral threshold",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dermatomyositis: skin signs, myositis workup and malignancy screening",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mixed connective tissue disease and overlap syndromes",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Cutaneous small vessel vasculitis: biopsy and systemic screen",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Medium and large vessel vasculitis: skin signs",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Panniculitis: erythema nodosum versus erythema induratum",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Morphoea and its treatment",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Systemic sclerosis: skin tightening, Raynaud and organ screening",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Photoprotection and monitoring in connective tissue disease",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Acute urticaria: assessment and antihistamine treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Chronic spontaneous urticaria: stepwise management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Angioedema with and without urticaria: the immediate differential",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Anaphylaxis: recognition and adrenaline use",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Morbilliform drug eruption versus DRESS",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Stevens-Johnson syndrome and toxic epidermal necrolysis",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Acute generalised exanthematous pustulosis",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Allergic contact dermatitis: indications for patch testing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Occupational dermatitis: history taking and workplace liaison",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Immediate contact allergy including latex",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Bullous pemphigoid: diagnosis and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pemphigus vulgaris and pemphigus foliaceus",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dermatitis herpetiformis and coeliac disease",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Linear IgA disease",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Epidermolysis bullosa acquisita and rare bullous dermatoses",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Immunofluorescence and serology in immunobullous disease",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Long-term systemic steroid and steroid-sparing agent management",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cellulitis and erysipelas: diagnosis and admission criteria",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Necrotising fasciitis: recognition and emergency referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Impetigo and folliculitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cutaneous tuberculosis and atypical mycobacterial infection",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Tinea corporis, cruris and pedis; onychomycosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Deep fungal infection in the immunocompromised patient",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Scabies: diagnosis, treatment and contact tracing",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Head lice and other infestations",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Herpes simplex and herpes zoster: recognition and antivirals",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Viral warts and molluscum contagiosum",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cutaneous leishmaniasis and tropical skin infection",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Sexually acquired skin disease and genitourinary liaison",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Infection control in the ward and clinic",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Melanoma: ABCDE assessment and urgent suspected cancer referral",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Melanoma: Breslow thickness, staging and sentinel node discussion",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nodular, acral and amelanotic melanoma variants",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Basal cell carcinoma: subtypes and treatment options",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Squamous cell carcinoma: risk factors and excision margins",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Keratoacanthoma and Bowen disease",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Actinic keratosis: field treatment",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cutaneous lymphoma: mycosis fungoides and Sezary syndrome",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Adnexal tumours and rare cutaneous malignancy",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Benign and atypical naevi: dermoscopic assessment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Seborrhoeic keratosis, dermatofibroma and skin tags",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Breaking bad news in skin cancer",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Skin surveillance in transplant and immunosuppressed patients",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Skin surgery planning: lesion selection, margins and consent",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Infantile haemangioma: when to treat",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Atopic eczema in children: regimen and parental education",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nappy rash and infantile seborrhoeic dermatitis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Genodermatoses: neurofibromatosis and tuberous sclerosis",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Congenital melanocytic naevi and vascular malformations",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Neonatal skin disease: erythema toxicum, pustular melanosis and staphylococcal scalded skin",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Recognising inflicted skin injury and child safeguarding",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Consent and assent in paediatric dermatology",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Paediatric psoriasis and its differences from adult disease",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Inherited ichthyosis and epidermolysis bullosa care",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Polymorphic light eruption",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Drug-induced photosensitivity",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Phototesting and photopatch testing: indications and interpretation",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Cutaneous porphyrias",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Chronic actinic dermatitis and photoexacerbated dermatoses",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Phototherapy: narrowband UVB and PUVA indications and safety",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Alopecia areata: assessment and treatment",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Androgenetic alopecia and telogen effluvium",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Scarring alopecia: lichen planopilaris and frontal fibrosing alopecia",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Oral lichen planus and oral ulceration",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Vulval dermatoses: lichen sclerosus and lichen planus",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nail psoriasis versus onychomycosis",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nail surgery: avulsion and matrix biopsy",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Mucosal disease: when to biopsy for malignancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Psychosexual impact and confidentiality in mucosal disease",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Atopic eruption of pregnancy and polymorphic eruption of pregnancy",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Pemphigoid gestationis",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acne and psoriasis management in pregnancy and breastfeeding",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Drug safety in pregnancy: what can be prescribed",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Impetigo herpetiformis and severe disease in pregnancy",
+      "Advanced",
+      "Observed",
+      "Single"
+    ],
+    [
+      "Multi-specialty liaison with obstetrics",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Delusional infestation: approach and liaison",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Dermatitis artefacta and self-inflicted skin disease",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Body dysmorphic disorder in cosmetic dermatology",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Acne excoriee and skin picking",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Psychological impact of chronic skin disease and quality-of-life scoring",
+      "Core",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Confidentiality and mental health risk assessment",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ],
+    [
+      "Skin biopsy: punch technique",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Skin biopsy: incisional and excisional",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Ellipse excision and simple closure",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Shave excision, curettage and cautery",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Cryotherapy of skin lesions",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Incision and drainage of abscess or cyst",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Intralesional corticosteroid injection",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Patch testing: application and reading",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Phototherapy delivery and monitoring",
+      "Expanded",
+      "Observed",
+      "Repeated"
+    ],
+    [
+      "Nail avulsion and nail unit biopsy",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Local anaesthetic infiltration and safe dose limits",
+      "Core",
+      "Performed under supervision",
+      "Repeated"
+    ],
+    [
+      "Wound care, suture removal and complication recognition",
+      "Core",
+      "Discussion",
+      "Repeated"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "inflammatory",
+      "label": "Inflammatory Dermatoses & Erythroderma",
+      "start": "Chronic plaque psoriasis: assessment and topical treatment",
+      "end": "Cutaneous lupus erythematosus: subtypes and systemic screening"
+    },
+    {
+      "id": "connective-tissue",
+      "label": "Connective Tissue Disease",
+      "start": "Cutaneous lupus erythematosus: subtypes and systemic screening",
+      "end": "Acute urticaria: assessment and antihistamine treatment"
+    },
+    {
+      "id": "allergy-urticaria",
+      "label": "Cutaneous Allergy & Urticaria",
+      "start": "Acute urticaria: assessment and antihistamine treatment",
+      "end": "Bullous pemphigoid: diagnosis and treatment"
+    },
+    {
+      "id": "immunobullous",
+      "label": "Immunobullous Disease",
+      "start": "Bullous pemphigoid: diagnosis and treatment",
+      "end": "Cellulitis and erysipelas: diagnosis and admission criteria"
+    },
+    {
+      "id": "infection",
+      "label": "Cutaneous Infection & Infestation",
+      "start": "Cellulitis and erysipelas: diagnosis and admission criteria",
+      "end": "Melanoma: ABCDE assessment and urgent suspected cancer referral"
+    },
+    {
+      "id": "skin-cancer",
+      "label": "Skin Cancer & Benign Tumours",
+      "start": "Melanoma: ABCDE assessment and urgent suspected cancer referral",
+      "end": "Infantile haemangioma: when to treat"
+    },
+    {
+      "id": "paediatric",
+      "label": "Paediatric Dermatology",
+      "start": "Infantile haemangioma: when to treat",
+      "end": "Polymorphic light eruption"
+    },
+    {
+      "id": "photodermatology",
+      "label": "Photodermatology",
+      "start": "Polymorphic light eruption",
+      "end": "Alopecia areata: assessment and treatment"
+    },
+    {
+      "id": "hair-nail-mucosa",
+      "label": "Mucosal, Hair & Nail Disease",
+      "start": "Alopecia areata: assessment and treatment",
+      "end": "Atopic eruption of pregnancy and polymorphic eruption of pregnancy"
+    },
+    {
+      "id": "pregnancy",
+      "label": "Skin Disease in Pregnancy",
+      "start": "Atopic eruption of pregnancy and polymorphic eruption of pregnancy",
+      "end": "Delusional infestation: approach and liaison"
+    },
+    {
+      "id": "psychocutaneous",
+      "label": "Psychocutaneous Medicine",
+      "start": "Delusional infestation: approach and liaison",
+      "end": "Skin biopsy: punch technique"
+    },
+    {
+      "id": "procedures",
+      "label": "Practical Procedures",
+      "start": "Skin biopsy: punch technique",
+      "end": null
+    }
+  ],
+  "patientJourney": [
+    "Presenting complaint, age and urgency triage",
+    "History: onset, distribution, evolution, prior treatments and atopy",
+    "Drug history including new medicines in the last eight weeks",
+    "Occupational and recreational exposure history",
+    "Full skin examination including nails, scalp, mucosa and flexures",
+    "Description of morphology, distribution and dermoscopic features",
+    "Differential diagnosis and the investigation plan",
+    "Treatment plan, counselling and safety-netting advice",
+    "Follow-up, escalation and multi-specialty referral"
+  ],
+  "clinicalInterpretation": [
+    "Correlating dermoscopic pattern with the likelihood of melanoma in a pigmented lesion",
+    "Reading a punch biopsy report and matching the histology to the clinical diagnosis",
+    "Interpreting immunofluorescence and serology in suspected immunobullous disease",
+    "Interpreting patch test results and distinguishing allergic from irritant reactions",
+    "Recognising the drug causality timeline in a severe cutaneous adverse reaction"
+  ],
+  "emergencyTemplates": {
+    "Erythroderma": {
+      "redFlags": [
+        "Widespread erythema with scaling over most of the body surface",
+        "Hypothermia, tachycardia, hypotension or fluid loss",
+        "Marked oedema, lymphadenopathy or systemic upset",
+        "Failure to respond to topical treatment at home"
+      ],
+      "investigations": [
+        "Full blood count, urea and electrolytes, albumin, liver function",
+        "Skin biopsy for histology and direct immunofluorescence",
+        "Blood cultures and skin swabs if infection is suspected",
+        "Drug history and review of all recent medicines"
+      ],
+      "ddx": [
+        "Psoriasis",
+        "Atopic eczema",
+        "Cutaneous T-cell lymphoma",
+        "Drug eruption",
+        "Pityriasis rubra pilaris",
+        "Contact dermatitis"
+      ]
+    },
+    "Stevens-Johnson Syndrome / Toxic Epidermal Necrolysis": {
+      "redFlags": [
+        "Painful skin that peels with gentle lateral pressure",
+        "Mucosal erosions of mouth, eyes or genitalia",
+        "Fever and systemic upset with a recent new drug",
+        "Rapidly extending epidermal detachment"
+      ],
+      "investigations": [
+        "Immediate specialist and burns-unit discussion",
+        "Full blood count, urea and electrolytes, liver function, glucose",
+        "Blood cultures and skin swab",
+        "Skin biopsy for frozen section if the diagnosis is uncertain"
+      ],
+      "ddx": [
+        "Erythema multiforme major",
+        "Staphylococcal scalded skin syndrome",
+        "Generalised bullous fixed drug eruption",
+        "Pemphigus vulgaris",
+        "Acute generalised exanthematous pustulosis"
+      ]
+    },
+    "Anaphylaxis": {
+      "redFlags": [
+        "Sudden onset airway swelling, stridor or hoarseness",
+        "Wheeze, hypoxia or falling oxygen saturation",
+        "Hypotension, collapse or sense of impending doom",
+        "Urticaria with systemic symptoms after a known trigger"
+      ],
+      "investigations": [
+        "Clinical diagnosis: give intramuscular adrenaline immediately",
+        "Serial observations and airway reassessment",
+        "Mast cell tryptase within one hour of onset",
+        "Document trigger, timing and treatment for allergy review"
+      ],
+      "ddx": [
+        "Acute severe asthma",
+        "Vasovagal syncope",
+        "Panic attack with hyperventilation",
+        "Hereditary angioedema",
+        "Scombroid poisoning"
+      ]
+    },
+    "Necrotising Fasciitis": {
+      "redFlags": [
+        "Pain out of proportion to the visible skin change",
+        "Rapidly spreading erythema with blistering or skin necrosis",
+        "Systemic toxicity, tachycardia or hypotension",
+        "Crepitus or loss of sensation over the affected area"
+      ],
+      "investigations": [
+        "Immediate surgical review; imaging must not delay theatre",
+        "Full blood count, urea and electrolytes, creatine kinase, lactate",
+        "Blood cultures and wound swabs",
+        "Group A streptococcus and other organism identification"
+      ],
+      "ddx": [
+        "Severe cellulitis",
+        "Pyomyositis",
+        "Deep vein thrombosis",
+        "Gas gangrene",
+        "Calciphylaxis"
+      ]
+    },
+    "Eczema Herpeticum": {
+      "redFlags": [
+        "Monomorphic punched-out erosions on eczematous skin",
+        "Fever and rapidly spreading lesions",
+        "Periorbital involvement or eye pain",
+        "Known atopic eczema with sudden deterioration"
+      ],
+      "investigations": [
+        "Viral swab for herpes simplex PCR",
+        "Bacterial swab if secondary infection is suspected",
+        "Full blood count and urea and electrolytes in unwell patients",
+        "Ophthalmology review if periocular"
+      ],
+      "ddx": [
+        "Bacterial impetiginised eczema",
+        "Varicella",
+        "Hand, foot and mouth disease",
+        "Pemphigus vulgaris",
+        "Disseminated zoster"
+      ]
+    },
+    "Generalised Pustular Psoriasis": {
+      "redFlags": [
+        "Widespread sterile pustules on erythematous skin",
+        "Fever, rigors and systemic toxicity",
+        "Hypocalcaemia or fluid loss",
+        "Recent withdrawal of systemic corticosteroids or infection"
+      ],
+      "investigations": [
+        "Full blood count, urea and electrolytes, calcium, albumin, liver function",
+        "Blood cultures and skin swab to exclude infection",
+        "Drug history including steroid withdrawal",
+        "Skin biopsy if the diagnosis is in doubt"
+      ],
+      "ddx": [
+        "Acute generalised exanthematous pustulosis",
+        "Disseminated staphylococcal infection",
+        "Candidiasis",
+        "Subcorneal pustular dermatosis",
+        "Pustular drug eruption"
+      ]
+    },
+    "Angioedema of the Airway": {
+      "redFlags": [
+        "Tongue, floor of mouth or pharyngeal swelling",
+        "Voice change, stridor or difficulty swallowing",
+        "Angioedema without urticaria and without response to antihistamine",
+        "Known hereditary angioedema with an attack"
+      ],
+      "investigations": [
+        "Immediate airway assessment with anaesthetic support",
+        "C4 and C1 esterase inhibitor levels after the acute episode",
+        "Full blood count and mast cell tryptase if anaphylaxis is possible",
+        "ACE inhibitor and drug history"
+      ],
+      "ddx": [
+        "Hereditary angioedema",
+        "ACE inhibitor angioedema",
+        "Anaphylaxis",
+        "Dental abscess with floor of mouth spread",
+        "Ludwig angina"
+      ]
+    },
+    "Cellulitis with Sepsis": {
+      "redFlags": [
+        "Spreading erythema with systemic inflammatory response",
+        "Hypotension, confusion or reduced urine output",
+        "Lymphangitis or bullae over the affected limb",
+        "Failure to improve after 48 hours of appropriate antibiotics"
+      ],
+      "investigations": [
+        "Full blood count, urea and electrolytes, liver function, lactate",
+        "Blood cultures before antibiotics where this does not delay treatment",
+        "Mark and measure the edge of erythema",
+        "Consider imaging if deeper infection is suspected"
+      ],
+      "ddx": [
+        "Deep vein thrombosis",
+        "Erysipelas",
+        "Necrotising fasciitis",
+        "Stasis dermatitis",
+        "Gout or pseudogout"
+      ]
+    }
+  }
+}

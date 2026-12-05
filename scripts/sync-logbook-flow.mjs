@@ -14,7 +14,18 @@ const css = fs.readFileSync(path.join(root, "shared/logbook-flow/flow.css"), "ut
 const js = fs.readFileSync(path.join(root, "shared/logbook-flow/flow.js"), "utf8");
 const trees = ["public/logbooks", "vercel-logbooks"];
 // The college ophthalmology logbook is a private copy and is deliberately NOT synced: it keeps its own Flow files unchanged.
-const multi = ["anesthesia-icu", "cardiology", "neurology", "orthopedics", "gastroenterology", "obgyn", "ent", "ophthalmology-student", "ophthalmology-clinical", "pediatric-surgery"];
+const multi = ["anesthesia-icu", "cardiology", "neurology", "orthopedics", "gastroenterology", "obgyn", "ent", "ophthalmology-student", "ophthalmology-clinical", "pediatric-surgery",
+  "dermatology",
+  "emergency-medicine",
+  "urology",
+  "psychiatry",
+  "radiology",
+  "nephrology",
+  "pulmonology",
+  "endocrinology-and-diabetes",
+  "rheumatology",
+  "hematology",
+  "infectious-diseases"];
 const single = ["general-surgery", "medical-oncology", "pediatrics"];
 const problems = [];
 const START = "<!--mentoro-flow:start-->";

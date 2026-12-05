@@ -313,6 +313,27 @@ async function handleAdminAction(action: string, body: JsonRecord, request: Requ
     return response(data?.ok ? 200 : 409, data || { ok: false });
   }
 
+  if (action === "get-gate-settings") {
+    const { data, error } = await adminClient.rpc("get_logbook_gate_status");
+    if (error) return response(503, { error: "license_service_unavailable" });
+    return response(200, { ok: true, settings: data });
+  }
+
+  if (action === "set-gate-settings") {
+    const limit = Number(body.defaultDeviceLimit);
+    const specialties = body.specialties;
+    if ((body.mode !== "off" && body.mode !== "enforce") || !Number.isInteger(limit) || limit < 1 || limit > 10 ||
+        !Array.isArray(specialties) || specialties.length > 30 ||
+        !specialties.every((x) => typeof x === "string" && /^[a-z0-9-]{2,80}$/.test(x))) {
+      return response(400, { error: "invalid_request" });
+    }
+    const { data, error } = await adminClient.rpc("set_logbook_gate_settings", {
+      p_actor: auth.userId, p_mode: body.mode, p_specialties: specialties, p_default_limit: limit,
+    });
+    if (error) return response(400, { error: "gate_settings_failed" });
+    return response(200, data || { ok: false });
+  }
+
   if (action === "delete-user") {
     if (!validUuid(body.userId) || !validReason(body.reason) || typeof body.confirmEmail !== "string") {
       return response(400, { error: "invalid_request" });
@@ -395,6 +416,78 @@ async function handleActivation(action: string, body: JsonRecord, request: Reque
   return response(400, { error: "unknown_action" });
 }
 
+// ---- Logbook device gate -------------------------------------------------------------------
+// "launch": a signed-in trainee asks for a one-use ticket to open a logbook instance they own.
+// "gate-status" / "gate-exchange" / "gate-validate": called server-side by the Pages gate
+// (functions/logbooks/[[path]].js) with the publishable key. The gate, not the browser, holds the
+// device cookie; the browser never sees a license key.
+async function handleGate(action: string, body: JsonRecord, request: Request,
+  userClient: ReturnType<typeof createClient>, adminClient: ReturnType<typeof createClient>) {
+  if (action === "gate-status") {
+    const { data, error } = await adminClient.rpc("get_logbook_gate_status");
+    if (error || !data) return response(503, { error: "license_service_unavailable" });
+    return response(200, { ok: true, ...data });
+  }
+
+  if (action === "launch") {
+    const authorization = request.headers.get("authorization") || "";
+    const match = authorization.match(/^Bearer\s+([^\s]+)$/i);
+    if (!match) return response(401, { error: "authentication_required" });
+    const { data: userData, error: userError } = await userClient.auth.getUser(match[1]);
+    if (userError || !userData?.user) return response(401, { error: "authentication_required" });
+    if (!validUuid(body.instanceId)) return response(400, { error: "invalid_request" });
+    const ticket = randomCode("TKT-");
+    const { data, error } = await adminClient.rpc("create_logbook_gate_ticket", {
+      p_user: userData.user.id, p_instance_id: body.instanceId, p_ticket_hash: await sha256Hex(ticket),
+    });
+    if (error) return response(503, { error: "license_service_unavailable" });
+    if (data?.ok !== true) return response(403, { error: data?.error === "access_revoked" ? "access_revoked" : "not_allowed" });
+    return response(200, data.gated ? { ok: true, gated: true, ticket, slug: data.slug } : { ok: true, gated: false });
+  }
+
+  const specialtySlug = typeof body.specialtySlug === "string" ? body.specialtySlug : "";
+  const installationId = body.installationId;
+  if (!/^[a-z0-9-]{2,80}$/.test(specialtySlug) || !validUuid(installationId)) {
+    return response(400, { error: "invalid_request" });
+  }
+  const installationHash = await sha256Hex(installationId);
+  if (!(await checkRateLimit(adminClient, installationHash, request))) {
+    return response(429, { error: "too_many_attempts", retryAfterSeconds: 900 });
+  }
+
+  if (action === "gate-exchange") {
+    const ticket = typeof body.ticket === "string" ? body.ticket.trim() : "";
+    const deviceToken = typeof body.deviceToken === "string" ? body.deviceToken.trim() : "";
+    if (!/^TKT-[A-Z2-9-]{30,60}$/.test(ticket) || !/^DEV-[A-Z2-9-]{30,60}$/.test(deviceToken)) {
+      return response(403, { error: "ticket_invalid" });
+    }
+    const { data, error } = await adminClient.rpc("redeem_logbook_gate_ticket", {
+      p_ticket_hash: await sha256Hex(ticket), p_specialty_slug: specialtySlug,
+      p_installation_hash: installationHash, p_device_token_hash: await sha256Hex(deviceToken),
+    });
+    if (error) return response(503, { error: "license_service_unavailable" });
+    if (data?.ok !== true) {
+      const known = ["device_limit_reached", "access_revoked", "ticket_invalid"];
+      const code = known.includes(data?.error) ? data.error : "ticket_invalid";
+      return response(code === "device_limit_reached" ? 409 : 403, { error: code, deviceLimit: data?.deviceLimit });
+    }
+    return response(200, { ok: true });
+  }
+
+  if (action === "gate-validate") {
+    const deviceToken = typeof body.deviceToken === "string" ? body.deviceToken.trim() : "";
+    if (!/^DEV-[A-Z2-9-]{30,60}$/.test(deviceToken)) return response(403, { error: "license_invalid" });
+    const { data, error } = await adminClient.rpc("validate_mentoro_license", {
+      p_device_token_hash: await sha256Hex(deviceToken), p_installation_hash: installationHash,
+      p_specialty_slug: specialtySlug,
+    });
+    if (error) return response(503, { error: "license_service_unavailable" });
+    return response(data?.ok ? 200 : 403, data?.ok ? { ok: true } : { error: "license_invalid" });
+  }
+
+  return response(400, { error: "unknown_action" });
+}
+
 Deno.serve(async (request: Request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return response(405, { error: "method_not_allowed" });
@@ -414,8 +507,11 @@ Deno.serve(async (request: Request) => {
   const action = typeof body.action === "string" ? body.action : "";
   try {
     const { userClient, adminClient } = clients();
-    if (["issue", "list", "revoke", "reset-devices", "revoke-device", "reveal-key", "reissue", "set-device-limit", "delete-user"].includes(action)) {
+    if (["issue", "list", "revoke", "reset-devices", "revoke-device", "reveal-key", "reissue", "set-device-limit", "delete-user", "get-gate-settings", "set-gate-settings"].includes(action)) {
       return await handleAdminAction(action, body, request, userClient, adminClient);
+    }
+    if (["launch", "gate-status", "gate-exchange", "gate-validate"].includes(action)) {
+      return await handleGate(action, body, request, userClient, adminClient);
     }
     if (["activate", "validate"].includes(action)) {
       return await handleActivation(action, body, request, adminClient);

@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "hematology",
+  name: "Hematology",
+  sourceLabel: "Haematology (JRCPTB curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/hematology/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/hematology/",
+  sourceArchive: "JRCPTB Haematology Training Curriculum (2021, updated June 2024), scope of practice and capabilities in practice",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published JRCPTB haematology curriculum; a consultant haematologist must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});

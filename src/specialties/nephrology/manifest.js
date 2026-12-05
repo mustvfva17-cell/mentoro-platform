@@ -1,0 +1,17 @@
+export default Object.freeze({
+  id: "nephrology",
+  name: "Nephrology",
+  sourceLabel: "Nephrology (JRCPTB renal curriculum)",
+  lifecycle: "draft",
+  runtimeStatus: "central-html-bridge-present",
+  renderer: "HTML",
+  htmlPath: "/logbooks/nephrology/index.html",
+  statePersistence: "get_my_logbook_html_state/save_my_logbook_html_state",
+  supportsMentorReview: true,
+  readOnlyMentorReview: true,
+  templateStatus: "engineering-drafted-roadmap; clinical-review-pending",
+  schemaStatus: "native-html-state; RPC-validated",
+  sourceProject: "public/logbooks/nephrology/",
+  sourceArchive: "JRCPTB Curriculum for Renal Medicine Training (2022), scope of practice and capabilities in practice",
+  sourceArchiveStatus: "roadmap drafted by MENTORO engineering from the published JRCPTB renal medicine curriculum; a consultant nephrologist must review tiers, depth, frequency, procedural expectations and emergency prompts before assignment",
+});

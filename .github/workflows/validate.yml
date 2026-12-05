@@ -76,6 +76,28 @@ jobs:
         run: node scripts/test-logbook-bridge-reload.mjs ophthalmology
       - name: Verify the Ophthalmology (clinical curriculum) logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs ophthalmology-clinical
+      - name: Verify the Infectious Diseases logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs infectious-diseases
+      - name: Verify the Hematology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs hematology
+      - name: Verify the Rheumatology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs rheumatology
+      - name: Verify the Endocrinology & Diabetes logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs endocrinology-and-diabetes
+      - name: Verify the Pulmonology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs pulmonology
+      - name: Verify the Nephrology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs nephrology
+      - name: Verify the Radiology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs radiology
+      - name: Verify the Psychiatry logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs psychiatry
+      - name: Verify the Urology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs urology
+      - name: Verify the Dermatology logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs dermatology
+      - name: Verify the Emergency Medicine logbook keeps unsynced edits after a workspace reload in Chromium
+        run: node scripts/test-logbook-bridge-reload.mjs emergency-medicine
       - name: Verify the Pediatric Surgery logbook keeps unsynced edits after a workspace reload in Chromium
         run: node scripts/test-logbook-bridge-reload.mjs pediatric-surgery
       - name: Verify the Pediatrics logbook keeps unsynced edits after a workspace reload in Chromium
