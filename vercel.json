@@ -32,6 +32,10 @@
       "destination": "/verify.html"
     },
     {
+      "source": "/mentors",
+      "destination": "/mentors.html"
+    },
+    {
       "source": "/workspace",
       "destination": "/workspace.html"
     },
