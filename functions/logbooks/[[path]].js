@@ -19,16 +19,6 @@ const GRACE_MS = 7 * 24 * 60 * 60 * 1000;
 const STATUS_TTL_MS = 20 * 1000;
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 400;
 const SLUG_RE = /^\/logbooks\/([a-z0-9-]+)(?:\/|$)/;
-
-// The gate is keyed by the directory in the URL, but the licence service lists specialties by their
-// own slug. Where the two differ, the directory has to be mapped or the logbook is served ungated:
-// /logbooks/ophthalmology/ is the ophthalmology-student specialty, and the cardiothoracic and
-// vascular directories are the cardiothoracic-surgery and vascular-surgery specialties.
-const DIRECTORY_SPECIALTY = {
-  ophthalmology: 'ophthalmology-student',
-  cardiothoracic: 'cardiothoracic-surgery',
-  vascular: 'vascular-surgery'
-};
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 let statusCache = { at: 0, value: null };
@@ -183,8 +173,7 @@ export async function onRequest({ request, env, next }) {
   } catch {
     return next(); // licence service unreachable: fail open rather than lock every trainee out
   }
-  const specialty = DIRECTORY_SPECIALTY[slug] || slug;
-  if (status.mode !== 'enforce' || !status.specialties.includes(specialty)) return next();
+  if (status.mode !== 'enforce' || !status.specialties.includes(slug)) return next();
 
   // Default closed. If the specialty is gated but this deployment has no signing secret, the gate
   // cannot do its job, and passing the request through would serve the logbook to anyone with the
@@ -205,7 +194,7 @@ export async function onRequest({ request, env, next }) {
     let result;
     try {
       result = await callEdge(env, request, {
-        action: 'gate-exchange', specialtySlug: specialty, installationId, deviceToken, ticket
+        action: 'gate-exchange', specialtySlug: slug, installationId, deviceToken, ticket
       });
     } catch {
       return next(); // license service down: fail open rather than lock a trainee out
@@ -232,7 +221,7 @@ export async function onRequest({ request, env, next }) {
   let result;
   try {
     result = await callEdge(env, request, {
-      action: 'gate-validate', specialtySlug: specialty, installationId: session.i, deviceToken: session.d
+      action: 'gate-validate', specialtySlug: slug, installationId: session.i, deviceToken: session.d
     });
   } catch {
     if (age < GRACE_MS) return passThrough(next, null);
