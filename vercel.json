@@ -57,7 +57,7 @@
       "permanent": false
     },
     {
-      "source": "/logbooks/:path*",
+      "source": "/logbooks/(.*)",
       "destination": "/",
       "permanent": false
     }
