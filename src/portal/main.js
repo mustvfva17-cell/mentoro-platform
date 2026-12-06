@@ -1,5 +1,6 @@
 import './portal.css';
 import { createClient } from '@supabase/supabase-js';
+import { checkEmailAddress } from './email-check.js';
 
 const app = document.querySelector('#app');
 const params = new URLSearchParams(window.location.search);
@@ -30,6 +31,8 @@ const STRINGS = {
     'auth.loginLede': 'سجّل دخولك لمتابعة عملك من حيث توقفت.',
     'field.name': 'الاسم بالكامل', 'field.namePh': 'الاسم كما هو في الكلية',
     'field.email': 'البريد الإلكتروني', 'field.phone': 'رقم الموبايل (واتساب)',
+    'field.emailInvalid': 'البريد الإلكتروني ده شكله مش مظبوط. راجعه قبل ما تكمل، التأكيد بيتبعت على العنوان اللي بتكتبه.',
+    'field.emailTypo': 'هل تقصد {email}؟ اضغط عليها لو هي الصح.',
     'field.phoneHint': 'نستخدمه في التنبيهات فقط.', 'field.password': 'كلمة السر',
     'field.passwordPh': '8 حروف على الأقل', 'field.passwordHint': '8 حروف على الأقل', 'field.university': 'الجامعة',
     'field.universityPh': 'طب المنصورة', 'field.year': 'السنة الدراسية',
@@ -290,6 +293,8 @@ const STRINGS = {
     'auth.loginLede': 'Sign in to pick up where you left off.',
     'field.name': 'Full name', 'field.namePh': 'As it appears at your faculty',
     'field.email': 'Email', 'field.phone': 'Mobile (WhatsApp)',
+    'field.emailInvalid': 'That email address does not look right. Check it before you continue; the confirmation goes to the address you type.',
+    'field.emailTypo': 'Did you mean {email}? Tap it if that is the right one.',
     'field.phoneHint': 'Used for notifications only.', 'field.password': 'Password',
     'field.passwordPh': 'At least 8 characters', 'field.passwordHint': 'At least 8 characters', 'field.university': 'University',
     'field.universityPh': 'Mansoura Medicine', 'field.year': 'Year of study',
@@ -680,6 +685,8 @@ function friendlyError(error, fallbackKey) {
   if (/only an active trainee|active trainee session required/i.test(message)) return t('msg.notTrainee');
   if (/not available|no longer available/i.test(message)) return t('msg.specialtyUnavailable');
   if (/valid egyptian mobile number/i.test(message)) return t('field.phoneInvalid');
+  // The database's own guard on the signup email (migration 20261207020000).
+  if (/signup email address rejected/i.test(message)) return t('field.emailInvalid');
   if (/not awaiting identity verification/i.test(message)) return t('admin.docNotAwaiting');
   if (/not pending review/i.test(message)) return t('admin.docNotPending');
   if (/complete your name/i.test(message)) return t('account.fillAll');
@@ -746,6 +753,7 @@ function renderSignup(mode = 'signup') {
         <div class="field">
           <label for="email">${esc(t('field.email'))}</label>
           <input id="email" name="email" type="email" dir="ltr" autocomplete="email" required placeholder="name@gmail.com">
+          ${isSignup ? `<p class="field-error" id="email-error" role="alert" hidden></p>` : ''}
         </div>
         ${isSignup ? `
         <div class="field">
@@ -814,6 +822,7 @@ function renderSignup(mode = 'signup') {
     pwToggle.textContent = showing ? t('field.showPassword') : t('field.hidePassword');
   });
   document.querySelector('#forgot-password')?.addEventListener('click', () => handleForgotPassword());
+  bindEmailCheck(isSignup);
   document.querySelector('#to-login')?.addEventListener('click', () => renderSignup('login'));
   bindGradToggle(document);
   document.querySelector('#to-signup')?.addEventListener('click', () => renderSignup('signup'));
@@ -918,6 +927,15 @@ async function handleSignup(form) {
   notice(null);
   let profileSaved = true;
   try {
+    // Refuse a wrongly written address before anything else happens: the confirmation mail
+    // goes to whatever is typed, and a typo leaves a trainee who can never sign in. The
+    // database enforces the same rules, so this is the friendly half of one rule.
+    const emailProblem = checkEmailAddress(email);
+    if (emailProblem.status !== 'ok') {
+      paintEmailProblem(emailProblem);
+      document.querySelector('#email')?.focus();
+      return;
+    }
     if (demo) { notice(t('msg.signupDone'), 'ok'); renderSignup('signup'); return; }
     if (!supabase) throw new Error(t('msg.connection'));
     if (phone && !/^01[0-9]{9}$/.test(phone)) {
@@ -980,6 +998,50 @@ async function handleSignup(form) {
   } finally {
     button.disabled = false;
   }
+}
+
+// A wrong address is the usual reason a trainee never gets the confirmation mail, so the
+// signup form checks it on blur and again on submit. The message sits under the field, not
+// in the toast: it belongs to that input, and the offered correction is one tap away.
+function bindEmailCheck(isSignup) {
+  const input = document.querySelector('#email');
+  if (!isSignup || !input) return;
+  input.addEventListener('input', () => clearEmailProblem());
+  input.addEventListener('blur', () => {
+    const value = input.value.trim();
+    if (!value) { clearEmailProblem(); return; }
+    const problem = checkEmailAddress(value);
+    if (problem.status === 'ok' || problem.status === 'empty') clearEmailProblem();
+    else paintEmailProblem(problem);
+  });
+}
+
+function clearEmailProblem() {
+  const input = document.querySelector('#email');
+  if (input) input.removeAttribute('aria-invalid');
+  const slot = document.querySelector('#email-error');
+  if (!slot) return;
+  slot.hidden = true;
+  slot.innerHTML = '';
+}
+
+function paintEmailProblem(problem) {
+  const input = document.querySelector('#email');
+  if (input) input.setAttribute('aria-invalid', 'true');
+  const slot = document.querySelector('#email-error');
+  if (!slot) return;
+  slot.hidden = false;
+  // A misspelt provider gets the address offered as a button; nothing is changed until the
+  // person taps it, so an address that really is unusual is never rewritten for them.
+  slot.innerHTML = problem.status === 'typo'
+    ? `<button type="button" class="link-quiet" id="email-suggestion">${esc(t('field.emailTypo', { email: problem.suggestion }))}</button>`
+    : esc(t('field.emailInvalid'));
+  document.querySelector('#email-suggestion')?.addEventListener('click', () => {
+    if (!input) return;
+    input.value = problem.suggestion;
+    clearEmailProblem();
+    input.focus();
+  });
 }
 
 // Signup no longer signs the trainee in: the account stays unconfirmed until the link in the
