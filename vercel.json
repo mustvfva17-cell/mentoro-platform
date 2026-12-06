@@ -65,6 +65,11 @@
       "source": "/logbooks/(.*)",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/logbooks/",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
