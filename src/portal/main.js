@@ -1023,6 +1023,7 @@ function clearEmailProblem() {
   if (!slot) return;
   slot.hidden = true;
   slot.innerHTML = '';
+  delete slot.dataset.problem;
 }
 
 function paintEmailProblem(problem) {
@@ -1030,6 +1031,12 @@ function paintEmailProblem(problem) {
   if (input) input.setAttribute('aria-invalid', 'true');
   const slot = document.querySelector('#email-error');
   if (!slot) return;
+  // Blur fires before the click on the offered correction. Re-rendering the same message
+  // there would replace the button the click was aimed at, so an unchanged problem is left
+  // exactly as it is and the tap lands.
+  const key = `${problem.status}:${problem.suggestion || problem.reason || ''}`;
+  if (!slot.hidden && slot.dataset.problem === key) return;
+  slot.dataset.problem = key;
   slot.hidden = false;
   // A misspelt provider gets the address offered as a button; nothing is changed until the
   // person taps it, so an address that really is unusual is never rewritten for them.
