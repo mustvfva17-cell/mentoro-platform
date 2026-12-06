@@ -49,5 +49,17 @@
       "path": "/api/keepalive",
       "schedule": "17 3 * * *"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/logbooks",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/logbooks/:path*",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
