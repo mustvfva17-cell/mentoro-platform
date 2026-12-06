@@ -32,10 +32,6 @@
       "destination": "/verify.html"
     },
     {
-      "source": "/mentors",
-      "destination": "/mentors.html"
-    },
-    {
       "source": "/workspace",
       "destination": "/workspace.html"
     },
@@ -51,6 +47,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/mentors",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/logbooks",
       "destination": "/",
