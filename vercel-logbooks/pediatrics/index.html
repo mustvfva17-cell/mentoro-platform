@@ -1556,24 +1556,6 @@ dialog::backdrop { background: rgba(16, 30, 54, .5); }
   /* filters: search takes the row, the two selects share the next one, nothing is clipped */
   html.mf .toolbar { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
   html.mf .toolbar .control { width: 100%; min-width: 0; }
-  /* rows that pair a count with a search field and an add button (sessions, cases,
-     procedures, discussions): the count takes its own line, search and button never clip */
-  html.mf .toolbar:has(.controls) { grid-template-columns: 1fr !important; }
-  html.mf .toolbar .controls { grid-column: 1 / -1; width: 100%; display: flex !important; flex-wrap: wrap; gap: 8px; align-items: center; }
-  html.mf .toolbar .controls .input, html.mf .toolbar .controls .table-search { flex: 1 1 170px; min-width: 0; width: auto; }
-  html.mf .toolbar .controls .btn { flex: 0 0 auto; }
-  @media (max-width: 520px) {
-    html.mf .toolbar .controls { display: grid !important; grid-template-columns: 1fr; }
-    html.mf .toolbar .controls > * { width: 100%; }
-  }
-  /* a section heading with a search field beside it: the field drops to its own line */
-  html.mf .section-head { flex-wrap: wrap; }
-  html.mf .section-head > .input, html.mf .section-head > .table-search { width: 100%; min-width: 0; }
-  /* the zebra and hover tints belong to the wide table, not to the stacked cards */
-  html.mf .data-table tbody tr:nth-child(even) td, html.mf .data-table tbody tr:hover td,
-  html.mf .roadmap-table tbody tr:nth-child(even) td, html.mf .roadmap-table tbody tr:hover td { background: transparent; }
-  /* the roadmap phase tabs wrap rather than running past the card edge */
-  html.mf .phase-tabs { flex-wrap: wrap; }
   html.mf .toolbar .search-control, html.mf .toolbar .group-control { grid-column: 1 / -1; }
   html.mf .toolbar .muted { grid-column: 1 / -1; }
   html.mf .control { border-radius: var(--r-sm); border-color: var(--line-strong); text-overflow: ellipsis; }
@@ -1586,9 +1568,6 @@ dialog::backdrop { background: rgba(16, 30, 54, .5); }
   html.mf tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
   html.mf td { display: inline-flex; align-items: center; border: 0; padding: 0; font-size: var(--fs-2); color: var(--muted); }
   html.mf td:first-child { flex: 1 0 100%; font-size: var(--fs-4); font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-  /* the roadmap progress label sits under the item name, never beside it */
-  html.mf td:first-child { flex-wrap: wrap; }
-  html.mf .mx-prog { flex: 1 0 100%; }
   html.mf td .status-toggle { margin-inline-start: auto; min-height: 44px; min-width: 56px; }
   html.mf .empty-state { border-radius: var(--r-md); font-size: var(--fs-3); }
   html.mf .template-card h3 { font-size: var(--fs-4); }
