@@ -21,6 +21,12 @@ const COOKIE_MAX_AGE = 60 * 60 * 24 * 400;
 const SLUG_RE = /^\/logbooks\/([a-z0-9-]+)(?:\/|$)/;
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
+// Retired directories. The faculty ophthalmology copy and the archived clinical copy must not sit
+// on the platform: only the single student ophthalmology specialty belongs there. Both paths send
+// the visitor to that specialty, which is gated like every other logbook. Nothing is deleted.
+const RETIRED_DIRECTORIES = { ophthalmology: true, 'ophthalmology-clinical': true };
+const STUDENT_OPHTHALMOLOGY = '/logbooks/ophthalmology-student/';
+
 let statusCache = { at: 0, value: null };
 
 function randomCode(prefix) {
@@ -166,6 +172,13 @@ export async function onRequest({ request, env, next }) {
   const match = SLUG_RE.exec(url.pathname);
   if (!match || match[1] === 'shared') return next();
   const slug = match[1];
+
+  if (RETIRED_DIRECTORIES[slug]) {
+    return new Response(null, {
+      status: 307,
+      headers: { Location: STUDENT_OPHTHALMOLOGY, 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' }
+    });
+  }
 
   let status;
   try {
