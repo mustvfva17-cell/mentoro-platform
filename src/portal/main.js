@@ -32,7 +32,7 @@ const STRINGS = {
     'field.name': 'الاسم بالكامل', 'field.namePh': 'الاسم كما هو في الكلية',
     'field.email': 'البريد الإلكتروني', 'field.phone': 'رقم الموبايل (واتساب)',
     'field.emailInvalid': 'البريد الإلكتروني ده شكله مش مظبوط. راجعه قبل ما تكمل، التأكيد بيتبعت على العنوان اللي بتكتبه.',
-    'field.emailTypo': 'هل تقصد {email}؟ اضغط عليها لو هي الصح.',
+    'field.emailTypo': 'هل تقصد {email}؟ اضغط هنا لو هي الصح.',
     'field.phoneHint': 'نستخدمه في التنبيهات فقط.', 'field.password': 'كلمة السر',
     'field.passwordPh': '8 حروف على الأقل', 'field.passwordHint': '8 حروف على الأقل', 'field.university': 'الجامعة',
     'field.universityPh': 'طب المنصورة', 'field.year': 'السنة الدراسية',
