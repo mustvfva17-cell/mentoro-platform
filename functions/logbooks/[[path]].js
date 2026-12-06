@@ -6,7 +6,8 @@
 //
 // KILL SWITCHES, any one of them turns the gate into a pass-through:
 //   1. Admin sets gate_mode = 'off' (database, effective within ~20 seconds, no deploy).
-//   2. LOGBOOK_GATE_SECRET is not set in the Pages environment.
+//   2. A deployment has no LOGBOOK_GATE_SECRET: that deployment refuses gated logbooks outright
+//      (default closed). It never passes them through, so a half-configured build cannot be the open one.
 //   3. The license service is unreachable or errors: the gate fails OPEN for the status check.
 //   4. The specialty is not in gated_specialties (the default is none).
 // An unreachable service never locks out a device that already has a cookie either: it keeps
@@ -165,17 +166,22 @@ export async function onRequest({ request, env, next }) {
   const match = SLUG_RE.exec(url.pathname);
   if (!match || match[1] === 'shared') return next();
   const slug = match[1];
-  if (!env.LOGBOOK_GATE_SECRET || String(env.LOGBOOK_GATE_SECRET).length < 32) return next();
 
   let status;
   try {
     status = await getStatus(env, request);
   } catch {
-    return next(); // fail open
+    return next(); // licence service unreachable: fail open rather than lock every trainee out
   }
   if (status.mode !== 'enforce' || !status.specialties.includes(slug)) return next();
 
-  const secret = env.LOGBOOK_GATE_SECRET;
+  // Default closed. If the specialty is gated but this deployment has no signing secret, the gate
+  // cannot do its job, and passing the request through would serve the logbook to anyone with the
+  // link. Refuse instead: a misconfigured or half-configured deployment must never be the open one.
+  const gateSecret = env.LOGBOOK_GATE_SECRET;
+  if (!gateSecret || String(gateSecret).length < 32) return blocked(request, 'open_from_portal', 403);
+
+  const secret = gateSecret;
   const cookieName = COOKIE_PREFIX + slug;
   const session = await verify(secret, readCookie(request, cookieName));
   const valid = session && session.s === slug && typeof session.d === 'string' && typeof session.i === 'string' && Number.isFinite(session.v);
