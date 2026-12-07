@@ -66,10 +66,15 @@ button { font-family: inherit; cursor: pointer; }
 a { color: inherit; }
 [hidden] { display: none !important; }
 
+/* One visible focus ring for every control, including the dark primary button where the
+   browser's default ring all but disappears. */
+:focus-visible { outline: 3px solid rgba(169, 35, 50, .35); outline-offset: 2px; }
+
 .shell { width: min(430px, 100%); margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
 
 .topbar { position: sticky; top: 0; z-index: 20; background: rgba(250,250,248,.94); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
 .topbar-in { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 var(--pad); }
+.brand { display: inline-flex; align-items: center; min-height: 44px; }
 .brand img { width: 104px; }
 .topbar-right { display: flex; align-items: center; gap: 8px; }
 .avatar { width: 34px; height: 34px; border-radius: 999px; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-3); font-weight: 600; }
@@ -176,7 +181,7 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .auth-head p { color: var(--muted); font-size: var(--fs-3); max-width: 300px; }
 .auth-body { margin-top: 18px; }
 .auth-foot { margin-top: 16px; text-align: center; font-size: var(--fs-2); color: var(--muted); }
-.auth-foot button { background: transparent; border: 0; color: var(--red); font-weight: 600; font-size: var(--fs-2); }
+.auth-foot button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; background: transparent; border: 0; color: var(--red); font-weight: 600; font-size: var(--fs-2); }
 .caption { font-size: var(--fs-1); color: var(--muted); text-align: center; padding: 14px 0 0; }
 .notice { margin-top: 14px; padding: 11px 13px; border-radius: var(--r-sm); font-size: var(--fs-3); border: 1px solid var(--line); background: var(--surface); }
 /* One fixed slot for every message, above the tab bar, so a failure is never parked
@@ -197,7 +202,7 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .id-card .doc-list li { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-2); color: var(--ink-soft); }
 
 /* language switch: same single-button control as the mentoro-med page */
-.lang-btn { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: var(--fs-2); font-weight: 600; letter-spacing: .02em; }
+.lang-btn { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: var(--fs-2); font-weight: 600; letter-spacing: .02em; }
 .lang-btn:hover { border-color: var(--ink); }
 
 /* English: IBM Plex Sans carries the headings, and the select arrow moves to the right */

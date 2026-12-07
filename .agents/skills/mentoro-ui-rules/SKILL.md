@@ -7,13 +7,17 @@ description: UI rules for the MENTORO platform (src/*.js, src/style.css, public/
 
 Read the real code before designing. Reuse what exists, add little.
 
-## What the app uses today (read from `src/style.css`, `index.html`)
+## What the app uses today (checked against the code 2026-12-07)
 
-- Colour tokens on `:root`: `--navy #17243b` (text), `--muted #68758a`, `--red #db3650` (brand and primary action), `--border #e3e8f0`, `--surface #fff`. Page background `#f7f8fb`.
-- Font: `Inter` then the system sans stack. No web font file is loaded, so do not assume Inter is present.
-- Focus ring: `outline: 3px solid rgba(219,54,80,.25); outline-offset: 2px` on buttons, links, inputs and selects. New controls must use it or an equal one.
-- Existing parts to reuse before writing new CSS: `.button` with `--primary`, `--secondary`, `--quiet`, `--small`, `--danger`; `.status-chip` with `--good` and `--neutral`; `.empty-state`; `.field`; `.loading-panel`; the `.admin-*` layout, table and dialog classes (`src/admin-layout.js`, `src/admin-dialog.js`).
-- `index.html` has `lang="en"` and no `dir`. The app is English only today. Arabic names appear in data (`name_ar`) and in some user text.
+Two surfaces share the brand, and they are not the same stylesheet.
+
+- **The portal** (`index.html` -> `src/portal/main.js`, `src/portal/portal.css`) is what a trainee and an admin meet at mentoro-portal.pages.dev. It is **Arabic first**: `index.html` is `lang="ar" dir="rtl"`, every string goes through `t()` with an `ar` and an `en` table (both hold the same keys), and the top-bar button switches language, `dir` and `document.title` through `applyLang()`. English is the second language, not the default.
+- **The old workspace app** (`workspace.html` -> `src/main.js`, `src/style.css`, `src/admin-layout.js`) is still served at `/workspace`. It is English only, `lang="en"`, no `dir`, and it is where the `.button`, `.status-chip`, `.empty-state`, `.field`, `.loading-panel` and `.admin-*` classes come from.
+
+Portal tokens (`src/portal/portal.css` `:root`): `--ink #101E36`, `--ink-soft #24334E`, `--paper #FAFAF8`, `--surface #fff`, `--red #A92332` (brand), `--action #1B2430` (primary button), `--muted #5B6472`, `--line #E6E3DC`, `--ok #2E6B4F`, `--error #B14A5E`. Type ramp `--fs-1`..`--fs-7`, with a taller step for Arabic under `:root[lang="ar"]`.
+Fonts come from Google Fonts in `index.html`: `Noto Sans Arabic` for display, `IBM Plex Sans` then `Noto Sans Arabic` for body. That is a network dependency, so a system Arabic stack must still read well when the fonts fail.
+Focus ring: `:focus-visible { outline: 3px solid rgba(169,35,50,.35); outline-offset: 2px }`. The old app uses its own; new controls use the ring of the surface they live in.
+Portal parts to reuse before writing new CSS: `.btn` with `--primary`, `--ghost`, `--quiet`, `--danger`, `--google`, `--small`, `--block`, `--blocked`; `.chip` with `--ok`, `--soft`, `--red`, `--wait`; `.card`, `.card--lead`; `.list-row`; `.field`; `.check`; `.progress`; `.toast-slot` with `notice()`; `emptyState()` in `main.js`.
 
 ## Rules
 

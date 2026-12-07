@@ -24,6 +24,7 @@ const STRINGS = {
   ar: {
     'nav.home': 'الرئيسية', 'nav.logbooks': 'اللوجبوك', 'nav.specialties': 'التخصصات',
     'nav.admin': 'الإدارة', 'nav.account': 'حسابي', 'nav.lang': 'English',
+    'meta.title': 'mentoro — بوابة المتدرب',
     'auth.tagline': 'إرشاد سريري في مصر',
     'auth.signupTitle': 'ابدأ تدريبك',
     'auth.signupLede': 'سجّل بياناتك، ويصل طلبك إلى فريق mentoro للمراجعة، وبعد الموافقة يُفتح لك لوجبوك تخصصك.',
@@ -286,6 +287,7 @@ const STRINGS = {
   en: {
     'nav.home': 'Home', 'nav.logbooks': 'Logbooks', 'nav.specialties': 'Specialties',
     'nav.admin': 'Admin', 'nav.account': 'Account', 'nav.lang': 'العربية',
+    'meta.title': 'mentoro — Trainee portal',
     'auth.tagline': 'Clinical mentorship in Egypt',
     'auth.signupTitle': 'Start your training',
     'auth.signupLede': 'Register your details. The mentoro team reviews your request, and your specialty logbook opens once you are approved.',
@@ -596,6 +598,9 @@ const initial = (name = '') => {
 function applyLang() {
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  // The tab and the bookmark follow the language the page is actually in. index.html carries the
+  // Arabic title, which is what a first paint shows before the stored language is applied.
+  document.title = t('meta.title');
 }
 function setLang(lang) {
   state.lang = lang === 'en' ? 'en' : 'ar';
