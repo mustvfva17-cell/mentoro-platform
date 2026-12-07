@@ -124,3 +124,57 @@ content on a free model.
 - **Muse AI as a second reviewer.** His Muse account has the repo checked out. Login is by email
   code, so a pass that needs it loses time; ask him whether a long-lived session or a saved
   browser profile there is acceptable.
+
+## Pass 2 (2026-12-07, evening run)
+
+### Shipped
+
+- **Keepalive without Vercel** (PR #129, `2cb2866`). `.github/workflows/keepalive.yml` pings
+  `https://mentoro-portal.pages.dev/api/keepalive` every six hours and fails the job on a non-200.
+  `scripts/check-keepalive.mjs` now asserts the workflow exists, is scheduled, is dispatchable and
+  calls that URL. Proven by dispatch run
+  [47822852734](https://github.com/mustvfva17-cell/mentoro-platform/actions/runs/47822852734):
+  success, endpoint 200, `{"ok":true,...,"supabaseStatus":200}`.
+
+### The standing test trainee exists now
+
+- Account `rnd-test@mentoro.test`, name "R&D Test Trainee", Mansoura University, fifth year,
+  specialty Cardiology. Synthetic, no patient data.
+- Created through the portal's own signup flow (not the Supabase user form), then confirmed the
+  address with one SQL update because `.test` receives no mail, then approved the Cardiology
+  request through `admin_decide_specialty_access` with the admin identity set for that single
+  transaction. That produced a DIRECT enrollment and its logbook instance, the same shape the
+  admin screen produces.
+- Ids: auth user `98954cb7-2a49-4aa6-b160-a34bf4f9ccc1`, specialty access
+  `2ae41eba-a03c-4493-a98b-511bdf68a58`, logbook instance `fe02c077-03cb-47db-b140-d63ff2076d25`.
+- Credentials: vault entry "Mentoro R&D test trainee" (password is generated and not readable, by
+  design). To sign in again, fill it from the vault on `mentoro-portal.pages.dev`.
+- End-to-end proof: signed in as the trainee, Home showed "1 open logbook", the Cardiology card
+  read Approved with 117 curriculum items, the logbook opened at
+  `/logbooks/cardiology/?instance=fe02c077-03cb-47db-b140-d63ff2076d25`, and saving a session
+  entry worked: Sessions went to 1, the badge changed to "Saved to secure cloud logbook" and
+  Recent activity listed the entry.
+- **Removal, when the pass stops needing it:** revoke the specialty access, then delete the auth
+  user. Do not delete the specialty or its template.
+
+### Open findings (found, not fixed)
+
+6. **The "New session" dialog overflows horizontally at 1280 px.** The dialog is ~720 px wide but
+   its inner content is wider, so the modal shows a horizontal scrollbar and the fields run past
+   the right edge. Looks unfinished on a desktop screen.
+7. **The Home greeting shows the raw email before the profile loads.** "Hello, rnd-test@mentoro.test"
+   renders first and is replaced by "Hello, R&D" once data arrives. A trainee sees their own email
+   address as a name for a moment.
+8. **Logbooks open in a new browser tab** (`window.open`), so "Open the logbook" looks like a dead
+   button in a browser that blocks popups or a user watching the current tab. Not a bug, but the
+   affordance could say so.
+9. **Finding 4 is now checkable.** The Supabase SQL editor is reachable from this pass, so a future
+   pass can confirm whether `20261207020000_guard_signup_email_address.sql` is applied.
+
+### New mandate from Mustafa (recorded 2026-12-07)
+
+Every pass must also ship at least one real piece of development, not only defect repair, rotating
+across the trainee experience, the logbook, the mentor side, the admin side, quality (performance,
+offline, accessibility, Arabic/RTL) and new capability. Two lanes: additive and safe ships with
+screenshots; anything that changes how the product works or looks goes into "Proposed" for his
+decision and is not shipped unasked.
