@@ -3,13 +3,12 @@
 // The logic is the same: one tiny read against every configured Supabase
 // project so a free-tier project does not pause after a week of inactivity.
 //
-// What does NOT carry over: Vercel runs this from the `crons` entry in
-// vercel.json (17 3 * * *). Cloudflare Pages Functions have no cron triggers.
-// On Cloudflare this endpoint is only reachable by something that calls it:
-// either an external scheduler with the CRON_SECRET bearer token, or a separate
-// Worker with a Cron Trigger that fetches this URL. Until one of those exists,
-// the Vercel cron is still the only thing keeping the project awake, so do not
-// remove vercel.json's crons entry on the strength of this file.
+// What does NOT carry over: Vercel runs the Vercel copy from the `crons` entry in
+// vercel.json (17 3 * * *). Cloudflare Pages Functions have no cron triggers, so
+// something has to call this endpoint. .github/workflows/keepalive.yml does, every
+// six hours, from GitHub's own infrastructure. That is the path that keeps working
+// when Vercel's free-plan deploys are capped, which is why it exists; vercel.json's
+// crons entry stays as the second path rather than the only one.
 
 export async function onRequest({ request, env }) {
   const baseHeaders = {
