@@ -44,6 +44,20 @@ content on a free model.
   "if code and rule disagree, trust the code and fix this file", so the file now describes the two
   real surfaces: the portal and the old `/workspace` app.
 
+### Fixed, same day, after the first merge
+
+- **The keep-alive no longer depends on Vercel.** `functions/api/keepalive.js` already did the real
+  read against production from Cloudflare, but nothing called it: the only scheduled caller was
+  the Vercel cron in `vercel.json`, on the host whose free-plan deploys are capped. A paused
+  `mentoro-prod` would take down signup, login, the portal and every gated logbook. New
+  `.github/workflows/keepalive.yml` calls `https://mentoro-portal.pages.dev/api/keepalive` every
+  six hours from GitHub's own infrastructure and fails loudly on anything but HTTP 200; the body
+  names the project it reached, so a dead one shows up in the run log. `scripts/check-keepalive.mjs`
+  now asserts the workflow exists, is scheduled, can be dispatched by hand and calls that URL, so
+  deleting it fails CI. The Vercel cron stays as a second path, not the only one.
+  Checked live before writing it: the Cloudflare endpoint answers 200 with
+  `{"project":"lyrptruumedvrqaufmbu.supabase.co","ok":true,"supabaseStatus":200}`.
+
 ### Checked and clean
 
 - `npm run check:migrations`: 130 SQL files, unique versions and contents. Pass.
@@ -90,6 +104,15 @@ content on a free model.
    307/200 but its deploys fail with "more than 100 deploys a day"). It is the only host running
    `api/keepalive.js`, which is what stops `mentoro-prod` from pausing. Worth knowing if that
    project ever stops deploying.
+
+### Decided (2026-12-07)
+
+- **A standing synthetic test trainee on production** is approved: an obviously fake identity
+  (`rnd-test@mentoro.test`, "R&D Test Trainee"), approved for one specialty, credentials in the
+  vault, so every pass can walk request -> approval -> logbook -> entry end to end. No patient
+  data in it, ever.
+- **A long-lived Muse AI session** in the browser profile is approved; sign in again with the email
+  code if it drops rather than losing the pass.
 
 ### Proposed (needs Mustafa's decision)
 

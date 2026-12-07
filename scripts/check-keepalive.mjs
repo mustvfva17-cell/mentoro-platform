@@ -6,6 +6,13 @@ import assert from 'node:assert/strict';
 const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 assert.ok(config.crons?.some((c) => c.path === '/api/keepalive' && /^\S+ \S+ \S+ \S+ \S+$/.test(c.schedule)), 'vercel.json must schedule /api/keepalive');
 
+// A second path that does not depend on Vercel. Vercel is the host whose free-plan deploys are
+// capped, and production pausing because of that would take the whole platform down.
+const workflow = readFileSync(new URL('../.github/workflows/keepalive.yml', import.meta.url), 'utf8');
+assert.match(workflow, /^\s*- cron: /m, 'the keep-alive workflow must run on a schedule');
+assert.match(workflow, /workflow_dispatch:/, 'the keep-alive workflow must be runnable by hand, so it can be proved to fire');
+assert.match(workflow, /mentoro-portal\.pages\.dev\/api\/keepalive/, 'the keep-alive workflow must call the Cloudflare endpoint');
+
 const run = async (request) => {
   const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(code) { this.code = code; return this; }, json(body) { this.body = body; return this; } };
   await handler(request, res);

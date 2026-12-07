@@ -1,0 +1,39 @@
+# Independent Supabase keep-alive.
+#
+# mentoro-prod is on the Supabase free tier, which pauses a project after about a week without
+# activity. A paused project takes the whole platform down: signup, login, the portal and every
+# gated logbook behind it.
+#
+# The Vercel cron in vercel.json still runs the same check, but Vercel is the host whose deploys
+# are capped, so it must not be the only thing keeping production awake. This workflow runs on
+# GitHub's own infrastructure and calls the Cloudflare Pages port of the keep-alive
+# (functions/api/keepalive.js), which does one tiny read against the production project through
+# the Pages environment variables. Nothing secret is stored here: the endpoint takes no key, and
+# its body names the project it reached so a dead one is visible in the run log.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    # Every six hours. Supabase pauses after seven days idle, so six hours leaves days of slack
+    # for a late or skipped GitHub schedule.
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the Cloudflare keep-alive endpoint
+        run: |
+          set -euo pipefail
+          body=$(curl -sS --max-time 30 -w '\n%{http_code}' https://mentoro-portal.pages.dev/api/keepalive)
+          code=$(printf '%s' "$body" | tail -n 1)
+          printf '%s\n' "$body"
+          if [ "$code" != "200" ]; then
+            echo "keep-alive answered HTTP $code; the project is not awake" >&2
+            exit 1
+          fi
