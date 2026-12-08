@@ -88,6 +88,24 @@ const STRINGS = {
     'admin.mentorPhotoFailed': 'حُفظت البيانات، لكن الصورة لم تُرفع. افتح التعديل وجرّب مرة أخرى.',
     'admin.mentorPhotoType': 'الصورة يجب أن تكون JPG أو PNG أو WebP.', 'admin.mentorPhotoSize': 'الصورة أكبر من 4 ميجابايت.',
     'admin.tabRequests': 'الطلبات · {n}', 'admin.tabTrainees': 'المتدربون · {n}',
+    'admin.tabApplicants': 'المتقدمين · {n}', 'admin.applicantsTitle': 'المتقدمين',
+    'admin.applicantsLede': 'كل من قدّم على التخصصات، بالترتيب. الأسبق تقديمًا يأتي أولًا، ويمكنك تحريك أي متقدم أو نقله إلى رقم محدد.',
+    'admin.appPosition': 'الترتيب', 'admin.appSaveRank': 'حفظ الترتيب', 'admin.appRankSaved': 'تم حفظ الترتيب.',
+    'admin.appAccept': 'قبول', 'admin.appDecline': 'رفض',
+    'admin.appAcceptConfirm': 'قبول {name}؟ سيُسند إليه مقعد عند أول مدرب متاح، وإن كانت كل المقاعد ممتلئة ينتقل إلى قائمة الانتظار.',
+    'admin.appDeclineConfirm': 'رفض {name}؟ سيُشطب من القائمة، ولو كان مقبولا يتحرر مقعده لمن بعده.',
+    'admin.appAcceptDone': 'تم قبول المتقدم.', 'admin.appDeclineDone': 'تم رفض المتقدم.',
+    'admin.appFailed': 'تعذّر تنفيذ الإجراء. لم يتغيّر شيء، ويمكنك المحاولة مرة أخرى.',
+    'admin.appSubmitted': 'قُدّم {when}', 'admin.appMentor': 'المدرب: {mentor}',
+    'admin.appWaiting': 'قائمة الانتظار رقم {n}', 'admin.appOfferUntil': 'العرض ينتهي {when}',
+    'admin.appUnderReview': 'قيد المراجعة', 'admin.appWaitingStatus': 'قائمة الانتظار',
+    'admin.appOffered': 'تم إرسال عرض', 'admin.appAccepted': 'مقبول', 'admin.appDeclined': 'مرفوض', 'admin.appExpired': 'انتهى العرض',
+    'admin.appEmptyTitle': 'لا متقدمين بعد', 'admin.appEmptyHint': 'أول ما يصل طلب من النموذج العام يظهر هنا بترتيبه.',
+    'admin.capacityTitle': 'السعة', 'admin.capacityLede': 'كم متدربًا يستقبل كل مدرب في كل تخصص. عند الامتلاء يذهب المتقدمون إلى قائمة الانتظار المرقّمة.',
+    'admin.capacitySeats': 'المقاعد', 'admin.capacityTaken': '{taken} من {seats} مشغولة', 'admin.capacitySave': 'حفظ',
+    'admin.capacityNone': 'لا سعة محددة بعد. أضف مدربًا وتخصصًا وعدد المقاعد ليبدأ القبول.',
+    'admin.capacityAdd': 'إضافة سعة', 'admin.capacityMentor': 'المدرب', 'admin.capacitySpecialty': 'التخصص',
+    'admin.capacitySaved': 'تم حفظ السعة.', 'admin.capacityFailed': 'تعذّر حفظ السعة. لم يتغيّر شيء.',
     'admin.tabSpecialties': 'التخصصات · {n}', 'admin.specialtyTitle': 'التخصصات', 'admin.specialtyLede': 'كل تخصص وحالته. الفتح ينشر نسخة اللوجبوك ويجعلها قابلة للتخصيص، فيظهر زر الطلب للمتدربين.',
     'admin.specialtyOpen': 'افتح للمتدربين', 'admin.specialtyOpenConfirm': 'فتح {specialty} للمتدربين؟ سيصبح لوجبوكه متاحًا للطلب.',
     'admin.specialtyOpened': 'تم فتح {specialty} للمتدربين.', 'admin.specialtyOpenFailed': 'لم يُفتح التخصص، حاول مرة أخرى.',
@@ -415,6 +433,24 @@ const STRINGS = {
     'admin.mentorPhotoFailed': 'Saved, but the photo did not upload. Open Edit and try again.',
     'admin.mentorPhotoType': 'The photo must be a JPG, PNG or WebP.', 'admin.mentorPhotoSize': 'The photo is larger than 4 MB.',
     'admin.tabRequests': 'Requests · {n}', 'admin.tabTrainees': 'Trainees · {n}',
+    'admin.tabApplicants': 'Applicants · {n}', 'admin.applicantsTitle': 'Applicants',
+    'admin.applicantsLede': 'Everyone who applied, in order. The earliest application comes first, and you can move anyone or put them at an exact position.',
+    'admin.appPosition': 'Position', 'admin.appSaveRank': 'Save position', 'admin.appRankSaved': 'Position saved.',
+    'admin.appAccept': 'Accept', 'admin.appDecline': 'Decline',
+    'admin.appAcceptConfirm': 'Accept {name}? They take the first mentor seat that is free, and join the waiting list if every seat in that specialty is taken.',
+    'admin.appDeclineConfirm': 'Decline {name}? They leave the list, and an accepted seat frees up for whoever is next.',
+    'admin.appAcceptDone': 'Applicant accepted.', 'admin.appDeclineDone': 'Applicant declined.',
+    'admin.appFailed': 'That action did not go through. Nothing changed, so it is safe to try again.',
+    'admin.appSubmitted': 'Applied {when}', 'admin.appMentor': 'Mentor: {mentor}',
+    'admin.appWaiting': 'Waiting list #{n}', 'admin.appOfferUntil': 'Offer expires {when}',
+    'admin.appUnderReview': 'Under review', 'admin.appWaitingStatus': 'Waiting',
+    'admin.appOffered': 'Offer sent', 'admin.appAccepted': 'Accepted', 'admin.appDeclined': 'Declined', 'admin.appExpired': 'Offer expired',
+    'admin.appEmptyTitle': 'No applicants yet', 'admin.appEmptyHint': 'The first application from the public form shows up here in its place in the queue.',
+    'admin.capacityTitle': 'Capacity', 'admin.capacityLede': 'How many trainees each mentor takes per specialty. When a mentor is full, applicants move to the numbered waiting list.',
+    'admin.capacitySeats': 'Seats', 'admin.capacityTaken': '{taken} of {seats} taken', 'admin.capacitySave': 'Save',
+    'admin.capacityNone': 'No capacity set yet. Add a mentor, a specialty and a number of seats to start accepting.',
+    'admin.capacityAdd': 'Add capacity', 'admin.capacityMentor': 'Mentor', 'admin.capacitySpecialty': 'Specialty',
+    'admin.capacitySaved': 'Capacity saved.', 'admin.capacityFailed': 'Capacity was not saved. Nothing changed.',
     'admin.tabSpecialties': 'Specialties · {n}', 'admin.specialtyTitle': 'Specialties', 'admin.specialtyLede': 'Every specialty and where it stands. Opening one publishes its logbook version and makes it assignable, so trainees can request it.',
     'admin.specialtyOpen': 'Open to trainees', 'admin.specialtyOpenConfirm': 'Open {specialty} to trainees? Its logbook becomes requestable.',
     'admin.specialtyOpened': '{specialty} is open to trainees.', 'admin.specialtyOpenFailed': 'The specialty was not opened. Try again.',
@@ -698,6 +734,8 @@ const state = {
   adminRemove: null,
   reportSummary: null,
   adminMentors: null,
+  applications: null,
+  capacity: null,
   mentorDraft: null,
   hubInstance: null,
   publishable: null,
@@ -715,7 +753,9 @@ const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 // Latin digits in both languages: Arabic-Indic five and zero are hard to tell apart at 11px.
-const num = (value) => new Intl.NumberFormat('en-US').format(Number(value) || 0);
+// Arabic copy carries Arabic-Indic digits and English copy Western ones, so a sentence never
+// mixes 3 with ١٠. Dates go through the same rule.
+const num = (value) => new Intl.NumberFormat(state.lang === 'ar' ? 'ar-EG' : 'en-US').format(Number(value) || 0);
 const relativeTime = (iso) => {
   if (!iso) return '';
   const diff = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
@@ -2234,6 +2274,207 @@ async function openSpecialty(specialtyId, button) {
   }
 }
 
+/* -------------------------------------------------------------- applicants */
+
+// The queue reads as a list of people in order, not a table: on a phone a five-column table
+// is unreadable, and the only decision on each row is a position and a yes or no.
+const APPLICANT_STATE = {
+  UNDER_REVIEW: ['chip--wait', 'admin.appUnderReview'],
+  WAITING: ['chip--soft', 'admin.appWaitingStatus'],
+  OFFERED: ['chip--ok', 'admin.appOffered'],
+  ACCEPTED: ['chip--ok', 'admin.appAccepted'],
+  DECLINED: ['chip--soft', 'admin.appDeclined'],
+  EXPIRED: ['chip--soft', 'admin.appExpired']
+};
+
+function applicantWhen(value) {
+  if (!value) return '';
+  const stamp = new Date(value);
+  if (Number.isNaN(stamp.getTime())) return '';
+  return new Intl.DateTimeFormat(state.lang === 'ar' ? 'ar-EG' : 'en-GB', {
+    day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+  }).format(stamp);
+}
+
+const applicantSpecialty = (row) => (state.lang === 'ar'
+  ? (row.specialty_ar || row.specialty_en || '')
+  : (row.specialty_en || row.specialty_ar || ''));
+
+function applyApplicationPayload(payload) {
+  if (!payload || typeof payload !== 'object') return;
+  state.applications = Array.isArray(payload.applications) ? payload.applications : [];
+  state.capacity = Array.isArray(payload.capacity) ? payload.capacity : [];
+}
+
+async function loadApplications() {
+  if (demo) return; // demo rows are fixtures in loadAdminData
+  const { data, error } = await supabase.rpc('admin_list_applications');
+  if (error) {
+    state.adminError = friendlyError(error, 'admin.loadFailed');
+    state.applications = null;
+    state.capacity = null;
+    return;
+  }
+  state.adminError = null;
+  applyApplicationPayload(data);
+}
+
+function applicantCard(row) {
+  const state_ = APPLICANT_STATE[row.status] || APPLICANT_STATE.UNDER_REVIEW;
+  const waiting = row.waiting_position ? `<p class="sub">${esc(t('admin.appWaiting', { n: num(row.waiting_position) }))}</p>` : '';
+  const offer = row.status === 'OFFERED' && row.offer_expires_at
+    ? `<p class="sub">${esc(t('admin.appOfferUntil', { when: applicantWhen(row.offer_expires_at) }))}</p>` : '';
+  const mentor = row.mentor ? `<p class="sub">${esc(t('admin.appMentor', { mentor: row.mentor }))}</p>` : '';
+  const decided = row.status === 'ACCEPTED' || row.status === 'DECLINED';
+  return `<section class="card" style="margin-top:12px">
+      <div class="row"><h2>${esc(row.full_name || row.email || '')}</h2><span class="chip ${state_[0]}">${esc(t(state_[1]))}</span></div>
+      <p class="sub" dir="ltr" style="text-align:start">${esc(row.email || '')}${row.phone ? ` · ${esc(row.phone)}` : ''}</p>
+      <p class="sub">${esc(applicantSpecialty(row))}</p>
+      ${waiting}${offer}${mentor}
+      <p class="sub">${esc(t('admin.appSubmitted', { when: applicantWhen(row.submitted_at) }))}</p>
+      ${row.note ? `<p class="sub" style="unicode-bidi:plaintext;margin-top:6px">${esc(row.note)}</p>` : ''}
+      <div class="field" style="margin-top:12px">
+        <label class="label" for="rank-${esc(row.id)}">${esc(t('admin.appPosition'))}</label>
+        <div class="row" style="gap:8px;align-items:center">
+          <input class="input" id="rank-${esc(row.id)}" name="rank-${esc(row.id)}" type="number" inputmode="numeric" min="1" step="1" value="${esc(String(row.rank_position || 1))}" style="max-width:110px">
+          <button class="btn btn-sm" type="button" data-app-rank="${esc(row.id)}">${esc(t('admin.appSaveRank'))}</button>
+        </div>
+      </div>
+      ${decided ? '' : `<div class="req-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-app-accept="${esc(row.id)}">${esc(t('admin.appAccept'))}</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-app-decline="${esc(row.id)}">${esc(t('admin.appDecline'))}</button>
+      </div>`}
+    </section>`;
+}
+
+function capacityCard() {
+  const rows = state.capacity || [];
+  const editable = can('MANAGE_DOCTORS');
+  const lines = rows.length
+    ? rows.map((row) => `<div class="row" style="margin-top:10px;gap:8px;align-items:flex-end">
+        <div style="flex:1 1 auto">
+          <p class="sub">${esc(applicantSpecialty(row))} · ${esc(row.mentor || '')}</p>
+          <p class="sub">${esc(t('admin.capacityTaken', { taken: num(row.taken || 0), seats: num(row.seats || 0) }))}</p>
+        </div>
+        ${editable ? `<input class="input" type="number" inputmode="numeric" min="0" max="500" step="1" value="${esc(String(row.seats || 0))}" data-capacity-seats="${esc(row.mentor_profile_id)}" data-capacity-specialty="${esc(row.specialty_id)}" style="max-width:96px" aria-label="${esc(t('admin.capacitySeats'))}">
+        <button class="btn btn-sm" type="button" data-capacity-save>${esc(t('admin.capacitySave'))}</button>` : ''}
+      </div>`).join('')
+    : `<p class="sub" style="margin-top:10px">${esc(t('admin.capacityNone'))}</p>`;
+  const mentors = (state.adminMentors || []).filter((row) => row.profile_status !== 'REJECTED');
+  const add = editable && mentors.length
+    ? `<div class="field" style="margin-top:14px">
+        <label class="label" for="capacity-specialty">${esc(t('admin.capacitySpecialty'))}</label>
+        <select class="input" id="capacity-specialty" name="capacity-specialty">
+          ${(state.catalogue || []).map((item) => `<option value="${esc(item.id)}">${esc(specialtyName(item))}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label class="label" for="capacity-mentor">${esc(t('admin.capacityMentor'))}</label>
+        <select class="input" id="capacity-mentor" name="capacity-mentor">
+          ${mentors.map((row) => `<option value="${esc(row.profile_id)}">${esc(mentorName(row))}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label class="label" for="capacity-seats">${esc(t('admin.capacitySeats'))}</label>
+        <div class="row" style="gap:8px;align-items:center">
+          <input class="input" id="capacity-seats" name="capacity-seats" type="number" inputmode="numeric" min="0" max="500" step="1" value="0" style="max-width:110px">
+          <button class="btn btn-sm" type="button" data-capacity-add>${esc(t('admin.capacityAdd'))}</button>
+        </div>
+      </div>` : '';
+  return `<section class="card" style="margin-top:12px">
+      <h2>${esc(t('admin.capacityTitle'))}</h2>
+      <p class="sub" style="margin-top:6px">${esc(t('admin.capacityLede'))}</p>
+      ${lines}
+      ${add}
+    </section>`;
+}
+
+function applicantsList() {
+  const rows = state.applications || [];
+  if (!rows.length) {
+    return emptyState({ icon: ICON.inbox, title: t('admin.appEmptyTitle'), hint: t('admin.appEmptyHint') });
+  }
+  const bySpecialty = new Map();
+  rows.forEach((row) => {
+    const key = row.specialty_id || row.specialty_slug || '';
+    if (!bySpecialty.has(key)) bySpecialty.set(key, []);
+    bySpecialty.get(key).push(row);
+  });
+  const groups = [...bySpecialty.values()].map((list) => {
+    const ordered = list.slice().sort((a, b) => (a.rank_position || 0) - (b.rank_position || 0));
+    return `<h3 class="sub" style="margin-top:18px;font-weight:600">${esc(applicantSpecialty(ordered[0]))}</h3>${ordered.map(applicantCard).join('')}`;
+  }).join('');
+  // The queue comes first: it is what the owner opens this tab for. Capacity sits under it,
+  // because it is set once and then left alone.
+  return groups + capacityCard();
+}
+
+async function withBusyButton(button, work) {
+  const idle = button.innerHTML;
+  button.disabled = true;
+  button.textContent = t('common.busy');
+  try {
+    await work();
+  } finally {
+    button.disabled = false;
+    button.innerHTML = idle;
+  }
+}
+
+async function decideApplicant(id, decision, button) {
+  const row = (state.applications || []).find((item) => item.id === id);
+  const name = row ? (row.full_name || row.email || '') : '';
+  const confirmKey = decision === 'ACCEPT' ? 'admin.appAcceptConfirm' : 'admin.appDeclineConfirm';
+  if (!window.confirm(t(confirmKey, { name }))) return;
+  await withBusyButton(button, async () => {
+    try {
+      if (demo) { notice(t(decision === 'ACCEPT' ? 'admin.appAcceptDone' : 'admin.appDeclineDone'), 'ok'); return; }
+      const { data, error } = await supabase.rpc('admin_decide_application', { p_id: id, p_decision: decision, p_mentor: null });
+      if (error) throw error;
+      applyApplicationPayload(data);
+      notice(t(decision === 'ACCEPT' ? 'admin.appAcceptDone' : 'admin.appDeclineDone'), 'ok');
+    } catch (error) {
+      notice(friendlyError(error, 'admin.appFailed'), 'error');
+    }
+    await renderAdmin();
+  });
+}
+
+async function saveApplicantRank(id, button) {
+  const field = document.getElementById(`rank-${id}`);
+  const position = Number(field ? field.value : 0);
+  if (!Number.isFinite(position) || position < 1) return;
+  await withBusyButton(button, async () => {
+    try {
+      if (demo) { notice(t('admin.appRankSaved'), 'ok'); return; }
+      const { data, error } = await supabase.rpc('admin_set_application_rank', { p_id: id, p_position: Math.round(position) });
+      if (error) throw error;
+      applyApplicationPayload(data);
+      notice(t('admin.appRankSaved'), 'ok');
+    } catch (error) {
+      notice(friendlyError(error, 'admin.appFailed'), 'error');
+    }
+    await renderAdmin();
+  });
+}
+
+async function saveCapacity(mentorId, specialtyId, seats, button) {
+  await withBusyButton(button, async () => {
+    try {
+      if (demo) { notice(t('admin.capacitySaved'), 'ok'); return; }
+      const { data, error } = await supabase.rpc('admin_set_mentor_capacity', {
+        p_mentor: mentorId, p_specialty: specialtyId, p_seats: Math.max(0, Math.round(seats))
+      });
+      if (error) throw error;
+      applyApplicationPayload(data);
+      notice(t('admin.capacitySaved'), 'ok');
+    } catch (error) {
+      notice(friendlyError(error, 'admin.capacityFailed'), 'error');
+    }
+    await renderAdmin();
+  });
+}
+
 async function renderAdmin() {
   state.route = 'admin';
   state.profileId = null;
@@ -2248,10 +2489,18 @@ async function renderAdmin() {
   // way; this only stops the page from offering a door that opens onto nothing.
   const allowedTabs = [
     ...(canAny(['APPROVE_REQUESTS', 'VIEW_REPORTS']) ? ['queue', 'cards', 'approved'] : []),
-    ...(canAny(['MANAGE_ENROLLMENTS', 'VIEW_REPORTS']) ? ['catalogue'] : [])
+    ...(canAny(['MANAGE_ENROLLMENTS', 'VIEW_REPORTS']) ? ['catalogue'] : []),
+    ...(can('APPROVE_REQUESTS') ? ['applicants'] : [])
   ];
   const activeTab = allowedTabs.includes(state.adminTab) ? state.adminTab : (allowedTabs[0] || null);
   state.adminTab = activeTab;
+
+  if (activeTab === 'applicants') {
+    // Read on demand: the queue is its own table, and an admin who never opens this tab
+    // should not pay for the read on every visit to the admin area.
+    if (state.applications === null) await loadApplications();
+    if (can('MANAGE_DOCTORS') && state.adminMentors === null) await loadMentors();
+  }
 
   if (!activeTab) {
     shell(`
@@ -2266,8 +2515,8 @@ async function renderAdmin() {
 
   shell(`
     <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
-    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : t('admin.title'))}</h1>
-    <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : t('admin.lede'))}</p>
+    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : state.adminTab === 'applicants' ? t('admin.applicantsTitle') : t('admin.title'))}</h1>
+    <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'applicants' ? t('admin.applicantsLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : t('admin.lede'))}</p>
     <div class="admin-links">
       ${canAny(['MANAGE_DOCTORS', 'VIEW_REPORTS']) ? `<button class="btn btn-ghost btn-sm" type="button" data-open-mentors>${esc(t('admin.mentorsLink'))}</button>` : ''}
       ${can('VIEW_REPORTS') ? `<button class="btn btn-ghost btn-sm" type="button" data-open-reports>${esc(t('admin.reportsLink'))}</button>` : ''}
@@ -2280,10 +2529,12 @@ async function renderAdmin() {
       ${allowedTabs.includes('cards') ? `<button class="tab ${state.adminTab === 'cards' ? 'is-active' : ''}" type="button" data-tab="cards">${esc(t('admin.tabCards', { n: num(cardCount) }))}</button>` : ''}
       ${allowedTabs.includes('approved') ? `<button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>` : ''}
       ${allowedTabs.includes('catalogue') ? `<button class="tab ${state.adminTab === 'catalogue' ? 'is-active' : ''}" type="button" data-tab="catalogue">${esc(t('admin.tabSpecialties', { n: num(state.catalogue.filter((row) => !isSpecialtyOpen(row)).length) }))}</button>` : ''}
+      ${allowedTabs.includes('applicants') ? `<button class="tab ${state.adminTab === 'applicants' ? 'is-active' : ''}" type="button" data-tab="applicants">${esc(t('admin.tabApplicants', { n: num((state.applications || []).filter((row) => row.status === 'UNDER_REVIEW' || row.status === 'WAITING').length) }))}</button>` : ''}
     </div>
 
     ${state.waFollowUp ? waFollowUpCard() : ''}
-    ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'cards' ? cardsList()
+    ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'applicants' ? applicantsList()
+      : state.adminTab === 'cards' ? cardsList()
       : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? list.map((entry) => (state.adminTab === 'queue' ? traineeRequestCard(entry) : traineeRow(entry))).join('')
       : emptyState(state.adminTab === 'queue'
         ? {
@@ -2389,6 +2640,31 @@ async function renderTraineeProfile() {
 }
 
 function bindAdminEvents() {
+  document.querySelectorAll('[data-app-accept]').forEach((button) => {
+    button.addEventListener('click', () => decideApplicant(button.dataset.appAccept, 'ACCEPT', button));
+  });
+  document.querySelectorAll('[data-app-decline]').forEach((button) => {
+    button.addEventListener('click', () => decideApplicant(button.dataset.appDecline, 'DECLINE', button));
+  });
+  document.querySelectorAll('[data-app-rank]').forEach((button) => {
+    button.addEventListener('click', () => saveApplicantRank(button.dataset.appRank, button));
+  });
+  document.querySelectorAll('[data-capacity-save]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const field = button.parentElement.querySelector('[data-capacity-seats]');
+      if (!field) return;
+      saveCapacity(field.dataset.capacitySeats, field.dataset.capacitySpecialty, Number(field.value), button);
+    });
+  });
+  document.querySelectorAll('[data-capacity-add]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const mentor = document.getElementById('capacity-mentor');
+      const specialty = document.getElementById('capacity-specialty');
+      const seats = document.getElementById('capacity-seats');
+      if (!mentor || !specialty || !seats) return;
+      saveCapacity(mentor.value, specialty.value, Number(seats.value), button);
+    });
+  });
   document.querySelectorAll('[data-tab]').forEach((button) => {
     button.addEventListener('click', async () => {
       state.adminTab = button.dataset.tab;
@@ -3508,6 +3784,8 @@ async function loadAdminData() {
     const pedsurg = { name_ar: 'جراحة الأطفال', name_en: 'Pediatric Surgery' };
     const ortho = { name_ar: 'جراحة العظام', name_en: 'Orthopedics' };
     const gs = { name_ar: 'الجراحة العامة', name_en: 'General Surgery' };
+    const ortho2 = { id: 'demo-ortho', slug: 'ortho', name_ar: 'جراحة العظام', name_en: 'Orthopedics' };
+    const oph = { id: 'demo-oph', slug: 'oph', name_ar: 'طب العيون', name_en: 'Ophthalmology' };
     state.queue = [
       row('q1', 'REQUESTED', 'demo-tp-1', obgyn, 'demo-obgyn', mohamed, mohamedTrainee, mohamedDocs, { requested_at: new Date(Date.now() - 4 * 3600e3).toISOString() }),
       row('q1b', 'REQUESTED', 'demo-tp-1', cardio, 'demo-cardio', mohamed, mohamedTrainee, mohamedDocs, { requested_at: new Date(Date.now() - 2 * 3600e3).toISOString() }),
@@ -3516,6 +3794,27 @@ async function loadAdminData() {
       row('q4', 'APPROVED', 'demo-tp-4', gs, 'demo-gs', mona, monaTrainee, [], { requested_at: new Date(Date.now() - 80 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 70 * 3600e3).toISOString(), enrollment_id: 'demo-enr-4' }),
       row('q4b', 'APPROVED', 'demo-tp-4', cardio, 'demo-cardio', mona, monaTrainee, [], { requested_at: new Date(Date.now() - 50 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 40 * 3600e3).toISOString(), enrollment_id: 'demo-enr-5' }),
       row('q4c', 'REJECTED', 'demo-tp-4', pedsurg, 'demo-pedsurg', mona, monaTrainee, [], { requested_at: new Date(Date.now() - 44 * 3600e3).toISOString(), decided_at: new Date(Date.now() - 20 * 3600e3).toISOString(), decision_note: 'التخصص ممتلئ حاليًا، ونفتحه لك في الدفعة القادمة.' })
+    ];
+    // The applicants queue: two specialties, one full mentor with a waiting list, one seat
+    // about to be offered. Enough shapes to see every chip and both states of a row.
+    const applicant = (id, name, email, phone, status, rank, specialty, submitted, extra = {}) => ({
+      id, full_name: name, email, phone, note: null, status, rank_position: rank, waiting_position: null,
+      submitted_at: submitted, offer_expires_at: null, mentor: null,
+      specialty_id: specialty.id, specialty_slug: specialty.slug,
+      specialty_ar: specialty.name_ar, specialty_en: specialty.name_en, ...extra
+    });
+    const hoursAgo = (n) => new Date(Date.now() - n * 3600e3).toISOString();
+    state.applications = [
+      applicant('app-1', 'ياسمين محمود', 'yasmin@example.com', '01011112222', 'ACCEPTED', 1, ortho2, hoursAgo(72), { mentor: 'د. إبراهيم مندور' }),
+      applicant('app-2', 'كريم السيد', 'karim@example.com', '01022223333', 'ACCEPTED', 2, ortho2, hoursAgo(70), { mentor: 'د. إبراهيم مندور' }),
+      applicant('app-3', 'نورهان علي', 'nourhan@example.com', '01033334444', 'OFFERED', 3, ortho2, hoursAgo(52), { waiting_position: 1, offer_expires_at: hoursAgo(-41), mentor: 'د. إبراهيم مندور' }),
+      applicant('app-4', 'عمر حسن', 'omar@example.com', '01044445555', 'WAITING', 4, ortho2, hoursAgo(30), { waiting_position: 2 }),
+      applicant('app-5', 'سلمى فؤاد', 'salma@example.com', '01055556666', 'WAITING', 5, ortho2, hoursAgo(6), { waiting_position: 3, note: 'أرغب في التدريب خلال الإجازة الصيفية.' }),
+      applicant('app-6', 'أحمد فتحي', 'ahmedf@example.com', '01066667777', 'UNDER_REVIEW', 1, oph, hoursAgo(4))
+    ];
+    state.capacity = [
+      { mentor_profile_id: 'demo-m1', mentor: 'د. إبراهيم مندور', specialty_id: 'demo-ortho', specialty_slug: 'ortho', specialty_ar: 'جراحة العظام', specialty_en: 'Orthopedics', seats: 2, taken: 2, free: 0 },
+      { mentor_profile_id: 'demo-m2', mentor: 'د. عبد المنعم الحصي', specialty_id: 'demo-oph', specialty_slug: 'oph', specialty_ar: 'طب العيون', specialty_en: 'Ophthalmology', seats: 3, taken: 0, free: 3 }
     ];
     state.trainees = groupTrainees(state.queue);
     return;
@@ -3670,11 +3969,11 @@ async function boot() {
       state.adminPermissions = {
         is_admin: true,
         is_owner: demoRole !== 'admin',
-        permissions: demoRole === 'admin' ? ['APPROVE_REQUESTS', 'VIEW_REPORTS'] : PERMISSIONS.map((permission) => permission.key)
+        permissions: demoRole === 'admin' ? ['APPROVE_REQUESTS', 'VIEW_REPORTS'] : [...PERMISSIONS]
       };
       await loadAdminData();
       const tab = params.get('tab');
-      state.adminTab = tab === 'catalogue' ? 'catalogue' : tab === 'trainees' ? 'approved' : state.adminTab;
+      state.adminTab = tab === 'catalogue' ? 'catalogue' : tab === 'trainees' ? 'approved' : tab === 'applicants' ? 'applicants' : state.adminTab;
       state.demoExpand = params.get('expand') || '';
       if (params.get('page') === 'admins') { state.route = 'admins'; return renderAdmins(); }
       if (params.get('page') === 'reports') { state.route = 'reports'; return renderReports(); }

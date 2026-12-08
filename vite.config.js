@@ -19,7 +19,8 @@ export default defineConfig({
       input: {
         portal: resolve(__dirname, 'index.html'),
         workspace: resolve(__dirname, 'workspace.html'),
-        verify: resolve(__dirname, 'verify.html')
+        verify: resolve(__dirname, 'verify.html'),
+        apply: resolve(__dirname, 'apply.html')
       }
     }
   }
