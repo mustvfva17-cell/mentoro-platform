@@ -215,24 +215,25 @@ Checked in the repo, not from memory. The current Mentoro logbook runtime is
 `public/logbooks/<specialty>/flow.js` (block starting at the comment "MENTORO Progress: roadmap
 linkage, minimum counts, mentor sign-off and the rotation summary", line ~510).
 
-- **(a) Mentor sign-off per skill: implemented.** `flow.js` carries the sign-off logic and the
-  mentor review path; the rotation view reads the mentor's decision and note. Present in 25 of the
-  29 runtime directories.
+- **(a) Mentor sign-off per skill: implemented.** Carried by the MENTORO Progress block; the
+  rotation view reads the mentor's decision and note. Present in every Mentoro runtime, including
+  the three single-file ones (general-surgery, medical-oncology, pediatrics) where the block is
+  inlined in `index.html` under `<script id="mentoro-flow-js">`.
 - **(b) End-of-rotation summary: implemented.** Same `flow.js`, "Rotation summary" view plus the
   "Request final evaluation" flow (`flow.js:639-661`), reachable from the logbook sidebar.
 - **(c) Cross-specialty portfolio: NOT implemented.** Nothing aggregates a trainee's work across
   specialties. The only mentions of "portfolio" are the sentence "Print or save this page as PDF for
   your portfolio" in the rotation summary intro, and the portal's "All logbooks" list, which is a
   list of separate logbooks, not a portfolio.
-- **Caveat on (a) and (b):** four specialties still run the older static flow and have neither:
-  `general-surgery`, `medical-oncology`, `pediatrics`, `ophthalmology`. They are the ones whose
-  `flow.js` has no sign-off block. Those four need the Mentoro runtime before the features exist for
-  their trainees.
+- **Caveat on (a) and (b):** one runtime has neither feature. `ophthalmology` runs the older
+  college flow (`public/logbooks/ophthalmology/index.html` + `app.js` + `flow.js`, registered as
+  `/logbooks/ophthalmology/index.html`); its `flow.js` has a Roadmap view but no MENTORO Progress
+  block. `ophthalmology-student` does have it. That older runtime is the one behind his private
+  mentoro-ophthalmology.vercel.app copy, so moving it onto the Mentoro runtime needs his word.
 
-Priority order for the missing work, behind the intake queue:
-1. Cross-specialty portfolio (a real product gap, nothing exists).
-2. Move `general-surgery`, `medical-oncology`, `pediatrics`, `ophthalmology` onto the Mentoro runtime
-   so sign-off and the rotation summary exist for them too.
+Priority order for the missing work:
+1. Cross-specialty portfolio - the only item genuinely missing across the platform.
+2. `ophthalmology` onto the Mentoro runtime, pending his decision because it is his private copy.
 
 ### Not started this pass, and why
 
