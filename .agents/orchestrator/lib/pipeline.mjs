@@ -5,7 +5,7 @@
 
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { pickFor } from './catalog.mjs';
+import { candidatesFor } from './catalog.mjs';
 import { assertNoClinicalContent } from './guard.mjs';
 import { applyChanges, revertChanges, summarizeChanges, touchedPaths, readRegion } from './edits.mjs';
 import { runVerification, defaultCommands } from './verify.mjs';
@@ -126,18 +126,37 @@ export async function orchestrate({
   const guard = assertNoClinicalContent({ task, contexts, allowClinical });
   record({ event: 'guard', allowed: guard.allowed, override: guard.override });
 
+  // A model that is out of quota or at capacity for this run is not asked again: the next
+  // candidate for the same role takes over. That is what keeps a run alive when Gemini's daily
+  // cap runs out or a Groq model is rate limited.
+  const deadModels = new Set();
+  async function callRole(role, { exclude = [], messages, maxTokens = 1200, json = true, label = '' } = {}) {
+    const failures = [];
+    for (const model of candidatesFor(role, { exclude })) {
+      if (deadModels.has(model.id)) continue;
+      try {
+        const reply = await chat({ model: model.id, provider: model.provider, messages, maxTokens, json, label });
+        calls.push({ role, model: model.id, usage: reply.usage, latencyMs: reply.latencyMs, attempts: reply.attempts });
+        return { reply, model };
+      } catch (error) {
+        failures.push(`${model.id}: ${error.message}`);
+        if (/quota|\b429\b|\b503\b|unavailable|exhausted/i.test(error.message)) deadModels.add(model.id);
+        record({ event: 'model-failed', role, model: model.id, error: error.message.slice(0, 300) });
+      }
+    }
+    throw new Error(`no ${role} model answered (${failures.join(' | ') || 'no candidate left'})`);
+  }
+
   // ---- plan --------------------------------------------------------------
-  const planner = pickFor('planner');
   let plan;
   try {
-    const reply = await chat({
-      model: planner.id,
+    const { reply, model } = await callRole('planner', {
       messages: plannerPrompt({ task, mode: 'code', repoNotes: '', contexts }),
       maxTokens: 1400,
       json: false,
       label: 'plan',
     });
-    calls.push({ role: 'planner', model: planner.id, usage: reply.usage, latencyMs: reply.latencyMs, attempts: reply.attempts });
+    record({ event: 'model', role: 'planner', model: model.id });
     plan = parsePlan(reply.text, task);
     record({ event: 'plan', goal: plan.goal, steps: plan.steps.length, mode: plan.mode });
   } catch (error) {
@@ -153,9 +172,8 @@ export async function orchestrate({
   // ---- implement / review / verify ---------------------------------------
   let workingContexts = contexts;
   for (const step of plan.steps) {
-    const implementer = pickFor('implementer');
-    const reviewer = pickFor('reviewer', { exclude: [implementer.id] });
-    const stepRecord = { id: step.id, title: step.title, implementer: implementer.id, reviewer: reviewer.id, status: 'pending', rounds: [] };
+    const authors = new Set();
+    const stepRecord = { id: step.id, title: step.title, implementer: null, reviewer: null, status: 'pending', rounds: [] };
 
     let critique = '';
     let applied = null;
@@ -164,19 +182,20 @@ export async function orchestrate({
     for (let round = 1; round <= Math.max(1, maxReviewRounds); round += 1) {
       let reply;
       try {
-        reply = await chat({
-          model: implementer.id,
+        const served = await callRole('implementer', {
           messages: implementerPrompt({ task, step, contexts: workingContexts, critique }),
           maxTokens: 2000,
           json: true,
           label: `implement:${step.id}:r${round}`,
         });
+        reply = served.reply;
+        authors.add(served.model.id);
+        stepRecord.implementer = served.model.id;
       } catch (error) {
         stepRecord.rounds.push({ round, stage: 'implement', error: error.message });
         stepRecord.status = 'failed';
         break;
       }
-      calls.push({ role: 'implementer', model: implementer.id, usage: reply.usage, latencyMs: reply.latencyMs, attempts: reply.attempts });
       let payload;
       try {
         payload = extractJson(reply.text);
@@ -223,15 +242,15 @@ export async function orchestrate({
       let reviewVerdict = 'pass';
       let reviewPayload = { verdict: 'pass', blocking: [], non_blocking: [] };
       try {
-        const reviewReply = await chat({
-          model: reviewer.id,
+        const served = await callRole('reviewer', {
+          exclude: [...authors],
           messages: reviewerPrompt({ task, step, diff, contexts: workingContexts, afterContexts }),
           maxTokens: 900,
           json: true,
           label: `review:${step.id}:r${round}`,
         });
-        calls.push({ role: 'reviewer', model: reviewer.id, usage: reviewReply.usage, latencyMs: reviewReply.latencyMs, attempts: reviewReply.attempts });
-        reviewPayload = extractJson(reviewReply.text);
+        stepRecord.reviewer = served.model.id;
+        reviewPayload = extractJson(served.reply.text);
         reviewVerdict = reviewPayload.verdict === 'revise' ? 'revise' : 'pass';
       } catch (error) {
         record({ event: 'review-skipped', step: step.id, error: error.message });
@@ -282,23 +301,20 @@ export async function orchestrate({
         const failure = verification.commands.find((item) => !item.ok);
         let instruction = '';
         try {
-          const diagnosis = await chat({
-            model: pickFor('verifier').id,
+          const diagnosis = await callRole('verifier', {
             messages: failureInterpreterPrompt({ command: failure.command, output: failure.tail, task }),
             maxTokens: 500,
             json: true,
             label: `diagnose:${repair}`,
           });
-          calls.push({ role: 'verifier', model: pickFor('verifier').id, usage: diagnosis.usage, latencyMs: diagnosis.latencyMs, attempts: diagnosis.attempts });
-          instruction = extractJson(diagnosis.text).fix_instructions || '';
+          instruction = extractJson(diagnosis.reply.text).fix_instructions || '';
         } catch (error) {
           record({ event: 'diagnosis-skipped', error: error.message });
         }
         const step = plan.steps[0];
         workingContexts = refreshContexts(repoRoot, contexts);
         try {
-          const reply = await chat({
-            model: pickFor('implementer').id,
+          const served = await callRole('implementer', {
             messages: implementerPrompt({
               task, step, contexts: workingContexts, critique: '', verifyFailure: `${failure.command}\n${failure.tail}\n\n${instruction}`,
             }),
@@ -306,8 +322,7 @@ export async function orchestrate({
             json: true,
             label: `repair:${repair}`,
           });
-          calls.push({ role: 'implementer', model: pickFor('implementer').id, usage: reply.usage, latencyMs: reply.latencyMs, attempts: reply.attempts });
-          const payload = extractJson(reply.text);
+          const payload = extractJson(served.reply.text);
           const applied = applyChanges(repoRoot, payload);
           touched = [...new Set([...touched, ...touchedPaths(applied)])];
           results.push({ id: `repair-${repair}`, title: 'verifier-driven repair', status: 'accepted', rounds: [{ round: repair, stage: 'repair', diff: summarizeChanges(applied) }] });
@@ -331,14 +346,12 @@ export async function orchestrate({
   let summary = '';
   if (!dryRun && ok) {
     try {
-      const synth = pickFor('synth');
-      const reply = await chat({
-        model: synth.id,
+      const { reply } = await callRole('synth', {
         messages: synthPrompt({ task, plan, steps: results, verification, answers }),
         maxTokens: 400,
+        json: false,
         label: 'synth',
       });
-      calls.push({ role: 'synth', model: synth.id, usage: reply.usage, latencyMs: reply.latencyMs, attempts: reply.attempts });
       summary = reply.text.trim();
     } catch (error) {
       record({ event: 'synth-skipped', error: error.message });

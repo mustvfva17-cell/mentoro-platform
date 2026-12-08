@@ -1,7 +1,9 @@
 // Which model does which job, and in what order we fall back when one is out of budget.
 //
-// Checked against the live Groq model list on 2026-12-08: openai/gpt-oss-120b,
-// openai/gpt-oss-20b, openai/gpt-oss-safeguard-20b, qwen/qwen3.8-27b, allam-2-7b.
+// Checked live on 2026-12-08. Gemini (free tier, owner project): gemini-3.5-flash-lite answers;
+// gemini-4-hydrogen and gemini-3.8-flash are at capacity (503); every other text model has no free
+// quota (429). Groq: openai/gpt-oss-120b, openai/gpt-oss-20b, openai/gpt-oss-safeguard-20b,
+// qwen/qwen3.8-27b, allam-2-7b.
 // `node .agents/orchestrator/orchestrate.mjs --models` re-checks this list against the provider
 // and prints which catalog entries actually answer today.
 //
@@ -12,6 +14,20 @@
 //   - every role has at least two candidates so one rate-limited model cannot stall a run.
 
 export const CATALOG = [
+  {
+    id: 'gemini-3.5-flash-lite',
+    provider: 'gemini',
+    roles: ['planner', 'reviewer', 'synth'],
+    strength: 4,
+    notes: 'Free tier 15 RPM / 250K TPM / 500 RPD on the owner project. Best free planner and reviewer.',
+  },
+  {
+    id: 'gemini-4-hydrogen',
+    provider: 'gemini',
+    roles: ['reviewer', 'planner'],
+    strength: 3,
+    notes: 'Stronger Gemini, but only 20 requests a day on the free tier and often at capacity (503).',
+  },
   {
     id: 'openai/gpt-oss-120b',
     provider: 'groq',

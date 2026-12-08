@@ -51,11 +51,12 @@ node .agents/orchestrator/orchestrate.mjs \
   --task "..." --context src/portal/main.js:1-40 --verify "npm run check:contracts"
 ```
 
-The key comes from the vault. If `--models` says `no key`, the vault item needs sandbox use
-allowed once by the owner:
+The keys come from the vault: Gemini for the planner and reviewer, Groq for the implementer and
+verifier. If `--models` says `no key`, the vault item needs sandbox use allowed once by the owner:
 
 ```bash
 tools vault write-file --name "Groq API key muse-fcc-2" --key password --return-channel whatsapp
+tools vault write-file --name "Gemini API key (AI Studio, mentoro-orchestrator)" --key password --return-channel whatsapp
 ```
 
 ## What a good run looks like

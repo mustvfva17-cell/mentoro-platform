@@ -34,8 +34,9 @@ model with its own job, and he sees only the final result. Built and documented 
 `feat/orchestration`.
 
 - `.agents/orchestrator/` is a zero-dependency Node CLI: planner, implementer, reviewer and
-  verifier roles, one model each, on the free Groq tier. `node .agents/orchestrator/orchestrate.mjs
-  --models` prints the inventory.
+  verifier roles, one model each, on two free providers. Gemini (`gemini-3.5-flash-lite`, free
+  tier 15 RPM / 250K TPM / 500 RPD) plans and reviews; Groq (`qwen/qwen3.8-27b`) implements and
+  diagnoses. `node .agents/orchestrator/orchestrate.mjs --models` prints the inventory.
 - `.agents/ORCHESTRATION.md` is the rule for every future pass, `.agents/skills/orchestration/`
   is the short version an agent loads, and `npm run check:orchestrator` (in `check:contracts`)
   keeps the wiring honest in CI.

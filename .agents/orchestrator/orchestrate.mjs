@@ -126,7 +126,7 @@ async function printModels({ json }) {
   lines.push('');
   lines.push('Catalog');
   for (const model of catalog) {
-    const present = Object.entries(live).some(([, value]) => (value.models || []).includes(model.id));
+    const present = Object.entries(live).some(([, value]) => (value.models || []).some((id) => id.replace(/^models\//, '') === model.id));
     lines.push(`  ${present ? 'live' : '    '} ${model.id.padEnd(32)} ${model.roles.join(',').padEnd(42)} ${model.notes}`);
   }
   for (const [provider, value] of Object.entries(live)) {
@@ -134,7 +134,7 @@ async function printModels({ json }) {
     lines.push(`${provider}: HTTP ${value.status}, ${(value.models || []).length} models answer today`);
     if (value.error) lines.push(`  error: ${value.error}`);
     const known = new Set(catalog.map((model) => model.id));
-    const extra = (value.models || []).filter((id) => !known.has(id));
+    const extra = (value.models || []).map((id) => id.replace(/^models\//, '')).filter((id) => !known.has(id));
     if (extra.length) lines.push(`  other models: ${extra.join(', ')}`);
   }
   lines.push('');

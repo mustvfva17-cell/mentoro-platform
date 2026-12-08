@@ -54,20 +54,27 @@ Defined in `lib/catalog.mjs`, checked live with `--models`:
 
 | Role | Model order | Why |
 | --- | --- | --- |
-| planner | `openai/gpt-oss-120b` → `qwen/qwen3.8-27b` | strongest reasoning for splitting the work |
-| implementer | `qwen/qwen3.8-27b` → `openai/gpt-oss-20b` | most reliable at the exact-text edit contract |
-| reviewer | `openai/gpt-oss-120b` → `qwen/qwen3.8-27b` → `gpt-oss-safeguard-20b` | never the model that wrote the change |
+| planner | `gemini-3.5-flash-lite` → `gemini-4-hydrogen` → `openai/gpt-oss-120b` → `qwen/qwen3.8-27b` | Gemini splits the work into fewer, tighter steps and writes checks that can actually fail |
+| implementer | `qwen/qwen3.8-27b` → `openai/gpt-oss-20b` | most reliable at the exact-text edit contract, and Groq's token budget is the bigger one |
+| reviewer | `gemini-3.5-flash-lite` → `gemini-4-hydrogen` → `openai/gpt-oss-120b` → `qwen/qwen3.8-27b` → `gpt-oss-safeguard-20b` | never the model that wrote the change |
 | verifier (diagnosis) | `qwen/qwen3.8-27b` → `openai/gpt-oss-20b` | explains a failing check to the implementer |
-| synthesizer | `openai/gpt-oss-120b` | the report |
+| synthesizer | `gemini-3.5-flash-lite` → `openai/gpt-oss-120b` | the report |
 
 The reviewer is chosen with the implementer's model excluded, so a run always has at least two
-different models looking at the change.
+different models looking at the change. If a model runs out of quota or is at capacity, the next
+candidate for that role takes over and the failed model is not asked again for the rest of the run.
 
 ## Free-tier reality
 
+- Gemini free tier, on the owner's project, measured in AI Studio on 2026-12-08:
+  `gemini-3.5-flash-lite` 15 RPM / 250K TPM / 500 RPD, `gemini-4-hydrogen` 5 RPM / 250K TPM /
+  20 RPD, and every other text model 0 on this tier (`gemini-4-neon`, `gemini-3.8-flash` and the
+  rest answer 429). The 250K TPM ceiling is the roomiest free budget we have, which is why the
+  planner and reviewer live there.
 - Groq's free tier allows roughly 1000 requests and 8000 tokens a minute **per model**, so a run
   spreads work across models and waits for the reset the response headers report. 429s are
-  retried with that reset, up to five attempts.
+  retried with that reset, up to five attempts. An exhausted daily quota or a 503 is not retried:
+  the role moves to its next model.
 - `openai/gpt-oss-*` models spend tokens on reasoning before they answer. They are never asked
   for strict JSON mode (it fails with `json_validate_failed`); JSON is extracted from the reply
   instead.
@@ -77,7 +84,7 @@ different models looking at the change.
 
 Resolved in this order, and never printed, logged or committed:
 
-1. `GROQ_API_KEY` (or `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`)
+1. `GEMINI_API_KEY`, `GROQ_API_KEY` (or `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`)
 2. the file in `GROQ_API_KEY_FILE`
 3. a vault copy in `~/.vault/<slug>/password`
 
@@ -85,7 +92,11 @@ The vault copy only exists after the user allows sandbox use for that item:
 
 ```bash
 tools vault write-file --name "Groq API key muse-fcc-2" --key password --return-channel whatsapp
+tools vault write-file --name "Gemini API key (AI Studio, mentoro-orchestrator)" --key password --return-channel whatsapp
 ```
+
+The Gemini key is a free-tier key created in AI Studio on the owner's account, named
+`mentoro-orchestrator` so its usage can be seen and revoked on its own.
 
 `nvidia` and `openrouter` adapters are wired and idle: drop a key in and the same pipeline runs on
 them. No paid plan is used or needed.

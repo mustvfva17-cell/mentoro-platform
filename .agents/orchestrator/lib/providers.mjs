@@ -29,6 +29,19 @@ export const PROVIDERS = {
     // Free tier is per organisation, so a second key from the same account buys nothing.
     notes: 'Per-model request and token ceilings; resets inside a minute.',
   },
+  gemini: {
+    id: 'gemini',
+    label: 'Google Gemini API (free tier)',
+    // The OpenAI-compatible surface, so the same request builder serves every provider.
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
+    keyEnv: 'GEMINI_API_KEY',
+    keyFileEnv: 'GEMINI_API_KEY_FILE',
+    vaultPrefixes: ['gemini-api-key-'],
+    // Free tier on the owner's project (checked in AI Studio, 2026-12-08):
+    // gemini-3.5-flash-lite 15 RPM / 250K TPM / 500 RPD; gemini-4-hydrogen 5 RPM / 250K TPM / 20 RPD;
+    // every other text model is 0 on this tier.
+    notes: 'Per-day caps are low; planner and reviewer only.',
+  },
   nvidia: {
     id: 'nvidia',
     label: 'NVIDIA NIM (free trial credits)',
@@ -233,6 +246,12 @@ export function makeChat({ budget = new Budget(), log = () => {} } = {}) {
         useJson = false;
         lastError = new Error(`${model} failed JSON mode; retrying as text`);
         continue;
+      }
+      if (response.status === 429 && /quota|exceeded/i.test(raw)) {
+        throw new Error(`${model} HTTP 429: quota exhausted (${raw.slice(0, 160)})`);
+      }
+      if (response.status === 503) {
+        throw new Error(`${model} HTTP 503: model unavailable (${raw.slice(0, 160)})`);
       }
       if (response.status === 429 || response.status >= 500) {
         const retryAfter = parseDuration(response.headers.get('retry-after'))
