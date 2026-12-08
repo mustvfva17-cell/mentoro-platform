@@ -356,30 +356,3 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
   .shell--nav .actions { grid-template-columns: none; }
 }
 @media (min-width: 1280px) { .shell--nav { grid-template-columns: 272px minmax(0, 1fr); } }
-
-/* Administrators and reports ---------------------------------------------- */
-.admin-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.admin-links .btn { flex: 1 1 auto; }
-.perm-list { display: grid; }
-/* One permission per full-width row with its own sentence: readable on a phone without a
-   sideways scroll, and a screen reader announces the label and the explanation together. */
-.perm-row { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.perm-row:last-of-type { border-bottom: 0; }
-.perm-row input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--red); flex: 0 0 auto; }
-.perm-copy { display: grid; gap: 2px; min-width: 0; }
-.perm-copy b { font-size: var(--fs-3); font-weight: 600; color: var(--ink); }
-.perm-copy .sub { font-size: var(--fs-2); line-height: 1.6; }
-.perm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.remove-panel { margin-top: 14px; padding: 14px 12px; border: 1px solid #E3C9CD; border-radius: var(--r-sm); background: #FBF3F4; }
-.remove-panel h3 { font-size: var(--fs-4); margin-bottom: 6px; }
-.remove-panel .field { margin-top: 10px; }
-.activity-list { list-style: none; display: grid; gap: 12px; margin-top: 12px; }
-.activity-list li { display: grid; gap: 3px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.activity-list li:last-child { padding-bottom: 0; border-bottom: 0; }
-.activity-line { font-size: var(--fs-3); line-height: 1.6; }
-.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-.stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 12px; display: grid; gap: 4px; }
-.stat-value { font-size: var(--fs-7); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.stat-label { font-size: var(--fs-2); color: var(--muted); line-height: 1.5; }
-@media (min-width: 900px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
