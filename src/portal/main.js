@@ -753,7 +753,9 @@ const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 // Latin digits in both languages: Arabic-Indic five and zero are hard to tell apart at 11px.
-const num = (value) => new Intl.NumberFormat('en-US').format(Number(value) || 0);
+// Arabic copy carries Arabic-Indic digits and English copy Western ones, so a sentence never
+// mixes 3 with ١٠. Dates go through the same rule.
+const num = (value) => new Intl.NumberFormat(state.lang === 'ar' ? 'ar-EG' : 'en-US').format(Number(value) || 0);
 const relativeTime = (iso) => {
   if (!iso) return '';
   const diff = Math.round((Date.now() - new Date(iso).getTime()) / 1000);

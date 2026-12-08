@@ -125,7 +125,9 @@ const STRINGS = {
 const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
-const num = (value) => new Intl.NumberFormat('en-US').format(Number(value) || 0);
+// Arabic copy carries Arabic-Indic digits and English copy Western ones, in numbers and dates
+// alike, so a sentence never mixes 3 with ١٠.
+const num = (value) => new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US').format(Number(value) || 0);
 
 let lang = 'ar';
 try { lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ar'; } catch (error) { /* private mode */ }
