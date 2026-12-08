@@ -459,6 +459,87 @@ BEGIN
   END;
 END $$;
 
+-- ---------------------------------------------------------------------------
+-- 9. Capacity gates admission: no seat behind a specialty, nobody is admitted.
+-- ---------------------------------------------------------------------------
+RESET ROLE;
+
+INSERT INTO public.specialties (slug, name_en, name_ar)
+VALUES ('intake-walk-nocap', 'Walk No Capacity', 'تخصص بلا مقاعد');
+
+INSERT INTO public.intake_applications (full_name, email, specialty_id, status, rank_position, profile_id)
+SELECT 'No Capacity', 'nocap@applicant.test', s.id, 'UNDER_REVIEW', 1, (SELECT first_id FROM walk_ids)
+FROM public.specialties s WHERE s.slug = 'intake-walk-nocap';
+
+CREATE TEMP TABLE walk_nocap ON COMMIT DROP AS
+SELECT id AS app_id FROM public.intake_applications WHERE email = 'nocap@applicant.test';
+GRANT SELECT ON walk_nocap TO authenticated;
+
+SELECT set_config('request.jwt.claim.sub', (SELECT owner_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
+
+DO $$
+DECLARE
+  v_id uuid := (SELECT app_id FROM walk_nocap);
+BEGIN
+  BEGIN
+    PERFORM public.admin_decide_application(v_id, 'ACCEPT');
+    RAISE EXCEPTION 'FAILED step 9a: an accept went through with no seat capacity';
+  EXCEPTION WHEN SQLSTATE 'MR010' THEN
+    RAISE NOTICE 'PASS step 9a: accepting into a specialty with no seats is refused (MR010)';
+  END;
+END $$;
+
+RESET ROLE;
+
+-- 9b: a mentor who is not approved to train cannot hold seats, and their row stops counting.
+UPDATE public.mentor_profiles SET profile_status = 'PENDING_REVIEW'
+WHERE profile_id = (SELECT mentor_id FROM walk_ids);
+
+DO $$
+DECLARE v_configured boolean;
+BEGIN
+  SELECT app_private.intake_capacity_configured((SELECT specialty_id FROM walk_ids)) INTO v_configured;
+  IF v_configured THEN
+    RAISE EXCEPTION 'FAILED step 9b: a mentor pending review still counted as configured capacity';
+  END IF;
+  IF app_private.intake_has_free_seat((SELECT specialty_id FROM walk_ids)) THEN
+    RAISE EXCEPTION 'FAILED step 9b: a mentor pending review still reported a free seat';
+  END IF;
+  IF app_private.intake_next_mentor((SELECT specialty_id FROM walk_ids)) IS NOT NULL THEN
+    RAISE EXCEPTION 'FAILED step 9b: a mentor pending review was still offered an applicant';
+  END IF;
+  RAISE NOTICE 'PASS step 9b: seats held by a mentor pending review do not count';
+END $$;
+
+SELECT set_config('request.jwt.claim.sub', (SELECT owner_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
+
+DO $$
+BEGIN
+  BEGIN
+    PERFORM public.admin_set_mentor_capacity(
+      (SELECT mentor_id FROM walk_ids), (SELECT specialty_id FROM walk_ids), 2
+    );
+    RAISE EXCEPTION 'FAILED step 9c: seats were set for a mentor who is not approved to train';
+  EXCEPTION WHEN SQLSTATE 'MR011' THEN
+    RAISE NOTICE 'PASS step 9c: seats for a mentor who is not approved to train are refused (MR011)';
+  END;
+END $$;
+
+RESET ROLE;
+
+UPDATE public.mentor_profiles SET profile_status = 'APPROVED'
+WHERE profile_id = (SELECT mentor_id FROM walk_ids);
+
+DO $$
+BEGIN
+  IF NOT app_private.intake_capacity_configured((SELECT specialty_id FROM walk_ids)) THEN
+    RAISE EXCEPTION 'FAILED step 9d: an approved mentor with seats stopped counting';
+  END IF;
+  RAISE NOTICE 'PASS step 9d: an approved mentor with seats still counts as configured capacity';
+END $$;
+
 RESET ROLE;
 
 ROLLBACK;
