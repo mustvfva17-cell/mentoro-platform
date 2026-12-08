@@ -108,6 +108,8 @@ const STRINGS = {
     'admin.appNoCard': 'لا توجد بطاقة جامعية مرفوعة لهذا الحساب.',
     'admin.appViewCard': 'عرض الصورة',
     'admin.appDocUniversityId': 'البطاقة الجامعية', 'admin.appDocEnrollment': 'إثبات قيد', 'admin.appDocOther': 'مستند آخر',
+    'admin.appDocsCount': '{n} مستند',
+    'admin.appVerifyHint': 'قبول البطاقة الجامعية من هنا هو اللي بيحوّل حالة الحساب إلى موثّق، ورفضها بيرجّعها مرفوض.',
     'admin.appDocsHint': 'الصورة تُفتح بطلب موقّع لمدة دقيقة، ولا رابط دائم لها.',
     'admin.appDemoImage': 'صورة تجريبية في وضع العرض فقط.',
     'acct.PENDING_VERIFICATION': 'بانتظار التحقق', 'acct.VERIFIED': 'موثّق',
@@ -474,6 +476,8 @@ const STRINGS = {
     'admin.appNoCard': 'No university card uploaded for this account.',
     'admin.appViewCard': 'View image',
     'admin.appDocUniversityId': 'University card', 'admin.appDocEnrollment': 'Enrollment letter', 'admin.appDocOther': 'Other document',
+    'admin.appDocsCount': '{n} documents',
+    'admin.appVerifyHint': 'Approving the university card here is what marks the account verified; rejecting it marks it rejected.',
     'admin.appDocsHint': 'The image opens through a one-minute signed request; there is no permanent link.',
     'admin.appDemoImage': 'Placeholder image in demo mode only.',
     'acct.PENDING_VERIFICATION': 'Awaiting verification', 'acct.VERIFIED': 'Verified',
@@ -2446,13 +2450,23 @@ function applicantProfile(row) {
     row.waiting_position ? line(t('admin.appWaitingLabel'), String(row.waiting_position)) : '',
     row.offer_expires_at ? line(t('admin.appOfferLabel'), applicantWhen(row.offer_expires_at)) : ''
   ].filter(Boolean).join('');
+  // Approving the card is the act that marks the account verified, so it belongs here, next to
+  // the person, rather than in another tab.
+  const awaiting = ['PENDING_VERIFICATION', 'REJECTED'].includes(row.account_status);
+  const canReview = can('APPROVE_REQUESTS');
   const docRow = (doc) => {
     const kind = doc.document_type === 'UNIVERSITY_ID' ? t('admin.appDocUniversityId')
       : doc.document_type === 'ENROLLMENT_LETTER' ? t('admin.appDocEnrollment') : t('admin.appDocOther');
+    const review = doc.status === 'PENDING' && awaiting && canReview
+      ? `<span class="doc-buttons">
+          <button class="btn btn-ghost btn-sm" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(row.profile_id || '')}" data-decision="APPROVE">${esc(t('admin.docApprove'))}</button>
+          <button class="btn btn-ghost btn-sm btn-danger" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(row.profile_id || '')}" data-decision="REJECT">${esc(t('admin.docReject'))}</button>
+        </span>` : '';
     return `<div class="doc-line">
         <span class="doc-name">${esc(kind)}</span>
         <span class="sub">${esc(applicantWhen(doc.created_at))}</span>
         ${doc.object_path ? `<button class="btn btn-sm" type="button" data-doc-preview="${esc(doc.object_path)}">${esc(t('admin.appViewCard'))}</button>` : ''}
+        ${review}
       </div>`;
   };
   return `<button class="link-quiet" type="button" data-app-back style="margin-top:6px">← ${esc(t('admin.appBack'))}</button>
@@ -2475,11 +2489,11 @@ function applicantProfile(row) {
     </section>
 
     <section class="card" style="margin-top:12px">
-      <h2>${esc(t('admin.appDocsTitle'))}</h2>
+      <div class="row"><h2>${esc(t('admin.appDocsTitle'))}</h2><span class="chip chip--soft">${esc(t('admin.appDocsCount', { n: num(docs.length) }))}</span></div>
       ${card ? docRow(card) : `<p class="sub" style="margin-top:10px">${esc(t('admin.appNoCard'))}</p>`}
       ${others.map(docRow).join('')}
       <div class="doc-holder" id="doc-holder"></div>
-      <p class="hint" style="margin-top:10px">${esc(t('admin.appDocsHint'))}</p>
+      <p class="hint" style="margin-top:10px">${esc(awaiting ? t('admin.appVerifyHint') : t('admin.appDocsHint'))}</p>
     </section>
 
     <section class="card" style="margin-top:12px">
