@@ -126,6 +126,9 @@ const STRINGS = {
     'admin.capacityTitle': 'السعة', 'admin.capacityLede': 'كم متدربًا يستقبل كل مدرب في كل تخصص. عند الامتلاء يذهب المتقدمون إلى قائمة الانتظار المرقّمة.',
     'admin.capacitySeats': 'المقاعد', 'admin.capacityTaken': '{taken} من {seats} مشغولة', 'admin.capacitySave': 'حفظ',
     'admin.capacityNone': 'لا سعة محددة بعد. أضف مدربًا وتخصصًا وعدد المقاعد ليبدأ القبول.',
+    'admin.capacityMissing': 'التخصص ده لسه مفيش فيه مقاعد متاحة. حدّد مقاعد مدرب معتمد الأول.',
+    'admin.mentorNotApproved': 'المدرب ده لسه مش معتمد للتدريب.',
+    'admin.capacityNoMentors': 'مفيش مدرب معتمد تقدر تحدد له مقاعد.',
     'admin.capacityAdd': 'إضافة سعة', 'admin.capacityMentor': 'المدرب', 'admin.capacitySpecialty': 'التخصص',
     'admin.capacitySaved': 'تم حفظ السعة.', 'admin.capacityFailed': 'تعذّر حفظ السعة. لم يتغيّر شيء.',
     'admin.tabSpecialties': 'التخصصات · {n}', 'admin.specialtyTitle': 'التخصصات', 'admin.specialtyLede': 'كل تخصص وحالته. الفتح ينشر نسخة اللوجبوك ويجعلها قابلة للتخصيص، فيظهر زر الطلب للمتدربين.',
@@ -494,6 +497,9 @@ const STRINGS = {
     'admin.capacityTitle': 'Capacity', 'admin.capacityLede': 'How many trainees each mentor takes per specialty. When a mentor is full, applicants move to the numbered waiting list.',
     'admin.capacitySeats': 'Seats', 'admin.capacityTaken': '{taken} of {seats} taken', 'admin.capacitySave': 'Save',
     'admin.capacityNone': 'No capacity set yet. Add a mentor, a specialty and a number of seats to start accepting.',
+    'admin.capacityMissing': 'No seats are set for this specialty yet. Set seats for an approved mentor first.',
+    'admin.mentorNotApproved': 'That mentor is not approved to train yet.',
+    'admin.capacityNoMentors': 'No approved mentor is available to hold seats.',
     'admin.capacityAdd': 'Add capacity', 'admin.capacityMentor': 'Mentor', 'admin.capacitySpecialty': 'Specialty',
     'admin.capacitySaved': 'Capacity saved.', 'admin.capacityFailed': 'Capacity was not saved. Nothing changed.',
     'admin.tabSpecialties': 'Specialties · {n}', 'admin.specialtyTitle': 'Specialties', 'admin.specialtyLede': 'Every specialty and where it stands. Opening one publishes its logbook version and makes it assignable, so trainees can request it.',
@@ -907,6 +913,8 @@ function friendlyError(error, fallbackKey) {
   if (code === '401' || /jwt expired|invalid jwt|token has expired|refresh token/i.test(message)) return t('msg.sessionExpired');
   if (/invalid login credentials|invalid_grant|invalid email or password/i.test(message)) return t('msg.loginError');
   if (/failed to fetch|networkerror|load failed|network request failed|aborted/i.test(message)) return t('msg.network');
+  if (/no seat capacity is set/i.test(message)) return t('admin.capacityMissing');
+  if (/not approved to train/i.test(message)) return t('admin.mentorNotApproved');
   if (/no published logbook/i.test(message)) return t('admin.noTemplate');
   if (/already been decided/i.test(message)) return t('admin.alreadyDecided');
   if (/already have access/i.test(message)) return t('msg.alreadyHasAccess');
@@ -2517,7 +2525,7 @@ function capacityCard() {
         <button class="btn btn-sm" type="button" data-capacity-save>${esc(t('admin.capacitySave'))}</button>` : ''}
       </div>`).join('')
     : `<p class="sub" style="margin-top:10px">${esc(t('admin.capacityNone'))}</p>`;
-  const mentors = (state.adminMentors || []).filter((row) => row.profile_status !== 'REJECTED');
+  const mentors = (state.adminMentors || []).filter((row) => row.profile_status === 'APPROVED');
   const add = editable && mentors.length
     ? `<div class="field" style="margin-top:14px">
         <label class="label" for="capacity-specialty">${esc(t('admin.capacitySpecialty'))}</label>
@@ -2537,7 +2545,10 @@ function capacityCard() {
           <input class="input" id="capacity-seats" name="capacity-seats" type="number" inputmode="numeric" min="0" max="500" step="1" value="0" style="max-width:110px">
           <button class="btn btn-sm" type="button" data-capacity-add>${esc(t('admin.capacityAdd'))}</button>
         </div>
-      </div>` : '';
+      </div>`
+    : editable
+      ? `<p class="sub" style="margin-top:14px">${esc(t('admin.capacityNoMentors'))}</p>`
+      : '';
   return `<section class="card" style="margin-top:12px">
       <h2>${esc(t('admin.capacityTitle'))}</h2>
       <p class="sub" style="margin-top:6px">${esc(t('admin.capacityLede'))}</p>
