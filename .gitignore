@@ -9,3 +9,6 @@ npm-debug.log*
 
 # Cloudflare Pages local dev vars (never commit real values)
 .dev.vars
+
+# Orchestrator run artifacts (local evidence, not repo content)
+.agents/orchestrator/runs/
