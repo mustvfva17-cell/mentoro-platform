@@ -176,6 +176,26 @@ SELECT set_config('request.jwt.claim.sub', (SELECT owner_id::text FROM walk_ids)
 SET LOCAL ROLE authenticated;
 
 -- ---------------------------------------------------------------------------
+-- 4b. The owner can also put a row at an exact position in one action.
+-- ---------------------------------------------------------------------------
+SELECT set_config('request.jwt.claim.sub', (SELECT owner_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
+SELECT public.admin_set_application_rank(:'third_id'::uuid, 1) AS ranked;
+RESET ROLE;
+
+DO $$
+DECLARE
+  v_order text;
+BEGIN
+  SELECT string_agg(email, ', ' ORDER BY rank_position) INTO v_order
+  FROM public.intake_applications WHERE specialty_id = (SELECT specialty_id FROM walk_ids);
+  IF v_order <> 'third@applicant.test, first@applicant.test, second@applicant.test' THEN
+    RAISE EXCEPTION 'FAILED step 4b: expected third moved to position 1, found %', v_order;
+  END IF;
+  RAISE NOTICE 'PASS step 4b: the owner put the third applicant at position 1 in one action';
+END $$;
+
+-- ---------------------------------------------------------------------------
 -- 5. A freed seat offers the next in line for 48 hours.
 -- ---------------------------------------------------------------------------
 SELECT public.admin_decide_application(

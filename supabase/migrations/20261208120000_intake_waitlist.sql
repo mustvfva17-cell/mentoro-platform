@@ -358,6 +358,7 @@ BEGIN
       'submitted_at', a.submitted_at,
       'offer_expires_at', a.offer_expires_at,
       'mentor', coalesce(nullif(btrim(mp.display_name), ''), mentor.full_name, mentor.email),
+      'specialty_id', a.specialty_id,
       'specialty_slug', s.slug,
       'specialty_ar', coalesce(s.name_ar, s.name_en),
       'specialty_en', s.name_en,
@@ -374,7 +375,9 @@ BEGIN
     SELECT jsonb_build_object(
       'mentor_profile_id', c.mentor_profile_id,
       'mentor', coalesce(nullif(btrim(mp.display_name), ''), p.full_name, p.email),
+      'specialty_id', c.specialty_id,
       'specialty_slug', s.slug,
+      'specialty_ar', coalesce(s.name_ar, s.name_en),
       'specialty_en', s.name_en,
       'seats', c.seats,
       'taken', app_private.intake_seats_taken(c.mentor_profile_id, c.specialty_id),
@@ -566,3 +569,60 @@ $$;
 
 REVOKE ALL ON FUNCTION public.admin_decide_application(uuid, text, uuid) FROM PUBLIC, anon, service_role;
 GRANT EXECUTE ON FUNCTION public.admin_decide_application(uuid, text, uuid) TO authenticated;
+
+-- Moving a row to an exact place in one action: the owner types the position instead of tapping
+-- up twenty times. Every row in the specialty is renumbered afterwards, so the order stays dense.
+CREATE OR REPLACE FUNCTION public.admin_set_application_rank(p_id uuid, p_position integer)
+RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_row public.intake_applications%ROWTYPE;
+  v_total integer;
+  v_target integer;
+  v_new uuid[];
+  v_index integer := 0;
+  v_each uuid;
+BEGIN
+  PERFORM app_private.require_admin_permission('APPROVE_REQUESTS');
+
+  SELECT * INTO v_row FROM public.intake_applications WHERE id = p_id;
+  IF v_row.id IS NULL THEN
+    RAISE EXCEPTION 'That application does not exist' USING ERRCODE = 'MR007';
+  END IF;
+
+  SELECT count(*)::integer INTO v_total
+  FROM public.intake_applications WHERE specialty_id = v_row.specialty_id;
+
+  v_target := greatest(1, least(coalesce(p_position, 1), v_total));
+
+  -- The whole queue with the moved row lifted out, then reinserted at the target position.
+  SELECT array_agg(id ORDER BY position) INTO v_new
+  FROM (
+    SELECT a.id,
+           row_number() OVER (
+             ORDER BY CASE WHEN a.id = p_id THEN v_target - 0.5 ELSE a.rank_position END
+           ) AS position
+    FROM public.intake_applications a
+    WHERE a.specialty_id = v_row.specialty_id
+  ) ordered;
+
+  -- Park every row out of the way first so the unique (specialty, rank) pair never collides.
+  UPDATE public.intake_applications
+  SET rank_position = rank_position + 1000000
+  WHERE specialty_id = v_row.specialty_id;
+
+  FOREACH v_each IN ARRAY v_new LOOP
+    v_index := v_index + 1;
+    UPDATE public.intake_applications
+    SET rank_position = v_index, updated_at = now()
+    WHERE id = v_each;
+  END LOOP;
+
+  RETURN app_private.admin_list_applications();
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.admin_set_application_rank(uuid, integer) FROM PUBLIC, anon, service_role;
+GRANT EXECUTE ON FUNCTION public.admin_set_application_rank(uuid, integer) TO authenticated;
