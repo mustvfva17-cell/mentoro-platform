@@ -380,6 +380,16 @@ async function boot() {
     app.innerHTML = `<div class="boot">${esc(t('error.network'))}</div>`;
     return;
   }
+  // Demo flags so the confirmation and status views can be reviewed on a phone without a database.
+  if (demo && params.get('view') === 'done') {
+    state.result = {
+      token: 'demo-token-0000', status: params.get('status') === 'review' ? 'UNDER_REVIEW' : 'WAITING',
+      position: 3, specialty_ar: 'جراحة العظام', specialty_en: 'Orthopedics',
+      submitted_at: new Date().toISOString()
+    };
+    state.view = 'done';
+    return render();
+  }
   if (token()) { await loadStatus(); return; }
   await loadSpecialties();
   state.view = 'form';
