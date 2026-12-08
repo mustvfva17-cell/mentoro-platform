@@ -39,25 +39,59 @@ This file is the contract for any agent, human or Instinct task, working here. `
 
 ## Running it from an Instinct task agent
 
-The orchestrator needs network access, so it runs in the agent's workspace box, not behind the
-tools CLI:
+### The two boxes, and why this trips people up
 
-```bash
-git clone --depth 1 -b feat/orchestration https://github.com/mustvfva17-cell/mentoro-platform.git
-cd mentoro-platform
-npm ci
-node .agents/orchestrator/orchestrate.mjs --models          # confirm a key resolves
-node .agents/orchestrator/orchestrate.mjs \
-  --task "..." --context src/portal/main.js:1-40 --verify "npm run check:contracts"
-```
+- `orchestrate.mjs` must run in the **workspace box**: the one with a network and a repo checkout.
+  The tools box has no internet, so a model call from there cannot work.
+- `tools vault write-file` is a **tools command**, so it runs in the tools box, but the file it
+  writes lands in the **workspace box's** home at `/home/sandbox/.vault/<slug>/password`.
+- So the path in the vault answer is real, and `ls /home/sandbox/.vault` from the tools box will
+  still say "No such file or directory". That is not a failure. Check it from the workspace box,
+  or just run `--keys`.
 
-The keys come from the vault: Gemini for the planner and reviewer, Groq for the implementer and
-verifier. If `--models` says `no key`, the vault item needs sandbox use allowed once by the owner:
+### The exact sequence
 
-```bash
-tools vault write-file --name "Groq API key muse-fcc-2" --key password --return-channel whatsapp
-tools vault write-file --name "Gemini API key (AI Studio, mentoro-orchestrator)" --key password --return-channel whatsapp
-```
+1. Clone and install in the workspace box:
+
+   ```bash
+   git clone --depth 1 -b feat/orchestration https://github.com/mustvfva17-cell/mentoro-platform.git
+   cd mentoro-platform && npm ci
+   ```
+
+2. In the tools box, write each key to a file the workspace box can read:
+
+   ```bash
+   tools vault write-file --name "Gemini API key (AI Studio, mentoro-orchestrator)" --key password --return-channel whatsapp
+   tools vault write-file --name "Groq API key muse-fcc-2" --key password --return-channel whatsapp
+   ```
+
+3. If either answers `sandbox_not_allowed` with an `approval_url`, nothing was written: send that
+   URL to main, wait for the vault notice that the user allowed sandbox use, then run the same
+   command again. The vault re-checks the item on every call, so the retry is safe.
+
+4. A success answers `{"path":"/home/sandbox/.vault/<slug>/password", ...}`. Do not hardcode the
+   slug: it is the item name lowercased, non-alphanumerics turned into `-`, plus a random suffix.
+   The pipeline globs `/home/sandbox/.vault/<provider-prefix>-*/password`.
+
+5. Confirm from the workspace box:
+
+   ```bash
+   node .agents/orchestrator/orchestrate.mjs --keys
+   ```
+
+   It prints, per provider, whether a key resolved, the vault directory it searched, and every
+   matching file. `--models` then shows the model inventory.
+
+6. Run the work:
+
+   ```bash
+   node .agents/orchestrator/orchestrate.mjs \
+     --task "..." --context src/portal/main.js:1-40 --verify "npm run check:contracts"
+   ```
+
+7. If `--keys` says `NO KEY`, there are exactly two other supported routes, both in the same shell
+   that runs the pipeline: export `GEMINI_API_KEY` / `GROQ_API_KEY`, or point `GEMINI_API_KEY_FILE`
+   / `GROQ_API_KEY_FILE` at a file. Never copy a key into the repo, a commit, a message or a log.
 
 ## What a good run looks like
 

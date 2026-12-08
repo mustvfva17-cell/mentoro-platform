@@ -41,6 +41,7 @@ node .agents/orchestrator/orchestrate.mjs \
 | `--rounds <n>` | Max implement/review rounds per step (default 2). |
 | `--repairs <n>` | Max verifier-driven repair rounds (default 1). |
 | `--models` | Model inventory: which entries answer today, which roles each can take. |
+| `--keys` | Key resolution: per provider, whether a key was found and every path searched. |
 | `--dry-run` | Canned replies, no network, no edits. Proves the wiring. |
 | `--json` | Machine-readable run record. |
 | `--max-calls`, `--max-tokens` | Hard caps (default 40 calls, 200k tokens). |
@@ -88,7 +89,10 @@ Resolved in this order, and never printed, logged or committed:
 2. the file in `GROQ_API_KEY_FILE`
 3. a vault copy in `~/.vault/<slug>/password`
 
-The vault copy only exists after the user allows sandbox use for that item:
+The vault copy only exists after the user allows sandbox use for that item, and it lands in the
+**workspace box's** home (`/home/sandbox/.vault/<slug>/password`) even though `tools vault
+write-file` itself is a tools command. Check it from the box that runs this script, or run
+`node .agents/orchestrator/orchestrate.mjs --keys`, which prints every path it searched:
 
 ```bash
 tools vault write-file --name "Groq API key muse-fcc-2" --key password --return-channel whatsapp

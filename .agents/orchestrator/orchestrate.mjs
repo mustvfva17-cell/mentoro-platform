@@ -25,7 +25,7 @@
 import { resolve, join } from 'node:path';
 import { readRegion } from './lib/edits.mjs';
 import { orchestrate, renderResult } from './lib/pipeline.mjs';
-import { Budget, makeChat, providerStatus, PROVIDERS, resolveKey } from './lib/providers.mjs';
+import { Budget, makeChat, keySearchPaths, providerStatus, PROVIDERS, resolveKey } from './lib/providers.mjs';
 import { describeCatalog, ROLES, candidatesFor } from './lib/catalog.mjs';
 
 function parseArgs(argv) {
@@ -52,6 +52,7 @@ function parseArgs(argv) {
       case '--allow-clinical': options.allowClinical = true; break;
       case '--dry-run': options.dryRun = true; break;
       case '--models': options.models = true; break;
+      case '--keys': options.keys = true; break;
       case '--json': options.json = true; break;
       case '--help':
       case '-h': options.help = true; break;
@@ -89,6 +90,29 @@ function stubChat() {
     index += 1;
     return { text, usage: { prompt_tokens: 0, completion_tokens: 0 }, model: 'stub', latencyMs: 0, attempts: 1 };
   };
+}
+
+// `--keys` answers one question: did the pipeline find a key, and if not, where did it look?
+// The vault file lands in the box that runs this script, so a path checked from any other shell
+// looks missing while it is really there.
+function printKeys() {
+  const lines = [];
+  lines.push(`This script is running from ${process.cwd()}, home ${process.env.HOME}.`);
+  lines.push('Key files live in this box home (~/.vault). `tools vault write-file` runs in the tools box but writes here, so a path checked from any other shell looks missing.');
+  lines.push('');
+  for (const provider of Object.keys(PROVIDERS)) {
+    const resolved = resolveKey(provider);
+    const search = keySearchPaths(provider);
+    lines.push(`${provider}: ${resolved.value ? `ready (${resolved.source.replace(/[^:]+$/, '<redacted>')})` : 'NO KEY'}`);
+    if (!resolved.value) {
+      lines.push(`  vault directory ${search.vaultDir}: ${search.vaultExists ? 'exists' : 'does not exist in this box'}`);
+      const vaultFiles = search.paths.filter((item) => item.source === 'vault');
+      lines.push(`  vault files matching this provider: ${vaultFiles.length ? vaultFiles.map((item) => item.path).join(', ') : 'none'}`);
+      lines.push(`  fix: in a shell in THIS box, run: tools vault write-file --name "<vault item name>" --key password --return-channel whatsapp`);
+      lines.push(`       then retry. Or export ${PROVIDERS[provider].keyEnv}=<key> in the same shell.`);
+    }
+  }
+  process.stdout.write(`${lines.join('\n')}\n`);
 }
 
 async function printModels({ json }) {
@@ -151,6 +175,7 @@ function usage() {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) { usage(); return 0; }
+  if (options.keys) { printKeys(); return 0; }
   if (options.models) { await printModels(options); return 0; }
   if (!options.task) { usage(); return 2; }
 

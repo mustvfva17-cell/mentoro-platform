@@ -110,6 +110,18 @@ export function resolveKey(providerId, { keyFile } = {}) {
   };
 }
 
+// Where the pipeline looked, so a caller can see a wrong box or a missing file instead of
+// guessing. Paths only, never values.
+export function keySearchPaths(providerId) {
+  const provider = PROVIDERS[providerId];
+  if (!provider) throw new Error(`Unknown provider "${providerId}".`);
+  const paths = [];
+  if (provider.keyFileEnv) paths.push({ source: `env ${provider.keyFileEnv}`, path: process.env[provider.keyFileEnv] || null });
+  paths.push({ source: `env ${provider.keyEnv}`, path: process.env[provider.keyEnv] ? '(set)' : null });
+  for (const path of vaultCandidates(provider.vaultPrefixes)) paths.push({ source: 'vault', path });
+  return { provider: provider.id, home: HOME, vaultDir: VAULT_DIR, vaultExists: existsSync(VAULT_DIR), paths };
+}
+
 export function providerStatus() {
   return Object.values(PROVIDERS).map((provider) => {
     const resolved = resolveKey(provider.id);
