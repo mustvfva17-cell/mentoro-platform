@@ -282,7 +282,71 @@ const STRINGS = {
     'home.rowOpen': 'مفتوحة · {n}',
     'home.available': '{n}',
     'home.ledeRefused': 'طلبك لم يُقبل. السبب ظاهر أسفل الصفحة، ويمكنك إرسال طلب جديد.',
-    'msg.specialtiesUnavailable': 'تعذّر تحميل قائمة التخصصات. اسحب لأسفل لتحديث الصفحة.'
+    'msg.specialtiesUnavailable': 'تعذّر تحميل قائمة التخصصات. اسحب لأسفل لتحديث الصفحة.',
+    'admin.adminsLink': 'المشرفون',
+    'admin.reportsLink': 'التقارير',
+    'admin.adminsEyebrow': 'لوحة الإدارة',
+    'admin.adminsTitle': 'المشرفون',
+    'admin.adminsLede': 'كل من يستطيع فتح لوحة الإدارة، وما يُسمح له بفعله بالضبط.',
+    'admin.adminsOwnerNote': 'إدارة المشرفين لك وحدك: لا يستطيع مشرف آخر إضافة مشرف أو تغيير صلاحياته أو إزالته.',
+    'admin.adminsAddHeading': 'إضافة مشرف',
+    'admin.adminsEmail': 'بريد الحساب',
+    'admin.adminsEmailHint': 'الحساب لازم يكون مسجلًا على المنصة ومؤكدًا للبريد. الأفضل أن يسجل بنفسه أولًا.',
+    'admin.adminsAddAction': 'أضِفه كمشرف',
+    'admin.adminsAdded': 'أُضيف {name} مشرفًا.',
+    'admin.adminsListHeading': 'المشرفون',
+    'admin.adminsOwner': 'المالك',
+    'admin.adminsAdmin': 'مشرف',
+    'admin.adminsAllPermissions': 'كل الصلاحيات',
+    'admin.adminsNoPermissions': 'بدون صلاحيات',
+    'admin.adminsSave': 'حفظ الصلاحيات',
+    'admin.adminsSaved': 'حُفظت صلاحيات {name}.',
+    'admin.adminsUnchanged': 'لا تغيير في الصلاحيات.',
+    'admin.adminsRemove': 'إزالة الوصول',
+    'admin.adminsRemoveHeading': 'إزالة {name} من الإدارة',
+    'admin.adminsRemoveBody': 'يفقد الوصول إلى لوحة الإدارة فورًا. حساب المتدرب أو الطبيب الخاص به لا يتغير.',
+    'admin.adminsRemoveReason': 'السبب (يظهر في السجل)',
+    'admin.adminsRemoveTyped': 'اكتب بريده للتأكيد: {email}',
+    'admin.adminsRemoveAction': 'أزِل الوصول',
+    'admin.adminsCancel': 'إلغاء',
+    'admin.adminsRemoved': 'أُزيل وصول {name}.',
+    'admin.adminsActivityHeading': 'آخر التغييرات',
+    'admin.adminsActivityEmpty': 'لا تغييرات مسجلة بعد.',
+    'admin.adminsActivityGranted': '{actor} أضاف {target} مشرفًا',
+    'admin.adminsActivityChanged': '{actor} غيّر صلاحيات {target}',
+    'admin.adminsActivityRevoked': '{actor} أزال وصول {target}',
+    'admin.adminsFailed': 'لم يُحفظ التغيير. حاول مرة أخرى.',
+    'admin.adminsNoPermission': 'صلاحيتك الحالية لا تسمح بهذا الإجراء.',
+    'admin.adminsNoAccount': 'لا يوجد حساب بهذا البريد. اطلب منه التسجيل وتأكيد البريد أولًا.',
+    'admin.adminsUnconfirmed': 'هذا الحساب لم يؤكد بريده بعد.',
+    'admin.adminsNoProfile': 'هذا الحساب لا يملك ملفًا بعد.',
+    'admin.adminsAlready': 'هذا الحساب مشرف بالفعل.',
+    'admin.adminsNotAdmin': 'هذا الحساب ليس مشرفًا نشطًا.',
+    'admin.adminsBadEmail': 'اكتب بريدًا صحيحًا.',
+    'admin.adminsYou': 'أنت',
+    'admin.adminsReadOnly': 'عرض فقط',
+    'admin.adminsNoArea': 'لا تملك صلاحية لأي شاشة في لوحة الإدارة بعد. اطلب من المالك منحك ما تحتاجه.',
+    'admin.adminsEmpty': 'لا يوجد مشرفون غيرك.',
+    'admin.adminsNobody': '—',
+    'admin.reportsTitle': 'التقارير',
+    'admin.reportsLede': 'أرقام المنصة الآن. القراءة فقط، ولا تغيّر شيئًا.',
+    'admin.reportsEmpty': 'لا أرقام بعد.',
+    'admin.reportsCards': 'بطاقات تنتظر المراجعة',
+    'admin.reportsRequests': 'طلبات تنتظر القرار',
+    'admin.reportsTrainees': 'حسابات موثقة',
+    'admin.reportsEnrollments': 'تسجيلات نشطة',
+    'admin.reportsDoctors': 'أطباء ظاهرون على الصفحة',
+    'admin.reportsSpecialties': 'تخصصات مفتوحة',
+    'admin.reportsEntries': 'تسجيلات في آخر ٧ أيام',
+    'admin.reportsWhen': 'محسوبة {when}',
+    'perm.APPROVE_REQUESTS': 'اعتماد طلبات المتدربين',
+    'perm.APPROVE_REQUESTS.hint': 'مراجعة بطاقة الجامعة، وقبول أو رفض طلبات التخصصات، وإلغاء الوصول.',
+    'perm.MANAGE_DOCTORS': 'إدارة الأطباء',
+    'perm.MANAGE_DOCTORS.hint': 'إضافة طبيب أو تعديل بياناته وصوره وظهوره على صفحة الأطباء.',
+    'perm.MANAGE_ENROLLMENTS': 'إدارة التسجيلات',
+    'perm.MANAGE_ENROLLMENTS.hint': 'فتح التخصصات للمتدربين، وإسناد اللوجبوك، والتدريبات والمواعيد.',
+    'perm.VIEW_REPORTS': 'عرض التقارير',
+    'perm.VIEW_REPORTS.hint': 'قراءة الأرقام والسجلات بدون أي قرار أو تعديل.',
   },
   en: {
     'nav.home': 'Home', 'nav.logbooks': 'Logbooks', 'nav.specialties': 'Specialties',
@@ -545,7 +609,71 @@ const STRINGS = {
     'home.rowOpen': 'Open · {n}',
     'home.available': '{n}',
     'home.ledeRefused': 'Your request was refused. The reason is shown below, and you can send a new one.',
-    'msg.specialtiesUnavailable': 'The specialty list did not load. Pull down to refresh the page.'
+    'msg.specialtiesUnavailable': 'The specialty list did not load. Pull down to refresh the page.',
+    'admin.adminsLink': 'Administrators',
+    'admin.reportsLink': 'Reports',
+    'admin.adminsEyebrow': 'Admin',
+    'admin.adminsTitle': 'Administrators',
+    'admin.adminsLede': 'Everyone who can open the admin area, and exactly what each of them may do.',
+    'admin.adminsOwnerNote': 'Managing administrators is yours alone: no other administrator can add one, change what one may do, or remove one.',
+    'admin.adminsAddHeading': 'Add an administrator',
+    'admin.adminsEmail': 'Account email',
+    'admin.adminsEmailHint': 'The account has to exist on the platform with a confirmed email. Best if they sign up themselves first.',
+    'admin.adminsAddAction': 'Add as administrator',
+    'admin.adminsAdded': '{name} is now an administrator.',
+    'admin.adminsListHeading': 'Administrators',
+    'admin.adminsOwner': 'Owner',
+    'admin.adminsAdmin': 'Administrator',
+    'admin.adminsAllPermissions': 'Every permission',
+    'admin.adminsNoPermissions': 'No permissions',
+    'admin.adminsSave': 'Save permissions',
+    'admin.adminsSaved': 'Saved {name}\'s permissions.',
+    'admin.adminsUnchanged': 'Nothing changed.',
+    'admin.adminsRemove': 'Remove access',
+    'admin.adminsRemoveHeading': 'Remove {name} from administration',
+    'admin.adminsRemoveBody': 'They lose access to the admin area immediately. Their trainee or doctor account is not touched.',
+    'admin.adminsRemoveReason': 'Reason (shown in the log)',
+    'admin.adminsRemoveTyped': 'Type their email to confirm: {email}',
+    'admin.adminsRemoveAction': 'Remove access',
+    'admin.adminsCancel': 'Cancel',
+    'admin.adminsRemoved': 'Removed {name}.',
+    'admin.adminsActivityHeading': 'Recent changes',
+    'admin.adminsActivityEmpty': 'No changes recorded yet.',
+    'admin.adminsActivityGranted': '{actor} added {target}',
+    'admin.adminsActivityChanged': '{actor} changed {target}\'s permissions',
+    'admin.adminsActivityRevoked': '{actor} removed {target}',
+    'admin.adminsFailed': 'That change was not saved. Try again.',
+    'admin.adminsNoPermission': 'Your administrator role does not allow that.',
+    'admin.adminsNoAccount': 'No account uses that email. Ask them to sign up and confirm their email first.',
+    'admin.adminsUnconfirmed': 'That account has not confirmed its email yet.',
+    'admin.adminsNoProfile': 'That account has no profile yet.',
+    'admin.adminsAlready': 'That account is already an administrator.',
+    'admin.adminsNotAdmin': 'That account is not an active administrator.',
+    'admin.adminsBadEmail': 'Enter a valid email address.',
+    'admin.adminsYou': 'you',
+    'admin.adminsReadOnly': 'Read only',
+    'admin.adminsNoArea': 'You have no permission for any admin screen yet. Ask the owner for what you need.',
+    'admin.adminsEmpty': 'No administrators besides you.',
+    'admin.adminsNobody': '—',
+    'admin.reportsTitle': 'Reports',
+    'admin.reportsLede': 'The platform\'s numbers as they stand. Reading only, nothing changes.',
+    'admin.reportsEmpty': 'No numbers yet.',
+    'admin.reportsCards': 'Cards awaiting review',
+    'admin.reportsRequests': 'Requests awaiting a decision',
+    'admin.reportsTrainees': 'Verified accounts',
+    'admin.reportsEnrollments': 'Active enrollments',
+    'admin.reportsDoctors': 'Doctors shown on the page',
+    'admin.reportsSpecialties': 'Specialties open',
+    'admin.reportsEntries': 'Entries in the last 7 days',
+    'admin.reportsWhen': 'Counted {when}',
+    'perm.APPROVE_REQUESTS': 'Approve student requests',
+    'perm.APPROVE_REQUESTS.hint': 'Review the university card, approve or refuse specialty requests, revoke access.',
+    'perm.MANAGE_DOCTORS': 'Manage doctors',
+    'perm.MANAGE_DOCTORS.hint': 'Add a doctor, edit their details and photos, set whether they show on the doctors page.',
+    'perm.MANAGE_ENROLLMENTS': 'Manage enrollments',
+    'perm.MANAGE_ENROLLMENTS.hint': 'Open specialties to trainees, assign logbooks, manage trainings and slots.',
+    'perm.VIEW_REPORTS': 'View reports',
+    'perm.VIEW_REPORTS.hint': 'Read the numbers and the records, with no decision and no change.',
   }
 };
 
@@ -563,6 +691,12 @@ const state = {
   queue: [],
   documents: [],
   adminTab: 'queue',
+  adminPermissions: null,
+  admins: null,
+  adminActivity: [],
+  adminAddEmail: '',
+  adminRemove: null,
+  reportSummary: null,
   adminMentors: null,
   mentorDraft: null,
   hubInstance: null,
@@ -726,7 +860,11 @@ function render() {
   if (state.route === 'signup') return renderSignup('signup');
   if (state.route === 'login') return renderSignup('login');
   // An admin has no trainee dashboard: their own trainee rows are not what they came for.
-  if (state.isAdmin) return state.route === 'account' ? renderAccount() : state.route === 'mentors' ? renderMentors() : renderAdmin();
+  if (state.isAdmin) return state.route === 'account' ? renderAccount()
+    : state.route === 'mentors' ? renderMentors()
+      : state.route === 'admins' ? renderAdmins()
+        : state.route === 'reports' ? renderReports()
+          : renderAdmin();
   if (state.route === 'logbooks') return renderLogbooks();
   if (state.route === 'specialties') return renderSpecialties();
   if (state.route === 'account') return renderAccount();
@@ -2068,7 +2206,7 @@ function specialtyCard(item) {
       <div class="row"><h2>${esc(name)}</h2>${chip}</div>
       ${item.path ? `<p class="sub" dir="ltr" style="margin-top:4px;text-align:start">${esc(item.path)}</p>` : ''}
       ${open ? '' : item.versionId
-        ? `<div class="actions" style="margin-top:12px"><button class="btn btn-primary btn-block" type="button" data-open-specialty="${esc(item.id)}">${esc(t('admin.specialtyOpen'))}</button></div>`
+        ? (can('MANAGE_ENROLLMENTS') ? `<div class="actions" style="margin-top:12px"><button class="btn btn-primary btn-block" type="button" data-open-specialty="${esc(item.id)}">${esc(t('admin.specialtyOpen'))}</button></div>` : '')
         : `<p class="sub" style="margin-top:8px">${esc(t('admin.specialtyNoVersion'))}</p>`}
     </section>`;
 }
@@ -2106,18 +2244,42 @@ async function renderAdmin() {
   const approved = trainees.filter((entry) => entry.approved.length).sort((a, b) => String(b.lastDecided || '').localeCompare(String(a.lastDecided || '')));
   const list = state.adminTab === 'queue' ? queue : approved;
   const cardCount = (state.cards || []).length;
+  // Which screens this administrator may open at all. The database refuses the actions either
+  // way; this only stops the page from offering a door that opens onto nothing.
+  const allowedTabs = [
+    ...(canAny(['APPROVE_REQUESTS', 'VIEW_REPORTS']) ? ['queue', 'cards', 'approved'] : []),
+    ...(canAny(['MANAGE_ENROLLMENTS', 'VIEW_REPORTS']) ? ['catalogue'] : [])
+  ];
+  const activeTab = allowedTabs.includes(state.adminTab) ? state.adminTab : (allowedTabs[0] || null);
+  state.adminTab = activeTab;
+
+  if (!activeTab) {
+    shell(`
+      <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
+      <h1 class="page">${esc(t('admin.title'))}</h1>
+      <div class="empty" style="margin-top:16px"><p class="empty-title">${esc(t('admin.adminsNoArea'))}</p></div>
+      ${noticeMarkup()}
+    `, { tabbar: tabbar('admin') });
+    bindCommon();
+    return;
+  }
 
   shell(`
     <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
     <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : t('admin.title'))}</h1>
     <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : t('admin.lede'))}</p>
-    <div style="margin-top:12px"><button class="btn btn-ghost btn-sm" type="button" data-open-mentors>${esc(t('admin.mentorsLink'))}</button></div>
+    <div class="admin-links">
+      ${canAny(['MANAGE_DOCTORS', 'VIEW_REPORTS']) ? `<button class="btn btn-ghost btn-sm" type="button" data-open-mentors>${esc(t('admin.mentorsLink'))}</button>` : ''}
+      ${can('VIEW_REPORTS') ? `<button class="btn btn-ghost btn-sm" type="button" data-open-reports>${esc(t('admin.reportsLink'))}</button>` : ''}
+      ${isOwner() ? `<button class="btn btn-ghost btn-sm" type="button" data-open-admins>${esc(t('admin.adminsLink'))}</button>` : ''}
+    </div>
+    ${!can('APPROVE_REQUESTS') && can('VIEW_REPORTS') ? `<p class="hint" style="margin-top:10px"><span class="chip chip--soft">${esc(t('admin.adminsReadOnly'))}</span></p>` : ''}
 
     <div class="tabs">
-      <button class="tab ${state.adminTab === 'queue' ? 'is-active' : ''}" type="button" data-tab="queue">${esc(t('admin.tabRequests', { n: num(queue.length) }))}</button>
-      <button class="tab ${state.adminTab === 'cards' ? 'is-active' : ''}" type="button" data-tab="cards">${esc(t('admin.tabCards', { n: num(cardCount) }))}</button>
-      <button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>
-      <button class="tab ${state.adminTab === 'catalogue' ? 'is-active' : ''}" type="button" data-tab="catalogue">${esc(t('admin.tabSpecialties', { n: num(state.catalogue.filter((row) => !isSpecialtyOpen(row)).length) }))}</button>
+      ${allowedTabs.includes('queue') ? `<button class="tab ${state.adminTab === 'queue' ? 'is-active' : ''}" type="button" data-tab="queue">${esc(t('admin.tabRequests', { n: num(queue.length) }))}</button>` : ''}
+      ${allowedTabs.includes('cards') ? `<button class="tab ${state.adminTab === 'cards' ? 'is-active' : ''}" type="button" data-tab="cards">${esc(t('admin.tabCards', { n: num(cardCount) }))}</button>` : ''}
+      ${allowedTabs.includes('approved') ? `<button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>` : ''}
+      ${allowedTabs.includes('catalogue') ? `<button class="tab ${state.adminTab === 'catalogue' ? 'is-active' : ''}" type="button" data-tab="catalogue">${esc(t('admin.tabSpecialties', { n: num(state.catalogue.filter((row) => !isSpecialtyOpen(row)).length) }))}</button>` : ''}
     </div>
 
     ${state.waFollowUp ? waFollowUpCard() : ''}
@@ -2237,6 +2399,42 @@ function bindAdminEvents() {
   document.querySelectorAll('[data-open-mentors]').forEach((button) => {
     button.addEventListener('click', () => openMentors());
   });
+  document.querySelectorAll('[data-open-admins]').forEach((button) => {
+    button.addEventListener('click', () => openAdmins());
+  });
+  document.querySelectorAll('[data-open-reports]').forEach((button) => {
+    button.addEventListener('click', () => openReports());
+  });
+  document.querySelector('#admin-add-form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    addAdmin(event.currentTarget);
+  });
+  document.querySelectorAll('form[data-permissions]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      saveAdminPermissions(form);
+    });
+  });
+  document.querySelectorAll('[data-remove-admin]').forEach((button) => {
+    button.addEventListener('click', () => { state.adminRemove = button.dataset.removeAdmin; renderAdmins(); });
+  });
+  document.querySelectorAll('[data-cancel-remove]').forEach((button) => {
+    button.addEventListener('click', () => { state.adminRemove = null; renderAdmins(); });
+  });
+  const typedRemoval = document.querySelector('#remove-typed');
+  const confirmRemoval = document.querySelector('[data-confirm-remove]');
+  if (typedRemoval && confirmRemoval) {
+    const target = (state.admins || []).find((row) => row.user_id === confirmRemoval.dataset.confirmRemove);
+    const expected = String((target && target.email) || '').trim().toLowerCase();
+    // Typing the address is the confirmation: a removal is not a one-click action.
+    typedRemoval.addEventListener('input', () => {
+      confirmRemoval.disabled = typedRemoval.value.trim().toLowerCase() !== expected;
+      confirmRemoval.setAttribute('aria-disabled', String(confirmRemoval.disabled));
+    });
+    confirmRemoval.addEventListener('click', () => {
+      removeAdmin(confirmRemoval.dataset.confirmRemove, (document.querySelector('#remove-reason') || {}).value || '', confirmRemoval);
+    });
+  }
   document.querySelectorAll('[data-open-trainee]').forEach((button) => {
     button.addEventListener('click', () => openTrainee(button.dataset.openTrainee));
   });
@@ -2404,6 +2602,21 @@ function traineeRequestCard(trainee) {
   const canApprove = Boolean(single) && published && (cardOk || !REQUIRE_VERIFIED_FOR_SPECIALTY);
   const repeat = trainee.pending.some((row) => row.request_note === 'REPEAT_REQUEST');
   const phone = details.contact_phone;
+  // The decisions belong to the APPROVE_REQUESTS permission. Without it the card still opens
+  // the profile, and the database refuses the decision either way: the button is not offered
+  // because a button that always fails is worse than no button.
+  const openProfile = `<div class="req-actions"><button class="btn btn-primary btn-sm" type="button" data-open-trainee="${esc(trainee.id)}">${esc(t('admin.openProfile'))}</button></div>`;
+  const actions = !single
+    ? openProfile
+    : !can('APPROVE_REQUESTS')
+      ? openProfile
+      : `<div class="req-actions">
+      ${canApprove
+        ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(single.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
+        : `<button class="btn btn-blocked btn-sm" type="button" disabled aria-disabled="true">${esc(t('admin.approve'))}</button>`}
+      <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(single.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
+    </div>
+    <button class="link-quiet" type="button" data-open-trainee="${esc(trainee.id)}" style="margin-top:10px">${esc(t('admin.openProfile'))}</button>`;
   return `<article class="card req-card">
     <div class="req-head">
       <b>${esc(name)}</b>
@@ -2420,14 +2633,7 @@ function traineeRequestCard(trainee) {
       <span class="chip chip--${cardOk ? 'ok' : cardNow === 'rejected' ? 'red' : 'soft'}">${esc(t(cardOk ? 'admin.cardOk' : cardNow === 'pending' ? 'admin.cardPending' : cardNow === 'rejected' ? 'admin.cardRejected' : 'admin.cardNone'))}</span>
       ${cardOk ? '' : `<button class="link-quiet" type="button" data-goto-cards>${esc(t('admin.cardGo'))}</button>`}
     </div>
-    ${single ? `<div class="req-actions">
-      ${canApprove
-        ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(single.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
-        : `<button class="btn btn-blocked btn-sm" type="button" disabled aria-disabled="true">${esc(t('admin.approve'))}</button>`}
-      <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(single.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
-    </div>
-    <button class="link-quiet" type="button" data-open-trainee="${esc(trainee.id)}" style="margin-top:10px">${esc(t('admin.openProfile'))}</button>`
-      : `<div class="req-actions"><button class="btn btn-primary btn-sm" type="button" data-open-trainee="${esc(trainee.id)}">${esc(t('admin.openProfile'))}</button></div>`}
+    ${actions}
     ${single && !published ? `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>` : single && !canApprove ? `<p class="hint hint--warn">${esc(t('admin.approveNeedsCard'))}</p>` : ''}
     ${phone
       ? `<a class="link-quiet" href="${esc(waLink(phone, waText('NUDGE', { name, specialty: specialtyName(trainee.pending[0].specialties || {}) })))}" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:8px">${esc(t('admin.waNudge'))}</a>`
@@ -2506,13 +2712,13 @@ function accessRow(row, trainee, specialty) {
       <span class="access-note">${esc(when)}</span>
     </div>
     ${row.decision_note ? `<p class="access-note">${esc(t('admin.reasonLine', { note: row.decision_note }))}</p>` : ''}
-    ${row.status === 'REQUESTED' ? `<div class="req-actions">
+    ${row.status === 'REQUESTED' ? (can('APPROVE_REQUESTS') ? `<div class="req-actions">
       ${canApprove
         ? `<button class="btn btn-primary btn-sm" type="button" data-decide="${esc(row.id)}" data-decision="APPROVE">${esc(t('admin.approve'))}</button>`
         : `<button class="btn btn-blocked btn-sm" type="button" disabled aria-disabled="true">${esc(t('admin.approve'))}</button>`}
       <button class="btn btn-ghost btn-sm btn-danger" type="button" data-decide="${esc(row.id)}" data-decision="REJECT">${esc(t('admin.reject'))}</button>
-    </div>` : ''}
-    ${row.status === 'APPROVED' ? `<div class="req-actions"><button class="btn btn-ghost btn-sm btn-danger" type="button" data-revoke="${esc(row.id)}">${esc(t('admin.revoke'))}</button></div>` : ''}
+    </div>` : '') : ''}
+    ${row.status === 'APPROVED' ? (can('APPROVE_REQUESTS') ? `<div class="req-actions"><button class="btn btn-ghost btn-sm btn-danger" type="button" data-revoke="${esc(row.id)}">${esc(t('admin.revoke'))}</button></div>` : '') : ''}
     ${row.status === 'REQUESTED' && !published ? `<p class="hint hint--warn">${esc(t('admin.noTemplate'))}</p>` : row.status === 'REQUESTED' && !canApprove ? `<p class="hint hint--warn">${esc(t('admin.approveNeedsCard'))}</p>` : ''}
     ${wa ? `<a class="link-quiet" href="${esc(wa)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px">${esc(t('admin.waNudge'))}</a>` : ''}
   </div>`;
@@ -2526,7 +2732,7 @@ function documentRow(doc, trainee) {
   const awaiting = ['PENDING_VERIFICATION', 'REJECTED'].includes((trainee.profile || {}).account_status);
   const chip = `<span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span>`;
   const view = doc.object_path ? `<button class="link-quiet" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.viewImage'))}</button>` : '';
-  const decide = doc.status === 'PENDING' && awaiting
+  const decide = doc.status === 'PENDING' && awaiting && can('APPROVE_REQUESTS')
     ? `<button class="btn btn-ghost btn-sm" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(trainee.id)}" data-decision="APPROVE">${esc(t('admin.docApprove'))}</button><button class="btn btn-ghost btn-sm btn-danger" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(trainee.id)}" data-decision="REJECT">${esc(t('admin.docReject'))}</button>`
     : '';
   return `<li class="doc-row"><span class="doc-name">${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="doc-actions">${chip}${view}</span>${decide ? `<span class="doc-buttons">${decide}</span>` : ''}</li>`;
@@ -2872,6 +3078,311 @@ async function saveMentor(form) {
   }
 }
 
+/* --------------------------------------------------------- administrators
+   Who administers the platform, and exactly what each of them may do. Managing administrators is
+   the owner's alone; every function behind this page raises 42501 for anybody else, so the page
+   being owner-only is not the lock. The four permissions are the whole vocabulary: there is no
+   "full admin" switch that quietly means more than the list says. */
+
+const PERMISSIONS = ['APPROVE_REQUESTS', 'MANAGE_DOCTORS', 'MANAGE_ENROLLMENTS', 'VIEW_REPORTS'];
+const permissionLabel = (key) => t(`perm.${key}`);
+const permissionHint = (key) => t(`perm.${key}.hint`);
+const can = (permission) => (state.adminPermissions?.permissions || []).includes(permission);
+const canAny = (permissions) => permissions.some(can);
+const isOwner = () => Boolean(state.adminPermissions?.is_owner);
+
+// The codes the administration functions raise, so the page says what happened in Arabic
+// instead of printing a Postgres sentence at him.
+const ADMIN_ERROR_KEYS = {
+  MR001: 'admin.adminsNoAccount',
+  MR002: 'admin.adminsUnconfirmed',
+  MR003: 'admin.adminsNoProfile',
+  MR004: 'admin.adminsAlready',
+  MR005: 'admin.adminsNotAdmin',
+  42501: 'admin.adminsNoPermission'
+};
+function adminError(error) {
+  return t(ADMIN_ERROR_KEYS[String((error && error.code) || '')] || 'admin.adminsFailed');
+}
+
+async function loadAdminPermissions() {
+  if (demo) return;
+  const { data } = await supabase.rpc('my_admin_permissions');
+  if (data) state.adminPermissions = data;
+}
+
+async function openAdmins() {
+  state.route = 'admins';
+  state.adminRemove = null;
+  window.scrollTo({ top: 0 });
+  await renderAdmins();
+}
+
+async function loadAdmins() {
+  if (demo) {
+    const hoursAgo = (hours) => new Date(Date.now() - hours * 3600e3).toISOString();
+    state.admins = [
+      { user_id: 'demo', email: 'mustafaelwazan@std.mans.edu.eg', full_name: 'مصطفى الوزان', role: 'SUPER_ADMIN', is_owner: true, permissions: PERMISSIONS.slice(), granted_at: hoursAgo(200), granted_by: null },
+      { user_id: 'demo-admin-2', email: 'adham@example.com', full_name: 'أدهم الجمال', role: 'ADMIN', is_owner: false, permissions: ['APPROVE_REQUESTS', 'MANAGE_DOCTORS'], granted_at: hoursAgo(48), granted_by: 'مصطفى الوزان' },
+      { user_id: 'demo-admin-3', email: 'reports@example.com', full_name: 'منال حسن', role: 'ADMIN', is_owner: false, permissions: ['VIEW_REPORTS'], granted_at: hoursAgo(30), granted_by: 'مصطفى الوزان' }
+    ];
+    // ?remove=1 opens the removal panel, so the typed confirmation can be looked at in a
+    // screenshot without a database behind it.
+    if (params.get('remove')) state.adminRemove = 'demo-admin-2';
+    state.adminActivity = [
+      { action: 'ADMIN_PERMISSIONS_CHANGED', at: hoursAgo(3), actor: 'مصطفى الوزان', target: 'منال حسن', permissions: ['VIEW_REPORTS'], reason: null },
+      { action: 'ADMIN_GRANTED', at: hoursAgo(30), actor: 'مصطفى الوزان', target: 'منال حسن', permissions: ['VIEW_REPORTS'], reason: null },
+      { action: 'ADMIN_PERMISSIONS_CHANGED', at: hoursAgo(40), actor: 'مصطفى الوزان', target: 'أدهم الجمال', permissions: ['APPROVE_REQUESTS', 'MANAGE_DOCTORS'], reason: null },
+      { action: 'ADMIN_GRANTED', at: hoursAgo(48), actor: 'مصطفى الوزان', target: 'أدهم الجمال', permissions: ['APPROVE_REQUESTS', 'MANAGE_DOCTORS'], reason: null }
+    ];
+    return;
+  }
+  const { data, error } = await supabase.rpc('admin_list_admins');
+  if (error) {
+    state.admins = [];
+    notice(adminError(error), 'error');
+    return;
+  }
+  state.admins = (data && data.admins) || [];
+  state.adminActivity = (data && data.activity) || [];
+}
+
+function permissionSwitch(key, checked) {
+  return `<label class="check perm-row">
+      <input type="checkbox" name="permission" value="${esc(key)}" ${checked ? 'checked' : ''}>
+      <span class="perm-copy"><b>${esc(permissionLabel(key))}</b><span class="sub">${esc(permissionHint(key))}</span></span>
+    </label>`;
+}
+
+function adminCard(admin) {
+  const name = admin.full_name || admin.email || '';
+  const you = admin.user_id === (state.user && state.user.id);
+  const roleChip = admin.is_owner
+    ? `<span class="chip chip--ok">${esc(t('admin.adminsOwner'))}</span>`
+    : `<span class="chip chip--soft">${esc(t('admin.adminsAdmin'))}</span>`;
+  const heading = `<div class="row"><h2>${esc(name)}${you ? ` <span class="sub">(${esc(t('admin.adminsYou'))})</span>` : ''}</h2>${roleChip}</div>
+    <p class="sub" dir="ltr" style="text-align:start;margin-top:4px">${esc(admin.email || '')}</p>`;
+
+  // The owner row has no controls: there is nothing to grant them and nothing to take away.
+  if (admin.is_owner) {
+    return `<section class="card" style="margin-top:12px">
+      ${heading}
+      <div class="perm-chips" style="margin-top:12px">${PERMISSIONS.map((key) => `<span class="chip chip--ok">${esc(permissionLabel(key))}</span>`).join('')}</div>
+    </section>`;
+  }
+
+  return `<section class="card" style="margin-top:12px">
+    ${heading}
+    <form class="perm-list" data-permissions="${esc(admin.user_id)}" style="margin-top:12px">
+      ${PERMISSIONS.map((key) => permissionSwitch(key, (admin.permissions || []).includes(key))).join('')}
+      <div class="actions" style="margin-top:12px">
+        <button class="btn btn-primary btn-sm btn-block" type="submit">${esc(t('admin.adminsSave'))}</button>
+        <button class="btn btn-ghost btn-sm btn-danger btn-block" type="button" data-remove-admin="${esc(admin.user_id)}">${esc(t('admin.adminsRemove'))}</button>
+      </div>
+    </form>
+    ${state.adminRemove === admin.user_id ? adminRemovePanel(admin) : ''}
+  </section>`;
+}
+
+function adminRemovePanel(admin) {
+  const name = admin.full_name || admin.email || '';
+  return `<div class="remove-panel" role="group" aria-label="${esc(t('admin.adminsRemoveHeading', { name }))}">
+      <h3>${esc(t('admin.adminsRemoveHeading', { name }))}</h3>
+      <p class="sub">${esc(t('admin.adminsRemoveBody'))}</p>
+      <div class="field"><label for="remove-reason">${esc(t('admin.adminsRemoveReason'))}</label>
+        <input id="remove-reason" name="reason" autocomplete="off" maxlength="1000"></div>
+      <div class="field"><label for="remove-typed">${esc(t('admin.adminsRemoveTyped', { email: admin.email || '' }))}</label>
+        <input id="remove-typed" name="typed" dir="ltr" autocomplete="off" spellcheck="false"></div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn btn-danger btn-sm btn-block" type="button" data-confirm-remove="${esc(admin.user_id)}" disabled aria-disabled="true">${esc(t('admin.adminsRemoveAction'))}</button>
+        <button class="btn btn-ghost btn-sm btn-block" type="button" data-cancel-remove>${esc(t('admin.adminsCancel'))}</button>
+      </div>
+    </div>`;
+}
+
+function adminActivityCard() {
+  const rows = state.adminActivity || [];
+  const labels = {
+    ADMIN_GRANTED: 'admin.adminsActivityGranted',
+    ADMIN_PERMISSIONS_CHANGED: 'admin.adminsActivityChanged',
+    ADMIN_REVOKED: 'admin.adminsActivityRevoked'
+  };
+  return `<section class="card" style="margin-top:18px">
+      <h2>${esc(t('admin.adminsActivityHeading'))}</h2>
+      ${rows.length
+        ? `<ul class="activity-list">${rows.map((row) => `<li>
+            <span class="activity-line">${esc(t(labels[row.action] || row.action, { actor: row.actor || t('admin.adminsNobody'), target: row.target || t('admin.adminsNobody') }))}</span>
+            <span class="sub">${esc(relativeTime(row.at))}${row.reason ? ' · ' + esc(row.reason) : ''}</span>
+            ${Array.isArray(row.permissions) && row.permissions.length ? `<span class="perm-chips">${row.permissions.map((key) => `<span class="chip chip--soft">${esc(permissionLabel(key))}</span>`).join('')}</span>` : ''}
+          </li>`).join('')}</ul>`
+        : `<p class="sub" style="margin-top:6px">${esc(t('admin.adminsActivityEmpty'))}</p>`}
+    </section>`;
+}
+
+async function renderAdmins() {
+  state.route = 'admins';
+  if (state.admins === null) await loadAdmins();
+  const admins = state.admins || [];
+  shell(`
+    <p class="eyebrow">${esc(t('admin.adminsEyebrow'))}</p>
+    <h1 class="page">${esc(t('admin.adminsTitle'))}</h1>
+    <p class="lede">${esc(t('admin.adminsLede'))}</p>
+    <p class="hint" style="margin-top:10px">${esc(t('admin.adminsOwnerNote'))}</p>
+    <div class="admin-links" style="margin-top:12px">
+      <button class="btn btn-ghost btn-sm" type="button" data-back-admin>${esc(t('admin.mentorsBack'))}</button>
+    </div>
+
+    <section class="card card--lead" style="margin-top:14px">
+      <h2>${esc(t('admin.adminsAddHeading'))}</h2>
+      <form class="form" id="admin-add-form" style="margin-top:12px" novalidate>
+        <div class="field"><label for="admin-email">${esc(t('admin.adminsEmail'))}</label>
+          <input id="admin-email" name="email" type="email" dir="ltr" autocomplete="off" required value="${esc(state.adminAddEmail || '')}">
+          <span class="hint">${esc(t('admin.adminsEmailHint'))}</span></div>
+        <div class="perm-list">${PERMISSIONS.map((key) => permissionSwitch(key, key === 'APPROVE_REQUESTS')).join('')}</div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn btn-primary btn-block" type="submit">${esc(t('admin.adminsAddAction'))}</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="section-head"><h2>${esc(t('admin.adminsListHeading'))}</h2><span>${esc(num(admins.length))}</span></div>
+    ${admins.length ? admins.map(adminCard).join('') : `<p class="sub">${esc(t('admin.adminsEmpty'))}</p>`}
+    ${adminActivityCard()}
+    ${noticeMarkup()}
+  `, { tabbar: tabbar('admin') });
+  bindCommon();
+  bindAdminEvents();
+}
+
+async function addAdmin(form) {
+  const button = form.querySelector('button[type="submit"]');
+  const data = new FormData(form);
+  const email = String(data.get('email') || '').trim();
+  const permissions = [...form.querySelectorAll('input[name="permission"]:checked')].map((input) => input.value);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { notice(t('admin.adminsBadEmail'), 'error'); return; }
+  if (button) button.disabled = true;
+  try {
+    if (demo) { notice(t('admin.adminsAdded', { name: email }), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_add_admin', { p_email: email, p_permissions: permissions });
+    if (error) throw error;
+    notice(t('admin.adminsAdded', { name: email }), 'ok');
+    state.adminAddEmail = '';
+    state.admins = null;
+    await loadAdmins();
+    await renderAdmins();
+  } catch (error) {
+    console.error('add administrator failed', error);
+    notice(adminError(error), 'error');
+    if (button) button.disabled = false;
+  }
+}
+
+async function saveAdminPermissions(form) {
+  const userId = form.dataset.permissions;
+  const admin = (state.admins || []).find((row) => row.user_id === userId);
+  const name = admin ? (admin.full_name || admin.email || '') : '';
+  const permissions = [...form.querySelectorAll('input[name="permission"]:checked')].map((input) => input.value);
+  const before = (admin && admin.permissions) || [];
+  const unchanged = permissions.length === before.length && permissions.every((key) => before.includes(key));
+  if (unchanged) { notice(t('admin.adminsUnchanged'), 'info'); return; }
+  const button = form.querySelector('button[type="submit"]');
+  if (button) button.disabled = true;
+  try {
+    if (demo) { notice(t('admin.adminsSaved', { name }), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_set_admin_permissions', { p_user_id: userId, p_permissions: permissions });
+    if (error) throw error;
+    notice(t('admin.adminsSaved', { name }), 'ok');
+    state.admins = null;
+    await loadAdmins();
+    await renderAdmins();
+  } catch (error) {
+    console.error('save administrator permissions failed', error);
+    notice(adminError(error), 'error');
+    if (button) button.disabled = false;
+  }
+}
+
+async function removeAdmin(userId, reason, button) {
+  const admin = (state.admins || []).find((row) => row.user_id === userId);
+  const name = admin ? (admin.full_name || admin.email || '') : '';
+  if (button) button.disabled = true;
+  try {
+    if (demo) { notice(t('admin.adminsRemoved', { name }), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_remove_admin', { p_user_id: userId, p_reason: reason || null });
+    if (error) throw error;
+    notice(t('admin.adminsRemoved', { name }), 'ok');
+    state.adminRemove = null;
+    state.admins = null;
+    await loadAdmins();
+    await renderAdmins();
+  } catch (error) {
+    console.error('remove administrator failed', error);
+    notice(adminError(error), 'error');
+    if (button) button.disabled = false;
+  }
+}
+
+/* --------------------------------------------------------------- reports
+   The read-only screen the VIEW_REPORTS permission owns. It reads one function that the
+   database refuses to anybody without the permission. */
+
+async function openReports() {
+  state.route = 'reports';
+  window.scrollTo({ top: 0 });
+  await renderReports();
+}
+
+async function loadReportSummary() {
+  if (demo) {
+    state.reportSummary = {
+      cards_awaiting_review: 3, requests_awaiting_decision: 5, verified_trainees: 26,
+      active_enrollments: 14, doctors_on_the_page: 4, specialties_open: 11,
+      entries_last_7_days: 87, generated_at: new Date().toISOString()
+    };
+    return;
+  }
+  const { data, error } = await supabase.rpc('admin_report_summary');
+  if (error) {
+    state.reportSummary = null;
+    notice(adminError(error), 'error');
+    return;
+  }
+  state.reportSummary = data || null;
+}
+
+async function renderReports() {
+  state.route = 'reports';
+  if (!state.reportSummary) await loadReportSummary();
+  const summary = state.reportSummary;
+  const rows = summary ? [
+    ['admin.reportsCards', summary.cards_awaiting_review],
+    ['admin.reportsRequests', summary.requests_awaiting_decision],
+    ['admin.reportsTrainees', summary.verified_trainees],
+    ['admin.reportsEnrollments', summary.active_enrollments],
+    ['admin.reportsDoctors', summary.doctors_on_the_page],
+    ['admin.reportsSpecialties', summary.specialties_open],
+    ['admin.reportsEntries', summary.entries_last_7_days]
+  ] : [];
+  shell(`
+    <p class="eyebrow">${esc(t('admin.adminsEyebrow'))}</p>
+    <h1 class="page">${esc(t('admin.reportsTitle'))}</h1>
+    <p class="lede">${esc(t('admin.reportsLede'))}</p>
+    <div class="admin-links" style="margin-top:12px">
+      <button class="btn btn-ghost btn-sm" type="button" data-back-admin>${esc(t('admin.mentorsBack'))}</button>
+    </div>
+    ${rows.length
+      ? `<div class="stat-grid">${rows.map(([key, value]) => `<div class="stat">
+            <span class="stat-value">${esc(num(value))}</span>
+            <span class="stat-label">${esc(t(key))}</span>
+          </div>`).join('')}</div>
+        <p class="hint" style="margin-top:10px">${esc(t('admin.reportsWhen', { when: relativeTime(summary.generated_at) }))}</p>`
+      : `<div class="empty" style="margin-top:16px"><p class="empty-title">${esc(t('admin.reportsEmpty'))}</p></div>`}
+    ${noticeMarkup()}
+  `, { tabbar: tabbar('admin') });
+  bindCommon();
+  bindAdminEvents();
+}
+
 async function loadSpecialties() {
   if (demo) {
     if (params.get('empty')) { state.specialties = []; return; }
@@ -3153,10 +3664,20 @@ async function boot() {
     state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', year_of_study: 5, contact_phone: '01012345678' };
     state.isAdmin = params.get('as') === 'admin';
     if (state.isAdmin) {
+      // ?role=admin renders a limited administrator instead of the owner, so the permission
+      // switches can be looked at from both sides without a database.
+      const demoRole = params.get('role');
+      state.adminPermissions = {
+        is_admin: true,
+        is_owner: demoRole !== 'admin',
+        permissions: demoRole === 'admin' ? ['APPROVE_REQUESTS', 'VIEW_REPORTS'] : PERMISSIONS.map((permission) => permission.key)
+      };
       await loadAdminData();
       const tab = params.get('tab');
       state.adminTab = tab === 'catalogue' ? 'catalogue' : tab === 'trainees' ? 'approved' : state.adminTab;
       state.demoExpand = params.get('expand') || '';
+      if (params.get('page') === 'admins') { state.route = 'admins'; return renderAdmins(); }
+      if (params.get('page') === 'reports') { state.route = 'reports'; return renderReports(); }
       state.route = 'admin';
       return renderAdmin();
     }
@@ -3191,7 +3712,14 @@ async function boot() {
   state.profile = profile || { full_name: '' };
   state.isAdmin = (roles || []).some((row) => ['ADMIN', 'SUPER_ADMIN'].includes(row.role));
 
-  if (state.isAdmin) { await loadAdminData(); state.route = 'admin'; return renderAdmin(); }
+  if (state.isAdmin) {
+    // What this administrator may do, read once from the database so the page and the RPCs
+    // agree. A failed read leaves the page with no permissions rather than guessing.
+    await loadAdminPermissions();
+    await loadAdminData();
+    state.route = 'admin';
+    return renderAdmin();
+  }
   await ensureTraineeProfile();
   await finishPendingSignup();
   await loadTraineeData();
