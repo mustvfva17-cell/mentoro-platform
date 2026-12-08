@@ -96,11 +96,12 @@ const STRINGS = {
     'admin.appDeclineConfirm': 'رفض {name}؟ سيُشطب من القائمة، ولو كان مقبولا يتحرر مقعده لمن بعده.',
     'admin.appAcceptDone': 'تم قبول المتقدم.', 'admin.appDeclineDone': 'تم رفض المتقدم.',
     'admin.appFailed': 'تعذّر تنفيذ الإجراء. لم يتغيّر شيء، ويمكنك المحاولة مرة أخرى.',
+    'admin.appHasAccount': 'حساب مسجّل', 'admin.appNoAccount': 'بدون حساب',
     'admin.appSubmitted': 'قُدّم {when}', 'admin.appMentor': 'المدرب: {mentor}',
     'admin.appWaiting': 'قائمة الانتظار رقم {n}', 'admin.appOfferUntil': 'العرض ينتهي {when}',
     'admin.appUnderReview': 'قيد المراجعة', 'admin.appWaitingStatus': 'قائمة الانتظار',
     'admin.appOffered': 'تم إرسال عرض', 'admin.appAccepted': 'مقبول', 'admin.appDeclined': 'مرفوض', 'admin.appExpired': 'انتهى العرض',
-    'admin.appEmptyTitle': 'لا متقدمين بعد', 'admin.appEmptyHint': 'أول ما يصل طلب من النموذج العام يظهر هنا بترتيبه.',
+    'admin.appEmptyTitle': 'لا متقدمين بعد', 'admin.appEmptyHint': 'أول ما يصل طلب من حساب متدرب جديد يظهر هنا بترتيبه.',
     'admin.capacityTitle': 'السعة', 'admin.capacityLede': 'كم متدربًا يستقبل كل مدرب في كل تخصص. عند الامتلاء يذهب المتقدمون إلى قائمة الانتظار المرقّمة.',
     'admin.capacitySeats': 'المقاعد', 'admin.capacityTaken': '{taken} من {seats} مشغولة', 'admin.capacitySave': 'حفظ',
     'admin.capacityNone': 'لا سعة محددة بعد. أضف مدربًا وتخصصًا وعدد المقاعد ليبدأ القبول.',
@@ -235,6 +236,7 @@ const STRINGS = {
     'auth.newPasswordSaved': 'تم تغيير كلمة السر.',
     'auth.linkExpired': 'الرابط انتهت صلاحيته أو اتستخدم قبل كده. اكتب بريدك واضغط نسيت كلمة السر لنبعتلك رابط جديد.',
     'wait.chip': 'قيد المراجعة',
+    'wait.position': 'أنت في قائمة الانتظار رقم {n} لهذا التخصص.',
     'wait.title': 'طلبك وصل، وهو الآن عند فريق mentoro',
     'wait.body': 'تخصص {specialty} · أُرسل {when}.',
     'wait.bodyNoSpecialty': 'أُرسل طلبك {when}.',
@@ -441,11 +443,12 @@ const STRINGS = {
     'admin.appDeclineConfirm': 'Decline {name}? They leave the list, and an accepted seat frees up for whoever is next.',
     'admin.appAcceptDone': 'Applicant accepted.', 'admin.appDeclineDone': 'Applicant declined.',
     'admin.appFailed': 'That action did not go through. Nothing changed, so it is safe to try again.',
+    'admin.appHasAccount': 'Account on file', 'admin.appNoAccount': 'No account',
     'admin.appSubmitted': 'Applied {when}', 'admin.appMentor': 'Mentor: {mentor}',
     'admin.appWaiting': 'Waiting list #{n}', 'admin.appOfferUntil': 'Offer expires {when}',
     'admin.appUnderReview': 'Under review', 'admin.appWaitingStatus': 'Waiting',
     'admin.appOffered': 'Offer sent', 'admin.appAccepted': 'Accepted', 'admin.appDeclined': 'Declined', 'admin.appExpired': 'Offer expired',
-    'admin.appEmptyTitle': 'No applicants yet', 'admin.appEmptyHint': 'The first application from the public form shows up here in its place in the queue.',
+    'admin.appEmptyTitle': 'No applicants yet', 'admin.appEmptyHint': 'The first application from a new trainee account shows up here in its place in the queue.',
     'admin.capacityTitle': 'Capacity', 'admin.capacityLede': 'How many trainees each mentor takes per specialty. When a mentor is full, applicants move to the numbered waiting list.',
     'admin.capacitySeats': 'Seats', 'admin.capacityTaken': '{taken} of {seats} taken', 'admin.capacitySave': 'Save',
     'admin.capacityNone': 'No capacity set yet. Add a mentor, a specialty and a number of seats to start accepting.',
@@ -580,6 +583,7 @@ const STRINGS = {
     'auth.newPasswordSaved': 'Your password was changed.',
     'auth.linkExpired': 'This link has expired or was already used. Enter your email and tap forgot password for a new one.',
     'wait.chip': 'Awaiting review',
+    'wait.position': 'You are number {n} in line for this specialty.',
     'wait.title': 'Your request is in, and it is with the mentoro team',
     'wait.body': '{specialty} · sent {when}.',
     'wait.bodyNoSpecialty': 'Your request was sent {when}.',
@@ -723,6 +727,7 @@ const state = {
   specialties: [],
   catalogue: [],
   access: [],
+  myApplications: [],
   trainings: [],
   queue: [],
   documents: [],
@@ -971,7 +976,7 @@ function renderSignup(mode = 'signup') {
           <label for="specialty">${esc(t('field.specialty'))}</label>
           <select id="specialty" name="specialty" required>
             <option value="">${esc(t('field.specialtyPh'))}</option>
-            ${state.specialties.map((item) => `<option value="${esc(item.id)}">${esc(specialtyName(item))}</option>`).join('')}
+            ${state.specialties.map((item) => `<option value="${esc(item.id)}"${params.get('specialty') === item.id ? ' selected' : ''}>${esc(specialtyName(item))}</option>`).join('')}
           </select>
           <span class="hint">${esc(t('field.specialtyHint'))}</span>
         </div>
@@ -1334,6 +1339,21 @@ function latestAccess() {
     const previous = map.get(row.specialty_id);
     if (!previous || stamp(row) >= stamp(previous)) map.set(row.specialty_id, row);
   });
+  // A live queue row is a pending request even though no access row was written for it.
+  (state.myApplications || []).forEach((row) => {
+    if (!['UNDER_REVIEW', 'WAITING', 'OFFERED'].includes(row.status)) return;
+    if (!row.specialty_id || map.has(row.specialty_id)) return;
+    map.set(row.specialty_id, {
+      id: row.id,
+      specialty_id: row.specialty_id,
+      status: 'REQUESTED',
+      requested_at: row.submitted_at,
+      decided_at: null,
+      intake_status: row.status,
+      intake_position: row.position,
+      specialties: { name_ar: row.specialty_ar, name_en: row.specialty_en }
+    });
+  });
   return map;
 }
 
@@ -1475,6 +1495,7 @@ async function renderHome() {
     ${pending.length ? `<section class="card" style="margin-top:18px">
       <div class="row"><span class="chip chip--wait"><i class="dot"></i>${esc(t('wait.chip'))}</span><span class="sub">${esc(relativeTime(pending[0].requested_at))}</span></div>
       <h2 style="margin-top:12px">${esc(t('wait.title'))}</h2>
+      ${pending[0].intake_position ? `<p class="sub">${esc(t('wait.position', { n: num(pending[0].intake_position) }))}</p>` : ''}
       <p class="sub">${esc(specialtyName(pending[0].specialties || {}) ? t('wait.body', { specialty: specialtyName(pending[0].specialties || {}), when: relativeTime(pending[0].requested_at) }) : t('wait.bodyNoSpecialty', { when: relativeTime(pending[0].requested_at) }))}</p>
       <ul class="doc-list">
         <li><span>${esc(t('wait.item1'))}</span></li>
@@ -2023,8 +2044,8 @@ function bindGradToggle(root) {
 
 // Tell the reviewer a request is waiting. Best effort: the request itself already
 // succeeded, and the server route re-checks the row with the trainee's own token.
-async function notifyReviewer(accessId) {
-  if (!accessId) return;
+async function notifyReviewer(applicationId) {
+  if (!applicationId) return;
   try {
     const { data } = await supabase.auth.getSession();
     const token = data?.session?.access_token;
@@ -2032,7 +2053,7 @@ async function notifyReviewer(accessId) {
     await fetch('/api/notifications/admin-request', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ accessId })
+      body: JSON.stringify({ applicationId })
     });
   } catch {
     /* the request stands even when the ping does not land */
@@ -2074,12 +2095,12 @@ async function requestAccess(specialtyId, button, { repeat = false } = {}) {
   button.disabled = true;
   try {
     if (demo) { notice(t('msg.requestSent'), 'ok'); return renderHome(); }
-    const { data: accessId, error } = await supabase.rpc('request_specialty_access', {
+    const { data: application, error } = await supabase.rpc('request_specialty_access', {
       p_specialty_id: specialtyId,
       p_note: repeat ? 'REPEAT_REQUEST' : null
     });
     if (error) throw error;
-    notifyReviewer(accessId);
+    notifyReviewer(application?.id);
     notice(t('msg.requestSent'), 'ok');
     await loadTraineeData();
     await renderHome();
@@ -2329,6 +2350,9 @@ function applicantCard(row) {
   return `<section class="card" style="margin-top:12px">
       <div class="row"><h2>${esc(row.full_name || row.email || '')}</h2><span class="chip ${state_[0]}">${esc(t(state_[1]))}</span></div>
       <p class="sub" dir="ltr" style="text-align:start">${esc(row.email || '')}${row.phone ? ` · ${esc(row.phone)}` : ''}</p>
+      <p class="sub">${row.has_account === false
+        ? `<span class="chip chip--wait">${esc(t('admin.appNoAccount'))}</span>`
+        : `<span class="chip chip--ok">${esc(t('admin.appHasAccount'))}</span>`}</p>
       <p class="sub">${esc(applicantSpecialty(row))}</p>
       ${waiting}${offer}${mentor}
       <p class="sub">${esc(t('admin.appSubmitted', { when: applicantWhen(row.submitted_at) }))}</p>
@@ -3684,7 +3708,12 @@ async function loadSpecialties() {
 async function loadTraineeData() {
   if (demo) {
     if (params.get('empty')) { state.trainings = []; state.access = []; return; }
-    state.access = [{ id: 'a1', specialty_id: 'demo-obgyn', status: 'REQUESTED', requested_at: new Date().toISOString() }];
+    state.access = [];
+    state.myApplications = [{
+      id: 'demo-app-1', status: 'WAITING', specialty_id: 'demo-obgyn', specialty_slug: 'obgyn',
+      specialty_ar: 'النساء والتوليد', specialty_en: 'Obstetrics & Gynecology',
+      submitted_at: new Date(Date.now() - 6 * 3600e3).toISOString(), position: 3, decided_at: null
+    }];
     state.trainings = [{
       id: 't1', status: 'ACTIVE', kind: 'DIRECT', specialty_id: 'demo-gs', starts_at: new Date().toISOString(),
       specialties: { name_ar: 'الجراحة العامة', name_en: 'General Surgery' },
@@ -3701,6 +3730,11 @@ async function loadTraineeData() {
   const failed = [accessResult, trainingResult, traineeResult, documentResult].find((result) => result.error);
   if (failed) notice(friendlyError(failed.error, 'msg.network'), 'error');
   state.access = accessResult.data || [];
+  // A request is an intake row now, so the screens that say "requested" read their place in
+  // the queue from the same row the admin decides.
+  const { data: mine, error: mineError } = await supabase.rpc('my_intake_applications');
+  if (mineError) notice(friendlyError(mineError, 'msg.network'), 'error');
+  state.myApplications = Array.isArray(mine) ? mine : [];
   state.trainings = trainingResult.data || [];
   state.documents = documentResult.data || [];
   if (traineeResult.data) state.profile = { ...state.profile, ...traineeResult.data };
@@ -3798,6 +3832,7 @@ async function loadAdminData() {
     // The applicants queue: two specialties, one full mentor with a waiting list, one seat
     // about to be offered. Enough shapes to see every chip and both states of a row.
     const applicant = (id, name, email, phone, status, rank, specialty, submitted, extra = {}) => ({
+      profile_id: `demo-profile-${id}`, has_account: true,
       id, full_name: name, email, phone, note: null, status, rank_position: rank, waiting_position: null,
       submitted_at: submitted, offer_expires_at: null, mentor: null,
       specialty_id: specialty.id, specialty_slug: specialty.slug,

@@ -2,8 +2,8 @@
 -- Run ONLY against a disposable database with the migrations applied. Everything is rolled back.
 --
 -- What it proves, in order:
---   1. Anyone can apply without an account, and applications are ranked by arrival.
---   2. The same email cannot hold two live applications in one specialty.
+--   1. A signed-in trainee applies, and applications are ranked by arrival.
+--   2. The same account cannot hold two live applications in one specialty.
 --   3. Capacity is per mentor; accepting past capacity overflows into a numbered waiting list.
 --   4. The owner can reorder by hand and the new order sticks.
 --   5. A freed seat offers the next in line for 48 hours.
@@ -20,19 +20,38 @@ SELECT
   '00000000-0000-4000-8000-00000000b001'::uuid AS owner_id,
   '00000000-0000-4000-8000-00000000b002'::uuid AS mentor_id,
   '00000000-0000-4000-8000-00000000b003'::uuid AS bystander_id,
-  '00000000-0000-4000-8000-00000000b004'::uuid AS specialty_id;
+  '00000000-0000-4000-8000-00000000b004'::uuid AS specialty_id,
+  '00000000-0000-4000-8000-00000000b005'::uuid AS first_id,
+  '00000000-0000-4000-8000-00000000b006'::uuid AS second_id,
+  '00000000-0000-4000-8000-00000000b007'::uuid AS third_id;
 
 GRANT SELECT ON walk_ids TO authenticated, anon;
 
 INSERT INTO auth.users (id, email, email_confirmed_at)
 SELECT owner_id, 'owner@mentoro.test', now() FROM walk_ids
 UNION ALL SELECT mentor_id, 'mentor@mentoro.test', now() FROM walk_ids
-UNION ALL SELECT bystander_id, 'bystander@mentoro.test', now() FROM walk_ids;
+UNION ALL SELECT bystander_id, 'bystander@mentoro.test', now() FROM walk_ids
+UNION ALL SELECT first_id, 'first@applicant.test', now() FROM walk_ids
+UNION ALL SELECT second_id, 'second@applicant.test', now() FROM walk_ids
+UNION ALL SELECT third_id, 'third@applicant.test', now() FROM walk_ids;
 
 INSERT INTO public.profiles (id, email, full_name, account_status, verified_at)
 SELECT owner_id, 'owner@mentoro.test', 'Owner Fixture', 'VERIFIED', now() FROM walk_ids
 UNION ALL SELECT mentor_id, 'mentor@mentoro.test', 'Mentor Fixture', 'VERIFIED', now() FROM walk_ids
-UNION ALL SELECT bystander_id, 'bystander@mentoro.test', 'Bystander Fixture', 'VERIFIED', now() FROM walk_ids;
+UNION ALL SELECT bystander_id, 'bystander@mentoro.test', 'Bystander Fixture', 'VERIFIED', now() FROM walk_ids
+UNION ALL SELECT first_id, 'first@applicant.test', 'First Applicant', 'VERIFIED', now() FROM walk_ids
+UNION ALL SELECT second_id, 'second@applicant.test', 'Second Applicant', 'VERIFIED', now() FROM walk_ids
+UNION ALL SELECT third_id, 'third@applicant.test', 'Third Applicant', 'VERIFIED', now() FROM walk_ids;
+
+INSERT INTO public.profile_roles (user_id, role)
+SELECT first_id, 'TRAINEE' FROM walk_ids
+UNION ALL SELECT second_id, 'TRAINEE' FROM walk_ids
+UNION ALL SELECT third_id, 'TRAINEE' FROM walk_ids;
+
+INSERT INTO public.trainee_profiles (profile_id, university_name, year_of_study, contact_phone)
+SELECT first_id, 'Walk University', 5, '01000000001' FROM walk_ids
+UNION ALL SELECT second_id, 'Walk University', 6, NULL FROM walk_ids
+UNION ALL SELECT third_id, 'Walk University', 4, NULL FROM walk_ids;
 
 INSERT INTO public.profile_roles (user_id, role) SELECT owner_id, 'SUPER_ADMIN' FROM walk_ids;
 INSERT INTO public.profile_roles (user_id, role) SELECT mentor_id, 'MENTOR' FROM walk_ids;
@@ -43,6 +62,26 @@ SELECT mentor_id, 'Mentor Fixture', 'APPROVED', true FROM walk_ids;
 INSERT INTO public.specialties (slug, name_en, name_ar)
 VALUES ('intake-walk', 'Walk Specialty', 'تخصص التجربة');
 UPDATE walk_ids SET specialty_id = (SELECT id FROM public.specialties WHERE slug = 'intake-walk');
+
+-- Accepting in the queue runs the same approval transaction the old screen ran, and that
+-- transaction refuses to enrol anyone into a specialty with no published logbook.
+INSERT INTO public.logbook_templates (specialty_id, slug, title, is_active)
+SELECT specialty_id, 'intake-walk-template', 'Walk Template', true FROM walk_ids;
+
+INSERT INTO public.logbook_template_versions (
+  template_id, version_number, status, is_assignable, schema_definition, template_definition,
+  source_notes, published_at
+)
+SELECT t.id, 1, 'PUBLISHED', true,
+       '{"fields":[{"key":"cases","label":"Cases","type":"number"}]}'::jsonb,
+       jsonb_build_object(
+         'renderer', 'HTML',
+         'html_path', '/logbooks/general-surgery/index.html',
+         'sections', jsonb_build_array('Cases')
+       ),
+       'Walk fixture: source and clinical review noted for the test.',
+       now()
+FROM public.logbook_templates t WHERE t.slug = 'intake-walk-template';
 
 -- ---------------------------------------------------------------------------
 -- 1. Applications arrive from anyone, ranked by arrival.
@@ -57,11 +96,29 @@ RESET ROLE;
 CREATE TEMP TABLE walk_out (label text, payload jsonb) ON COMMIT DROP;
 GRANT INSERT, SELECT ON walk_out TO anon, authenticated;
 
-SET LOCAL ROLE anon;
-INSERT INTO walk_out SELECT 'first', public.submit_intake_application('First Applicant', 'first@applicant.test', '+201000000001', 'intake-walk', 'first in');
-INSERT INTO walk_out SELECT 'second', public.submit_intake_application('Second Applicant', 'second@applicant.test', NULL, 'intake-walk', NULL);
-INSERT INTO walk_out SELECT 'third', public.submit_intake_application('Third Applicant', 'third@applicant.test', NULL, 'intake-walk', NULL);
+SELECT set_config('request.jwt.claim.sub', (SELECT first_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
+INSERT INTO walk_out SELECT 'first', public.request_intake_application('intake-walk', 'first in');
 RESET ROLE;
+
+SELECT set_config('request.jwt.claim.sub', (SELECT second_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
+INSERT INTO walk_out SELECT 'second', public.request_intake_application('intake-walk', NULL);
+RESET ROLE;
+
+SELECT set_config('request.jwt.claim.sub', (SELECT third_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
+INSERT INTO walk_out SELECT 'third', public.request_intake_application('intake-walk', NULL);
+RESET ROLE;
+
+DO $$
+BEGIN
+  IF (SELECT count(*) FROM public.intake_applications
+      WHERE specialty_id = (SELECT specialty_id FROM walk_ids) AND profile_id IS NULL) > 0 THEN
+    RAISE EXCEPTION 'FAILED step 0: a queue row exists without an account behind it';
+  END IF;
+  RAISE NOTICE 'PASS step 0: every queue row carries the account that made it';
+END $$;
 
 DO $$
 DECLARE
@@ -91,17 +148,27 @@ GRANT SELECT ON walk_app_ids TO authenticated, anon;
 -- ---------------------------------------------------------------------------
 -- 2. One live application per email per specialty.
 -- ---------------------------------------------------------------------------
-SET LOCAL ROLE anon;
+SELECT set_config('request.jwt.claim.sub', (SELECT first_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
 DO $$
 BEGIN
   BEGIN
-    PERFORM public.submit_intake_application('First Again', 'first@applicant.test', NULL, 'intake-walk', NULL);
+    PERFORM public.request_intake_application('intake-walk', NULL);
     RAISE EXCEPTION 'SECURITY_TEST_FAILED: a duplicate application was accepted';
   EXCEPTION WHEN SQLSTATE 'MR008' THEN
-    RAISE NOTICE 'PASS step 2: the same email cannot apply twice for one specialty (MR008)';
+    RAISE NOTICE 'PASS step 2: one account cannot apply twice for the same specialty (MR008)';
   END;
 END $$;
 RESET ROLE;
+
+-- The account-free door is closed: the old function is gone.
+DO $$
+BEGIN
+  IF to_regprocedure('public.submit_intake_application(text,text,text,text,text)') IS NOT NULL THEN
+    RAISE EXCEPTION 'FAILED step 2b: the account-free application function still exists';
+  END IF;
+  RAISE NOTICE 'PASS step 2b: there is no way to apply without an account';
+END $$;
 
 -- ---------------------------------------------------------------------------
 -- 3. Capacity is per mentor; accepting past it overflows into the waiting list.
@@ -124,7 +191,17 @@ BEGIN
   IF v_status <> 'ACCEPTED' OR v_mentor <> (SELECT mentor_id FROM walk_ids) THEN
     RAISE EXCEPTION 'FAILED step 3: expected ACCEPTED with the mentor, found % / %', v_status, v_mentor;
   END IF;
-  RAISE NOTICE 'PASS step 3a: the first applicant was accepted into the one free seat';
+  IF NOT EXISTS (
+    SELECT 1
+    FROM public.training_enrollments e
+    JOIN public.logbook_instances i ON i.enrollment_id = e.id
+    WHERE e.trainee_profile_id = (SELECT first_id FROM walk_ids)
+      AND e.specialty_id = (SELECT specialty_id FROM walk_ids)
+      AND e.status = 'ACTIVE'
+  ) THEN
+    RAISE EXCEPTION 'FAILED step 3: accepting did not enrol the applicant';
+  END IF;
+  RAISE NOTICE 'PASS step 3a: acceptance took the free seat and created the enrollment and logbook';
 END $$;
 
 SELECT set_config('request.jwt.claim.sub', (SELECT owner_id::text FROM walk_ids), true);
@@ -250,6 +327,60 @@ RESET ROLE;
 -- 7. The applicant sees their own status and no mentor name.
 -- ---------------------------------------------------------------------------
 SELECT status_token AS second_token FROM public.intake_applications WHERE email = 'second@applicant.test' \gset
+
+-- And through their account, which is the view the portal shows them now.
+SELECT set_config('request.jwt.claim.sub', (SELECT second_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
+INSERT INTO walk_out SELECT 'mine', public.my_intake_applications();
+RESET ROLE;
+
+DO $$
+DECLARE
+  v_rows jsonb;
+  v_row jsonb;
+BEGIN
+  SELECT payload INTO v_rows FROM walk_out WHERE label = 'mine';
+  IF jsonb_array_length(v_rows) <> 1 THEN
+    RAISE EXCEPTION 'FAILED step 7b: expected exactly one row of their own, found %', v_rows;
+  END IF;
+  v_row := v_rows -> 0;
+  IF v_row ->> 'status' <> 'OFFERED' OR (v_row ->> 'position')::integer <> 1 THEN
+    RAISE EXCEPTION 'FAILED step 7b: expected OFFERED at position 1, found %', v_row;
+  END IF;
+  IF v_row ? 'mentor' OR v_row::text ILIKE '%Mentor Fixture%' THEN
+    RAISE EXCEPTION 'FAILED step 7b: their own view leaked a mentor name: %', v_row;
+  END IF;
+  RAISE NOTICE 'PASS step 7b: the trainee reads their own place through their account, with no mentor name';
+END $$;
+
+-- And the one-row read the notifier uses: their own row, and nothing for anyone else.
+SELECT id AS second_app FROM public.intake_applications WHERE email = 'second@applicant.test' \gset
+
+SELECT set_config('request.jwt.claim.sub', (SELECT second_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
+INSERT INTO walk_out SELECT 'one', public.my_intake_application(:'second_app'::uuid);
+RESET ROLE;
+
+SELECT set_config('request.jwt.claim.sub', (SELECT third_id::text FROM walk_ids), true);
+SET LOCAL ROLE authenticated;
+INSERT INTO walk_out SELECT 'other', coalesce(public.my_intake_application(:'second_app'::uuid), 'null'::jsonb);
+RESET ROLE;
+
+DO $$
+DECLARE
+  v_one jsonb;
+  v_other jsonb;
+BEGIN
+  SELECT payload INTO v_one FROM walk_out WHERE label = 'one';
+  SELECT payload INTO v_other FROM walk_out WHERE label = 'other';
+  IF v_one ->> 'status' IS DISTINCT FROM 'OFFERED' THEN
+    RAISE EXCEPTION 'FAILED step 7c: expected the caller''s own application, found %', v_one;
+  END IF;
+  IF v_other IS DISTINCT FROM 'null'::jsonb THEN
+    RAISE EXCEPTION 'FAILED step 7c: another trainee could read it: %', v_other;
+  END IF;
+  RAISE NOTICE 'PASS step 7c: the notifier reads the caller''s own application and nothing else';
+END $$;
 
 SET LOCAL ROLE anon;
 INSERT INTO walk_out SELECT 'status', public.intake_status(:'second_token');
