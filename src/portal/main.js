@@ -96,6 +96,9 @@ const STRINGS = {
     'admin.appDeclineConfirm': 'رفض {name}؟ سيُشطب من القائمة، ولو كان مقبولا يتحرر مقعده لمن بعده.',
     'admin.appAcceptDone': 'تم قبول المتقدم.', 'admin.appDeclineDone': 'تم رفض المتقدم.',
     'admin.appFailed': 'تعذّر تنفيذ الإجراء. لم يتغيّر شيء، ويمكنك المحاولة مرة أخرى.',
+    'admin.appGroupCount': '{n} متقدم', 'admin.appGroupWaiting': '{n} في الانتظار',
+    'admin.appGroupPending': '{n} بانتظار قرار',
+    'admin.appGroupHint': 'كل تخصص في قسم لوحده. اضغط على التخصص تشوف المتقدمين وترتيبهم.',
     'admin.appHasAccount': 'حساب مسجّل', 'admin.appNoAccount': 'بدون حساب',
     'admin.appSubmitted': 'قُدّم {when}', 'admin.appMentor': 'المدرب: {mentor}',
     'admin.appWaiting': 'قائمة الانتظار رقم {n}', 'admin.appOfferUntil': 'العرض ينتهي {when}',
@@ -443,6 +446,9 @@ const STRINGS = {
     'admin.appDeclineConfirm': 'Decline {name}? They leave the list, and an accepted seat frees up for whoever is next.',
     'admin.appAcceptDone': 'Applicant accepted.', 'admin.appDeclineDone': 'Applicant declined.',
     'admin.appFailed': 'That action did not go through. Nothing changed, so it is safe to try again.',
+    'admin.appGroupCount': '{n} applicants', 'admin.appGroupWaiting': '{n} waiting',
+    'admin.appGroupPending': '{n} awaiting a decision',
+    'admin.appGroupHint': 'Each specialty is its own section. Tap a specialty to see its applicants and their order.',
     'admin.appHasAccount': 'Account on file', 'admin.appNoAccount': 'No account',
     'admin.appSubmitted': 'Applied {when}', 'admin.appMentor': 'Mentor: {mentor}',
     'admin.appWaiting': 'Waiting list #{n}', 'admin.appOfferUntil': 'Offer expires {when}',
@@ -740,6 +746,7 @@ const state = {
   reportSummary: null,
   adminMentors: null,
   applications: null,
+  openApplicants: new Set(),
   capacity: null,
   mentorDraft: null,
   hubInstance: null,
@@ -2424,13 +2431,32 @@ function applicantsList() {
     if (!bySpecialty.has(key)) bySpecialty.set(key, []);
     bySpecialty.get(key).push(row);
   });
-  const groups = [...bySpecialty.values()].map((list) => {
+  // One closed section per specialty, so the tab opens as a short list instead of a wall of
+  // cards. The header carries the count, and the waiting number when there is one, which is
+  // what tells him at a glance where the work is. Which sections are open lives in state, so
+  // accepting someone does not fold the section he was working in.
+  const groups = [...bySpecialty.entries()].map(([key, list]) => {
     const ordered = list.slice().sort((a, b) => (a.rank_position || 0) - (b.rank_position || 0));
-    return `<h3 class="sub" style="margin-top:18px;font-weight:600">${esc(applicantSpecialty(ordered[0]))}</h3>${ordered.map(applicantCard).join('')}`;
+    const open = state.openApplicants.has(key);
+    const waiting = list.filter((row) => row.status === 'WAITING' || row.status === 'OFFERED').length;
+    const pending = list.filter((row) => row.status === 'UNDER_REVIEW' || row.status === 'WAITING').length;
+    const chips = [
+      `<span class="chip chip--soft">${esc(t('admin.appGroupCount', { n: num(list.length) }))}</span>`,
+      waiting ? `<span class="chip chip--wait">${esc(t('admin.appGroupWaiting', { n: num(waiting) }))}</span>` : '',
+      !waiting && pending ? `<span class="chip chip--ok">${esc(t('admin.appGroupPending', { n: num(pending) }))}</span>` : ''
+    ].filter(Boolean).join('');
+    return `<section class="card app-group">
+      <button class="app-group-head" type="button" data-app-toggle="${esc(key)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="group-${esc(key)}">
+        <span class="app-group-chev">${open ? '▾' : '▸'}</span>
+        <span class="app-group-name">${esc(applicantSpecialty(ordered[0]))}</span>
+        <span class="app-group-meta">${chips}</span>
+      </button>
+      ${open ? `<div class="app-group-body" id="group-${esc(key)}">${ordered.map(applicantCard).join('')}</div>` : ''}
+    </section>`;
   }).join('');
   // The queue comes first: it is what the owner opens this tab for. Capacity sits under it,
   // because it is set once and then left alone.
-  return groups + capacityCard();
+  return `<p class="hint">${esc(t('admin.appGroupHint'))}</p>` + groups + capacityCard();
 }
 
 async function withBusyButton(button, work) {
@@ -2664,6 +2690,14 @@ async function renderTraineeProfile() {
 }
 
 function bindAdminEvents() {
+  document.querySelectorAll('[data-app-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.appToggle;
+      if (state.openApplicants.has(key)) state.openApplicants.delete(key);
+      else state.openApplicants.add(key);
+      renderAdmin();
+    });
+  });
   document.querySelectorAll('[data-app-accept]').forEach((button) => {
     button.addEventListener('click', () => decideApplicant(button.dataset.appAccept, 'ACCEPT', button));
   });
@@ -3839,14 +3873,33 @@ async function loadAdminData() {
       specialty_ar: specialty.name_ar, specialty_en: specialty.name_en, ...extra
     });
     const hoursAgo = (n) => new Date(Date.now() - n * 3600e3).toISOString();
-    state.applications = [
-      applicant('app-1', 'ياسمين محمود', 'yasmin@example.com', '01011112222', 'ACCEPTED', 1, ortho2, hoursAgo(72), { mentor: 'د. إبراهيم مندور' }),
-      applicant('app-2', 'كريم السيد', 'karim@example.com', '01022223333', 'ACCEPTED', 2, ortho2, hoursAgo(70), { mentor: 'د. إبراهيم مندور' }),
-      applicant('app-3', 'نورهان علي', 'nourhan@example.com', '01033334444', 'OFFERED', 3, ortho2, hoursAgo(52), { waiting_position: 1, offer_expires_at: hoursAgo(-41), mentor: 'د. إبراهيم مندور' }),
-      applicant('app-4', 'عمر حسن', 'omar@example.com', '01044445555', 'WAITING', 4, ortho2, hoursAgo(30), { waiting_position: 2 }),
-      applicant('app-5', 'سلمى فؤاد', 'salma@example.com', '01055556666', 'WAITING', 5, ortho2, hoursAgo(6), { waiting_position: 3, note: 'أرغب في التدريب خلال الإجازة الصيفية.' }),
-      applicant('app-6', 'أحمد فتحي', 'ahmedf@example.com', '01066667777', 'UNDER_REVIEW', 1, oph, hoursAgo(4))
+    // 70 rows across five specialties, the shape the live queue has: a couple of accepted
+    // seats, one live offer, a waiting tail, and the rest under review.
+    const demoSpecs = [
+      ortho2,
+      oph,
+      { id: 'demo-gs', slug: 'gs', name_ar: 'الجراحة العامة', name_en: 'General Surgery' },
+      { id: 'demo-obgyn', slug: 'obgyn', name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' },
+      { id: 'demo-cardio', slug: 'cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology' }
     ];
+    const demoFirst = ['ياسمين', 'كريم', 'نورهان', 'عمر', 'سلمى', 'أحمد', 'مريم', 'حسام', 'دينا', 'طارق', 'هبة', 'مصطفى', 'رنا', 'خالد', 'آية', 'شريف', 'ندى', 'بلال', 'سارة', 'محمود'];
+    const demoLast = ['محمود', 'السيد', 'علي', 'حسن', 'فؤاد', 'فتحي', 'إبراهيم', 'عبد الله', 'سالم', 'منصور'];
+    const demoCounts = [22, 16, 14, 11, 7];
+    const demoRows = [];
+    demoSpecs.forEach((spec, si) => {
+      for (let i = 1; i <= demoCounts[si]; i += 1) {
+        const name = `${demoFirst[(si * 7 + i) % demoFirst.length]} ${demoLast[(si * 3 + i) % demoLast.length]}`;
+        const status = si === 0 && i <= 2 ? 'ACCEPTED'
+          : si === 0 && i === 3 ? 'OFFERED'
+            : i > demoCounts[si] - 4 ? 'WAITING' : 'UNDER_REVIEW';
+        demoRows.push(applicant(`demo-${si}-${i}`, name, `applicant${si}${i}@example.com`,
+          `010${String(10000000 + si * 1000 + i).slice(0, 8)}`, status, i, spec, hoursAgo(90 - si * 6 - i * 0.4), {
+            waiting_position: status === 'WAITING' ? i - (demoCounts[si] - 4) : null,
+            mentor: si === 0 && i <= 3 ? 'د. إبراهيم مندور' : null
+          }));
+      }
+    });
+    state.applications = demoRows;
     state.capacity = [
       { mentor_profile_id: 'demo-m1', mentor: 'د. إبراهيم مندور', specialty_id: 'demo-ortho', specialty_slug: 'ortho', specialty_ar: 'جراحة العظام', specialty_en: 'Orthopedics', seats: 2, taken: 2, free: 0 },
       { mentor_profile_id: 'demo-m2', mentor: 'د. عبد المنعم الحصي', specialty_id: 'demo-oph', specialty_slug: 'oph', specialty_ar: 'طب العيون', specialty_en: 'Ophthalmology', seats: 3, taken: 0, free: 3 }
@@ -4009,6 +4062,8 @@ async function boot() {
       await loadAdminData();
       const tab = params.get('tab');
       state.adminTab = tab === 'catalogue' ? 'catalogue' : tab === 'trainees' ? 'approved' : tab === 'applicants' ? 'applicants' : state.adminTab;
+      const openKey = params.get('open');
+      if (openKey) state.openApplicants.add(openKey);
       state.demoExpand = params.get('expand') || '';
       if (params.get('page') === 'admins') { state.route = 'admins'; return renderAdmins(); }
       if (params.get('page') === 'reports') { state.route = 'reports'; return renderReports(); }
