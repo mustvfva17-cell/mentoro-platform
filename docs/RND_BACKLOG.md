@@ -215,24 +215,25 @@ Checked in the repo, not from memory. The current Mentoro logbook runtime is
 `public/logbooks/<specialty>/flow.js` (block starting at the comment "MENTORO Progress: roadmap
 linkage, minimum counts, mentor sign-off and the rotation summary", line ~510).
 
-- **(a) Mentor sign-off per skill: implemented.** `flow.js` carries the sign-off logic and the
-  mentor review path; the rotation view reads the mentor's decision and note. Present in 25 of the
-  29 runtime directories.
+- **(a) Mentor sign-off per skill: implemented.** Carried by the MENTORO Progress block; the
+  rotation view reads the mentor's decision and note. Present in every Mentoro runtime, including
+  the three single-file ones (general-surgery, medical-oncology, pediatrics) where the block is
+  inlined in `index.html` under `<script id="mentoro-flow-js">`.
 - **(b) End-of-rotation summary: implemented.** Same `flow.js`, "Rotation summary" view plus the
   "Request final evaluation" flow (`flow.js:639-661`), reachable from the logbook sidebar.
 - **(c) Cross-specialty portfolio: NOT implemented.** Nothing aggregates a trainee's work across
   specialties. The only mentions of "portfolio" are the sentence "Print or save this page as PDF for
   your portfolio" in the rotation summary intro, and the portal's "All logbooks" list, which is a
   list of separate logbooks, not a portfolio.
-- **Caveat on (a) and (b):** four specialties still run the older static flow and have neither:
-  `general-surgery`, `medical-oncology`, `pediatrics`, `ophthalmology`. They are the ones whose
-  `flow.js` has no sign-off block. Those four need the Mentoro runtime before the features exist for
-  their trainees.
+- **Caveat on (a) and (b):** one runtime has neither feature. `ophthalmology` runs the older
+  college flow (`public/logbooks/ophthalmology/index.html` + `app.js` + `flow.js`, registered as
+  `/logbooks/ophthalmology/index.html`); its `flow.js` has a Roadmap view but no MENTORO Progress
+  block. `ophthalmology-student` does have it. That older runtime is the one behind his private
+  mentoro-ophthalmology.vercel.app copy, so moving it onto the Mentoro runtime needs his word.
 
-Priority order for the missing work, behind the intake queue:
-1. Cross-specialty portfolio (a real product gap, nothing exists).
-2. Move `general-surgery`, `medical-oncology`, `pediatrics`, `ophthalmology` onto the Mentoro runtime
-   so sign-off and the rotation summary exist for them too.
+Priority order for the missing work:
+1. Cross-specialty portfolio - the only item genuinely missing across the platform.
+2. `ophthalmology` onto the Mentoro runtime, pending his decision because it is his private copy.
 
 ### Not started this pass, and why
 
@@ -242,3 +243,51 @@ Priority order for the missing work, behind the intake queue:
   `/home/sandbox/.vault/...` that does not exist in either shell box, so the Groq and Gemini keys
   cannot reach the workspace box where `orchestrate.mjs` runs. Until that is fixed, the pipeline
   cannot run from this pass, and the release gate above is the fallback for anything that ships.
+
+---
+
+## Pass 4 - 2026-12-08 - Cross-specialty portfolio, data layer
+
+### Shipped to production
+
+- `supabase/migrations/20261208120000_add_cross_specialty_portfolio.sql` adds
+  `public.get_my_portfolio()`: SECURITY DEFINER, `search_path=''`, raises `42501` when
+  `auth.uid()` is null, `REVOKE ALL ... FROM PUBLIC, anon`, `GRANT EXECUTE ... TO authenticated`.
+  It returns one row per enrollment of the calling trainee: specialty slug, `name_en`,
+  `name_ar`, enrollment `status`, counts of sessions / cases / procedures / emergency entries,
+  roadmap done and total, `last_activity` from `logbook_html_states.updated_at`, and
+  `has_entries`. Plus a `totals` object. It reads only the caller's own rows, so no cross-account
+  read is possible through it.
+- Applied to mentoro-prod via the SQL editor (`Success. No rows returned`).
+
+### The bug this pass found, and the fix
+
+The first live call returned `{"totals":{...all zeros},"specialties":[]}` for the test trainee,
+who demonstrably had a Cardiology enrollment, a logbook instance and a saved session. Cause:
+the function filtered `te.status IN ('ACTIVE','COMPLETED')`, and that trainee's enrollment is
+`CANCELLED` (it was cancelled during an earlier admin-flow test). Data was fine; the filter was
+wrong for the product.
+
+Decision: drop the status filter and return `status` per row instead. A trainee whose enrollment
+was later cancelled still did the work, and silently hiding it loses their record. The portal
+labels the card with the status rather than pretending it is active training.
+
+Verified after the fix, as the test trainee:
+`{"totals":{"cases":0,"sessions":1,"emergency":0,"procedures":0,"specialties":1},"specialties":[{"slug":"cardiology","status":"CANCELLED","name_en":"Cardiology","name_ar":"أمراض القلب","sessions":1,"has_entries":true,"last_activity":"2026-12-07T12:54:28Z",...}]}`
+
+Verified unauthenticated: `ERROR: 42501: not authenticated`.
+
+### Not done this pass
+
+- The portal view itself (Arabic-first, totals strip, one card per specialty, honest empty state,
+  print stylesheet) is not built, so there is nothing to screenshot yet and no PR. The RPC is
+  live and proven; the UI is the next pass's first job.
+
+### Standing rule from this pass
+
+Do not apply a migration to mentoro-prod ahead of the branch that carries it. The drift does not
+fail CI or the release gate (no script compares prod schema to the migrations, and the gate's
+queries are name-scoped to what the frontend calls), but it breaks the invariant the gate exists
+for: prod and main agree. The one real cost is a fresh project replayed from `supabase/migrations/`,
+which would lack the function until the file lands. If a verification needs a function live before
+its frontend is ready, merge the migration alone first and say so in the PR body.
