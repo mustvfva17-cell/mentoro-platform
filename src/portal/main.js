@@ -1628,7 +1628,7 @@ async function renderSpecialties() {
 async function renderAccount() {
   state.route = 'account';
   if (!demo && !state.isAdmin) await loadTraineeData();
-  const name = state.profile?.full_name || state.user?.email || '';
+  const name = state.profile?.full_name || '';
   const email = state.user?.email || state.profile?.email || '';
   const role = state.isAdmin ? t('account.roleAdmin') : t('account.roleTrainee');
   const editing = !state.isAdmin && state.accountEdit === true;
@@ -3188,7 +3188,7 @@ async function boot() {
     supabase.from('profiles').select('id,email,full_name,account_status').eq('id', state.user.id).maybeSingle(),
     supabase.from('profile_roles').select('role').eq('user_id', state.user.id).is('revoked_at', null)
   ]);
-  state.profile = profile || { full_name: state.user.email };
+  state.profile = profile || { full_name: '' };
   state.isAdmin = (roles || []).some((row) => ['ADMIN', 'SUPER_ADMIN'].includes(row.role));
 
   if (state.isAdmin) { await loadAdminData(); state.route = 'admin'; return renderAdmin(); }

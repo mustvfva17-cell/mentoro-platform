@@ -15,14 +15,35 @@ What a pass does:
    table).
 5. Walk the live site the way a user meets it: mentoro-portal.pages.dev, signup, the trainee
    request flow, a logbook behind the gate. Screenshots at 390 and 1440, actually looked at.
-6. Fix what is safe and clearly right. Propose anything that changes how the product looks or
+6. Run the repair and ship steps through `.agents/orchestrator/` (see `.agents/ORCHESTRATION.md`):
+   the plan, the edit, an independent review and the checks all come out of one run with its own
+   record. Read the run before you commit.
+7. Fix what is safe and clearly right. Propose anything that changes how the product looks or
    behaves without being asked. Never merge on a red CI check.
-7. Record the pass here.
+8. Record the pass here.
 
 Hard limits carried by every pass: no paid plans, no new Vercel deploys or Vercel project
 changes, no deleting projects or repositories, never touch `mentoro-ophthalmology.vercel.app`
 (Mustafa's private copy), no email or message to anyone outside the team, never put medical
 content on a free model.
+
+## Orchestration (standing, from 2026-12-08)
+
+Mustafa's instruction on 2026-12-08: every pass runs through a multi-model orchestrator, each
+model with its own job, and he sees only the final result. Built and documented on branch
+`feat/orchestration`.
+
+- `.agents/orchestrator/` is a zero-dependency Node CLI: planner, implementer, reviewer and
+  verifier roles, one model each, on two free providers. Gemini (`gemini-3.5-flash-lite`, free
+  tier 15 RPM / 250K TPM / 500 RPD) plans and reviews; Groq (`qwen/qwen3.8-27b`) implements and
+  diagnoses. `node .agents/orchestrator/orchestrate.mjs --models` prints the inventory.
+- `.agents/ORCHESTRATION.md` is the rule for every future pass, `.agents/skills/orchestration/`
+  is the short version an agent loads, and `npm run check:orchestrator` (in `check:contracts`)
+  keeps the wiring honest in CI.
+- Every run leaves `run.json`, `events.jsonl` and `result.md` under
+  `.agents/orchestrator/runs/<timestamp>/` (git-ignored). A pass quotes its run in the PR body.
+- Still the pass's own job, not the pipeline's: reading `.agents/skills/`, walking the live site in
+  a browser, screenshots, deciding what is safe to ship, and this file.
 
 ## Pass 1 - 2026-12-07
 
