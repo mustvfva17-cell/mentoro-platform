@@ -405,6 +405,29 @@ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------------
+-- 7d. The profile the reviewer opens carries the account and its documents.
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  v_rows jsonb;
+  v_row jsonb;
+BEGIN
+  v_rows := app_private.admin_list_applications() -> 'applications';
+  IF jsonb_array_length(v_rows) = 0 THEN
+    RAISE EXCEPTION 'FAILED step 7d: the queue came back empty';
+  END IF;
+  v_row := v_rows -> 0;
+  IF NOT (v_row ? 'account_created_at' AND v_row ? 'email_confirmed' AND v_row ? 'documents'
+          AND v_row ? 'university_name' AND v_row ? 'account_status' AND v_row ? 'year_of_study') THEN
+    RAISE EXCEPTION 'FAILED step 7d: the profile fields are missing: %', v_row;
+  END IF;
+  IF jsonb_typeof(v_row -> 'documents') <> 'array' THEN
+    RAISE EXCEPTION 'FAILED step 7d: documents is not an array: %', v_row -> 'documents';
+  END IF;
+  RAISE NOTICE 'PASS step 7d: every queue row carries the account and its documents';
+END $$;
+
+-- ---------------------------------------------------------------------------
 -- 8. A signed-in user with no permission cannot read or move the queue.
 -- ---------------------------------------------------------------------------
 SELECT set_config('request.jwt.claim.sub', (SELECT bystander_id::text FROM walk_ids), true);

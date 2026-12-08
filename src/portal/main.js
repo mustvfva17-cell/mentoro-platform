@@ -96,6 +96,22 @@ const STRINGS = {
     'admin.appDeclineConfirm': 'رفض {name}؟ سيُشطب من القائمة، ولو كان مقبولا يتحرر مقعده لمن بعده.',
     'admin.appAcceptDone': 'تم قبول المتقدم.', 'admin.appDeclineDone': 'تم رفض المتقدم.',
     'admin.appFailed': 'تعذّر تنفيذ الإجراء. لم يتغيّر شيء، ويمكنك المحاولة مرة أخرى.',
+    'admin.appOpenProfile': 'فتح الملف', 'admin.appBack': 'رجوع للمتقدمين',
+    'admin.appAccountTitle': 'بيانات الحساب', 'admin.appApplicationTitle': 'الطلب',
+    'admin.appDocsTitle': 'البطاقة والمستندات',
+    'admin.appEmail': 'البريد الإلكتروني', 'admin.appSpecialty': 'التخصص', 'admin.appPhone': 'رقم الموبايل',
+    'admin.appAccountCreatedLabel': 'الحساب أُنشئ', 'admin.appAccountStatus': 'حالة الحساب',
+    'admin.appUniversity': 'الجامعة', 'admin.appYear': 'السنة الدراسية', 'admin.appGradYear': 'سنة التخرج',
+    'admin.appSubmittedLabel': 'وقت التقديم', 'admin.appStatusLabel': 'حالة الطلب',
+    'admin.appMentorLabel': 'المدرب', 'admin.appWaitingLabel': 'رقم الانتظار', 'admin.appOfferLabel': 'العرض ينتهي',
+    'admin.appEmailConfirmed': 'البريد مؤكد', 'admin.appEmailUnconfirmed': 'البريد غير مؤكد',
+    'admin.appNoCard': 'لا توجد بطاقة جامعية مرفوعة لهذا الحساب.',
+    'admin.appViewCard': 'عرض الصورة',
+    'admin.appDocUniversityId': 'البطاقة الجامعية', 'admin.appDocEnrollment': 'إثبات قيد', 'admin.appDocOther': 'مستند آخر',
+    'admin.appDocsHint': 'الصورة تُفتح بطلب موقّع لمدة دقيقة، ولا رابط دائم لها.',
+    'admin.appDemoImage': 'صورة تجريبية في وضع العرض فقط.',
+    'acct.PENDING_VERIFICATION': 'بانتظار التحقق', 'acct.VERIFIED': 'موثّق',
+    'acct.REJECTED': 'مرفوض', 'acct.SUSPENDED': 'موقوف',
     'admin.appGroupCount': '{n} متقدم', 'admin.appGroupWaiting': '{n} في الانتظار',
     'admin.appGroupPending': '{n} بانتظار قرار',
     'admin.appGroupHint': 'كل تخصص في قسم لوحده. اضغط على التخصص تشوف المتقدمين وترتيبهم.',
@@ -446,6 +462,22 @@ const STRINGS = {
     'admin.appDeclineConfirm': 'Decline {name}? They leave the list, and an accepted seat frees up for whoever is next.',
     'admin.appAcceptDone': 'Applicant accepted.', 'admin.appDeclineDone': 'Applicant declined.',
     'admin.appFailed': 'That action did not go through. Nothing changed, so it is safe to try again.',
+    'admin.appOpenProfile': 'Open profile', 'admin.appBack': 'Back to applicants',
+    'admin.appAccountTitle': 'Account', 'admin.appApplicationTitle': 'Application',
+    'admin.appDocsTitle': 'Card and documents',
+    'admin.appEmail': 'Email', 'admin.appSpecialty': 'Specialty', 'admin.appPhone': 'Mobile',
+    'admin.appAccountCreatedLabel': 'Account created', 'admin.appAccountStatus': 'Account status',
+    'admin.appUniversity': 'University', 'admin.appYear': 'Year of study', 'admin.appGradYear': 'Graduation year',
+    'admin.appSubmittedLabel': 'Submitted', 'admin.appStatusLabel': 'Application status',
+    'admin.appMentorLabel': 'Mentor', 'admin.appWaitingLabel': 'Waiting number', 'admin.appOfferLabel': 'Offer ends',
+    'admin.appEmailConfirmed': 'Email confirmed', 'admin.appEmailUnconfirmed': 'Email not confirmed',
+    'admin.appNoCard': 'No university card uploaded for this account.',
+    'admin.appViewCard': 'View image',
+    'admin.appDocUniversityId': 'University card', 'admin.appDocEnrollment': 'Enrollment letter', 'admin.appDocOther': 'Other document',
+    'admin.appDocsHint': 'The image opens through a one-minute signed request; there is no permanent link.',
+    'admin.appDemoImage': 'Placeholder image in demo mode only.',
+    'acct.PENDING_VERIFICATION': 'Awaiting verification', 'acct.VERIFIED': 'Verified',
+    'acct.REJECTED': 'Rejected', 'acct.SUSPENDED': 'Suspended',
     'admin.appGroupCount': '{n} applicants', 'admin.appGroupWaiting': '{n} waiting',
     'admin.appGroupPending': '{n} awaiting a decision',
     'admin.appGroupHint': 'Each specialty is its own section. Tap a specialty to see its applicants and their order.',
@@ -747,6 +779,7 @@ const state = {
   adminMentors: null,
   applications: null,
   openApplicants: new Set(),
+  applicantOpen: null,
   capacity: null,
   mentorDraft: null,
   hubInstance: null,
@@ -2347,24 +2380,11 @@ async function loadApplications() {
   applyApplicationPayload(data);
 }
 
-function applicantCard(row) {
-  const state_ = APPLICANT_STATE[row.status] || APPLICANT_STATE.UNDER_REVIEW;
-  const waiting = row.waiting_position ? `<p class="sub">${esc(t('admin.appWaiting', { n: num(row.waiting_position) }))}</p>` : '';
-  const offer = row.status === 'OFFERED' && row.offer_expires_at
-    ? `<p class="sub">${esc(t('admin.appOfferUntil', { when: applicantWhen(row.offer_expires_at) }))}</p>` : '';
-  const mentor = row.mentor ? `<p class="sub">${esc(t('admin.appMentor', { mentor: row.mentor }))}</p>` : '';
+// The position field and the two decisions, the same on the card and inside the profile, so
+// he can decide while looking at the person instead of scrolling back to a card.
+function applicantControls(row) {
   const decided = row.status === 'ACCEPTED' || row.status === 'DECLINED';
-  return `<section class="card" style="margin-top:12px">
-      <div class="row"><h2>${esc(row.full_name || row.email || '')}</h2><span class="chip ${state_[0]}">${esc(t(state_[1]))}</span></div>
-      <p class="sub" dir="ltr" style="text-align:start">${esc(row.email || '')}${row.phone ? ` · ${esc(row.phone)}` : ''}</p>
-      <p class="sub">${row.has_account === false
-        ? `<span class="chip chip--wait">${esc(t('admin.appNoAccount'))}</span>`
-        : `<span class="chip chip--ok">${esc(t('admin.appHasAccount'))}</span>`}</p>
-      <p class="sub">${esc(applicantSpecialty(row))}</p>
-      ${waiting}${offer}${mentor}
-      <p class="sub">${esc(t('admin.appSubmitted', { when: applicantWhen(row.submitted_at) }))}</p>
-      ${row.note ? `<p class="sub" style="unicode-bidi:plaintext;margin-top:6px">${esc(row.note)}</p>` : ''}
-      <div class="field" style="margin-top:12px">
+  return `<div class="field" style="margin-top:12px">
         <label class="label" for="rank-${esc(row.id)}">${esc(t('admin.appPosition'))}</label>
         <div class="row" style="gap:8px;align-items:center">
           <input class="input" id="rank-${esc(row.id)}" name="rank-${esc(row.id)}" type="number" inputmode="numeric" min="1" step="1" value="${esc(String(row.rank_position || 1))}" style="max-width:110px">
@@ -2374,7 +2394,99 @@ function applicantCard(row) {
       ${decided ? '' : `<div class="req-actions">
         <button class="btn btn-primary btn-sm" type="button" data-app-accept="${esc(row.id)}">${esc(t('admin.appAccept'))}</button>
         <button class="btn btn-ghost btn-sm" type="button" data-app-decline="${esc(row.id)}">${esc(t('admin.appDecline'))}</button>
-      </div>`}
+      </div>`}`;
+}
+
+function applicantCard(row) {
+  const state_ = APPLICANT_STATE[row.status] || APPLICANT_STATE.UNDER_REVIEW;
+  const waiting = row.waiting_position ? `<p class="sub">${esc(t('admin.appWaiting', { n: num(row.waiting_position) }))}</p>` : '';
+  const offer = row.status === 'OFFERED' && row.offer_expires_at
+    ? `<p class="sub">${esc(t('admin.appOfferUntil', { when: applicantWhen(row.offer_expires_at) }))}</p>` : '';
+  const mentor = row.mentor ? `<p class="sub">${esc(t('admin.appMentor', { mentor: row.mentor }))}</p>` : '';
+  return `<section class="card" style="margin-top:12px">
+      <button class="app-open-head" type="button" data-app-open="${esc(row.id)}">
+        <span class="app-open-name">${esc(row.full_name || row.email || '')}</span>
+        <span class="chip ${state_[0]}">${esc(t(state_[1]))}</span>
+      </button>
+      <p class="sub" dir="ltr" style="text-align:start">${esc(row.email || '')}${row.phone ? ` · ${esc(row.phone)}` : ''}</p>
+      <p class="sub">${row.has_account === false
+        ? `<span class="chip chip--wait">${esc(t('admin.appNoAccount'))}</span>`
+        : `<span class="chip chip--ok">${esc(t('admin.appHasAccount'))}</span>`}</p>
+      <p class="sub">${esc(applicantSpecialty(row))}</p>
+      ${waiting}${offer}${mentor}
+      <p class="sub">${esc(t('admin.appSubmitted', { when: applicantWhen(row.submitted_at) }))}</p>
+      ${row.note ? `<p class="sub" style="unicode-bidi:plaintext;margin-top:6px">${esc(row.note)}</p>` : ''}
+      <button class="btn btn-ghost btn-sm" type="button" data-app-open="${esc(row.id)}" style="margin-top:12px">${esc(t('admin.appOpenProfile'))}</button>
+      ${applicantControls(row)}
+    </section>`;
+}
+
+// The whole person, not just the row: the account the application came from, the documents
+// they uploaded, and the decision controls, on one screen.
+function applicantProfile(row) {
+  const state_ = APPLICANT_STATE[row.status] || APPLICANT_STATE.UNDER_REVIEW;
+  const docs = Array.isArray(row.documents) ? row.documents : [];
+  const card = docs.find((doc) => doc.document_type === 'UNIVERSITY_ID') || null;
+  const others = docs.filter((doc) => doc !== card);
+  const line = (label, value) => `<div class="prow"><span class="prow-k">${esc(label)}</span><span class="prow-v">${esc(value || '—')}</span></div>`;
+  const account = [
+    line(t('admin.appEmail'), row.email),
+    line(t('admin.appPhone'), row.phone),
+    line(t('admin.appSpecialty'), applicantSpecialty(row)),
+    line(t('admin.appAccountCreatedLabel'), row.account_created_at ? applicantWhen(row.account_created_at) : ''),
+    line(t('admin.appAccountStatus'), row.account_status ? t(`acct.${row.account_status}`) : ''),
+    line(t('admin.appUniversity'), row.university_name),
+    row.graduation_year ? line(t('admin.appGradYear'), String(row.graduation_year)) : line(t('admin.appYear'), row.year_of_study ? t(`year.${row.year_of_study}`) : '')
+  ].join('');
+  const application = [
+    line(t('admin.appSubmittedLabel'), applicantWhen(row.submitted_at)),
+    line(t('admin.appPosition'), String(row.rank_position || '')),
+    line(t('admin.appStatusLabel'), t(state_[1])),
+    row.mentor ? line(t('admin.appMentorLabel'), row.mentor) : '',
+    row.waiting_position ? line(t('admin.appWaitingLabel'), String(row.waiting_position)) : '',
+    row.offer_expires_at ? line(t('admin.appOfferLabel'), applicantWhen(row.offer_expires_at)) : ''
+  ].filter(Boolean).join('');
+  const docRow = (doc) => {
+    const kind = doc.document_type === 'UNIVERSITY_ID' ? t('admin.appDocUniversityId')
+      : doc.document_type === 'ENROLLMENT_LETTER' ? t('admin.appDocEnrollment') : t('admin.appDocOther');
+    return `<div class="doc-line">
+        <span class="doc-name">${esc(kind)}</span>
+        <span class="sub">${esc(applicantWhen(doc.created_at))}</span>
+        ${doc.object_path ? `<button class="btn btn-sm" type="button" data-doc-preview="${esc(doc.object_path)}">${esc(t('admin.appViewCard'))}</button>` : ''}
+      </div>`;
+  };
+  return `<button class="link-quiet" type="button" data-app-back style="margin-top:6px">← ${esc(t('admin.appBack'))}</button>
+    <div class="row" style="margin-top:14px;align-items:flex-start">
+      <h1 class="page" style="margin:0">${esc(row.full_name || row.email || '')}</h1>
+      <span class="chip ${state_[0]}">${esc(t(state_[1]))}</span>
+    </div>
+    <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+      ${row.has_account === false
+        ? `<span class="chip chip--wait">${esc(t('admin.appNoAccount'))}</span>`
+        : `<span class="chip chip--ok">${esc(t('admin.appHasAccount'))}</span>`}
+      ${row.email_confirmed === false
+        ? `<span class="chip chip--wait">${esc(t('admin.appEmailUnconfirmed'))}</span>`
+        : `<span class="chip chip--soft">${esc(t('admin.appEmailConfirmed'))}</span>`}
+    </div>
+
+    <section class="card" style="margin-top:16px">
+      <h2>${esc(t('admin.appAccountTitle'))}</h2>
+      <div class="prows">${account}</div>
+    </section>
+
+    <section class="card" style="margin-top:12px">
+      <h2>${esc(t('admin.appDocsTitle'))}</h2>
+      ${card ? docRow(card) : `<p class="sub" style="margin-top:10px">${esc(t('admin.appNoCard'))}</p>`}
+      ${others.map(docRow).join('')}
+      <div class="doc-holder" id="doc-holder"></div>
+      <p class="hint" style="margin-top:10px">${esc(t('admin.appDocsHint'))}</p>
+    </section>
+
+    <section class="card" style="margin-top:12px">
+      <h2>${esc(t('admin.appApplicationTitle'))}</h2>
+      <div class="prows">${application}</div>
+      ${row.note ? `<p class="sub" style="unicode-bidi:plaintext;margin-top:10px">${esc(row.note)}</p>` : ''}
+      ${applicantControls(row)}
     </section>`;
 }
 
@@ -2424,6 +2536,11 @@ function applicantsList() {
   const rows = state.applications || [];
   if (!rows.length) {
     return emptyState({ icon: ICON.inbox, title: t('admin.appEmptyTitle'), hint: t('admin.appEmptyHint') });
+  }
+  if (state.applicantOpen) {
+    const open = rows.find((row) => row.id === state.applicantOpen);
+    if (open) return applicantProfile(open);
+    state.applicantOpen = null;
   }
   const bySpecialty = new Map();
   rows.forEach((row) => {
@@ -2698,6 +2815,19 @@ function bindAdminEvents() {
       renderAdmin();
     });
   });
+  document.querySelectorAll('[data-app-open]').forEach((button) => {
+    button.addEventListener('click', () => { state.applicantOpen = button.dataset.appOpen; renderAdmin(); });
+  });
+  const back = document.querySelector('[data-app-back]');
+  if (back) back.addEventListener('click', () => { state.applicantOpen = null; renderAdmin(); });
+  document.querySelectorAll('[data-doc-preview]').forEach((button) => {
+    button.addEventListener('click', () => previewVerificationImage(button.dataset.docPreview, button));
+  });
+  if (demo && state.demoPreviewDoc) {
+    state.demoPreviewDoc = false;
+    const first = document.querySelector('[data-doc-preview]');
+    if (first) previewVerificationImage(first.dataset.docPreview, first);
+  }
   document.querySelectorAll('[data-app-accept]').forEach((button) => {
     button.addEventListener('click', () => decideApplicant(button.dataset.appAccept, 'ACCEPT', button));
   });
@@ -2823,6 +2953,37 @@ async function openVerificationImage(objectPath, button) {
     if (error) throw error;
     const opened = window.open(data.signedUrl, '_blank', 'noopener,noreferrer');
     if (!opened) notice(t('msg.popup'), 'error');
+  } catch (error) {
+    notice(friendlyError(error, 'admin.imageError'), 'error');
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// The card image, inside the profile. Storage hands out a 60-second signed URL; the bytes are
+// fetched with it and shown through a blob URL, so the signed link never lands in the DOM, in
+// state or in a log, and the picture dies with the page.
+async function previewVerificationImage(objectPath, button) {
+  const holder = document.getElementById('doc-holder');
+  if (!objectPath || !holder) return;
+  button.disabled = true;
+  try {
+    if (demo) {
+      holder.innerHTML = `<img class="doc-image" src="/mentoro_lockup.png" alt="${esc(t('admin.appDocUniversityId'))}"><p class="hint">${esc(t('admin.appDemoImage'))}</p>`;
+      return;
+    }
+    const { data, error } = await supabase.storage.from('trainee-verification').createSignedUrl(objectPath, 60);
+    if (error) throw error;
+    const response = await fetch(data.signedUrl);
+    if (!response.ok) throw new Error('image');
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    holder.innerHTML = '';
+    const img = document.createElement('img');
+    img.className = 'doc-image';
+    img.alt = t('admin.appDocUniversityId');
+    img.src = url;
+    holder.appendChild(img);
   } catch (error) {
     notice(friendlyError(error, 'admin.imageError'), 'error');
   } finally {
@@ -3869,6 +4030,11 @@ async function loadAdminData() {
       profile_id: `demo-profile-${id}`, has_account: true,
       id, full_name: name, email, phone, note: null, status, rank_position: rank, waiting_position: null,
       submitted_at: submitted, offer_expires_at: null, mentor: null,
+      account_created_at: submitted, account_status: 'PENDING_VERIFICATION', email_confirmed: true,
+      university_name: 'طب المنصورة', year_of_study: 5, graduation_year: null,
+      documents: Number(String(id).split('-').pop()) % 3 === 0
+        ? []
+        : [{ id: `doc-${id}`, document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: `demo/${id}/card.jpg`, created_at: submitted }],
       specialty_id: specialty.id, specialty_slug: specialty.slug,
       specialty_ar: specialty.name_ar, specialty_en: specialty.name_en, ...extra
     });
@@ -4064,6 +4230,9 @@ async function boot() {
       state.adminTab = tab === 'catalogue' ? 'catalogue' : tab === 'trainees' ? 'approved' : tab === 'applicants' ? 'applicants' : state.adminTab;
       const openKey = params.get('open');
       if (openKey) state.openApplicants.add(openKey);
+      const openProfile = params.get('profile');
+      if (openProfile) state.applicantOpen = openProfile;
+      if (params.has('doc')) state.demoPreviewDoc = true;
       state.demoExpand = params.get('expand') || '';
       if (params.get('page') === 'admins') { state.route = 'admins'; return renderAdmins(); }
       if (params.get('page') === 'reports') { state.route = 'reports'; return renderReports(); }
