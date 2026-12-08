@@ -33,9 +33,10 @@ export default async function handler(request, response) {
     return send(response, 401, { error: 'authentication_required' });
   }
 
-  const accessId = typeof request.body?.accessId === 'string' ? request.body.accessId : '';
-  if (!/^[0-9a-f-]{36}$/i.test(accessId)) {
-    return send(response, 400, { error: 'access_id_required' });
+  // The queue row, not the old access row: a request is an intake application now.
+  const applicationId = typeof request.body?.applicationId === 'string' ? request.body.applicationId : '';
+  if (!/^[0-9a-f-]{36}$/i.test(applicationId)) {
+    return send(response, 400, { error: 'application_id_required' });
   }
 
   try {
@@ -49,12 +50,9 @@ export default async function handler(request, response) {
     }
     const userId = userData.user.id;
 
-    // Row-level security limits this read to the caller's own request.
+    // The function returns one row only when it belongs to the caller.
     const { data: access, error: accessError } = await supabase
-      .from('trainee_specialty_access')
-      .select('id,status,requested_at,specialty_id,specialties(name_ar,name_en)')
-      .eq('id', accessId)
-      .maybeSingle();
+      .rpc('my_intake_application', { p_id: applicationId });
 
     if (accessError) {
       return send(response, 503, { error: 'request_lookup_unavailable' });
@@ -62,7 +60,7 @@ export default async function handler(request, response) {
     if (!access) {
       return send(response, 404, { error: 'request_not_found' });
     }
-    if (access.status !== 'REQUESTED') {
+    if (!['UNDER_REVIEW', 'WAITING'].includes(access.status)) {
       return send(response, 409, { error: 'request_not_pending' });
     }
 
@@ -77,11 +75,11 @@ export default async function handler(request, response) {
       .eq('id', userId)
       .maybeSingle();
 
-    const specialty = access.specialties || {};
+    const specialty = { name_ar: access.specialty_ar, name_en: access.specialty_en };
     const payload = {
       kind: 'trainee_specialty_request',
-      accessId: access.id,
-      requestedAt: access.requested_at,
+      applicationId: access.id,
+      requestedAt: access.submitted_at,
       traineeName: profile?.full_name || '',
       traineeEmail: profile?.email || userData.user.email || '',
       specialty: specialty.name_ar || specialty.name_en || '',
