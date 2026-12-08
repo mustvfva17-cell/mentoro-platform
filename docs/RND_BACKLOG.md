@@ -199,3 +199,46 @@ across the trainee experience, the logbook, the mentor side, the admin side, qua
 offline, accessibility, Arabic/RTL) and new capability. Two lanes: additive and safe ships with
 screenshots; anything that changes how the product works or looks goes into "Proposed" for his
 decision and is not shipped unasked.
+
+## Pass 3 (2026-12-08, morning run)
+
+### Shipped
+
+- **`.agents/RELEASE_CHECKLIST.md`**: the schema-before-frontend release gate, next to
+  `ORCHESTRATION.md`. Written after the #131 outage where a frontend called
+  `my_admin_permissions()` before production had the function. Docs only, so it did not go through
+  the orchestrator; there is nothing for a reviewer model to change in a checklist.
+
+### Answer to main's question: which Nov 30 review items are still unimplemented
+
+Checked in the repo, not from memory. The current Mentoro logbook runtime is
+`public/logbooks/<specialty>/flow.js` (block starting at the comment "MENTORO Progress: roadmap
+linkage, minimum counts, mentor sign-off and the rotation summary", line ~510).
+
+- **(a) Mentor sign-off per skill: implemented.** `flow.js` carries the sign-off logic and the
+  mentor review path; the rotation view reads the mentor's decision and note. Present in 25 of the
+  29 runtime directories.
+- **(b) End-of-rotation summary: implemented.** Same `flow.js`, "Rotation summary" view plus the
+  "Request final evaluation" flow (`flow.js:639-661`), reachable from the logbook sidebar.
+- **(c) Cross-specialty portfolio: NOT implemented.** Nothing aggregates a trainee's work across
+  specialties. The only mentions of "portfolio" are the sentence "Print or save this page as PDF for
+  your portfolio" in the rotation summary intro, and the portal's "All logbooks" list, which is a
+  list of separate logbooks, not a portfolio.
+- **Caveat on (a) and (b):** four specialties still run the older static flow and have neither:
+  `general-surgery`, `medical-oncology`, `pediatrics`, `ophthalmology`. They are the ones whose
+  `flow.js` has no sign-off block. Those four need the Mentoro runtime before the features exist for
+  their trainees.
+
+Priority order for the missing work, behind the intake queue:
+1. Cross-specialty portfolio (a real product gap, nothing exists).
+2. Move `general-surgery`, `medical-oncology`, `pediatrics`, `ophthalmology` onto the Mentoro runtime
+   so sign-off and the rotation summary exist for them too.
+
+### Not started this pass, and why
+
+- The per-mentor trainee cap and the intake/ranking/waiting list did not land. The run window is 35
+  minutes; the audit answer and the release gate used it. Both remain the top of the queue.
+- **Blocker for the orchestrator:** `tools vault write-file` returned a path under
+  `/home/sandbox/.vault/...` that does not exist in either shell box, so the Groq and Gemini keys
+  cannot reach the workspace box where `orchestrate.mjs` runs. Until that is fixed, the pipeline
+  cannot run from this pass, and the release gate above is the fallback for anything that ships.
