@@ -1,3 +1,12 @@
+## 2026-12-09 - new accounts as a board of what is missing
+
+He picked the lanes direction for الحسابات الجديدة. The tab is now three lanes - card waiting on
+a decision, waiting on a card, incomplete profile - with one compact account per row, the card
+thumbnail inline, a decision only where a card is waiting, and a WhatsApp reminder link on every
+card-less account carrying his approved text, opened from his own phone (nothing is sent here).
+Search and lane chips filter the rendered rows without a re-render, so the caret and the scroll
+position survive. Next: the same row anatomy on the applications queue and التخصصات.
+
 # Mentoro R&D backlog
 
 A running record of the daily research-and-development pass on this repository, so each pass

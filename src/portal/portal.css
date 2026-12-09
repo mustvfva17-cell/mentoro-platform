@@ -469,3 +469,42 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
   .card .doc-list li { grid-template-columns: 1fr auto; }
   .card .doc-list li .btn { grid-column: 1 / -1; }
 }
+
+/* --- New accounts as a board of what is missing -----------------------------
+   Three lanes, one compact account per row, and the one action that moves that
+   account forward. The card lane is the only one that asks for a decision, so it
+   is the only one that gets the surface, the shadow and the red count. */
+.lanes-counts { color: var(--ink-soft); font-size: var(--fs-3); margin: 12px 0 0; }
+.lanes-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 12px 0 14px; }
+.lanes-search { flex: 1 1 240px; }
+.lanes-search input { width: 100%; min-height: 42px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); padding: 0 12px; font: inherit; font-size: var(--fs-4); color: var(--ink); }
+.lanes-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lanes-chips .chip { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); cursor: pointer; padding: 6px 11px; font-size: var(--fs-2); font-weight: 600; }
+.lanes-chips .chip.is-active { background: var(--action); border-color: var(--action); color: #fff; }
+.lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.lane { background: #F3F1EA; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px; }
+.lane[data-lane="card"] { background: var(--surface); border-color: var(--line-strong); box-shadow: var(--shadow-card); }
+.lhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 10px; }
+.ltitle { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-3); color: var(--ink); }
+.lcount { font-size: var(--fs-1); font-weight: 700; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 9px; color: var(--muted); }
+.lane[data-lane="card"] .lcount { background: var(--red); border-color: var(--red); color: #fff; }
+.item { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 9px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+.item:last-of-type { margin-bottom: 0; }
+.item:focus { outline: 3px solid rgba(169, 35, 50, .35); outline-offset: 2px; }
+.av { width: 32px; height: 32px; border-radius: 50%; background: var(--warn-bg); color: var(--red-dark); display: grid; place-items: center; font-weight: 700; font-size: var(--fs-3); }
+.nm { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-3); color: var(--ink); }
+.meta { color: var(--muted); font-size: var(--fs-2); overflow-wrap: anywhere; }
+.thumb { grid-column: 1 / -1; width: 100%; min-height: 36px; border-radius: 8px; border: 1px dashed var(--line-strong); background: #FAF9F5; color: var(--muted); font: inherit; font-size: var(--fs-1); display: grid; place-items: center; padding: 4px 8px; }
+button.thumb { cursor: pointer; border-style: solid; }
+.thumb.none { background: repeating-linear-gradient(45deg, #FBFAF8, #FBFAF8 6px, #F1EFEA 6px, #F1EFEA 12px); }
+.rowacts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.sbtn { flex: 1 1 0; min-width: 0; min-height: 38px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-2); font-weight: 700; display: grid; place-items: center; text-decoration: none; cursor: pointer; padding: 0 10px; }
+.sbtn.pri { background: var(--action); border-color: var(--action); color: #fff; }
+.sbtn.ghost { color: var(--ink-soft); font-weight: 600; }
+.lane .quiet { color: var(--muted); font-size: var(--fs-1); margin: 6px 2px 0; }
+.lanes-none { grid-column: 1 / -1; text-align: center; padding: 18px 0; }
+@media (max-width: 900px) {
+  .lanes { grid-template-columns: 1fr; gap: 12px; }
+  .lanes-bar { align-items: stretch; }
+  .lanes-search { flex: 1 1 100%; }
+}

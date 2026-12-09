@@ -342,6 +342,15 @@ const STRINGS = {
     'msg.uploadFailed': 'تعذّر رفع الملف. جرّب صورة أصغر أو صيغة أخرى.',
     'pick.title': 'اختر التخصص لإرسال طلبك', 'pick.lede': 'وصلت بطاقتك. اختر التخصص الذي تريد البدء به حتى يصل طلبك إلى فريق المراجعة.',
     'pick.choose': 'اختر التخصص', 'pick.send': 'أرسل الطلب', 'pick.none': 'اختر التخصص أولًا.',
+    'admin.cardsCounts': '{a} حسابًا بانتظار البطاقة، و{b} بطاقة تنتظر قرارك، و{c} حسابًا بياناته ناقصة.',
+    'admin.laneAll': 'الكل', 'admin.laneNoCard': 'بانتظار البطاقة', 'admin.laneCard': 'بطاقة تنتظر قرارك', 'admin.laneIncomplete': 'بيانات ناقصة',
+    'admin.laneEmpty': 'مفيش حساب هنا دلوقتي.',
+    'admin.cardSearch': 'ابحث بالاسم أو البريد أو الرقم', 'admin.cardSearchNone': 'مفيش حساب مطابق للبحث.',
+    'admin.remindCard': 'تذكير بالبطاقة', 'admin.noPhone': 'مفيش رقم متسجل',
+    'admin.cardThumb': 'بطاقة جامعية · اضغط للتكبير',
+    'admin.missingUniversity': 'الجامعة ناقصة', 'admin.missingYear': 'السنة ناقصة',
+    'admin.laneIncompleteHint': 'أي حساب ينقصه حقل مطلوب يظهر هنا.',
+    'admin.waCardNudge': 'أهلًا، معاك فريق mentoro. حسابك على المنصة مستني المراجعة، وناقصه بس صورة بطاقة الجامعة أو إيصال القيد. ارفعها من صفحة حسابك، وأول ما نراجعها يتفتح لك لوجبوك تخصصك.',
     'admin.tabCards': 'الحسابات الجديدة · {n}', 'admin.cardsLede': 'كل حساب جديد يظهر هنا من لحظة تسجيله: اسمه وبريده وجامعته وسنته وبطاقته. اعتماد البطاقة يوثّق الحساب ويفتح له التقديم على التخصصات، ورفضها يرجّعه مرفوضًا مع إمكانية رفع بطاقة أوضح.',
     'admin.cardStatus': 'البطاقة', 'admin.cardOk': 'معتمدة', 'admin.cardPending': 'قيد المراجعة', 'admin.cardNone': 'لم تُرفع', 'admin.cardRejected': 'مرفوضة',
     'admin.cardGo': 'راجع البطاقة', 'admin.approveNeedsCard': 'اعتمد بطاقة المتدرب أولًا من تبويب الحسابات الجديدة، ثم وافق على التخصص.',
@@ -747,6 +756,15 @@ const STRINGS = {
     'msg.uploadFailed': 'The upload failed. Try a smaller image or another format.',
     'pick.title': 'Pick a specialty to send your request', 'pick.lede': 'Your card is in. Choose the specialty you want to start with so your request reaches the review team.',
     'pick.choose': 'Choose a specialty', 'pick.send': 'Send request', 'pick.none': 'Choose a specialty first.',
+    'admin.cardsCounts': '{a} accounts waiting on a card, {b} cards waiting on your decision, {c} accounts with a required field empty.',
+    'admin.laneAll': 'All', 'admin.laneNoCard': 'Waiting on a card', 'admin.laneCard': 'Card waiting on you', 'admin.laneIncomplete': 'Incomplete',
+    'admin.laneEmpty': 'No account here right now.',
+    'admin.cardSearch': 'Search by name, email or phone', 'admin.cardSearchNone': 'No account matches that search.',
+    'admin.remindCard': 'Remind about the card', 'admin.noPhone': 'No phone on file',
+    'admin.cardThumb': 'University card · tap to enlarge',
+    'admin.missingUniversity': 'University missing', 'admin.missingYear': 'Year missing',
+    'admin.laneIncompleteHint': 'Any account missing a required field shows here.',
+    'admin.waCardNudge': 'Hello, this is the mentoro team. Your account is waiting for review and the only thing missing is a photo of your university card or enrolment receipt. Upload it from your account page and your specialty logbook opens as soon as we review it.',
     'admin.tabCards': 'New accounts · {n}', 'admin.cardsLede': 'Every new account shows here from the moment it signs up: name, email, university, year and card. Approving the card verifies the account and opens applying for specialties; rejecting it refuses the account and lets it upload a clearer card.',
     'admin.cardStatus': 'Card', 'admin.cardOk': 'Approved', 'admin.cardPending': 'Under review', 'admin.cardNone': 'Not uploaded', 'admin.cardRejected': 'Rejected',
     'admin.cardGo': 'Review card', 'admin.approveNeedsCard': 'Approve the trainee card first from the New accounts tab, then approve the specialty.',
@@ -3362,6 +3380,7 @@ function bindAdminEvents() {
   document.querySelectorAll('[data-back-admin]').forEach((button) => {
     button.addEventListener('click', () => { state.profileId = null; renderAdmin(); });
   });
+  bindCardBoard();
   document.querySelectorAll('[data-review-doc]').forEach((button) => {
     button.addEventListener('click', () => reviewDocument(button.dataset.reviewDoc, button.dataset.trainee, button.dataset.decision, button));
   });
@@ -3477,34 +3496,130 @@ function profileLine(profile) {
 
 // University cards are reviewed on their own, per trainee, whether or not a specialty was ever
 // requested. Approving one verifies the account; specialty requests are a separate decision.
+// The new-accounts screen is a board of what each account is still missing. The reviewer reads
+// the shape of the backlog first - how many are waiting on a card, how many cards are waiting on
+// a decision, how many profiles are incomplete - and then works one lane.
+function cardLaneOf(item) {
+  const trainee = item.trainee_profiles || {};
+  const docs = item.documents || [];
+  if (!trainee.university_name || !trainee.year_of_study) return 'incomplete';
+  if (docs.some((doc) => doc.status === 'PENDING')) return 'card';
+  return 'nocards';
+}
+
 function cardsList() {
   const cards = state.cards || [];
   if (!cards.length) return emptyState({ icon: ICON.inbox, title: t('empty.cardsTitle'), hint: t('empty.cardsHint') });
-  return cards.map((item) => {
-    const profile = item.profiles || {};
-    const trainee = item.trainee_profiles || {};
+  const lanes = { nocards: [], card: [], incomplete: [] };
+  cards.forEach((item) => lanes[cardLaneOf(item)].push(item));
+  const counts = t('admin.cardsCounts', { a: num(lanes.nocards.length), b: num(lanes.card.length), c: num(lanes.incomplete.length) });
+  const active = state.cardLane || 'all';
+
+  // One account, one compact row: who it is, what is missing, and the one action that moves it.
+  const item = (entry) => {
+    const profile = entry.profiles || {};
+    const trainee = entry.trainee_profiles || {};
+    const lane = cardLaneOf(entry);
     const name = profile.full_name || profile.email || '';
-    const docs = item.documents || [];
-    // "No specialty requested yet" only means something once the account is verified: before
-    // that the gate stops it from requesting, so the chip would be a false note.
-    const noRequest = !item.hasRequest && profile.account_status === 'VERIFIED'
-      ? `<span class="chip chip--soft">${esc(t('admin.noRequestYet'))}</span>`
-      : '';
-    const card = docs.length
-      ? `<ul class="doc-list">${docs.map((doc) => documentRow(doc, { id: item.trainee_profile_id, profile })).join('')}</ul>
-      <p class="hint">${esc(t('admin.imageHint'))}</p>`
-      : `<p class="sub"><b>${esc(t('doc.UNIVERSITY_ID'))}</b> <span class="chip chip--soft">${esc(t('admin.cardNone'))}</span></p>
-      <p class="hint">${esc(t('admin.cardMissing'))}</p>`;
-    return `<article class="card req-card" data-card-row="${esc(item.trainee_profile_id)}" tabindex="-1">
-      <div class="req-head">
-        <b>${esc(name)}</b>
-        ${noRequest}
-      </div>
-      <p class="sub">${esc(profileLine(trainee) || t('admin.incomplete'))}</p>
-      <p class="sub"><span dir="ltr">${esc(profile.email || '')}${trainee.contact_phone ? ' · ' + esc(trainee.contact_phone) : ''}</span></p>
-      ${card}
+    const phone = trainee.contact_phone || '';
+    const search = [name, profile.email, phone, trainee.university_name, trainee.faculty_name].filter(Boolean).join(' ').toLowerCase();
+    const meta = [profileLine(trainee), phone].filter(Boolean).join(' · ') || t('admin.incomplete');
+    const remind = () => {
+      const link = waLink(phone, t('admin.waCardNudge'));
+      // The reminder is a link out to WhatsApp on the admin's own phone: nothing is sent from
+      // here, and an account with no number gets a plain note instead of a dead button.
+      return link
+        ? `<a class="sbtn ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(t('admin.remindCard'))}</a>`
+        : `<span class="quiet">${esc(t('admin.noPhone'))}</span>`;
+    };
+    let thumb = '';
+    let acts = '';
+    if (lane === 'card') {
+      const doc = (entry.documents || []).find((row) => row.status === 'PENDING');
+      thumb = doc && doc.object_path
+        ? `<button class="thumb" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.cardThumb'))}</button>`
+        : `<span class="thumb">${esc(t('admin.cardThumb'))}</span>`;
+      const awaiting = ['PENDING_VERIFICATION', 'REJECTED'].includes(profile.account_status);
+      if (doc && awaiting && can('APPROVE_REQUESTS')) {
+        acts = `<button class="sbtn pri" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(entry.trainee_profile_id)}" data-decision="APPROVE">${esc(t('admin.docApprove'))}</button>
+          <button class="sbtn" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(entry.trainee_profile_id)}" data-decision="REJECT">${esc(t('admin.docReject'))}</button>`;
+      }
+    } else if (lane === 'incomplete') {
+      const missing = [];
+      if (!trainee.university_name) missing.push(t('admin.missingUniversity'));
+      if (!trainee.year_of_study) missing.push(t('admin.missingYear'));
+      thumb = `<span class="thumb none">${esc(missing.join(' · '))}</span>`;
+      acts = remind();
+    } else {
+      thumb = `<span class="thumb none">${esc(t('admin.cardNone'))}</span>`;
+      acts = remind();
+    }
+    return `<article class="item" data-card-row="${esc(entry.trainee_profile_id)}" tabindex="-1" data-search="${esc(search)}">
+      <span class="av" aria-hidden="true">${esc((name.trim().charAt(0) || '·'))}</span>
+      <div><div class="nm">${esc(name)}</div><div class="meta">${esc(meta)}</div></div>
+      ${thumb}
+      ${acts ? `<div class="rowacts">${acts}</div>` : ''}
     </article>`;
-  }).join('');
+  };
+
+  const laneMarkup = (key, title, hint) => `<section class="lane" data-lane="${key}">
+      <div class="lhead"><span class="ltitle">${esc(title)}</span><span class="lcount">${num(lanes[key].length)}</span></div>
+      ${lanes[key].map(item).join('') || `<p class="quiet">${esc(t('admin.laneEmpty'))}</p>`}
+      ${hint ? `<p class="quiet">${esc(hint)}</p>` : ''}
+    </section>`;
+
+  const chip = (key, label, n) => `<button class="chip ${active === key ? 'is-active' : ''}" type="button" data-card-lane="${key}">${esc(label)} · ${num(n)}</button>`;
+  return `<p class="lanes-counts">${esc(counts)}</p>
+    <div class="lanes-bar">
+      <label class="lanes-search"><input type="search" data-card-search value="${esc(state.cardSearch || '')}" placeholder="${esc(t('admin.cardSearch'))}" aria-label="${esc(t('admin.cardSearch'))}"></label>
+      <div class="lanes-chips">
+        ${chip('all', t('admin.laneAll'), cards.length)}
+        ${chip('card', t('admin.laneCard'), lanes.card.length)}
+        ${chip('nocards', t('admin.laneNoCard'), lanes.nocards.length)}
+        ${chip('incomplete', t('admin.laneIncomplete'), lanes.incomplete.length)}
+      </div>
+    </div>
+    <div class="lanes" data-lanes>
+      ${laneMarkup('card', t('admin.laneCard'))}
+      ${laneMarkup('nocards', t('admin.laneNoCard'))}
+      ${laneMarkup('incomplete', t('admin.laneIncomplete'), t('admin.laneIncompleteHint'))}
+      <p class="quiet lanes-none" data-card-none hidden>${esc(t('admin.cardSearchNone'))}</p>
+    </div>`;
+}
+
+// Search and lane filters work on the rendered rows, so the page never re-renders under the
+// reviewer's fingers: typing keeps the caret, and a decision keeps the scroll position.
+function bindCardBoard() {
+  const input = document.querySelector('[data-card-search]');
+  const board = document.querySelector('[data-lanes]');
+  if (!board) return;
+  const chips = [...document.querySelectorAll('[data-card-lane]')];
+  const none = board.querySelector('[data-card-none]');
+  const apply = () => {
+    const query = (state.cardSearch || '').trim().toLowerCase();
+    const laneFilter = state.cardLane || 'all';
+    let shown = 0;
+    board.querySelectorAll('.lane').forEach((lane) => {
+      const key = lane.dataset.lane;
+      let laneShown = 0;
+      lane.querySelectorAll('.item').forEach((row) => {
+        const match = !query || (row.dataset.search || '').includes(query);
+        row.hidden = !match;
+        if (match) laneShown += 1;
+      });
+      const visible = laneShown > 0 && (laneFilter === 'all' || laneFilter === key);
+      lane.hidden = !visible;
+      if (visible) shown += laneShown;
+    });
+    if (none) none.hidden = shown > 0;
+    chips.forEach((chip) => chip.classList.toggle('is-active', chip.dataset.cardLane === laneFilter));
+  };
+  input?.addEventListener('input', () => { state.cardSearch = input.value; apply(); });
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    state.cardLane = chip.dataset.cardLane;
+    apply();
+  }));
+  apply();
 }
 
 // A decision re-reads the list, which used to land the reviewer back at the top of it. The row
@@ -4492,10 +4607,18 @@ async function loadAdminData() {
       { id: 'demo-cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology', path: '/logbooks/cardiology/index.html', versionId: 'v2', status: 'DRAFT', isAssignable: false, templateActive: false },
       { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology', path: '', versionId: null, status: null, isAssignable: false, templateActive: null }
     ];
+    // Six accounts, one per shape the board has to show: a card waiting on a decision, an
+    // account that never uploaded one, an account with no phone to remind, and a profile whose
+    // university or year is still empty.
+    const card = (id, name, email, trainee, docs) => ({ trainee_profile_id: id, hasRequest: false, trainee_profiles: trainee, profiles: { full_name: name, email, account_status: 'PENDING_VERIFICATION' }, documents: docs });
+    const pendingDoc = (id) => [{ id: `demo-doc-${id}`, trainee_profile_id: id, document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: `demo/${id}.png` }];
     state.cards = [
-      { trainee_profile_id: 'demo-w1', hasRequest: false, trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5 }, profiles: { full_name: 'مصطفى محمد', email: 'mustvfva17@gmail.com', account_status: 'PENDING_VERIFICATION' }, documents: [{ id: 'demo-doc-w', trainee_profile_id: 'demo-w1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo/x.png' }] },
-      // A new account that never uploaded a card: it still has to show in the list, with no decision.
-      { trainee_profile_id: 'demo-w2', hasRequest: false, trainee_profiles: { university_name: 'طب عين شمس', year_of_study: 3, contact_phone: '01000000001' }, profiles: { full_name: 'هبة سامي', email: 'heba@example.com', account_status: 'PENDING_VERIFICATION' }, documents: [] }
+      card('demo-w1', 'مصطفى محمد', 'mustvfva17@gmail.com', { university_name: 'طب المنصورة', year_of_study: 5, contact_phone: '01012345678' }, pendingDoc('demo-w1')),
+      card('demo-w3', 'أحمد سيد', 'ahmed@example.com', { university_name: 'طب القاهرة', year_of_study: 6, contact_phone: '01198765432' }, pendingDoc('demo-w3')),
+      card('demo-w2', 'هبة سامي', 'heba@example.com', { university_name: 'طب عين شمس', year_of_study: 3, contact_phone: '01000000001' }, []),
+      card('demo-w4', 'نور الهدى فتحي', 'nour@example.com', { university_name: 'طب طنطا', year_of_study: 7, contact_phone: '01200000002' }, []),
+      card('demo-w5', 'منة الله رأفت', 'menna@example.com', { university_name: 'طب الإسكندرية', year_of_study: 4, contact_phone: '' }, []),
+      card('demo-w6', 'كريم عبد الله', 'karim@example.com', { university_name: null, year_of_study: null, contact_phone: '01500000003' }, [])
     ];
     // Four trainees, seven access rows: the list has to read as four people, and one of them
     // (محمد) holds two pending specialties so the profile screen has something real to show.
