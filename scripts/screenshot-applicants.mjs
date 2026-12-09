@@ -271,7 +271,8 @@ const CASES = [
       if (!/الحسابات الجديدة|New accounts/.test(m.tabLabel)) failures.push(`${name}: the tab reads "${m.tabLabel}"`);
       const keys = m.lanes.map((l) => l.key).join(',');
       if (keys !== 'card,nocards,incomplete') failures.push(`${name}: lanes are ${keys}`);
-      if (m.items !== 6) failures.push(`${name}: ${m.items} accounts on the board, expected 6`);
+      if (m.items !== 6) failures.push(`${name}: ${m.items} accounts on the board, expected 6 (an approved account with a stale PENDING document must not be on it)`);
+      if (/سلمى عبد العال|Salma/.test(m.allText)) failures.push(`${name}: an approved account with a stale PENDING document is still in a lane`);
       if (m.lanes.some((l) => !l.count)) failures.push(`${name}: a lane shows no count`);
       if (!m.counts) failures.push(`${name}: no counts sentence above the board`);
       if (m.decisionsOnNoCard) failures.push(`${name}: an account with no card is offered a decision`);
