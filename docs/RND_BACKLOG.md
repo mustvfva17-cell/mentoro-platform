@@ -376,3 +376,11 @@ against prod, and the file on a phone with a session (the demo fixtures carry it
 **Open question for him.** The demo fixtures are the only place the lanes can be photographed; the
 live board needs his session. If he wants the file shot on real data before it ships, that needs a
 screenshot taken while signed in as him.
+
+## Two loose ends from the Dec 9 signup numbers (not chased, by instruction)
+
+- **One account has never signed in that was not on the 54 list.** 55 accounts created before the list
+  went out have still never signed in, one more than the 54 it carried. It is a December account, not
+  a new signup; the list was built with its own filter and the reason was not established.
+- **One profile with no matching auth user.** Three profiles were created on Dec 8 but only two auth
+  users were, and the extra profile predates the first new auth user by four hours. Unknown origin.

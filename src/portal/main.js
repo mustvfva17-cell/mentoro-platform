@@ -133,7 +133,6 @@ const STRINGS = {
     'admin.appUniversity': 'الجامعة', 'admin.appYear': 'السنة الدراسية', 'admin.appGradYear': 'سنة التخرج',
     'admin.appSubmittedLabel': 'وقت التقديم', 'admin.appStatusLabel': 'حالة الطلب',
     'admin.appMentorLabel': 'المدرب', 'admin.appWaitingLabel': 'رقم الانتظار', 'admin.appOfferLabel': 'العرض ينتهي',
-    'admin.appEmailConfirmed': 'البريد مؤكد', 'admin.appEmailUnconfirmed': 'البريد غير مؤكد',
     'admin.appNoCard': 'لا توجد بطاقة جامعية مرفوعة لهذا الحساب.',
     'admin.appViewCard': 'عرض الصورة',
     'admin.appDocUniversityId': 'البطاقة الجامعية', 'admin.appDocEnrollment': 'إثبات قيد', 'admin.appDocOther': 'مستند آخر',
@@ -582,7 +581,6 @@ const STRINGS = {
     'admin.appUniversity': 'University', 'admin.appYear': 'Year of study', 'admin.appGradYear': 'Graduation year',
     'admin.appSubmittedLabel': 'Submitted', 'admin.appStatusLabel': 'Application status',
     'admin.appMentorLabel': 'Mentor', 'admin.appWaitingLabel': 'Waiting number', 'admin.appOfferLabel': 'Offer ends',
-    'admin.appEmailConfirmed': 'Email confirmed', 'admin.appEmailUnconfirmed': 'Email not confirmed',
     'admin.appNoCard': 'No university card uploaded for this account.',
     'admin.appViewCard': 'View image',
     'admin.appDocUniversityId': 'University card', 'admin.appDocEnrollment': 'Enrollment letter', 'admin.appDocOther': 'Other document',
@@ -3153,9 +3151,6 @@ function applicantProfile(row) {
       ${row.has_account === false
         ? `<span class="chip chip--wait">${esc(t('admin.appNoAccount'))}</span>`
         : `<span class="chip chip--ok">${esc(t('admin.appHasAccount'))}</span>`}
-      ${row.email_confirmed === false
-        ? `<span class="chip chip--wait">${esc(t('admin.appEmailUnconfirmed'))}</span>`
-        : `<span class="chip chip--soft">${esc(t('admin.appEmailConfirmed'))}</span>`}
     </div>
 
     <section class="card" style="margin-top:16px">
