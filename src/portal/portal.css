@@ -443,3 +443,11 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
   .pf-note { color: #333; }
   a[href]::after { content: none !important; }
 }
+
+/* The applicant card's meta line: specialty and university together, so the queue can be
+   judged without opening each profile. Wraps under itself on a phone instead of pushing the
+   buttons down. */
+.app-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.app-meta-spec { color: var(--ink-soft); }
+.app-meta-dot { color: var(--muted); }
+.app-meta-univ { color: var(--muted); unicode-bidi: plaintext; }
