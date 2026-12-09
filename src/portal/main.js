@@ -79,7 +79,7 @@ const STRINGS = {
     'home.rowPending': 'طلبك لدى فريق mentoro', 'home.rowLocked': 'يحتاج موافقة للفتح',
     'home.request': 'اطلب الوصول', 'home.caption': '{university} · سنة {year}',
     'chip.approved': 'معتمد', 'chip.open': 'مفتوح', 'chip.review': 'قيد المراجعة',
-    'admin.eyebrow': 'لوحة الإدارة', 'admin.title': 'الطلبات',
+    'admin.eyebrow': 'لوحة الإدارة', 'admin.title': 'الطلبات', 'admin.cardsTitle': 'الحسابات الجديدة',
     'admin.lede': 'كل متدرب هنا في صف واحد. افتح ملفه لترى كل تخصصاته وتقرر في كل واحد على حدة.',
     'admin.backToList': 'رجوع إلى الطلبات والمتدربين',
     'admin.profileLede': 'كل تخصص على حدة، بحالته وأدواته.',
@@ -342,10 +342,11 @@ const STRINGS = {
     'msg.uploadFailed': 'تعذّر رفع الملف. جرّب صورة أصغر أو صيغة أخرى.',
     'pick.title': 'اختر التخصص لإرسال طلبك', 'pick.lede': 'وصلت بطاقتك. اختر التخصص الذي تريد البدء به حتى يصل طلبك إلى فريق المراجعة.',
     'pick.choose': 'اختر التخصص', 'pick.send': 'أرسل الطلب', 'pick.none': 'اختر التخصص أولًا.',
-    'admin.tabCards': 'البطاقات · {n}', 'admin.cardsLede': 'مراجعة بطاقة الجامعة لكل متدرب على حدة. اعتماد البطاقة يوثّق الحساب، وطلبات التخصصات تُقرَّر بعد ذلك من تبويب الطلبات.',
+    'admin.tabCards': 'الحسابات الجديدة · {n}', 'admin.cardsLede': 'كل حساب جديد يظهر هنا من لحظة تسجيله: اسمه وبريده وجامعته وسنته وبطاقته. اعتماد البطاقة يوثّق الحساب ويفتح له التقديم على التخصصات، ورفضها يرجّعه مرفوضًا مع إمكانية رفع بطاقة أوضح.',
     'admin.cardStatus': 'البطاقة', 'admin.cardOk': 'معتمدة', 'admin.cardPending': 'قيد المراجعة', 'admin.cardNone': 'لم تُرفع', 'admin.cardRejected': 'مرفوضة',
-    'admin.cardGo': 'راجع البطاقة', 'admin.approveNeedsCard': 'اعتمد بطاقة المتدرب أولًا من تبويب البطاقات، ثم وافق على التخصص.',
-    'admin.noRequestYet': 'لم يطلب تخصصًا بعد', 'empty.cardsTitle': 'لا بطاقات تنتظر المراجعة', 'empty.cardsHint': 'أي بطاقة جامعة يرفعها متدرب تظهر هنا، حتى لو لم يطلب تخصصًا.',
+    'admin.cardGo': 'راجع البطاقة', 'admin.approveNeedsCard': 'اعتمد بطاقة المتدرب أولًا من تبويب الحسابات الجديدة، ثم وافق على التخصص.',
+    'admin.cardMissing': 'لم يرفع بطاقة الجامعة بعد، ولا يمكن اعتماد الحساب قبلها.',
+    'admin.noRequestYet': 'لم يطلب تخصصًا بعد', 'empty.cardsTitle': 'لا حسابات جديدة تنتظر المراجعة', 'empty.cardsHint': 'أي حساب جديد يظهر هنا من لحظة تسجيله، سواء رفع بطاقته أم لا.',
     'admin.noTemplate': 'لوجبوك هذا التخصص لم يُنشر بعد. انشر نسخة المنهج أولًا.',
     'admin.alreadyDecided': 'هذا الطلب تمت معالجته بالفعل. حدّث الصفحة.',
     'admin.reRequest': 'طلب متكرر — رُفض سابقًا',
@@ -483,7 +484,7 @@ const STRINGS = {
     'home.rowPending': 'Your request is with the mentoro team', 'home.rowLocked': 'Needs approval to open',
     'home.request': 'Request access', 'home.caption': '{university} · year {year}',
     'chip.approved': 'Approved', 'chip.open': 'Open', 'chip.review': 'Under review',
-    'admin.eyebrow': 'Admin', 'admin.title': 'Requests',
+    'admin.eyebrow': 'Admin', 'admin.title': 'Requests', 'admin.cardsTitle': 'New accounts',
     'admin.lede': 'One row per trainee. Open a profile to see every specialty they asked for and decide on each one.',
     'admin.backToList': 'Back to requests and trainees',
     'admin.profileLede': 'Every specialty on its own, with its state and its controls.',
@@ -746,10 +747,11 @@ const STRINGS = {
     'msg.uploadFailed': 'The upload failed. Try a smaller image or another format.',
     'pick.title': 'Pick a specialty to send your request', 'pick.lede': 'Your card is in. Choose the specialty you want to start with so your request reaches the review team.',
     'pick.choose': 'Choose a specialty', 'pick.send': 'Send request', 'pick.none': 'Choose a specialty first.',
-    'admin.tabCards': 'ID cards · {n}', 'admin.cardsLede': 'University cards are reviewed per trainee, on their own. Approving a card verifies the account. Specialty requests are decided afterwards from the Requests tab.',
+    'admin.tabCards': 'New accounts · {n}', 'admin.cardsLede': 'Every new account shows here from the moment it signs up: name, email, university, year and card. Approving the card verifies the account and opens applying for specialties; rejecting it refuses the account and lets it upload a clearer card.',
     'admin.cardStatus': 'Card', 'admin.cardOk': 'Approved', 'admin.cardPending': 'Under review', 'admin.cardNone': 'Not uploaded', 'admin.cardRejected': 'Rejected',
-    'admin.cardGo': 'Review card', 'admin.approveNeedsCard': 'Approve the trainee card first from the ID cards tab, then approve the specialty.',
-    'admin.noRequestYet': 'No specialty requested yet', 'empty.cardsTitle': 'No cards waiting for review', 'empty.cardsHint': 'Any university card a trainee uploads shows here, even without a specialty request.',
+    'admin.cardGo': 'Review card', 'admin.approveNeedsCard': 'Approve the trainee card first from the New accounts tab, then approve the specialty.',
+    'admin.cardMissing': 'No university card uploaded yet. The account cannot be approved before the card.',
+    'admin.noRequestYet': 'No specialty requested yet', 'empty.cardsTitle': 'No new accounts waiting for review', 'empty.cardsHint': 'Every new account shows here from the moment it signs up, whether it uploaded a card or not.',
     'admin.noTemplate': 'This specialty logbook is not published yet. Publish a curriculum version first.',
     'admin.alreadyDecided': 'This request was already handled. Refresh the page.',
     'admin.reRequest': 'Repeat request - refused before',
@@ -3126,7 +3128,7 @@ async function renderAdmin() {
 
   shell(`
     <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
-    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : state.adminTab === 'applicants' ? t('admin.applicantsTitle') : t('admin.title'))}</h1>
+    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : state.adminTab === 'applicants' ? t('admin.applicantsTitle') : state.adminTab === 'cards' ? t('admin.cardsTitle') : t('admin.title'))}</h1>
     <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'applicants' ? t('admin.applicantsLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : t('admin.lede'))}</p>
     <div class="admin-links">
       ${''/* the doctors link is hidden with the rest of the doctor surfaces */}
@@ -3482,15 +3484,25 @@ function cardsList() {
     const profile = item.profiles || {};
     const trainee = item.trainee_profiles || {};
     const name = profile.full_name || profile.email || '';
+    const docs = item.documents || [];
+    // "No specialty requested yet" only means something once the account is verified: before
+    // that the gate stops it from requesting, so the chip would be a false note.
+    const noRequest = !item.hasRequest && profile.account_status === 'VERIFIED'
+      ? `<span class="chip chip--soft">${esc(t('admin.noRequestYet'))}</span>`
+      : '';
+    const card = docs.length
+      ? `<ul class="doc-list">${docs.map((doc) => documentRow(doc, { id: item.trainee_profile_id, profile })).join('')}</ul>
+      <p class="hint">${esc(t('admin.imageHint'))}</p>`
+      : `<p class="sub"><span class="chip chip--soft">${esc(t('admin.cardNone'))}</span></p>
+      <p class="hint">${esc(t('admin.cardMissing'))}</p>`;
     return `<article class="card req-card">
       <div class="req-head">
         <b>${esc(name)}</b>
-        ${item.hasRequest ? '' : `<span class="chip chip--soft">${esc(t('admin.noRequestYet'))}</span>`}
+        ${noRequest}
       </div>
       <p class="sub">${esc(profileLine(trainee) || t('admin.incomplete'))}</p>
       <p class="sub" dir="ltr" style="text-align:start">${esc(profile.email || '')}${trainee.contact_phone ? ' · ' + esc(trainee.contact_phone) : ''}</p>
-      <ul class="doc-list">${item.documents.map((doc) => documentRow(doc, { id: item.trainee_profile_id, profile })).join('')}</ul>
-      <p class="hint">${esc(t('admin.imageHint'))}</p>
+      ${card}
     </article>`;
   }).join('');
 }
@@ -4459,7 +4471,11 @@ async function loadAdminData() {
       { id: 'demo-cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology', path: '/logbooks/cardiology/index.html', versionId: 'v2', status: 'DRAFT', isAssignable: false, templateActive: false },
       { id: 'demo-radiology', name_ar: 'الأشعة التشخيصية', name_en: 'Diagnostic Radiology', path: '', versionId: null, status: null, isAssignable: false, templateActive: null }
     ];
-    state.cards = [{ trainee_profile_id: 'demo-w1', hasRequest: false, trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5 }, profiles: { full_name: 'مصطفى محمد', email: 'mustvfva17@gmail.com', account_status: 'PENDING_VERIFICATION' }, documents: [{ id: 'demo-doc-w', trainee_profile_id: 'demo-w1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo/x.png' }] }];
+    state.cards = [
+      { trainee_profile_id: 'demo-w1', hasRequest: false, trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5 }, profiles: { full_name: 'مصطفى محمد', email: 'mustvfva17@gmail.com', account_status: 'PENDING_VERIFICATION' }, documents: [{ id: 'demo-doc-w', trainee_profile_id: 'demo-w1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo/x.png' }] },
+      // A new account that never uploaded a card: it still has to show in the list, with no decision.
+      { trainee_profile_id: 'demo-w2', hasRequest: false, trainee_profiles: { university_name: 'طب عين شمس', year_of_study: 3, contact_phone: '01000000001' }, profiles: { full_name: 'هبة سامي', email: 'heba@example.com', account_status: 'PENDING_VERIFICATION' }, documents: [] }
+    ];
     // Four trainees, seven access rows: the list has to read as four people, and one of them
     // (محمد) holds two pending specialties so the profile screen has something real to show.
     const mohamed = { full_name: 'محمد عبد الرحمن', email: 'm@example.com', account_status: 'PENDING_VERIFICATION' };
@@ -4631,6 +4647,32 @@ async function loadAdminData() {
       documents: (pendingDocs || []).filter((doc) => doc.trainee_profile_id === id)
     }));
   }
+  // An account waiting for review belongs in this list from the moment it signs up, not only
+  // once its card lands. The account that never uploaded a card is the one that needs the nudge,
+  // and hiding it would leave the list looking empty while people sit in the gate.
+  const { data: waitingProfiles, error: waitingProfilesError } = await supabase
+    .from('profiles')
+    .select('id,full_name,email,account_status,created_at')
+    .eq('account_status', 'PENDING_VERIFICATION')
+    .order('created_at', { ascending: true })
+    .limit(200);
+  if (waitingProfilesError) state.adminError = t('admin.loadFailed');
+  const withoutCard = (waitingProfiles || []).filter((profile) => !cardIds.includes(profile.id));
+  if (withoutCard.length) {
+    const { data: waitingTrainees, error: waitingTraineesError } = await supabase
+      .from('trainee_profiles')
+      .select('profile_id,university_name,faculty_name,year_of_study,graduation_year,contact_phone')
+      .in('profile_id', withoutCard.map((profile) => profile.id));
+    if (waitingTraineesError) state.adminError = t('admin.loadFailed');
+    const traineeByWaiting = Object.fromEntries((waitingTrainees || []).map((row) => [row.profile_id, row]));
+    state.cards = state.cards.concat(withoutCard.map((profile) => ({
+      trainee_profile_id: profile.id,
+      trainee_profiles: traineeByWaiting[profile.id] || null,
+      profiles: profile,
+      hasRequest: false,
+      documents: []
+    })));
+  }
   state.publishable = await loadPublishableSpecialties();
   state.queue = rows.map((row) => ({
     ...row,
@@ -4710,7 +4752,7 @@ async function boot() {
       };
       await loadAdminData();
       const tab = params.get('tab');
-      state.adminTab = tab === 'catalogue' ? 'catalogue' : tab === 'trainees' ? 'approved' : tab === 'applicants' ? 'applicants' : state.adminTab;
+      state.adminTab = tab === 'catalogue' ? 'catalogue' : tab === 'trainees' ? 'approved' : tab === 'applicants' ? 'applicants' : tab === 'cards' ? 'cards' : state.adminTab;
       const openKey = params.get('open');
       if (openKey) state.openApplicants.add(openKey);
       const openProfile = params.get('profile');
