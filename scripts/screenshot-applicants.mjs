@@ -214,44 +214,80 @@ const CASES = [
     }
   },
   {
-    // The new-accounts review list: every account waiting for review with its university, year,
-    // email and card, and a row for the account that never uploaded a card.
+    // The new-accounts board: three lanes of what each account is still missing, the card inline,
+    // a decision only where a card is waiting, and a WhatsApp reminder on a card-less account.
     name: 'new-accounts',
     url: (lang) => `${BASE}/?demo=1&lang=${lang}&as=admin&tab=cards`,
-    ready: '.req-card',
-    check: `JSON.stringify({
-      scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
-      dir: document.documentElement.dir,
-      tabLabel: (document.querySelector('[data-tab="cards"]') || {}).textContent || '',
-      h1: (document.querySelector('h1.page') || {}).textContent || '',
-      rows: document.querySelectorAll('.req-card').length,
-      body: document.body.innerText,
-      noCardRows: [...document.querySelectorAll('.req-card')].filter((card) => !card.querySelector('.doc-list')).length,
-      focusableRows: [...document.querySelectorAll('.req-card')].filter((card) => card.getAttribute('data-card-row') && card.getAttribute('tabindex') === '-1').length,
-      contactDir: (() => { const line = document.querySelector('.req-card p.sub span[dir="ltr"]'); return line ? getComputedStyle(line.parentElement).direction : ''; })(),
-      contactAlign: (() => { const line = document.querySelector('.req-card p.sub span[dir="ltr"]'); return line ? getComputedStyle(line.parentElement).textAlign : ''; })(),
-      cardlessDocName: (() => { const row = [...document.querySelectorAll('.req-card')].find((card) => !card.querySelector('.doc-list')); return row ? row.innerText : ''; })(),
-      decisionsOnNoCard: [...document.querySelectorAll('.req-card')].filter((card) => !card.querySelector('.doc-list') && card.querySelector('[data-review-doc]')).length,
-      decisions: document.querySelectorAll('[data-review-doc]').length
-    })`,
+    ready: '.lane .item',
+    walk: `(async () => {
+      const shot = () => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+        dir: document.documentElement.dir,
+        tabLabel: (document.querySelector('[data-tab="cards"]') || {}).textContent || '',
+        h1: (document.querySelector('h1.page') || {}).textContent || '',
+        counts: (document.querySelector('.lanes-counts') || {}).textContent || '',
+        lanes: [...document.querySelectorAll('.lane')].map((l) => ({ key: l.dataset.lane, count: (l.querySelector('.lcount') || {}).textContent || '', items: l.querySelectorAll('.item').length })),
+        items: document.querySelectorAll('.item').length,
+        decisions: document.querySelectorAll('.item [data-review-doc]').length,
+        decisionsOnNoCard: [...document.querySelectorAll('.lane[data-lane="nocards"] .item')].filter((r) => r.querySelector('[data-review-doc]')).length,
+        reminds: [...document.querySelectorAll('.item a.sbtn')].map((a) => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel'), text: a.textContent.trim() })),
+        focusable: [...document.querySelectorAll('.item')].filter((r) => r.getAttribute('data-card-row') && r.getAttribute('tabindex') === '-1').length,
+        hasSearch: !!document.querySelector('[data-card-search]'),
+        cardThumbs: [...document.querySelectorAll('.lane[data-lane="card"] .item')].filter((r) => r.querySelector('.thumb[data-view-doc]')).length,
+        body: document.body.innerText
+      });
+      const before = shot();
+      // A lane chip narrows the board to that lane, and the search narrows the rows inside it
+      // without a re-render, so the caret stays where the reviewer is typing.
+      document.querySelector('[data-card-lane="nocards"]').click();
+      await new Promise((r) => setTimeout(r, 150));
+      const visibleLanes = [...document.querySelectorAll('.lane')].filter((l) => !l.hidden).map((l) => l.dataset.lane);
+      document.querySelector('[data-card-lane="all"]').click();
+      const input = document.querySelector('[data-card-search]');
+      input.focus();
+      input.value = 'هبة';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 150));
+      const visibleRows = [...document.querySelectorAll('.item')].filter((r) => !r.hidden).length;
+      const keptFocus = document.activeElement === input;
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 150));
+      return JSON.stringify({ ...before, visibleLanes, visibleRows, keptFocus });
+    })()`,
     rules: (m, name) => {
-      if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow`);
-      if (m.rows !== 2) failures.push(`${name}: ${m.rows} accounts in the list, expected 2`);
+      if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow ${m.scrollWidth}>${m.clientWidth}`);
+      if (!/الحسابات الجديدة|New accounts/.test(m.h1)) failures.push(`${name}: the page heading reads "${m.h1}"`);
       if (!/الحسابات الجديدة|New accounts/.test(m.tabLabel)) failures.push(`${name}: the tab reads "${m.tabLabel}"`);
-      if (!/الحسابات الجديدة|New accounts/.test(m.h1)) failures.push(`${name}: the page heading reads "${m.h1}" on the new-accounts tab`);
-      if (m.noCardRows !== 1) failures.push(`${name}: ${m.noCardRows} rows without a card, expected 1`);
+      const keys = m.lanes.map((l) => l.key).join(',');
+      if (keys !== 'card,nocards,incomplete') failures.push(`${name}: lanes are ${keys}`);
+      if (m.items !== 6) failures.push(`${name}: ${m.items} accounts on the board, expected 6`);
+      if (m.lanes.some((l) => !l.count)) failures.push(`${name}: a lane shows no count`);
+      if (!m.counts) failures.push(`${name}: no counts sentence above the board`);
       if (m.decisionsOnNoCard) failures.push(`${name}: an account with no card is offered a decision`);
-      if (!/لم تُرفع|Not uploaded/.test(m.body)) failures.push(`${name}: the account with no card does not say the card is missing`);
-      if (m.focusableRows !== m.rows) failures.push(`${name}: ${m.focusableRows} of ${m.rows} rows cannot take focus after a decision`);
-      if (!/بطاقة جامعية|University ID/.test(m.cardlessDocName)) failures.push(`${name}: the row with no card does not name the document it is missing`);
-      const wantDir = /-ar-/.test(name) ? 'rtl' : 'ltr';
-      if (m.contactDir !== wantDir) failures.push(`${name}: the contact line runs ${m.contactDir} on a ${wantDir} page`);
-      if (!['start', /-ar-/.test(name) ? 'right' : 'left'].includes(m.contactAlign)) failures.push(`${name}: the contact line is aligned ${m.contactAlign}`);
-      if (!/طب عين شمس/.test(m.body)) failures.push(`${name}: the account with no card shows no university`);
-      if (!/heba@example\.com/.test(m.body)) failures.push(`${name}: the account with no card shows no email`);
-      if (!/اعتماد|Approve/.test(m.body)) failures.push(`${name}: the account with a card has no decision`);
+      if (m.decisions < 2) failures.push(`${name}: only ${m.decisions} decisions on cards that are waiting`);
+      if (m.cardThumbs !== 2) failures.push(`${name}: ${m.cardThumbs} of 2 waiting cards offer the card image`);
+      if (m.reminds.length < 2) failures.push(`${name}: ${m.reminds.length} reminder links on card-less accounts`);
+      m.reminds.forEach((a) => {
+        if (!/^https:\/\/wa\.me\/20\d{9,10}\?text=/.test(a.href || '')) failures.push(`${name}: reminder href is ${a.href}`);
+        if (a.target !== '_blank') failures.push(`${name}: reminder does not open WhatsApp in a new tab`);
+        if (!/noopener/.test(a.rel || '')) failures.push(`${name}: reminder has no noopener`);
+        if (/-ar-/.test(name) && !decodeURIComponent((a.href || '').split('text=')[1] || '').includes('بطاقة الجامعة أو إيصال القيد')) failures.push(`${name}: reminder text is not the approved nudge`);
+        if (!/-ar-/.test(name) && !decodeURIComponent((a.href || '').split('text=')[1] || '').includes('university card')) failures.push(`${name}: reminder text is not the card nudge`);
+      });
+      if (m.focusable !== m.items) failures.push(`${name}: ${m.focusable} of ${m.items} rows cannot take focus after a decision`);
+      if (!m.hasSearch) failures.push(`${name}: the board has no search`);
+      if (m.visibleLanes.join(',') !== 'nocards') failures.push(`${name}: the card-less chip shows ${m.visibleLanes.join(',')}`);
+      if (m.visibleRows !== 1) failures.push(`${name}: the search shows ${m.visibleRows} rows, expected 1`);
+      if (!m.keptFocus) failures.push(`${name}: the search lost the caret`);
+      if (!/لم تُرفع|Not uploaded/.test(m.body)) failures.push(`${name}: a card-less account does not say the card is missing`);
+      if (!/اعتماد|Approve/.test(m.body)) failures.push(`${name}: a waiting card has no decision`);
+      if (!/الجامعة ناقصة|University missing/.test(m.body)) failures.push(`${name}: the incomplete lane does not name the empty field`);
+      if (!/مفيش رقم متسجل|No phone on file/.test(m.body)) failures.push(`${name}: an account with no phone still offers a reminder`);
       if (/لم يطلب تخصصًا بعد|No specialty requested yet/.test(m.body)) failures.push(`${name}: an unverified account carries the no-request chip`);
+      const wantDir = /-ar-/.test(name) ? 'rtl' : 'ltr';
+      if (m.dir !== wantDir) failures.push(`${name}: page direction is ${m.dir}`);
     }
   },
   {
