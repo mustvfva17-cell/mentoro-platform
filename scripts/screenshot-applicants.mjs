@@ -212,6 +212,54 @@ const CASES = [
       if (m.activeRow !== m.rowId) failures.push(`${name}: focus returned to ${m.activeRow}, not the row left (${m.rowId})`);
       if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow`);
     }
+  },
+  {
+    // The new-accounts review list: every account waiting for review with its university, year,
+    // email and card, and a row for the account that never uploaded a card.
+    name: 'new-accounts',
+    url: (lang) => `${BASE}/?demo=1&lang=${lang}&as=admin&tab=cards`,
+    ready: '.req-card',
+    check: `JSON.stringify({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      dir: document.documentElement.dir,
+      tabLabel: (document.querySelector('[data-tab="cards"]') || {}).textContent || '',
+      h1: (document.querySelector('h1.page') || {}).textContent || '',
+      rows: document.querySelectorAll('.req-card').length,
+      body: document.body.innerText,
+      noCardRows: [...document.querySelectorAll('.req-card')].filter((card) => !card.querySelector('.doc-list')).length,
+      decisionsOnNoCard: [...document.querySelectorAll('.req-card')].filter((card) => !card.querySelector('.doc-list') && card.querySelector('[data-review-doc]')).length,
+      decisions: document.querySelectorAll('[data-review-doc]').length
+    })`,
+    rules: (m, name) => {
+      if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow`);
+      if (m.rows !== 2) failures.push(`${name}: ${m.rows} accounts in the list, expected 2`);
+      if (!/الحسابات الجديدة|New accounts/.test(m.tabLabel)) failures.push(`${name}: the tab reads "${m.tabLabel}"`);
+      if (!/الحسابات الجديدة|New accounts/.test(m.h1)) failures.push(`${name}: the page heading reads "${m.h1}" on the new-accounts tab`);
+      if (m.noCardRows !== 1) failures.push(`${name}: ${m.noCardRows} rows without a card, expected 1`);
+      if (m.decisionsOnNoCard) failures.push(`${name}: an account with no card is offered a decision`);
+      if (!/لم تُرفع|Not uploaded/.test(m.body)) failures.push(`${name}: the account with no card does not say the card is missing`);
+      if (!/طب عين شمس/.test(m.body)) failures.push(`${name}: the account with no card shows no university`);
+      if (!/heba@example\.com/.test(m.body)) failures.push(`${name}: the account with no card shows no email`);
+      if (!/اعتماد|Approve/.test(m.body)) failures.push(`${name}: the account with a card has no decision`);
+      if (/لم يطلب تخصصًا بعد|No specialty requested yet/.test(m.body)) failures.push(`${name}: an unverified account carries the no-request chip`);
+    }
+  },
+  {
+    // Nothing waiting: the tab has to say so in its own words, not with the card wording.
+    name: 'new-accounts-empty',
+    url: (lang) => `${BASE}/?demo=1&lang=${lang}&as=admin&tab=cards&empty=1`,
+    ready: '.empty',
+    check: `JSON.stringify({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      h1: (document.querySelector('h1.page') || {}).textContent || '',
+      body: document.body.innerText
+    })`,
+    rules: (m, name) => {
+      if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow`);
+      if (!/لا حسابات جديدة تنتظر المراجعة|No new accounts waiting for review/.test(m.body)) failures.push(`${name}: the empty list does not say what it is`);
+    }
   }
 ];
 
