@@ -376,3 +376,28 @@ against prod, and the file on a phone with a session (the demo fixtures carry it
 **Open question for him.** The demo fixtures are the only place the lanes can be photographed; the
 live board needs his session. If he wants the file shot on real data before it ships, that needs a
 screenshot taken while signed in as him.
+
+## 2026-12-09 evening — what is in flight
+
+**Shipped and live.** PR #150, squash f04feb7, bundle `portal-CHJlXPnt.js`: the live queue row wins
+over a rejected access row, the one-live-application refusal has its own sentence, and the applicant
+card prints place in line instead of the stored submission number.
+
+**Built, waiting on his look.** The account file lists every attempt, refused ones included
+(`admin_application_history`, `file-attempts` card). 390 and 1440 shots sent. Branch
+`feat/preferred-places`, not deployed, migration not applied.
+
+**Data layer only, no UI yet.**
+- Preferred training places: `training_places` reference list (27 governorates, major cities inside
+  each), `intake_applications.preferred_places` codes, trigger validation,
+  `set_my_preferred_places`. Still to build: the two-level picker on the request form, the picks on
+  the account file and the row card, the 390 shots.
+- Verified accounts: `admin_list_verified_accounts()` returns every VERIFIED account whether or not
+  it ever applied, with `missing_fields`. Still to build: the tab itself next to the lanes, search
+  across it, rows opening the same account file, the 390 shots. Label lives in the strings table
+  (`admin.tabVerified`) so renaming it is one line.
+
+**Decisions recorded.** The tab means account status VERIFIED, card or no card, complete profile or
+not, with the gap shown on the row: the people he accepted who are with us even if they have not
+applied to anything. The picker is two levels, governorate then its cities, because الغربية alone
+does not say المحلة or طنطا.
