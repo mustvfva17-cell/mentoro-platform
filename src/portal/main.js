@@ -167,6 +167,20 @@ const STRINGS = {
     'admin.docFailed': 'لم يُحفظ قرار المستند، حاول مرة أخرى.',
     'admin.docRejectPrompt': 'سبب رفض المستند (سيظهر للمتدرب):', 'admin.docRejectReason': 'اكتب سبب الرفض أولًا.',
     'admin.docNotAwaiting': 'هذا الحساب لم يعد في انتظار التوثيق.', 'admin.docNotPending': 'هذا المستند لم يعد قيد المراجعة.',
+    'gate.waitChip': 'الحساب قيد المراجعة', 'gate.refusedChip': 'الحساب مرفوض',
+    'gate.waitTitle': 'حسابك عند فريق mentoro للمراجعة',
+    'gate.waitBody': 'بنشوف الجامعة وصورة الكارنيه، وأول ما نتأكد بنفتح لك التقديم على أي تخصص. لحد ساعتها كمّل بياناتك وارفع صورة الكارنيه من تحت.',
+    'gate.refusedTitle': 'ما قدرناش نأكد حسابك',
+    'gate.refusedBody': 'المراجعة رفضت الحساب. ارفع صورة أوضح للكارنيه وهنراجعه تاني، والتقديم بيفتح بعد الموافقة.',
+    'gate.missing': 'ناقص في بياناتك: {fields}.',
+    'gate.field.full_name': 'الاسم', 'gate.field.university_name': 'الجامعة', 'gate.field.year_of_study': 'السنة الدراسية',
+    'gate.complete': 'كمّل بياناتك',
+    'gate.applyLocked': 'التقديم بعد تأكيد الحساب',
+    'gate.completeFirst': 'كمّل بياناتك الأول، وبعدها تقدر تقدّم.',
+    'card.previewAsk': 'دي الصورة اللي هنراجعها. تمام كده؟', 'card.previewOk': 'أيوه، ارفعها', 'card.previewAnother': 'اختار صورة تانية',
+    'card.previewAlt': 'معاينة صورة الكارنيه',
+    'card.delete': 'امسح', 'card.deleteConfirm': 'تمسح الملف ده؟ مش هتقدر ترجعه.', 'card.deleted': 'تم مسح الملف.', 'card.deleteFailed': 'تعذّر مسح الملف. جرّب تاني.',
+    'card.lockedHint': 'الكارنيه المعتمد مش بيتمسح، لأنه هو اللي وثّق الحساب.',
     'card.title': 'بطاقة الجامعة',
     'card.lede': 'ارفع صورة بطاقة الكلية أو إيصال القيد. الملف خاص، ويشاهده فريق المراجعة فقط.',
     'card.choose': 'اختر صورة أو ملف PDF',
@@ -557,6 +571,20 @@ const STRINGS = {
     'admin.docFailed': 'The document decision was not saved. Try again.',
     'admin.docRejectPrompt': 'Reason for refusing the document (the trainee sees it):', 'admin.docRejectReason': 'Write the reason first.',
     'admin.docNotAwaiting': 'This account is no longer awaiting verification.', 'admin.docNotPending': 'This document is no longer under review.',
+    'gate.waitChip': 'Account under review', 'gate.refusedChip': 'Account refused',
+    'gate.waitTitle': 'Your account is with the mentoro team',
+    'gate.waitBody': 'We check your university and your university card. Applying to any specialty opens once we confirm your account. In the meantime, complete your details and upload your card below.',
+    'gate.refusedTitle': 'We could not confirm your account',
+    'gate.refusedBody': 'The review refused this account. Upload a clearer photo of your card and we will look again; applying opens after approval.',
+    'gate.missing': 'Still missing: {fields}.',
+    'gate.field.full_name': 'name', 'gate.field.university_name': 'university', 'gate.field.year_of_study': 'year of study',
+    'gate.complete': 'Complete your details',
+    'gate.applyLocked': 'Applying opens after approval',
+    'gate.completeFirst': 'Complete your details first, then you can apply.',
+    'card.previewAsk': 'This is the photo we will review. Is it right?', 'card.previewOk': 'Yes, upload it', 'card.previewAnother': 'Choose another',
+    'card.previewAlt': 'Preview of the university card',
+    'card.delete': 'Remove', 'card.deleteConfirm': 'Remove this file? You cannot undo it.', 'card.deleted': 'File removed.', 'card.deleteFailed': 'The file was not removed. Try again.',
+    'card.lockedHint': 'An approved card stays, because it is what verified the account.',
     'card.title': 'University card',
     'card.lede': 'Upload a photo of your faculty card or enrolment letter. The file stays private and only the review team sees it.',
     'card.choose': 'Choose an image or PDF',
@@ -963,6 +991,9 @@ function friendlyError(error, fallbackKey) {
   if (/signup email address rejected/i.test(message)) return t('field.emailInvalid');
   if (/not awaiting identity verification/i.test(message)) return t('admin.docNotAwaiting');
   if (/not pending review/i.test(message)) return t('admin.docNotPending');
+  // The apply door is shut until the account is approved and the profile is complete.
+  if (/still being reviewed/i.test(message)) return t('gate.applyLocked');
+  if (/complete your profile before applying/i.test(message)) return t('gate.completeFirst');
   if (/complete your name/i.test(message)) return t('account.fillAll');
   if (/complete your name/i.test(message)) return t('msg.profileIncomplete');
   return t(fallbackKey);
@@ -1647,6 +1678,21 @@ function bindRequestButtons() {
 
 const openTrainingsOf = () => state.trainings.filter((item) => ['CONFIRMED', 'ACTIVE'].includes(item.status));
 
+// An account is reviewed before it can apply to anything: the team checks the university and
+// the university card. Until the account is VERIFIED the portal says that plainly and offers
+// the two things the trainee can do, instead of a button the database would refuse.
+const accountApproved = () => (state.profile?.account_status || '') === 'VERIFIED';
+const accountRefused = () => (state.profile?.account_status || '') === 'REJECTED';
+
+function missingProfileFields() {
+  const profile = state.profile || {};
+  return [
+    String(profile.full_name || '').trim().length < 2 ? 'full_name' : null,
+    String(profile.university_name || '').trim().length < 2 ? 'university_name' : null,
+    profile.year_of_study ? null : 'year_of_study'
+  ].filter(Boolean);
+}
+
 async function renderHome() {
   if (state.isAdmin) return renderAdmin();
   state.route = 'home';
@@ -1665,7 +1711,7 @@ async function renderHome() {
   const cardAccepted = state.documents.some((doc) => doc.status === 'APPROVED');
   // A card with no open request goes nowhere: the review list only shows requests. Offer the
   // specialty pick right here instead of leaving the trainee on a screen that looks finished.
-  const needsPick = !approved && !pending.length && state.documents.length > 0 && state.specialties.length > 0;
+  const needsPick = accountApproved() && !approved && !pending.length && state.documents.length > 0 && state.specialties.length > 0;
   const pickable = needsPick
     ? state.specialties.filter((item) => !trainingFor(item.id) && (!publishableSet || publishableSet.has(item.id)))
     : [];
@@ -1677,6 +1723,16 @@ async function renderHome() {
       : esc(pending.length ? t('home.ledeAwaiting') : rejected.length ? t('home.ledeRefused') : t('home.ledeEmpty'))}</p>
     ${profileLine(state.profile) ? `<div class="who-line"><span class="chip chip--soft">${esc(profileLine(state.profile))}</span></div>` : ''}
     ${rejected.length ? `<div class="notice notice--error" style="margin-top:14px">${rejected.map((item) => `${esc(specialtyName(item.specialties || {}))}: ${esc(t('home.rowRejected'))}${item.decision_note ? ' — ' + esc(t('home.rejectedNote', { note: item.decision_note })) : ' — ' + esc(t('home.rejectedNoNote'))}`).join('<br>')}</div>` : ''}
+
+    ${!accountApproved() && !approved ? `<section class="card" style="margin-top:18px">
+      <div class="row"><span class="chip chip--${accountRefused() ? 'red' : 'wait'}"><i class="dot"></i>${esc(t(accountRefused() ? 'gate.refusedChip' : 'gate.waitChip'))}</span></div>
+      <h2 style="margin-top:12px">${esc(t(accountRefused() ? 'gate.refusedTitle' : 'gate.waitTitle'))}</h2>
+      <p class="sub">${esc(t(accountRefused() ? 'gate.refusedBody' : 'gate.waitBody'))}</p>
+      ${missingProfileFields().length ? `<p class="sub">${esc(t('gate.missing', { fields: missingProfileFields().map((field) => t('gate.field.' + field)).join(state.lang === 'ar' ? '، ' : ', ') }))}</p>` : ''}
+      <div class="actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-open-profile>${esc(t('gate.complete'))}</button>
+      </div>
+    </section>` : ''}
 
     ${pickable.length ? `<section class="card" id="pick-card" style="margin-top:18px">
       <h2>${esc(t('pick.title'))}</h2>
@@ -1733,12 +1789,21 @@ async function renderHome() {
       <h2>${esc(t('card.title'))}</h2>
       <p class="sub">${esc(t('card.lede'))}</p>
       ${state.documents.length
-        ? `<ul class="doc-list">${state.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span></li>`).join('')}</ul>`
+        ? `<ul class="doc-list">${state.documents.map((doc) => `<li><span>${esc(t(`doc.${doc.document_type}`) || t('doc.default'))}</span><span class="chip chip--${doc.status === 'APPROVED' ? 'ok' : doc.status === 'REJECTED' ? 'red' : 'soft'}">${esc(t(`docStatus.${doc.status}`) || t('docStatus.default'))}</span>${doc.status === 'APPROVED' ? '' : `<button class="btn btn-ghost btn-sm" type="button" data-card-delete="${esc(doc.id)}">${esc(t('card.delete'))}</button>`}</li>`).join('')}</ul>`
         : ''}
-      <div class="actions">
+      ${state.cardPreview ? `<div class="card-preview">
+        ${String(state.cardPreview.type).startsWith('image/')
+          ? `<img src="${esc(state.cardPreview.url)}" alt="${esc(t('card.previewAlt'))}">`
+          : `<p class="sub" dir="ltr">${esc(state.cardPreview.name)}</p>`}
+        <p class="sub" style="margin-top:10px">${esc(t('card.previewAsk'))}</p>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" type="button" data-card-ok>${esc(t('card.previewOk'))}</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-card-cancel>${esc(t('card.previewAnother'))}</button>
+        </div>
+      </div>` : `<div class="actions">
         <label class="btn btn-ghost btn-sm" for="card-file">${esc(t('card.choose'))}</label>
         <input id="card-file" type="file" accept="image/jpeg,image/png,application/pdf" hidden />
-      </div>
+      </div>`}
       <p class="hint">${esc(t('card.hint'))}</p>
     </section>`}
   `, { tabbar: tabbar('home') });
@@ -1751,7 +1816,15 @@ async function renderHome() {
     requestAccess(chosen, event.currentTarget);
   });
   const cardFile = document.querySelector('#card-file');
-  if (cardFile) cardFile.addEventListener('change', () => uploadCard(cardFile.files && cardFile.files[0]));
+  if (cardFile) cardFile.addEventListener('change', () => previewCard(cardFile.files && cardFile.files[0]));
+  document.querySelector('[data-card-ok]')?.addEventListener('click', (event) => withBusyButton(event.currentTarget, () => uploadCard(state.cardPreview?.file)));
+  document.querySelector('[data-card-cancel]')?.addEventListener('click', () => { clearCardPreview(); renderHome(); });
+  document.querySelectorAll('[data-card-delete]').forEach((button) => button.addEventListener('click', () => deleteCard(button.dataset.cardDelete)));
+  document.querySelector('[data-open-profile]')?.addEventListener('click', () => {
+    state.accountEdit = true;
+    notice(null);
+    renderAccount();
+  });
 }
 
 // The hub is what one open logbook should land on: where the trainee is in the real
@@ -2091,7 +2164,9 @@ async function renderSpecialties() {
           return `<div class="list-row">
             <div class="mark mark--locked">${esc(initial(name))}</div>
             <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowRejected'))}${access.decision_note ? ' · ' + esc(access.decision_note) : ''}</span></div>
-            <button class="btn btn-ghost btn-sm" type="button" data-request="${esc(specialty.id)}" data-repeat="1">${esc(t('home.reRequest'))}</button>
+            ${accountApproved()
+              ? `<button class="btn btn-ghost btn-sm" type="button" data-request="${esc(specialty.id)}" data-repeat="1">${esc(t('home.reRequest'))}</button>`
+              : `<span class="chip chip--soft">${esc(t('gate.applyLocked'))}</span>`}
           </div>`;
         }
         if (access?.status === 'REQUESTED') {
@@ -2111,7 +2186,9 @@ async function renderSpecialties() {
         return `<div class="list-row">
           <div class="mark mark--locked">${esc(initial(name))}</div>
           <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowLocked'))}</span></div>
-          <button class="btn btn-ghost btn-sm" type="button" data-request="${esc(specialty.id)}">${esc(t('home.request'))}</button>
+          ${accountApproved()
+            ? `<button class="btn btn-ghost btn-sm" type="button" data-request="${esc(specialty.id)}">${esc(t('home.request'))}</button>`
+            : `<span class="chip chip--soft">${esc(t('gate.applyLocked'))}</span>`}
         </div>`;
       }).join('')}
     </div>
@@ -2363,6 +2440,51 @@ async function notifyReviewer(applicationId) {
 const CARD_MAX_BYTES = 8 * 1024 * 1024;
 const CARD_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
 
+// The file is not saved the moment it is picked: it is shown to the trainee first, and only
+// the OK on that preview uploads it. A photo of the wrong card used to be irreversible until
+// an administrator looked at it.
+function previewCard(file) {
+  if (!file) return;
+  const extension = CARD_TYPES[file.type];
+  if (!extension) { notice(t('card.badType'), 'error'); return renderHome(); }
+  if (file.size > CARD_MAX_BYTES) { notice(t('card.badSize'), 'error'); return renderHome(); }
+  if (state.cardPreview?.url) URL.revokeObjectURL(state.cardPreview.url);
+  state.cardPreview = { file, extension, name: file.name || '', type: file.type || '', url: URL.createObjectURL(file) };
+  notice(null);
+  renderHome();
+}
+
+function clearCardPreview() {
+  if (state.cardPreview?.url) URL.revokeObjectURL(state.cardPreview.url);
+  state.cardPreview = null;
+}
+
+// Take back a document that has not been approved yet, so a wrong photo is not permanent.
+async function deleteCard(docId) {
+  if (!window.confirm(t('card.deleteConfirm'))) return;
+  try {
+    if (demo) {
+      state.documents = (state.documents || []).filter((doc) => doc.id !== docId);
+      notice(t('card.deleted'), 'ok');
+      return renderHome();
+    }
+    const { data, error } = await supabase.rpc('delete_my_verification_document', { p_document_id: docId });
+    if (error) throw error;
+    // The row is gone; the stored file goes with it. A storage failure leaves an orphan file
+    // that nobody references, which is worth a notice but not a failure of the removal.
+    if (data) {
+      const removed = await supabase.storage.from('trainee-verification').remove([data]);
+      if (removed.error) notice(t('card.deleteFailed'), 'error');
+    }
+    notice(t('card.deleted'), 'ok');
+    await loadTraineeData();
+    await renderHome();
+  } catch (error) {
+    notice(friendlyError(error, 'card.deleteFailed'), 'error');
+    await renderHome();
+  }
+}
+
 // Upload the university card into the private bucket, in the trainee's own folder,
 // then register it. The row lands PENDING; only an admin decides.
 async function uploadCard(file) {
@@ -2379,6 +2501,7 @@ async function uploadCard(file) {
     const registered = await supabase.rpc('register_my_verification_document', { p_object_path: path, p_document_type: 'UNIVERSITY_ID' });
     if (registered.error) throw registered.error;
     notice(t('card.uploaded'), 'ok');
+    clearCardPreview();
     await loadTraineeData();
     await renderHome();
   } catch (error) {
@@ -4238,6 +4361,15 @@ async function loadSpecialties() {
 async function loadTraineeData() {
   if (demo) {
     if (params.get('empty')) { state.trainings = []; state.access = []; return; }
+    // A new account cannot already be training: the ?account= fixtures are the signup that has
+    // not been approved yet, so they carry no training, no request and no documents.
+    if (params.get('account')) {
+      state.access = [];
+      state.myApplications = [];
+      state.trainings = [];
+      state.documents = [];
+      return;
+    }
     state.access = [];
     state.myApplications = [{
       id: 'demo-app-1', status: 'WAITING', specialty_id: 'demo-obgyn', specialty_slug: 'obgyn',
@@ -4559,7 +4691,13 @@ async function boot() {
   if (demo) {
     if (params.get('as') === 'signup') { state.route = 'signup'; return renderSignup(); }
     state.user = { id: 'demo', email: 'demo@mentoro' };
-    state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', year_of_study: 5, contact_phone: '01012345678' };
+    state.profile = { full_name: 'مصطفى الوزان', university_name: 'طب المنصورة', year_of_study: 5, contact_phone: '01012345678', account_status: 'VERIFIED' };
+    // ?account=pending, ?account=refused or ?account=empty renders the account-before-applying
+    // gate, so the screen a new signup sees can be reviewed without a database.
+    const demoAccount = params.get('account');
+    if (demoAccount === 'pending') state.profile = { ...state.profile, account_status: 'PENDING_VERIFICATION' };
+    if (demoAccount === 'refused') state.profile = { ...state.profile, account_status: 'REJECTED' };
+    if (demoAccount === 'empty') state.profile = { ...state.profile, account_status: 'PENDING_VERIFICATION', university_name: '', year_of_study: null };
     state.isAdmin = params.get('as') === 'admin';
     if (state.isAdmin) {
       // ?role=admin renders a limited administrator instead of the owner, so the permission
