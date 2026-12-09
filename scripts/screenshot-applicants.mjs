@@ -234,7 +234,10 @@ const CASES = [
         reminds: [...document.querySelectorAll('.item a.sbtn')].map((a) => ({ href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel'), text: a.textContent.trim() })),
         focusable: [...document.querySelectorAll('.item')].filter((r) => r.getAttribute('data-card-row') && r.getAttribute('tabindex') === '-1').length,
         hasSearch: !!document.querySelector('[data-card-search]'),
-        cardThumbs: [...document.querySelectorAll('.lane[data-lane="card"] .item')].filter((r) => r.querySelector('.thumb[data-view-doc]')).length,
+        cardThumbs: [...document.querySelectorAll('.lane[data-lane="card"] .item')].filter((r) => r.querySelector('[data-card-thumb]')).length,
+        thumbsOutsideDecisionLane: [...document.querySelectorAll('.item [data-card-thumb]')].filter((b) => !b.closest('.lane[data-lane="card"]')).length,
+        remindsWithGlyph: [...document.querySelectorAll('.item a.sbtn')].filter((a) => a.querySelector('svg')).length,
+        solidReminds: [...document.querySelectorAll('.item a.sbtn')].filter((a) => a.classList.contains('pri')).length,
         body: document.body.innerText
       });
       const before = shot();
@@ -268,6 +271,9 @@ const CASES = [
       if (m.decisionsOnNoCard) failures.push(`${name}: an account with no card is offered a decision`);
       if (m.decisions < 2) failures.push(`${name}: only ${m.decisions} decisions on cards that are waiting`);
       if (m.cardThumbs !== 2) failures.push(`${name}: ${m.cardThumbs} of 2 waiting cards offer the card image`);
+      if (m.thumbsOutsideDecisionLane) failures.push(`${name}: ${m.thumbsOutsideDecisionLane} thumbnails outside the decision lane`);
+      if (m.remindsWithGlyph !== m.reminds.length) failures.push(`${name}: a reminder has no WhatsApp glyph`);
+      if (m.solidReminds) failures.push(`${name}: ${m.solidReminds} reminders are solid, which reads as a decision`);
       if (m.reminds.length < 2) failures.push(`${name}: ${m.reminds.length} reminder links on card-less accounts`);
       m.reminds.forEach((a) => {
         if (!/^https:\/\/wa\.me\/20\d{9,10}\?text=/.test(a.href || '')) failures.push(`${name}: reminder href is ${a.href}`);
@@ -281,7 +287,7 @@ const CASES = [
       if (m.visibleLanes.join(',') !== 'nocards') failures.push(`${name}: the card-less chip shows ${m.visibleLanes.join(',')}`);
       if (m.visibleRows !== 1) failures.push(`${name}: the search shows ${m.visibleRows} rows, expected 1`);
       if (!m.keptFocus) failures.push(`${name}: the search lost the caret`);
-      if (!/لم تُرفع|Not uploaded/.test(m.body)) failures.push(`${name}: a card-less account does not say the card is missing`);
+      if (!/لم تُرفع البطاقة|Card not uploaded/.test(m.body)) failures.push(`${name}: a card-less account does not say the card is missing`);
       if (!/اعتماد|Approve/.test(m.body)) failures.push(`${name}: a waiting card has no decision`);
       if (!/الجامعة ناقصة|University missing/.test(m.body)) failures.push(`${name}: the incomplete lane does not name the empty field`);
       if (!/مفيش رقم متسجل|No phone on file/.test(m.body)) failures.push(`${name}: an account with no phone still offers a reminder`);
