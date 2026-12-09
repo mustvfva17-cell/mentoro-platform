@@ -365,6 +365,13 @@ const STRINGS = {
     'admin.cardFileNoDoc': 'مفيش بطاقة مرفوعة للحساب ده.',
     'admin.fileSubmitted': 'تاريخ التسجيل', 'admin.fileCard': 'بطاقة الجامعة',
     'admin.fileNoSpecialty': 'لسه مختارش تخصص',
+    'place.eyebrow': 'طلب {name}', 'place.title': 'مكان التدريب',
+    'place.lede': 'اختار المحافظة كلها أو مدن معينة جواها، وأكتر من واحدة لو ينفع.',
+    'place.governorate': 'المحافظة', 'place.chooseGov': 'اختار محافظة',
+    'place.wholeGov': 'كل {gov}', 'place.pickGovFirst': 'اختار محافظة الأول علشان تشوف مدنها.',
+    'place.noneYet': 'لسه ما اخترتش مكان.', 'place.submit': 'أرسل الطلب', 'place.cancel': 'رجوع',
+    'place.optional': 'اختياري: لو ما اخترتش، الطلب بيتبعت عادي وبنشوف مكان التدريب بعدين.',
+    'place.onFile': 'مكان التدريب',
     'admin.fileMissing': 'ناقص قبل الاعتماد',
     'admin.fileAttempts': 'كل المحاولات',
     'admin.fileAttemptsNone': 'مفيش محاولات مسجّلة.',
@@ -807,6 +814,13 @@ const STRINGS = {
     'admin.cardFileNoDoc': 'No card was uploaded for this account.',
     'admin.fileSubmitted': 'Signed up', 'admin.fileCard': 'University card',
     'admin.fileNoSpecialty': 'No specialty chosen yet',
+    'place.eyebrow': 'Request for {name}', 'place.title': 'Where would you train',
+    'place.lede': 'Pick the whole governorate or the cities inside it, and more than one if that works.',
+    'place.governorate': 'Governorate', 'place.chooseGov': 'Choose a governorate',
+    'place.wholeGov': 'Anywhere in {gov}', 'place.pickGovFirst': 'Choose a governorate to see its cities.',
+    'place.noneYet': 'Nothing picked yet.', 'place.submit': 'Send the request', 'place.cancel': 'Back',
+    'place.optional': 'Optional: send it empty and the place can be settled later.',
+    'place.onFile': 'Preferred place',
     'admin.fileMissing': 'Missing before approval',
     'admin.fileAttempts': 'Every attempt',
     'admin.fileAttemptsNone': 'No attempts on record.',
@@ -933,6 +947,12 @@ const state = {
   // Everyone he has accepted, applied or not. Read on demand from admin_list_verified_accounts.
   verified: null,
   verifiedSearch: '',
+  // Where an applicant wants to train: the reference list, and the picks of the request being
+  // filled in right now.
+  places: null,
+  requestFor: null,
+  placeGov: '',
+  placePicks: [],
   adminPermissions: null,
   admins: null,
   adminActivity: [],
@@ -1773,8 +1793,18 @@ function bindOpenButtons() {
 
 function bindRequestButtons() {
   document.querySelectorAll('[data-request]').forEach((button) => {
-    button.addEventListener('click', () => requestAccess(button.dataset.request, button, { repeat: button.dataset.repeat === '1' }));
+    // A request now has one question in front of it: where would they train. The step is a
+    // screen of its own so the picks are never a hidden field, and a trainee who does not care
+    // can send it empty in one tap.
+    button.addEventListener('click', async () => {
+      state.requestFor = { id: button.dataset.request, repeat: button.dataset.repeat === '1' };
+      state.placeGov = '';
+      state.placePicks = [];
+      await loadTrainingPlaces();
+      await renderSpecialties();
+    });
   });
+  bindPlaceStep();
 }
 
 const openTrainingsOf = () => state.trainings.filter((item) => ['CONFIRMED', 'ACTIVE'].includes(item.status));
@@ -2245,11 +2275,13 @@ async function renderSpecialties() {
   // the rest say "soon" instead of offering a request that would sit unapprovable in the queue.
   // null means the answer is unknown (the read failed) and every row keeps its button.
   const publishable = demo ? null : await loadPublishableSpecialties();
+  if (state.requestFor) await loadTrainingPlaces();
   shell(`
     <h1 class="page">${esc(t('specialties.title'))}</h1>
     <p class="lede">${esc(t('specialties.lede'))}</p>
     ${state.specialties.length ? '' : `<div style="margin-top:14px">${emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })}</div>`}
-    <div class="list" style="margin-top:14px" ${state.specialties.length ? '' : 'hidden'}>
+    ${state.requestFor ? placeStep() : ''}
+    <div class="list" style="margin-top:14px" ${state.specialties.length && !state.requestFor ? '' : 'hidden'}>
       ${state.specialties.map((specialty) => {
         const training = trainingFor(specialty.id);
         const access = latest.get(specialty.id) || null;
@@ -2293,10 +2325,113 @@ async function renderSpecialties() {
         </div>`;
       }).join('')}
     </div>
-    ${state.specialties.length ? `<p class="caption">${esc(t('specialties.note'))}</p>` : ''}
+    ${state.specialties.length && !state.requestFor ? `<p class="caption">${esc(t('specialties.note'))}</p>` : ''}
   `, { tabbar: tabbar('specialties') });
   bindCommon();
   bindRequestButtons();
+}
+
+// Where would they train ------------------------------------------------------
+// Two levels: the governorate means anywhere inside it, and its big cities can be picked one by
+// one. الغربية alone is not an answer he can place someone with, because المحلة and طنطا are
+// different commutes inside it.
+async function loadTrainingPlaces() {
+  if (state.places) return state.places;
+  if (demo) { state.places = DEMO_PLACES; return state.places; }
+  const { data, error } = await supabase
+    .from('training_places')
+    .select('governorate_code,governorate_ar,city_code,city_ar,sort_order')
+    .order('sort_order', { ascending: true });
+  state.places = error ? [] : (data || []);
+  if (error) console.error('training places failed', error);
+  return state.places;
+}
+
+const placeLabel = (code) => {
+  const [gov, city] = String(code).split(':');
+  const row = (state.places || []).find((item) => item.governorate_code === gov && (item.city_code || null) === (city || null));
+  if (!row) return code;
+  return city ? `${row.city_ar} — ${row.governorate_ar}` : row.governorate_ar;
+};
+
+function placeStep() {
+  const specialty = state.specialties.find((row) => row.id === state.requestFor?.id);
+  const name = specialty ? specialtyName(specialty) : '';
+  const picks = state.placePicks || [];
+  const chosen = picks.length
+    ? `<div class="place-picks">${picks.map((code) => `<button class="chip chip--soft" type="button" data-place-remove="${esc(code)}">${esc(placeLabel(code))} <span aria-hidden="true">×</span></button>`).join('')}</div>`
+    : `<p class="sub">${esc(t('place.noneYet'))}</p>`;
+  const govs = [...new Map((state.places || []).map((row) => [row.governorate_code, row.governorate_ar])).entries()];
+  const govOptions = govs.map(([code, label]) => `<option value="${esc(code)}"${state.placeGov === code ? ' selected' : ''}>${esc(label)}</option>`).join('');
+  const inGov = (state.places || []).filter((row) => row.governorate_code === state.placeGov);
+  const whole = inGov.find((row) => !row.city_code);
+  const cities = inGov.filter((row) => row.city_code);
+  const choices = state.placeGov
+    ? `<div class="place-choices">
+        ${whole ? `<label class="place-choice"><input type="checkbox" data-place-pick="${esc(whole.governorate_code)}"${picks.includes(whole.governorate_code) ? ' checked' : ''}><span>${esc(t('place.wholeGov', { gov: whole.governorate_ar }))}</span></label>` : ''}
+        ${cities.map((city) => {
+          const code = `${city.governorate_code}:${city.city_code}`;
+          return `<label class="place-choice"><input type="checkbox" data-place-pick="${esc(code)}"${picks.includes(code) ? ' checked' : ''}><span>${esc(city.city_ar)}</span></label>`;
+        }).join('')}
+      </div>`
+    : `<p class="sub">${esc(t('place.pickGovFirst'))}</p>`;
+  return `<section class="card place-step">
+    <p class="eyebrow">${esc(t('place.eyebrow', { name }))}</p>
+    <h1 class="page">${esc(t('place.title'))}</h1>
+    <p class="lede">${esc(t('place.lede'))}</p>
+    ${chosen}
+    <label class="place-gov">
+      <span class="file-k">${esc(t('place.governorate'))}</span>
+      <select data-place-gov>
+        <option value="">${esc(t('place.chooseGov'))}</option>
+        ${govOptions}
+      </select>
+    </label>
+    ${choices}
+    <div class="rowacts">
+      <button class="btn btn-primary" type="button" data-place-submit>${esc(t('place.submit'))}</button>
+      <button class="btn btn-ghost" type="button" data-place-cancel>${esc(t('place.cancel'))}</button>
+    </div>
+    <p class="hint">${esc(t('place.optional'))}</p>
+  </section>`;
+}
+
+function bindPlaceStep() {
+  const gov = document.querySelector('[data-place-gov]');
+  if (gov) {
+    gov.addEventListener('change', () => { state.placeGov = gov.value; renderSpecialties(); });
+  }
+  document.querySelectorAll('[data-place-pick]').forEach((box) => {
+    box.addEventListener('change', () => {
+      const code = box.dataset.placePick;
+      const set = new Set(state.placePicks || []);
+      if (box.checked) set.add(code); else set.delete(code);
+      state.placePicks = [...set];
+      renderSpecialties();
+    });
+  });
+  document.querySelectorAll('[data-place-remove]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      state.placePicks = (state.placePicks || []).filter((code) => code !== chip.dataset.placeRemove);
+      renderSpecialties();
+    });
+  });
+  const cancel = document.querySelector('[data-place-cancel]');
+  if (cancel) {
+    cancel.addEventListener('click', () => { state.requestFor = null; state.placePicks = []; state.placeGov = ''; renderSpecialties(); });
+  }
+  const submit = document.querySelector('[data-place-submit]');
+  if (submit) {
+    submit.addEventListener('click', async () => {
+      const request = state.requestFor;
+      if (!request) return;
+      submit.disabled = true;
+      state.requestFor = null;
+      await requestAccess(request.id, submit, { repeat: request.repeat, places: state.placePicks || [] });
+      state.placePicks = [];
+      state.placeGov = '';
+    });
+  }
 }
 
 // The account screen is the trainee's own record: every field the platform holds, the
@@ -2611,7 +2746,7 @@ async function uploadCard(file) {
   }
 }
 
-async function requestAccess(specialtyId, button, { repeat = false } = {}) {
+async function requestAccess(specialtyId, button, { repeat = false, places = [] } = {}) {
   // A refused request must never quietly slide back into the admin queue: the trainee is
   // told why it was refused, and a second attempt is an explicit, confirmed action that
   // arrives at the reviewer marked as a repeat.
@@ -2624,6 +2759,12 @@ async function requestAccess(specialtyId, button, { repeat = false } = {}) {
       p_note: repeat ? 'REPEAT_REQUEST' : null
     });
     if (error) throw error;
+    // The places are a second, small write: the application exists first, and a failed pick must
+    // never look like a refused application. An empty answer reads as a gap on the file.
+    if (places.length && application?.id) {
+      const placed = await supabase.rpc('set_my_preferred_places', { p_application_id: application.id, p_places: places });
+      if (placed.error) console.error('saving the preferred places failed', placed.error);
+    }
     notifyReviewer(application?.id);
     notice(t('msg.requestSent'), 'ok');
     await loadTraineeData();
@@ -2637,6 +2778,17 @@ async function requestAccess(specialtyId, button, { repeat = false } = {}) {
 }
 
 /* --------------------------------------------------------------- logbook */
+
+// A slice of the reference list, enough for the fixtures to show both levels.
+const DEMO_PLACES = [
+  { governorate_code: 'GH', governorate_ar: 'الغربية', city_code: null, city_ar: null, sort_order: 50 },
+  { governorate_code: 'GH', governorate_ar: 'الغربية', city_code: 'MAHALLA', city_ar: 'المحلة الكبرى', sort_order: 51 },
+  { governorate_code: 'GH', governorate_ar: 'الغربية', city_code: 'TANTA', city_ar: 'طنطا', sort_order: 52 },
+  { governorate_code: 'C', governorate_ar: 'القاهرة', city_code: null, city_ar: null, sort_order: 10 },
+  { governorate_code: 'C', governorate_ar: 'القاهرة', city_code: 'NASR', city_ar: 'مدينة نصر', sort_order: 11 },
+  { governorate_code: 'KFS', governorate_ar: 'كفر الشيخ', city_code: null, city_ar: null, sort_order: 100 },
+  { governorate_code: 'KFS', governorate_ar: 'كفر الشيخ', city_code: 'DESOUK', city_ar: 'دسوق', sort_order: 102 }
+];
 
 const openWindows = new Map();
 const syncState = new Map();
@@ -2939,6 +3091,7 @@ function applicantCard(row) {
         <span class="app-meta-spec">${esc(applicantSpecialty(row))}</span>
         ${row.university_name ? `<span class="app-meta-dot" aria-hidden="true">·</span><span class="app-meta-univ">${esc(row.university_name)}</span>` : ''}
       </p>
+      ${row.preferred_place_names && row.preferred_place_names.length ? `<p class="sub">${esc(t('place.onFile'))}: ${esc(row.preferred_place_names.join(' · '))}</p>` : ''}
       ${waiting}${offer}
       <p class="sub">${esc(t('admin.appSubmitted', { when: applicantWhen(row.submitted_at) }))}</p>
       ${row.note ? `<p class="sub" style="unicode-bidi:plaintext;margin-top:6px">${esc(row.note)}</p>` : ''}
@@ -3718,6 +3871,7 @@ function cardFile(id) {
         ${fact(t('admin.appYear'), trainee.year_of_study ? yearLabel(trainee.year_of_study, trainee.graduation_year) : '')}
         ${fact(t('admin.appSpecialty'), app ? applicantSpecialty(app) : t('admin.fileNoSpecialty'))}
         ${fact(t('admin.fileSubmitted'), profile.created_at ? applicantWhen(profile.created_at) : '')}
+        ${fact(t('place.onFile'), livePlaces())}
       </section>
       ${pending ? `<section class="card file-card">
         <p class="file-k">${esc(t('admin.fileCard'))}</p>
@@ -3731,6 +3885,15 @@ function cardFile(id) {
 // Every attempt this person has made, refused ones included. The queue hides DECLINED rows so its
 // totals agree with the specialty counters; the file is where the reviewer sees that this is a
 // second attempt and what the first one was refused for.
+// The picks of the live attempt, which is the one a reviewer acts on. An empty answer prints a
+// dash like every other missing fact: a gap, not a refusal.
+function livePlaces() {
+  const rows = state.fileHistoryFor === state.cardOpen ? (state.fileHistory || []) : [];
+  const live = rows.find((row) => ['WAITING', 'OFFERED', 'UNDER_REVIEW', 'ACCEPTED'].includes(row.status)) || rows[0];
+  const names = (live && live.preferred_place_names) || [];
+  return names.length ? names.join(' · ') : '';
+}
+
 function attemptHistory(profileId) {
   // The file can be reached by a direct link, not only by tapping a row, so the history is asked
   // for here too: whoever renders the file for the first time triggers the read once.
@@ -3758,6 +3921,7 @@ function attemptHistory(profileId) {
             <span class="chip ${esc(meta[0])}">${esc(t(labelKey, { n: row.waiting_position || '' }))}</span>
           </div>
           <span class="attempt-when">${esc(when ? t('admin.fileAttemptSubmitted', { when }) : '')}${decided ? ' · ' + esc(t('admin.fileAttemptDecided', { when: decided })) : ''}</span>
+          ${row.preferred_place_names && row.preferred_place_names.length ? `<span class="attempt-when">${esc(t('place.onFile'))}: ${esc(row.preferred_place_names.join(' · '))}</span>` : ''}
         </li>`;
       }).join('')}
     </ul>
@@ -5239,9 +5403,11 @@ async function loadAdminData() {
     demoRows.push({
       ...applicant('demo-w1-repeat', 'مصطفى محمد', 'mustvfva17@gmail.com', '01012345678', 'WAITING', 2, demoSpecs[1], hoursAgo(1), {
         note: 'REPEAT_REQUEST', waiting_position: 1, profile_id: 'demo-w1', trainee_profile_id: 'demo-w1',
+        preferred_places: ['GH:MAHALLA', 'GH:TANTA', 'C'], preferred_place_names: ['المحلة الكبرى — الغربية', 'طنطا — الغربية', 'القاهرة'],
         account_status: 'VERIFIED', documents: [{ id: 'demo-doc-demo-w1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo/demo-w1/card.jpg' }]
       })
     });
+    state.places = DEMO_PLACES;
     state.applications = demoRows;
     // The verified tab: a few accounts he accepted, one of them never having applied.
     state.verifiedDemo = [
