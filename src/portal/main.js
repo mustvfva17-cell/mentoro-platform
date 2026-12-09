@@ -113,6 +113,9 @@ const STRINGS = {
     'admin.appAcceptDone': 'تم قبول المتقدم.', 'admin.appDeclineDone': 'تم رفض المتقدم.',
     'admin.appFailed': 'تعذّر تنفيذ الإجراء. لم يتغيّر شيء، ويمكنك المحاولة مرة أخرى.',
     'admin.appOpenProfile': 'فتح الملف', 'admin.appBack': 'رجوع للمتقدمين',
+    'admin.appOpenProfileNewTab': 'يفتح في تبويب جديد',
+    'admin.appNoSeat': 'مفيش دكتور معتمد بسرير فاضي في التخصص ده، فالقبول مقفول لحد ما يتحدد. الرفض شغال.',
+    'admin.appNotFound': 'الطلب اللي في الرابط مش موجود. رجعناك لقائمة المتقدمين.',
     'admin.appAccountTitle': 'بيانات الحساب', 'admin.appApplicationTitle': 'الطلب',
     'admin.appDocsTitle': 'البطاقة والمستندات',
     'admin.appEmail': 'البريد الإلكتروني', 'admin.appSpecialty': 'التخصص', 'admin.appPhone': 'رقم الموبايل',
@@ -500,6 +503,9 @@ const STRINGS = {
     'admin.appAcceptDone': 'Applicant accepted.', 'admin.appDeclineDone': 'Applicant declined.',
     'admin.appFailed': 'That action did not go through. Nothing changed, so it is safe to try again.',
     'admin.appOpenProfile': 'Open profile', 'admin.appBack': 'Back to applicants',
+    'admin.appOpenProfileNewTab': 'Opens in a new tab',
+    'admin.appNoSeat': 'No approved doctor has a free seat in this specialty, so accepting is closed until one does. Declining still works.',
+    'admin.appNotFound': 'That application from the link is not in the queue. Back to the applicants list.',
     'admin.appAccountTitle': 'Account', 'admin.appApplicationTitle': 'Application',
     'admin.appDocsTitle': 'Card and documents',
     'admin.appEmail': 'Email', 'admin.appSpecialty': 'Specialty', 'admin.appPhone': 'Mobile',
@@ -983,6 +989,84 @@ function shell(body, { tabbar = null } = {}) {
   });
   paintNotice();
 }
+
+/* ------------------------------------------------------------------ routing
+   The address bar is the router. Every navigation writes a hash, so the browser's own back
+   button walks back through the app instead of leaving it, a page survives a refresh where it
+   stands, and a link can be pasted into another tab. Scroll position is remembered per route,
+   which is what puts him back where he was when he returns to a list. */
+const scrollMemory = new Map();
+let lastAppliedHash = null;
+
+function parseRoute() {
+  const bare = String(location.hash || '').replace(/^#/, '');
+  if (!bare) return { segs: [], params: new URLSearchParams() };
+  // The first applicant link shipped as #applicant=<id>; it keeps working.
+  if (bare.startsWith('applicant=')) {
+    return { segs: ['admin', 'applicants', decodeURIComponent(bare.slice('applicant='.length))], params: new URLSearchParams() };
+  }
+  const [path, query] = bare.replace(/^\//, '').split('?');
+  return { segs: path.split('/').filter(Boolean), params: new URLSearchParams(query || '') };
+}
+
+function routeHash(segs, params) {
+  const query = params && Object.keys(params).length ? `?${new URLSearchParams(params)}` : '';
+  return `#/${segs.filter(Boolean).join('/')}${query}`;
+}
+
+const hashKey = () => location.hash || '#/';
+
+function writeHash(hash, { replace = false } = {}) {
+  if (location.hash === hash) return;
+  scrollMemory.set(hashKey(), window.scrollY);
+  lastAppliedHash = hash;
+  if (replace && history.replaceState) history.replaceState(null, '', hash);
+  else location.hash = hash;
+}
+
+function restoreScroll(hash) {
+  const y = scrollMemory.get(hash);
+  if (!y) return;
+  requestAnimationFrame(() => window.scrollTo({ top: y }));
+}
+
+// Reading a hash back into a screen. The same functions the app already uses render it, so a
+// pasted link and a tapped tab land in exactly the same place.
+async function applyRoute() {
+  const hash = hashKey();
+  const { segs, params } = parseRoute();
+  const [head, sub, id] = segs;
+  if (state.isAdmin) {
+    if (head === 'admin' && sub === 'mentors') { state.route = 'mentors'; return renderMentors(); }
+    if (head === 'admin' && sub === 'admins') { state.route = 'admins'; return renderAdmins(); }
+    if (head === 'admin' && sub === 'reports') { state.route = 'reports'; return renderReports(); }
+    // An empty hash means the admin area as it stands, not whatever profile was open before:
+    // pressing back out of a profile has to land on the queue, never on the profile again.
+    if (head === 'admin' || !segs.length) {
+      const tab = sub === 'applicants' ? 'applicants' : params.get('tab');
+      if (tab) state.adminTab = tab;
+      state.applicantOpen = sub === 'applicants' && id ? id : null;
+      state.route = 'admin';
+      await renderAdmin();
+      return restoreScroll(hash);
+    }
+  }
+  const section = ['home', 'logbooks', 'portfolio', 'specialties', 'account'].includes(head) ? head : 'home';
+  if (section === 'logbooks') { await loadTraineeData(); state.hubInstance = null; }
+  if (section === 'specialties' || section === 'portfolio') await loadTraineeData();
+  state.route = section;
+  if (section === 'account') await renderAccount();
+  else if (section === 'logbooks') await renderLogbooks();
+  else if (section === 'specialties') await renderSpecialties();
+  else if (section === 'portfolio') await renderPortfolio();
+  else await renderHome();
+  restoreScroll(hash);
+}
+
+window.addEventListener('hashchange', () => {
+  if (location.hash === lastAppliedHash) { lastAppliedHash = null; return; }
+  applyRoute().catch((error) => { notice(friendlyError(error, 'msg.network'), 'error'); });
+});
 
 function render() {
   applyLang();
@@ -2529,8 +2613,16 @@ async function loadApplications() {
 
 // The position field and the two decisions, the same on the card and inside the profile, so
 // he can decide while looking at the person instead of scrolling back to a card.
+// Acceptance is only offered where the database will take it: admin_decide_application refuses
+// ACCEPT unless an approved doctor has a free seat in that specialty (MR010).
+function specialtyHasFreeSeat(specialtyId) {
+  return (state.capacity || []).some((row) => row.specialty_id === specialtyId
+    && Number(row.free ?? (Number(row.seats || 0) - Number(row.taken || 0))) > 0);
+}
+
 function applicantControls(row) {
   const decided = row.status === 'ACCEPTED' || row.status === 'DECLINED';
+  const canAccept = specialtyHasFreeSeat(row.specialty_id);
   return `<div class="field" style="margin-top:12px">
         <label class="label" for="rank-${esc(row.id)}">${esc(t('admin.appPosition'))}</label>
         <div class="row" style="gap:8px;align-items:center">
@@ -2539,17 +2631,26 @@ function applicantControls(row) {
         </div>
       </div>
       ${decided ? '' : `<div class="req-actions">
-        <button class="btn btn-primary btn-sm" type="button" data-app-accept="${esc(row.id)}">${esc(t('admin.appAccept'))}</button>
+        ${canAccept
+          ? `<button class="btn btn-primary btn-sm" type="button" data-app-accept="${esc(row.id)}">${esc(t('admin.appAccept'))}</button>`
+          : `<p class="sub" style="margin:0 0 10px">${esc(t('admin.appNoSeat'))}</p>`}
         <button class="btn btn-ghost btn-sm" type="button" data-app-decline="${esc(row.id)}">${esc(t('admin.appDecline'))}</button>
       </div>`}`;
 }
+
+// One applicant's profile is a real address, not a screen state: #applicant=<id> renders that
+// profile on its own, survives a refresh, and can be pasted into another tab or sent to nobody
+// but the administrator who already has the queue open.
+const applicantHref = (id) => routeHash(['admin', 'applicants', id]);
+
+const setApplicantHash = (id) => writeHash(id ? applicantHref(id) : routeHash(['admin', 'applicants']));
 
 function applicantCard(row) {
   const state_ = APPLICANT_STATE[row.status] || APPLICANT_STATE.UNDER_REVIEW;
   const waiting = row.waiting_position ? `<p class="sub">${esc(t('admin.appWaiting', { n: num(row.waiting_position) }))}</p>` : '';
   const offer = row.status === 'OFFERED' && row.offer_expires_at
     ? `<p class="sub">${esc(t('admin.appOfferUntil', { when: applicantWhen(row.offer_expires_at) }))}</p>` : '';
-  const mentor = row.mentor ? `<p class="sub">${esc(t('admin.appMentor', { mentor: row.mentor }))}</p>` : '';
+  // The assigned doctor is no longer shown: the doctor surfaces are out of the interface.
   return `<section class="card" style="margin-top:12px">
       <button class="app-open-head" type="button" data-app-open="${esc(row.id)}">
         <span class="app-open-name">${esc(row.full_name || row.email || '')}</span>
@@ -2559,11 +2660,14 @@ function applicantCard(row) {
       <p class="sub">${row.has_account === false
         ? `<span class="chip chip--wait">${esc(t('admin.appNoAccount'))}</span>`
         : `<span class="chip chip--ok">${esc(t('admin.appHasAccount'))}</span>`}</p>
-      <p class="sub">${esc(applicantSpecialty(row))}</p>
-      ${waiting}${offer}${mentor}
+      <p class="sub app-meta">
+        <span class="app-meta-spec">${esc(applicantSpecialty(row))}</span>
+        ${row.university_name ? `<span class="app-meta-dot" aria-hidden="true">·</span><span class="app-meta-univ">${esc(row.university_name)}</span>` : ''}
+      </p>
+      ${waiting}${offer}
       <p class="sub">${esc(t('admin.appSubmitted', { when: applicantWhen(row.submitted_at) }))}</p>
       ${row.note ? `<p class="sub" style="unicode-bidi:plaintext;margin-top:6px">${esc(row.note)}</p>` : ''}
-      <button class="btn btn-ghost btn-sm" type="button" data-app-open="${esc(row.id)}" style="margin-top:12px">${esc(t('admin.appOpenProfile'))}</button>
+      <a class="btn btn-ghost btn-sm" href="${applicantHref(row.id)}" target="_blank" rel="noopener" title="${esc(t('admin.appOpenProfileNewTab'))}" style="margin-top:12px">${esc(t('admin.appOpenProfile'))}</a>
       ${applicantControls(row)}
     </section>`;
 }
@@ -2589,7 +2693,6 @@ function applicantProfile(row) {
     line(t('admin.appSubmittedLabel'), applicantWhen(row.submitted_at)),
     line(t('admin.appPosition'), String(row.rank_position || '')),
     line(t('admin.appStatusLabel'), t(state_[1])),
-    row.mentor ? line(t('admin.appMentorLabel'), row.mentor) : '',
     row.waiting_position ? line(t('admin.appWaitingLabel'), String(row.waiting_position)) : '',
     row.offer_expires_at ? line(t('admin.appOfferLabel'), applicantWhen(row.offer_expires_at)) : ''
   ].filter(Boolean).join('');
@@ -2700,7 +2803,10 @@ function applicantsList() {
   if (state.applicantOpen) {
     const open = rows.find((row) => row.id === state.applicantOpen);
     if (open) return applicantProfile(open);
+    // A pasted link to an application that has since gone must not read as an empty queue.
     state.applicantOpen = null;
+    setApplicantHash(null);
+    notice(t('admin.appNotFound'), 'error');
   }
   const bySpecialty = new Map();
   rows.forEach((row) => {
@@ -2733,7 +2839,9 @@ function applicantsList() {
   }).join('');
   // The queue comes first: it is what the owner opens this tab for. Capacity sits under it,
   // because it is set once and then left alone.
-  return `<p class="hint">${esc(t('admin.appGroupHint'))}</p>` + groups + capacityCard();
+  // The capacity card is hidden on the owner's instruction: the doctor surfaces come out of the
+  // interface while nothing is deleted. The function stays, so putting it back is one line.
+  return `<p class="hint">${esc(t('admin.appGroupHint'))}</p>` + groups;
 }
 
 async function withBusyButton(button, work) {
@@ -2845,7 +2953,7 @@ async function renderAdmin() {
     <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : state.adminTab === 'applicants' ? t('admin.applicantsTitle') : t('admin.title'))}</h1>
     <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'applicants' ? t('admin.applicantsLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : t('admin.lede'))}</p>
     <div class="admin-links">
-      ${canAny(['MANAGE_DOCTORS', 'VIEW_REPORTS']) ? `<button class="btn btn-ghost btn-sm" type="button" data-open-mentors>${esc(t('admin.mentorsLink'))}</button>` : ''}
+      ${''/* the doctors link is hidden with the rest of the doctor surfaces */}
       ${can('VIEW_REPORTS') ? `<button class="btn btn-ghost btn-sm" type="button" data-open-reports>${esc(t('admin.reportsLink'))}</button>` : ''}
       ${isOwner() ? `<button class="btn btn-ghost btn-sm" type="button" data-open-admins>${esc(t('admin.adminsLink'))}</button>` : ''}
     </div>
@@ -2976,10 +3084,18 @@ function bindAdminEvents() {
     });
   });
   document.querySelectorAll('[data-app-open]').forEach((button) => {
-    button.addEventListener('click', () => { state.applicantOpen = button.dataset.appOpen; renderAdmin(); });
+    button.addEventListener('click', () => {
+      state.applicantOpen = button.dataset.appOpen;
+      setApplicantHash(state.applicantOpen);
+      renderAdmin();
+    });
   });
   const back = document.querySelector('[data-app-back]');
-  if (back) back.addEventListener('click', () => { state.applicantOpen = null; renderAdmin(); });
+  if (back) back.addEventListener('click', () => {
+    state.applicantOpen = null;
+    writeHash(routeHash(['admin', 'applicants']), { replace: true });
+    renderAdmin();
+  });
   document.querySelectorAll('[data-doc-preview]').forEach((button) => {
     button.addEventListener('click', () => previewVerificationImage(button.dataset.docPreview, button));
   });
@@ -3017,6 +3133,8 @@ function bindAdminEvents() {
     button.addEventListener('click', async () => {
       state.adminTab = button.dataset.tab;
       state.profileId = null;
+      state.applicantOpen = null;
+      writeHash(routeHash(['admin'], button.dataset.tab === 'applicants' ? {} : { tab: button.dataset.tab }));
       await renderAdmin();
     });
   });
@@ -3491,16 +3609,18 @@ async function revoke(accessId, button) {
 
 async function goToSection(section) {
   notice(null);
-  if (section === 'account') { state.route = 'account'; return renderAccount(); }
+  if (section === 'account') { writeHash(routeHash(['account'])); state.route = 'account'; return renderAccount(); }
   if (state.isAdmin) {
+    writeHash(routeHash(['admin']));
     state.route = 'admin';
     return renderAdmin();
   }
   if (section === 'admin') return goToSection('home');
-  if (section === 'logbooks') { await loadTraineeData(); state.hubInstance = null; state.route = 'logbooks'; return renderLogbooks(); }
-  if (section === 'portfolio') { await loadTraineeData(); state.route = 'portfolio'; return renderPortfolio(); }
-  if (section === 'specialties') { await loadTraineeData(); state.hubInstance = null; state.route = 'specialties'; return renderSpecialties(); }
+  if (section === 'logbooks') { writeHash(routeHash(['logbooks'])); await loadTraineeData(); state.hubInstance = null; state.route = 'logbooks'; return renderLogbooks(); }
+  if (section === 'portfolio') { writeHash(routeHash(['portfolio'])); await loadTraineeData(); state.route = 'portfolio'; return renderPortfolio(); }
+  if (section === 'specialties') { writeHash(routeHash(['specialties'])); await loadTraineeData(); state.hubInstance = null; state.route = 'specialties'; return renderSpecialties(); }
   if (state.route !== 'home') await loadTraineeData();
+  writeHash(routeHash(['home']));
   window.scrollTo({ top: 0 });
   state.route = 'home';
   return renderHome();
@@ -4212,6 +4332,7 @@ async function loadAdminData() {
     const demoFirst = ['ياسمين', 'كريم', 'نورهان', 'عمر', 'سلمى', 'أحمد', 'مريم', 'حسام', 'دينا', 'طارق', 'هبة', 'مصطفى', 'رنا', 'خالد', 'آية', 'شريف', 'ندى', 'بلال', 'سارة', 'محمود'];
     const demoLast = ['محمود', 'السيد', 'علي', 'حسن', 'فؤاد', 'فتحي', 'إبراهيم', 'عبد الله', 'سالم', 'منصور'];
     const demoCounts = [22, 16, 14, 11, 7];
+    const demoUnis = ['طب المنصورة', 'طب القاهرة', 'طب طنطا', 'طب عين شمس', 'طب الإسكندرية'];
     const demoRows = [];
     demoSpecs.forEach((spec, si) => {
       for (let i = 1; i <= demoCounts[si]; i += 1) {
@@ -4222,7 +4343,8 @@ async function loadAdminData() {
         demoRows.push(applicant(`demo-${si}-${i}`, name, `applicant${si}${i}@example.com`,
           `010${String(10000000 + si * 1000 + i).slice(0, 8)}`, status, i, spec, hoursAgo(90 - si * 6 - i * 0.4), {
             waiting_position: status === 'WAITING' ? i - (demoCounts[si] - 4) : null,
-            mentor: si === 0 && i <= 3 ? 'د. إبراهيم مندور' : null
+            mentor: si === 0 && i <= 3 ? 'د. إبراهيم مندور' : null,
+            university_name: demoUnis[(si + i) % demoUnis.length]
           }));
       }
     });
@@ -4392,7 +4514,8 @@ async function boot() {
       const openKey = params.get('open');
       if (openKey) state.openApplicants.add(openKey);
       const openProfile = params.get('profile');
-      if (openProfile) state.applicantOpen = openProfile;
+      if (openProfile) { state.adminTab = 'applicants'; state.applicantOpen = openProfile; }
+      if (parseRoute().segs.length) return applyRoute();
       if (params.has('doc')) state.demoPreviewDoc = true;
       state.demoExpand = params.get('expand') || '';
       if (params.get('page') === 'admins') { state.route = 'admins'; return renderAdmins(); }
@@ -4436,6 +4559,9 @@ async function boot() {
     // agree. A failed read leaves the page with no permissions rather than guessing.
     await loadAdminPermissions();
     await loadAdminData();
+    // A link straight to a screen, so a profile can be opened in its own tab, survive a
+    // refresh, and be pasted into another tab. Only an administrator gets this far.
+    if (parseRoute().segs.length) return applyRoute();
     state.route = 'admin';
     return renderAdmin();
   }
