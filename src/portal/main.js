@@ -114,7 +114,7 @@ const STRINGS = {
     'admin.appFailed': 'تعذّر تنفيذ الإجراء. لم يتغيّر شيء، ويمكنك المحاولة مرة أخرى.',
     'admin.appOpenProfile': 'فتح الملف', 'admin.appBack': 'رجوع للمتقدمين',
     'admin.appOpenProfileNewTab': 'يفتح في تبويب جديد',
-    'admin.appNoSeat': 'مفيش دكتور معتمد بسرير فاضي في التخصص ده، فالقبول مقفول لحد ما يتحدد. الرفض شغال.',
+    'admin.appAllFull': 'كل الأطباء المعتمدين في التخصص ده مقاعدهم مليانة، فالقبول هيدخله قائمة الانتظار المرقّمة.',
     'admin.appNotFound': 'الطلب اللي في الرابط مش موجود. رجعناك لقائمة المتقدمين.',
     'admin.appAccountTitle': 'بيانات الحساب', 'admin.appApplicationTitle': 'الطلب',
     'admin.appDocsTitle': 'البطاقة والمستندات',
@@ -504,7 +504,7 @@ const STRINGS = {
     'admin.appFailed': 'That action did not go through. Nothing changed, so it is safe to try again.',
     'admin.appOpenProfile': 'Open profile', 'admin.appBack': 'Back to applicants',
     'admin.appOpenProfileNewTab': 'Opens in a new tab',
-    'admin.appNoSeat': 'No approved doctor has a free seat in this specialty, so accepting is closed until one does. Declining still works.',
+    'admin.appAllFull': 'Every approved doctor in this specialty is full, so accepting puts this applicant in the numbered waiting list.',
     'admin.appNotFound': 'That application from the link is not in the queue. Back to the applicants list.',
     'admin.appAccountTitle': 'Account', 'admin.appApplicationTitle': 'Application',
     'admin.appDocsTitle': 'Card and documents',
@@ -2613,8 +2613,9 @@ async function loadApplications() {
 
 // The position field and the two decisions, the same on the card and inside the profile, so
 // he can decide while looking at the person instead of scrolling back to a card.
-// Acceptance is only offered where the database will take it: admin_decide_application refuses
-// ACCEPT unless an approved doctor has a free seat in that specialty (MR010).
+// Acceptance is always offered: admin_decide_application admits without a mentor when the
+// specialty has no approved doctor, and only waits the applicant in the numbered list when
+// approved doctors exist and every seat is taken.
 function specialtyHasFreeSeat(specialtyId) {
   return (state.capacity || []).some((row) => row.specialty_id === specialtyId
     && Number(row.free ?? (Number(row.seats || 0) - Number(row.taken || 0))) > 0);
@@ -2622,7 +2623,12 @@ function specialtyHasFreeSeat(specialtyId) {
 
 function applicantControls(row) {
   const decided = row.status === 'ACCEPTED' || row.status === 'DECLINED';
-  const canAccept = specialtyHasFreeSeat(row.specialty_id);
+  // Accepting never needs a doctor: with no approved mentor in the specialty the enrollment is
+  // created unassigned. The only thing worth saying out loud is the real capacity conflict,
+  // where approved mentors exist and every seat is taken, because then accept waits the
+  // applicant in the numbered list instead of admitting them.
+  const hasMentorCapacity = (state.capacity || []).some((row_) => row_.specialty_id === row.specialty_id);
+  const allFull = hasMentorCapacity && !specialtyHasFreeSeat(row.specialty_id);
   return `<div class="field" style="margin-top:12px">
         <label class="label" for="rank-${esc(row.id)}">${esc(t('admin.appPosition'))}</label>
         <div class="row" style="gap:8px;align-items:center">
@@ -2631,9 +2637,8 @@ function applicantControls(row) {
         </div>
       </div>
       ${decided ? '' : `<div class="req-actions">
-        ${canAccept
-          ? `<button class="btn btn-primary btn-sm" type="button" data-app-accept="${esc(row.id)}">${esc(t('admin.appAccept'))}</button>`
-          : `<p class="sub" style="margin:0 0 10px">${esc(t('admin.appNoSeat'))}</p>`}
+        ${allFull ? `<p class="sub" style="margin:0 0 10px;grid-column:1/-1">${esc(t('admin.appAllFull'))}</p>` : ''}
+        <button class="btn btn-primary btn-sm" type="button" data-app-accept="${esc(row.id)}">${esc(t('admin.appAccept'))}</button>
         <button class="btn btn-ghost btn-sm" type="button" data-app-decline="${esc(row.id)}">${esc(t('admin.appDecline'))}</button>
       </div>`}`;
 }
@@ -4135,7 +4140,7 @@ async function renderReports() {
     ['admin.reportsRequests', summary.requests_awaiting_decision],
     ['admin.reportsTrainees', summary.verified_trainees],
     ['admin.reportsEnrollments', summary.active_enrollments],
-    ['admin.reportsDoctors', summary.doctors_on_the_page],
+    // The doctors count is gone with the rest of the doctor surfaces.
     ['admin.reportsSpecialties', summary.specialties_open],
     ['admin.reportsEntries', summary.entries_last_7_days]
   ] : [];
