@@ -598,3 +598,12 @@ button.thumb { cursor: pointer; border-style: solid; }
   .screen-cards .file-row { padding: 8px 0; }
   .screen-cards .file-v { font-size: var(--fs-3); }
 }
+
+/* One row, scrolled sideways: six tabs in a two-column grid wrap to three rows and eat the top of
+   a phone screen. The active tab is brought into view by renderAdmin, so the strip always opens
+   on the tab he is standing on. */
+@media (max-width: 640px) {
+  .tabs { display: flex; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; border-radius: 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs .tab { flex: 0 0 auto; white-space: nowrap; }
+}

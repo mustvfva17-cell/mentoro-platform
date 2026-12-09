@@ -105,6 +105,13 @@ const STRINGS = {
     'admin.mentorPhotoType': 'الصورة يجب أن تكون JPG أو PNG أو WebP.', 'admin.mentorPhotoSize': 'الصورة أكبر من 4 ميجابايت.',
     'admin.tabRequests': 'الطلبات · {n}', 'admin.tabTrainees': 'المتدربون · {n}',
     'admin.tabApplicants': 'المتقدمين · {n}', 'admin.applicantsTitle': 'المتقدمين',
+    'admin.tabVerified': 'الموثقون · {n}', 'admin.verifiedTitle': 'الموثقون',
+    'admin.verifiedLede': 'كل حساب اعتمدته، حتى لو ما قدّمش على أي تخصص. اضغط على أي حساب تفتح ملفه.',
+    'admin.verifiedSearch': 'دوّر بالاسم أو الإيميل أو الجامعة',
+    'admin.verifiedCounts': '{a} حساب موثق · {b} منهم ما قدّموش على أي تخصص',
+    'admin.verifiedApplied': 'متقدّم على {n} تخصص',
+    'admin.verifiedNoApplication': 'ما قدّمش على أي تخصص',
+    'admin.verifiedGap': 'ناقص بيانات',
     'admin.applicantsLede': 'كل من قدّم على التخصصات، بالترتيب. الأسبق تقديمًا يأتي أولًا، ويمكنك تحريك أي متقدم أو نقله إلى رقم محدد.',
     'admin.appPosition': 'الترتيب', 'admin.appSaveRank': 'حفظ الترتيب', 'admin.appRankSaved': 'تم حفظ الترتيب.',
     'admin.appPlace': 'مكانه في القائمة: {n}', 'admin.appPlaceLabel': 'مكانه في القائمة',
@@ -376,7 +383,7 @@ const STRINGS = {
     'admin.cardStatus': 'البطاقة', 'admin.cardOk': 'معتمدة', 'admin.cardPending': 'قيد المراجعة', 'admin.cardNone': 'لم تُرفع', 'admin.cardRejected': 'مرفوضة',
     'admin.cardGo': 'راجع البطاقة', 'admin.approveNeedsCard': 'اعتمد بطاقة المتدرب أولًا من تبويب الحسابات الجديدة، ثم وافق على التخصص.',
     'admin.cardMissing': 'لم يرفع بطاقة الجامعة بعد، ولا يمكن اعتماد الحساب قبلها.',
-    'admin.noRequestYet': 'لم يطلب تخصصًا بعد', 'empty.cardsTitle': 'لا حسابات جديدة تنتظر المراجعة', 'empty.cardsHint': 'أي حساب جديد يظهر هنا من لحظة تسجيله، سواء رفع بطاقته أم لا.',
+    'admin.noRequestYet': 'لم يطلب تخصصًا بعد', 'empty.verifiedTitle': 'مفيش حسابات موثقة لسه', 'empty.verifiedHint': 'أي حساب تعتمده يظهر هنا، حتى لو ما قدّمش على تخصص.', 'empty.cardsTitle': 'لا حسابات جديدة تنتظر المراجعة', 'empty.cardsHint': 'أي حساب جديد يظهر هنا من لحظة تسجيله، سواء رفع بطاقته أم لا.',
     'admin.noTemplate': 'لوجبوك هذا التخصص لم يُنشر بعد. انشر نسخة المنهج أولًا.',
     'admin.alreadyDecided': 'هذا الطلب تمت معالجته بالفعل. حدّث الصفحة.',
     'admin.reRequest': 'طلب متكرر — رُفض سابقًا',
@@ -540,6 +547,13 @@ const STRINGS = {
     'admin.mentorPhotoType': 'The photo must be a JPG, PNG or WebP.', 'admin.mentorPhotoSize': 'The photo is larger than 4 MB.',
     'admin.tabRequests': 'Requests · {n}', 'admin.tabTrainees': 'Trainees · {n}',
     'admin.tabApplicants': 'Applicants · {n}', 'admin.applicantsTitle': 'Applicants',
+    'admin.tabVerified': 'Verified · {n}', 'admin.verifiedTitle': 'Verified accounts',
+    'admin.verifiedLede': 'Everyone you have accepted, even if they never applied to a specialty. Open any row for their account file.',
+    'admin.verifiedSearch': 'Search by name, email or university',
+    'admin.verifiedCounts': '{a} verified · {b} of them have not applied to anything',
+    'admin.verifiedApplied': 'Applied to {n} specialties',
+    'admin.verifiedNoApplication': 'No applications',
+    'admin.verifiedGap': 'Missing details',
     'admin.applicantsLede': 'Everyone who applied, in order. The earliest application comes first, and you can move anyone or put them at an exact position.',
     'admin.appPosition': 'Position', 'admin.appSaveRank': 'Save position', 'admin.appRankSaved': 'Position saved.',
     'admin.appPlace': 'Place in line: {n}', 'admin.appPlaceLabel': 'Place in line',
@@ -811,7 +825,7 @@ const STRINGS = {
     'admin.cardStatus': 'Card', 'admin.cardOk': 'Approved', 'admin.cardPending': 'Under review', 'admin.cardNone': 'Not uploaded', 'admin.cardRejected': 'Rejected',
     'admin.cardGo': 'Review card', 'admin.approveNeedsCard': 'Approve the trainee card first from the New accounts tab, then approve the specialty.',
     'admin.cardMissing': 'No university card uploaded yet. The account cannot be approved before the card.',
-    'admin.noRequestYet': 'No specialty requested yet', 'empty.cardsTitle': 'No new accounts waiting for review', 'empty.cardsHint': 'Every new account shows here from the moment it signs up, whether it uploaded a card or not.',
+    'admin.noRequestYet': 'No specialty requested yet', 'empty.verifiedTitle': 'No verified accounts yet', 'empty.verifiedHint': 'Every account you approve shows here, even if it never applied to a specialty.', 'empty.cardsTitle': 'No new accounts waiting for review', 'empty.cardsHint': 'Every new account shows here from the moment it signs up, whether it uploaded a card or not.',
     'admin.noTemplate': 'This specialty logbook is not published yet. Publish a curriculum version first.',
     'admin.alreadyDecided': 'This request was already handled. Refresh the page.',
     'admin.reRequest': 'Repeat request - refused before',
@@ -916,6 +930,9 @@ const state = {
   // Where the board was scrolled when a file was opened, so Back lands on the same row.
   cardBoardScroll: 0,
   adminTab: 'queue',
+  // Everyone he has accepted, applied or not. Read on demand from admin_list_verified_accounts.
+  verified: null,
+  verifiedSearch: '',
   adminPermissions: null,
   admins: null,
   adminActivity: [],
@@ -3201,7 +3218,7 @@ async function renderAdmin() {
   const allowedTabs = [
     ...(canAny(['APPROVE_REQUESTS', 'VIEW_REPORTS']) ? ['queue', 'cards', 'approved'] : []),
     ...(canAny(['MANAGE_ENROLLMENTS', 'VIEW_REPORTS']) ? ['catalogue'] : []),
-    ...(can('APPROVE_REQUESTS') ? ['applicants'] : [])
+    ...(can('APPROVE_REQUESTS') ? ['applicants', 'verified'] : [])
   ];
   const activeTab = allowedTabs.includes(state.adminTab) ? state.adminTab : (allowedTabs[0] || null);
   state.adminTab = activeTab;
@@ -3212,6 +3229,8 @@ async function renderAdmin() {
     if (state.applications === null) await loadApplications();
     if (can('MANAGE_DOCTORS') && state.adminMentors === null) await loadMentors();
   }
+
+  if (activeTab === 'verified' && state.verified === null) await loadVerifiedAccounts();
 
   if (!activeTab) {
     shell(`
@@ -3226,8 +3245,8 @@ async function renderAdmin() {
 
   shell(`
     <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
-    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : state.adminTab === 'applicants' ? t('admin.applicantsTitle') : state.adminTab === 'cards' ? t('admin.cardsTitle') : t('admin.title'))}</h1>
-    <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'applicants' ? t('admin.applicantsLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : t('admin.lede'))}</p>
+    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : state.adminTab === 'applicants' ? t('admin.applicantsTitle') : state.adminTab === 'cards' ? t('admin.cardsTitle') : state.adminTab === 'verified' ? t('admin.verifiedTitle') : t('admin.title'))}</h1>
+    <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'applicants' ? t('admin.applicantsLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : state.adminTab === 'verified' ? t('admin.verifiedLede') : t('admin.lede'))}</p>
     <div class="admin-links">
       ${''/* the doctors link is hidden with the rest of the doctor surfaces */}
       ${can('VIEW_REPORTS') ? `<button class="btn btn-ghost btn-sm" type="button" data-open-reports>${esc(t('admin.reportsLink'))}</button>` : ''}
@@ -3241,10 +3260,11 @@ async function renderAdmin() {
       ${allowedTabs.includes('approved') ? `<button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>` : ''}
       ${allowedTabs.includes('catalogue') ? `<button class="tab ${state.adminTab === 'catalogue' ? 'is-active' : ''}" type="button" data-tab="catalogue">${esc(t('admin.tabSpecialties', { n: num(state.catalogue.filter((row) => !isSpecialtyOpen(row)).length) }))}</button>` : ''}
       ${allowedTabs.includes('applicants') ? `<button class="tab ${state.adminTab === 'applicants' ? 'is-active' : ''}" type="button" data-tab="applicants">${esc(t('admin.tabApplicants', { n: num((state.applications || []).filter((row) => row.status === 'UNDER_REVIEW' || row.status === 'WAITING').length) }))}</button>` : ''}
+      ${allowedTabs.includes('verified') ? `<button class="tab ${state.adminTab === 'verified' ? 'is-active' : ''}" type="button" data-tab="verified">${esc(t('admin.tabVerified', { n: num((state.verified || []).length) }))}</button>` : ''}
     </div>
 
     ${state.waFollowUp ? waFollowUpCard() : ''}
-    ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'applicants' ? applicantsList()
+    ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'verified' ? (state.cardOpen ? cardFile(state.cardOpen) : verifiedList()) : state.adminTab === 'applicants' ? applicantsList()
       : state.adminTab === 'cards' ? (state.cardOpen ? cardFile(state.cardOpen) : cardsList())
       : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? list.map((entry) => (state.adminTab === 'queue' ? traineeRequestCard(entry) : traineeRow(entry))).join('')
       : emptyState(state.adminTab === 'queue'
@@ -3265,6 +3285,13 @@ async function renderAdmin() {
 
   bindCommon();
   bindAdminEvents();
+  // The tab strip is one scrolling row on a phone; open it on the tab he is standing on rather
+  // than at the first tab, and never move the page itself.
+  const strip = document.querySelector('.tabs');
+  const activeTabButton = strip && strip.querySelector('.tab.is-active');
+  if (strip && activeTabButton && strip.scrollWidth > strip.clientWidth + 4) {
+    activeTabButton.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
   if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
 }
 
@@ -3411,10 +3438,25 @@ function bindAdminEvents() {
       state.adminTab = button.dataset.tab;
       state.profileId = null;
       state.applicantOpen = null;
+      state.cardOpen = null;
       writeHash(routeHash(['admin'], button.dataset.tab === 'applicants' ? {} : { tab: button.dataset.tab }));
       await renderAdmin();
     });
   });
+  document.querySelectorAll('[data-verified-open]').forEach((row) => {
+    const open = () => openCardFile(row.dataset.verifiedOpen);
+    row.addEventListener('click', open);
+    row.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+    });
+  });
+  const verifiedSearch = document.querySelector('[data-verified-search]');
+  if (verifiedSearch) {
+    verifiedSearch.addEventListener('input', () => {
+      state.verifiedSearch = verifiedSearch.value;
+      renderAdmin();
+    });
+  }
   document.querySelectorAll('[data-open-mentors]').forEach((button) => {
     button.addEventListener('click', () => openMentors());
   });
@@ -3614,7 +3656,8 @@ function waitingCards() {
 // It has its own address (#/admin/cards/<id>), so a link opens it and Back returns to the lane.
 function cardFile(id) {
   const back = `<button class="btn btn-ghost btn-sm" type="button" data-card-back>${esc(t('admin.cardFileBack'))}</button>`;
-  const item = waitingCards().find((row) => row.trainee_profile_id === id);
+  const item = waitingCards().find((row) => row.trainee_profile_id === id)
+    || (state.verified || []).find((row) => row.trainee_profile_id === id);
   if (!item) {
     return `<p class="eyebrow">${esc(t('admin.cardFileTitle'))}</p>
       <p class="sub">${esc(t('admin.cardFileGone'))}</p>${back}`;
@@ -3764,6 +3807,69 @@ async function approveWithoutDocument(profileId, button) {
     notice(friendlyError(error, 'admin.approveNoDocFailed'), 'error');
   } finally {
     button.disabled = false;
+  }
+}
+
+// Everyone he has accepted, applied or not. A person he approved who never asked for a specialty
+// appears on no other board, so this tab exists to make them findable as a group.
+function verifiedList() {
+  const rows = state.verified || [];
+  const q = (state.verifiedSearch || '').trim().toLowerCase();
+  const shown = q
+    ? rows.filter((row) => [row.full_name, row.email, row.university_name, row.contact_phone]
+      .filter(Boolean).join(' ').toLowerCase().includes(q))
+    : rows;
+  const search = `<label class="lanes-search"><input type="search" data-verified-search value="${esc(state.verifiedSearch || '')}" placeholder="${esc(t('admin.verifiedSearch'))}" aria-label="${esc(t('admin.verifiedSearch'))}"></label>`;
+  if (!rows.length) {
+    return search + emptyState({ icon: ICON.account, title: t('empty.verifiedTitle'), hint: t('empty.verifiedHint') });
+  }
+  const item = (row) => {
+    const name = row.full_name || row.email || '';
+    const meta = [row.university_name, row.year_of_study ? yearLabel(row.year_of_study, row.graduation_year) : '', row.contact_phone].filter(Boolean).join(' · ') || t('admin.incomplete');
+    const searchText = [name, row.email, row.university_name, row.contact_phone].filter(Boolean).join(' ').toLowerCase();
+    const applied = row.has_applied
+      ? `<span class="chip chip--soft">${esc(t('admin.verifiedApplied', { n: num(row.live_applications || 0) }))}</span>`
+      : `<span class="chip chip--wait">${esc(t('admin.verifiedNoApplication'))}</span>`;
+    const gap = row.missing_fields && row.missing_fields.length
+      ? `<span class="chip chip--red">${esc(t('admin.verifiedGap'))}</span>`
+      : '';
+    return `<article class="item" data-verified-open="${esc(row.trainee_profile_id)}" tabindex="0" role="link" data-search="${esc(searchText)}">
+      <span class="av" aria-hidden="true">${esc((name.trim().charAt(0) || '·'))}</span>
+      <div><div class="nm">${esc(name)}</div><div class="meta">${esc(meta)}</div></div>
+      <div class="rowacts">${applied}${gap}</div>
+    </article>`;
+  };
+  return `${search}
+    <p class="lanes-counts">${esc(t('admin.verifiedCounts', { a: num(rows.length), b: num(rows.filter((row) => !row.has_applied).length) }))}</p>
+    ${shown.map(item).join('') || `<p class="quiet">${esc(t('admin.laneEmpty'))}</p>`}`;
+}
+
+async function loadVerifiedAccounts() {
+  if (demo) {
+    state.verified = (state.verifiedDemo || []);
+    return;
+  }
+  try {
+    const { data, error } = await supabase.rpc('admin_list_verified_accounts');
+    if (error) throw error;
+    state.verified = (Array.isArray(data) ? data : []).map((row) => ({
+      trainee_profile_id: row.trainee_profile_id,
+      full_name: row.full_name,
+      email: row.email,
+      contact_phone: row.contact_phone,
+      university_name: row.university_name,
+      year_of_study: row.year_of_study,
+      graduation_year: row.graduation_year,
+      live_applications: row.live_applications,
+      has_applied: row.has_applied,
+      missing_fields: row.missing_fields || [],
+      profiles: { full_name: row.full_name, email: row.email, account_status: row.account_status, created_at: row.created_at },
+      trainee_profiles: { university_name: row.university_name, year_of_study: row.year_of_study, graduation_year: row.graduation_year, contact_phone: row.contact_phone },
+      documents: []
+    }));
+  } catch (error) {
+    console.error('verified accounts failed', error);
+    state.verified = [];
   }
 }
 
@@ -5137,6 +5243,21 @@ async function loadAdminData() {
       })
     });
     state.applications = demoRows;
+    // The verified tab: a few accounts he accepted, one of them never having applied.
+    state.verifiedDemo = [
+      { trainee_profile_id: 'demo-w1', full_name: 'مصطفى محمد', email: 'mustvfva17@gmail.com', contact_phone: '01012345678',
+        university_name: 'طب المنصورة', year_of_study: 5, graduation_year: null, live_applications: 1, has_applied: true, missing_fields: [],
+        profiles: { full_name: 'مصطفى محمد', email: 'mustvfva17@gmail.com', account_status: 'VERIFIED', created_at: hoursAgo(40) },
+        trainee_profiles: { university_name: 'طب المنصورة', year_of_study: 5, contact_phone: '01012345678' }, documents: [] },
+      { trainee_profile_id: 'demo-v2', full_name: 'سلمى عبد العال', email: 'salma@example.com', contact_phone: '01122334455',
+        university_name: 'طب عين شمس', year_of_study: 4, graduation_year: null, live_applications: 0, has_applied: false, missing_fields: [],
+        profiles: { full_name: 'سلمى عبد العال', email: 'salma@example.com', account_status: 'VERIFIED', created_at: hoursAgo(60) },
+        trainee_profiles: { university_name: 'طب عين شمس', year_of_study: 4, contact_phone: '01122334455' }, documents: [] },
+      { trainee_profile_id: 'demo-v3', full_name: 'كريم عبد الله', email: 'karim@example.com', contact_phone: '',
+        university_name: null, year_of_study: null, graduation_year: null, live_applications: 0, has_applied: false, missing_fields: ['university', 'year'],
+        profiles: { full_name: 'كريم عبد الله', email: 'karim@example.com', account_status: 'VERIFIED', created_at: hoursAgo(70) },
+        trainee_profiles: { university_name: null, year_of_study: null, contact_phone: '' }, documents: [] }
+    ];
     state.capacity = [
       { mentor_profile_id: 'demo-m1', mentor: 'د. إبراهيم مندور', specialty_id: 'demo-ortho', specialty_slug: 'ortho', specialty_ar: 'جراحة العظام', specialty_en: 'Orthopedics', seats: 2, taken: 2, free: 0 },
       { mentor_profile_id: 'demo-m2', mentor: 'د. عبد المنعم الحصي', specialty_id: 'demo-oph', specialty_slug: 'oph', specialty_ar: 'طب العيون', specialty_en: 'Ophthalmology', seats: 3, taken: 0, free: 3 }
