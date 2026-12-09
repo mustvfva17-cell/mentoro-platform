@@ -3452,7 +3452,7 @@ async function previewVerificationImage(objectPath, button) {
   button.disabled = true;
   try {
     if (demo) {
-      holder.innerHTML = `<img class="doc-image" src="/mentoro_lockup.png" alt="${esc(t('admin.appDocUniversityId'))}"><p class="hint">${esc(t('admin.appDemoImage'))}</p>`;
+      holder.innerHTML = `<img class="doc-image" src="/demo-university-card.svg" alt="${esc(t('admin.appDocUniversityId'))}"><p class="hint">${esc(t('admin.appDemoImage'))}</p>`;
       return;
     }
     const { data, error } = await supabase.storage.from('trainee-verification').createSignedUrl(objectPath, 60);
@@ -3616,7 +3616,9 @@ async function loadCardThumb(button) {
   if (!id || !path) return;
   try {
     if (demo) {
-      button.innerHTML = `<img src="/mentoro_lockup.png" alt="${esc(t('admin.cardThumb'))}">`;
+      // The demo thumbnail is a plain sample document, not the wordmark: a card-shaped picture is
+      // what the reviewer is meant to read at a glance, and branding there reads as a bug.
+      button.innerHTML = `<img src="/demo-university-card.svg" alt="${esc(t('admin.cardThumb'))}">`;
       return;
     }
     const { data, error } = await supabase.storage.from('trainee-verification').createSignedUrl(path, 60);
