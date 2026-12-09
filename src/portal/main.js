@@ -343,6 +343,7 @@ const STRINGS = {
     'pick.title': 'اختر التخصص لإرسال طلبك', 'pick.lede': 'وصلت بطاقتك. اختر التخصص الذي تريد البدء به حتى يصل طلبك إلى فريق المراجعة.',
     'pick.choose': 'اختر التخصص', 'pick.send': 'أرسل الطلب', 'pick.none': 'اختر التخصص أولًا.',
     'admin.cardsCounts': '{a} حسابًا بانتظار البطاقة، و{b} بطاقة تنتظر قرارك، و{c} حسابًا بياناته ناقصة.',
+    'admin.cardsCountsShort': '{b} بطاقة تنتظر قرارك · {a} بانتظار البطاقة · {c} ناقص',
     'admin.laneAll': 'الكل', 'admin.laneNoCard': 'بانتظار البطاقة', 'admin.laneCard': 'بطاقة تنتظر قرارك', 'admin.laneIncomplete': 'بيانات ناقصة',
     'admin.laneEmpty': 'مفيش حساب هنا دلوقتي.',
     'admin.cardSearch': 'ابحث بالاسم أو البريد أو الرقم', 'admin.cardSearchNone': 'مفيش حساب مطابق للبحث.',
@@ -757,6 +758,7 @@ const STRINGS = {
     'pick.title': 'Pick a specialty to send your request', 'pick.lede': 'Your card is in. Choose the specialty you want to start with so your request reaches the review team.',
     'pick.choose': 'Choose a specialty', 'pick.send': 'Send request', 'pick.none': 'Choose a specialty first.',
     'admin.cardsCounts': '{a} accounts waiting on a card, {b} cards waiting on your decision, {c} accounts with a required field empty.',
+    'admin.cardsCountsShort': '{b} waiting on you · {a} waiting on a card · {c} incomplete',
     'admin.laneAll': 'All', 'admin.laneNoCard': 'Waiting on a card', 'admin.laneCard': 'Card waiting on you', 'admin.laneIncomplete': 'Incomplete',
     'admin.laneEmpty': 'No account here right now.',
     'admin.cardSearch': 'Search by name, email or phone', 'admin.cardSearchNone': 'No account matches that search.',
@@ -1021,9 +1023,9 @@ function friendlyError(error, fallbackKey) {
   return t(fallbackKey);
 }
 
-function shell(body, { tabbar = null } = {}) {
+function shell(body, { tabbar = null, screen = null } = {}) {
   app.innerHTML = `
-    <div class="shell${tabbar ? ' shell--nav' : ''}">
+    <div class="shell${tabbar ? ' shell--nav' : ''}${screen ? ` screen-${screen}` : ''}">
       <header class="topbar">
         <div class="topbar-in">
           <a class="brand" href="./" aria-label="mentoro"><img src="/mentoro_lockup.png" alt="mentoro"></a>
@@ -3144,7 +3146,7 @@ async function renderAdmin() {
       <h1 class="page">${esc(t('admin.title'))}</h1>
       <div class="empty" style="margin-top:16px"><p class="empty-title">${esc(t('admin.adminsNoArea'))}</p></div>
       ${noticeMarkup()}
-    `, { tabbar: tabbar('admin') });
+    `, { tabbar: tabbar('admin'), screen: activeTab });
     bindCommon();
     return;
   }
@@ -3186,7 +3188,7 @@ async function renderAdmin() {
             action: `<button class="btn btn-ghost btn-sm" type="button" data-tab="queue">${esc(t('empty.traineesAction'))}</button>`
           })}
     ${noticeMarkup()}
-  `, { tabbar: tabbar('admin') });
+  `, { tabbar: tabbar('admin'), screen: activeTab });
 
   bindCommon();
   bindAdminEvents();
@@ -3512,13 +3514,19 @@ function cardLaneOf(item) {
   return 'nocards';
 }
 
+// The phone shows one lane at a time behind the chips; the desktop keeps the whole board.
+function isPhoneBoard() {
+  return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+}
+
 function cardsList() {
   const cards = state.cards || [];
   if (!cards.length) return emptyState({ icon: ICON.inbox, title: t('empty.cardsTitle'), hint: t('empty.cardsHint') });
   const lanes = { nocards: [], card: [], incomplete: [] };
   cards.forEach((item) => lanes[cardLaneOf(item)].push(item));
-  const counts = t('admin.cardsCounts', { a: num(lanes.nocards.length), b: num(lanes.card.length), c: num(lanes.incomplete.length) });
-  const active = state.cardLane || 'all';
+  const counts = t(isPhoneBoard() ? 'admin.cardsCountsShort' : 'admin.cardsCounts', { a: num(lanes.nocards.length), b: num(lanes.card.length), c: num(lanes.incomplete.length) });
+  const phone = isPhoneBoard();
+  const active = phone ? (state.cardLane && state.cardLane !== 'all' ? state.cardLane : 'card') : (state.cardLane || 'all');
 
   // One account, one compact row: who it is, what is missing, and the one action that moves it.
   const item = (entry) => {
@@ -3585,13 +3593,13 @@ function cardsList() {
     <div class="lanes-bar">
       <label class="lanes-search"><input type="search" data-card-search value="${esc(state.cardSearch || '')}" placeholder="${esc(t('admin.cardSearch'))}" aria-label="${esc(t('admin.cardSearch'))}"></label>
       <div class="lanes-chips">
-        ${chip('all', t('admin.laneAll'), cards.length)}
+        ${phone ? '' : chip('all', t('admin.laneAll'), cards.length)}
         ${chip('card', t('admin.laneCard'), lanes.card.length)}
         ${chip('nocards', t('admin.laneNoCard'), lanes.nocards.length)}
         ${lanes.incomplete.length ? chip('incomplete', t('admin.laneIncomplete'), lanes.incomplete.length) : ''}
       </div>
     </div>
-    <div class="lanes" data-lanes>
+    <div class="lanes" data-lanes data-view="${esc(active)}">
       ${laneMarkup('card', t('admin.laneCard'))}
       ${laneMarkup('nocards', t('admin.laneNoCard'))}
       ${lanes.incomplete.length ? laneMarkup('incomplete', t('admin.laneIncomplete'), t('admin.laneIncompleteHint')) : ''}
@@ -3659,7 +3667,11 @@ function bindCardBoard() {
   const none = board.querySelector('[data-card-none]');
   const apply = () => {
     const query = (state.cardSearch || '').trim().toLowerCase();
-    const laneFilter = state.cardLane || 'all';
+    const phone = isPhoneBoard();
+    const laneFilter = phone
+      ? (state.cardLane && state.cardLane !== 'all' ? state.cardLane : 'card')
+      : (state.cardLane || 'all');
+    board.dataset.view = laneFilter;
     let shown = 0;
     board.querySelectorAll('.lane').forEach((lane) => {
       const key = lane.dataset.lane;

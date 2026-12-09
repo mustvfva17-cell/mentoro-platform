@@ -238,15 +238,21 @@ const CASES = [
         thumbsOutsideDecisionLane: [...document.querySelectorAll('.item [data-card-thumb]')].filter((b) => !b.closest('.lane[data-lane="card"]')).length,
         remindsWithGlyph: [...document.querySelectorAll('.item a.sbtn')].filter((a) => a.querySelector('svg')).length,
         solidReminds: [...document.querySelectorAll('.item a.sbtn')].filter((a) => a.classList.contains('pri')).length,
-        body: document.body.innerText
+        body: document.body.innerText,
+        allText: document.body.textContent
       });
       const before = shot();
+      const visibleLaneCount = [...document.querySelectorAll('.lane')].filter((l) => !l.hidden).length;
+      const firstItemTop = (() => { const el = document.querySelector('.lane:not([hidden]) .item'); return el ? Math.round(el.getBoundingClientRect().top) : -1; })();
+      const hasAllChip = !!document.querySelector('[data-card-lane="all"]');
+      const viewport = window.innerHeight;
       // A lane chip narrows the board to that lane, and the search narrows the rows inside it
       // without a re-render, so the caret stays where the reviewer is typing.
       document.querySelector('[data-card-lane="nocards"]').click();
       await new Promise((r) => setTimeout(r, 150));
       const visibleLanes = [...document.querySelectorAll('.lane')].filter((l) => !l.hidden).map((l) => l.dataset.lane);
-      document.querySelector('[data-card-lane="all"]').click();
+      const allChip = document.querySelector('[data-card-lane="all"]');
+      if (allChip) allChip.click();
       const input = document.querySelector('[data-card-search]');
       input.focus();
       input.value = 'هبة';
@@ -257,7 +263,7 @@ const CASES = [
       input.value = '';
       input.dispatchEvent(new Event('input', { bubbles: true }));
       await new Promise((r) => setTimeout(r, 150));
-      return JSON.stringify({ ...before, visibleLanes, visibleRows, keptFocus });
+      return JSON.stringify({ ...before, visibleLanes, visibleRows, keptFocus, visibleLaneCount, firstItemTop, hasAllChip, viewport });
     })()`,
     rules: (m, name) => {
       if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow ${m.scrollWidth}>${m.clientWidth}`);
@@ -287,11 +293,21 @@ const CASES = [
       if (m.visibleLanes.join(',') !== 'nocards') failures.push(`${name}: the card-less chip shows ${m.visibleLanes.join(',')}`);
       if (m.visibleRows !== 1) failures.push(`${name}: the search shows ${m.visibleRows} rows, expected 1`);
       if (!m.keptFocus) failures.push(`${name}: the search lost the caret`);
-      if (!/لم تُرفع البطاقة|Card not uploaded/.test(m.body)) failures.push(`${name}: a card-less account does not say the card is missing`);
+      if (!/لم تُرفع البطاقة|Card not uploaded/.test(m.allText)) failures.push(`${name}: a card-less account does not say the card is missing`);
       if (!/اعتماد|Approve/.test(m.body)) failures.push(`${name}: a waiting card has no decision`);
-      if (!/الجامعة ناقصة|University missing/.test(m.body)) failures.push(`${name}: the incomplete lane does not name the empty field`);
-      if (!/مفيش رقم متسجل|No phone on file/.test(m.body)) failures.push(`${name}: an account with no phone still offers a reminder`);
+      if (!/الجامعة ناقصة|University missing/.test(m.allText)) failures.push(`${name}: the incomplete lane does not name the empty field`);
+      if (!/مفيش رقم متسجل|No phone on file/.test(m.allText)) failures.push(`${name}: an account with no phone still offers a reminder`);
       if (/لم يطلب تخصصًا بعد|No specialty requested yet/.test(m.body)) failures.push(`${name}: an unverified account carries the no-request chip`);
+      // A phone shows one lane at a time behind the chips and puts an account on the first
+      // screen; a desktop keeps the whole board and the All chip.
+      if (/-mobile$/.test(name)) {
+        if (m.visibleLaneCount !== 1) failures.push(`${name}: ${m.visibleLaneCount} lanes stacked on the phone, expected 1`);
+        if (m.hasAllChip) failures.push(`${name}: the phone still offers an All chip`);
+        if (!(m.firstItemTop > 0 && m.firstItemTop < m.viewport - 120)) failures.push(`${name}: the first account starts at ${m.firstItemTop}px of ${m.viewport}, not on the first screen`);
+      } else {
+        if (m.visibleLaneCount !== 3) failures.push(`${name}: the desktop shows ${m.visibleLaneCount} lanes, expected 3`);
+        if (!m.hasAllChip) failures.push(`${name}: the desktop has no All chip`);
+      }
       const wantDir = /-ar-/.test(name) ? 'rtl' : 'ltr';
       if (m.dir !== wantDir) failures.push(`${name}: page direction is ${m.dir}`);
     }
