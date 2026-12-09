@@ -335,3 +335,44 @@ screenshot gate passes in all four combinations: no horizontal overflow, five ta
   Gmail) did not fit the pass budget. Branch `feat/cross-specialty-portfolio` holds the work.
 - Signed-out and second-account checks are not run on the deployed site yet; they need the merge.
   The RPC itself was already proved to raise `42501` when unauthenticated on 2026-12-08.
+
+---
+
+## Account file on the new-accounts board (2026-12-09, awaiting his go-ahead)
+
+**His words.** Tapping any account in any lane opens that account's full file, the whole row as the
+target. The file shows name, email, phone, university and year, the specialty, the signup date, the
+account status, and the card at full size with its decision. It works from every lane and from a
+direct link, and coming back keeps his place. Inside the file he can approve an account even when
+there is no card or the profile is incomplete, the record saying he approved without a document,
+with the missing items listed but not blocking him. Row buttons stay as they are for carded rows.
+
+**Built (branch `fix/decision-lane`, not pushed).**
+- `#/admin/cards/<profile id>` is the file's own address. `parseRoute` reads it into
+  `state.cardOpen`, so a pasted link opens the file and the browser's Back returns to the board.
+- The whole row is the tap target (`data-card-open`, `role="link"`, Enter and Space too). A decision
+  button and a WhatsApp reminder keep their own tap; the thumbnail no longer swallows the row tap.
+- `openCardFile` remembers the board's scroll and lane; `closeCardFile` writes `#/admin/cards`,
+  re-renders, restores the scroll and focuses the row it left. Measured on the desk: 239 → 239 with
+  the row focused.
+- `cardFile()` renders the gap first (the missing items and, when there is no card, the approval
+  that accepts them), then the facts, then the card at full width with اعتماد/رفض beside it on a
+  desk and under it on a phone. One back link per width.
+- `app_private.admin_approve_account_without_document(p_profile_id, p_reason)` in
+  `supabase/migrations/20261209190000_approve_without_document.sql`: admin-guarded, only from
+  `PENDING_VERIFICATION`/`REJECTED`, sets VERIFIED with `verified_by`/`verified_at`, and writes an
+  audit row `TRAINEE_VERIFICATION_APPROVED_WITHOUT_DOCUMENT` with
+  `{document_backed: false, missing_fields: [...]}`. A `public.` SECURITY INVOKER wrapper checks
+  `APPROVE_REQUESTS`. The card review RPC is untouched, so a carded row still needs its document.
+
+**Why a separate path.** `admin_review_trainee_verification` refuses a decision without a PENDING
+document and a waiting account. That refusal is right for a document review; approving a person
+without one is a different decision and gets its own audit action rather than a loosened guard.
+
+**Not done.** The migration is written but not applied to prod, nothing is pushed, no PR, nothing
+deployed: he asked to see the 390 shots first. Not yet checked: a real no-card approval end to end
+against prod, and the file on a phone with a session (the demo fixtures carry it for now).
+
+**Open question for him.** The demo fixtures are the only place the lanes can be photographed; the
+live board needs his session. If he wants the file shot on real data before it ships, that needs a
+screenshot taken while signed in as him.

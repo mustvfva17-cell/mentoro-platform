@@ -349,6 +349,18 @@ const STRINGS = {
     'admin.cardSearch': 'ابحث بالاسم أو البريد أو الرقم', 'admin.cardSearchNone': 'مفيش حساب مطابق للبحث.',
     'admin.remindCard': 'تذكير بالبطاقة', 'admin.noPhone': 'مفيش رقم متسجل',
     'admin.cardThumb': 'بطاقة جامعية', 'admin.cardNotUploaded': 'لم تُرفع البطاقة',
+    'admin.cardFileTitle': 'ملف الحساب', 'admin.cardFileBack': 'رجوع للوحة',
+    'admin.cardFileGone': 'الحساب ده مش مستني قرار دلوقتي، وممكن تلاقيه في المعتمدين.',
+    'admin.cardFileNoDoc': 'مفيش بطاقة مرفوعة للحساب ده.',
+    'admin.fileSubmitted': 'تاريخ التسجيل', 'admin.fileCard': 'بطاقة الجامعة',
+    'admin.fileNoSpecialty': 'لسه مختارش تخصص',
+    'admin.fileMissing': 'ناقص قبل الاعتماد',
+    'admin.fileMissingHint': 'ده مش مانع للاعتماد. لو اعتمدته من غير البطاقة، السجل هيسجّل إنك اعتمدته من غير مستند.',
+    'admin.approveNoDoc': 'اعتماد من غير بطاقة',
+    'admin.approveNoDocHint': 'الحساب هيتوثّق على مسؤوليتك، والملف هيفضل مبيّن اللي كان ناقص.',
+    'admin.approveNoDocConfirm': 'تعتمد الحساب ده من غير بطاقة؟',
+    'admin.approveNoDocDone': 'اتعمد الحساب من غير بطاقة.',
+    'admin.approveNoDocFailed': 'مقدرناش نعتمد الحساب.',
     'admin.missingUniversity': 'الجامعة ناقصة', 'admin.missingYear': 'السنة ناقصة',
     'admin.laneIncompleteHint': 'أي حساب ينقصه حقل مطلوب يظهر هنا.',
     'admin.waCardNudge': 'أهلًا، معاك فريق mentoro. حسابك على المنصة مستني المراجعة، وناقصه بس صورة بطاقة الجامعة أو إيصال القيد. ارفعها من صفحة حسابك، وأول ما نراجعها يتفتح لك لوجبوك تخصصك.',
@@ -764,6 +776,18 @@ const STRINGS = {
     'admin.cardSearch': 'Search by name, email or phone', 'admin.cardSearchNone': 'No account matches that search.',
     'admin.remindCard': 'Remind about the card', 'admin.noPhone': 'No phone on file',
     'admin.cardThumb': 'University card', 'admin.cardNotUploaded': 'Card not uploaded',
+    'admin.cardFileTitle': 'Account file', 'admin.cardFileBack': 'Back to the board',
+    'admin.cardFileGone': 'This account is not waiting on a decision, and may be in the approved list.',
+    'admin.cardFileNoDoc': 'No card was uploaded for this account.',
+    'admin.fileSubmitted': 'Signed up', 'admin.fileCard': 'University card',
+    'admin.fileNoSpecialty': 'No specialty chosen yet',
+    'admin.fileMissing': 'Missing before approval',
+    'admin.fileMissingHint': 'None of this blocks an approval. If you approve without the card, the record says no document backed it.',
+    'admin.approveNoDoc': 'Approve without a card',
+    'admin.approveNoDocHint': 'The account is verified on your word, and the file keeps showing what was missing.',
+    'admin.approveNoDocConfirm': 'Approve this account without a card?',
+    'admin.approveNoDocDone': 'Account approved without a card.',
+    'admin.approveNoDocFailed': 'Could not approve the account.',
     'admin.missingUniversity': 'University missing', 'admin.missingYear': 'Year missing',
     'admin.laneIncompleteHint': 'Any account missing a required field shows here.',
     'admin.waCardNudge': 'Hello, this is the mentoro team. Your account is waiting for review and the only thing missing is a photo of your university card or enrolment receipt. Upload it from your account page and your specialty logbook opens as soon as we review it.',
@@ -869,6 +893,10 @@ const state = {
   documents: [],
   // Blob URLs for the card thumbnails already fetched this page life, keyed by trainee.
   cardThumbs: {},
+  // The account file open on the new-accounts tab, by trainee profile id.
+  cardOpen: null,
+  // Where the board was scrolled when a file was opened, so Back lands on the same row.
+  cardBoardScroll: 0,
   adminTab: 'queue',
   adminPermissions: null,
   admins: null,
@@ -1119,9 +1147,12 @@ async function applyRoute() {
     // An empty hash means the admin area as it stands, not whatever profile was open before:
     // pressing back out of a profile has to land on the queue, never on the profile again.
     if (head === 'admin' || !segs.length) {
-      const tab = sub === 'applicants' ? 'applicants' : params.get('tab');
+      const tab = sub === 'applicants' ? 'applicants' : sub === 'cards' ? 'cards' : params.get('tab');
       if (tab) state.adminTab = tab;
       state.applicantOpen = sub === 'applicants' && id ? id : null;
+      // One account file has its own address, so a link to it opens the same screen, and the
+      // browser's Back returns to the lane the reviewer came from.
+      state.cardOpen = sub === 'cards' && id ? id : null;
       state.route = 'admin';
       await renderAdmin();
       restoreScroll(hash);
@@ -3172,7 +3203,7 @@ async function renderAdmin() {
 
     ${state.waFollowUp ? waFollowUpCard() : ''}
     ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'applicants' ? applicantsList()
-      : state.adminTab === 'cards' ? cardsList()
+      : state.adminTab === 'cards' ? (state.cardOpen ? cardFile(state.cardOpen) : cardsList())
       : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? list.map((entry) => (state.adminTab === 'queue' ? traineeRequestCard(entry) : traineeRow(entry))).join('')
       : emptyState(state.adminTab === 'queue'
         ? {
@@ -3388,6 +3419,17 @@ function bindAdminEvents() {
     button.addEventListener('click', () => { state.profileId = null; renderAdmin(); });
   });
   bindCardBoard();
+  document.querySelectorAll('[data-card-back]').forEach((button) => {
+    button.addEventListener('click', () => closeCardFile());
+  });
+  document.querySelectorAll('[data-file-doc]').forEach((button) => {
+    button.addEventListener('click', () => openFileCard(button));
+    // The file is one card, so it loads straight away instead of waiting for a scroll.
+    if (!(state.cardThumbs && state.cardThumbs[button.dataset.fileDoc])) loadCardThumb(button);
+  });
+  document.querySelectorAll('[data-approve-no-doc]').forEach((button) => {
+    button.addEventListener('click', () => approveWithoutDocument(button.dataset.approveNoDoc, button));
+  });
   document.querySelectorAll('[data-review-doc]').forEach((button) => {
     button.addEventListener('click', () => reviewDocument(button.dataset.reviewDoc, button.dataset.trainee, button.dataset.decision, button));
   });
@@ -3525,6 +3567,104 @@ function waitingCards() {
   return (state.cards || []).filter((item) => ['PENDING_VERIFICATION', 'REJECTED'].includes((item.profiles || {}).account_status));
 }
 
+// The account file: everything the account signed up with, the card at full size with its
+// decision, and - when there is no card to review - an approval that says so in the record.
+// It has its own address (#/admin/cards/<id>), so a link opens it and Back returns to the lane.
+function cardFile(id) {
+  const back = `<button class="btn btn-ghost btn-sm" type="button" data-card-back>${esc(t('admin.cardFileBack'))}</button>`;
+  const item = waitingCards().find((row) => row.trainee_profile_id === id);
+  if (!item) {
+    return `<p class="eyebrow">${esc(t('admin.cardFileTitle'))}</p>
+      <p class="sub">${esc(t('admin.cardFileGone'))}</p>${back}`;
+  }
+  const profile = item.profiles || {};
+  const trainee = item.trainee_profiles || {};
+  const docs = item.documents || [];
+  const pending = docs.find((doc) => doc.status === 'PENDING');
+  const app = (state.applications || []).find((row) => row.profile_id === id);
+  const status = profile.account_status || '';
+  const statusChip = status === 'VERIFIED'
+    ? `<span class="chip chip--ok">${esc(t('admin.accountVerified'))}</span>`
+    : status === 'REJECTED'
+      ? `<span class="chip chip--red">${esc(t('admin.accountRejected'))}</span>`
+      : `<span class="chip chip--soft">${esc(t('admin.accountPending'))}</span>`;
+  // Nothing here blocks an approval. The list is what the reviewer is choosing to accept, and
+  // the same list goes into the audit row so the gap is on the record afterwards.
+  const missing = [];
+  if (!trainee.university_name) missing.push(t('admin.missingUniversity'));
+  if (!trainee.year_of_study) missing.push(t('admin.missingYear'));
+  if (!pending) missing.push(t('admin.cardNotUploaded'));
+  const fact = (label, value, ltr) => `<div class="file-row"><span class="file-k">${esc(label)}</span><span class="file-v"${ltr ? ' dir="ltr"' : ''}>${esc(value || '—')}</span></div>`;
+  const approveNoDoc = can('APPROVE_REQUESTS')
+    ? `<div class="rowacts"><button class="sbtn pri" type="button" data-approve-no-doc="${esc(item.trainee_profile_id)}">${esc(t('admin.approveNoDoc'))}</button></div>
+      <p class="hint">${esc(t('admin.approveNoDocHint'))}</p>`
+    : '';
+  const cardBlock = pending
+    ? `<button class="file-doc" type="button" data-file-doc="${esc(item.trainee_profile_id)}" data-card-thumb="${esc(item.trainee_profile_id)}" data-doc-path="${esc(pending.object_path || '')}">
+        ${state.cardThumbs && state.cardThumbs[item.trainee_profile_id]
+          ? `<img src="${esc(state.cardThumbs[item.trainee_profile_id])}" alt="${esc(t('admin.cardThumb'))}">`
+          : `<span class="thumb-load">${esc(t('admin.cardThumb'))}</span>`}
+      </button>
+      ${can('APPROVE_REQUESTS') ? `<div class="rowacts">
+        <button class="sbtn pri" type="button" data-review-doc="${esc(pending.id)}" data-trainee="${esc(item.trainee_profile_id)}" data-decision="APPROVE">${esc(t('admin.docApprove'))}</button>
+        <button class="sbtn" type="button" data-review-doc="${esc(pending.id)}" data-trainee="${esc(item.trainee_profile_id)}" data-decision="REJECT">${esc(t('admin.docReject'))}</button>
+      </div>` : ''}`
+    : `<p class="sub">${esc(t('admin.cardFileNoDoc'))}</p>`;
+  // The gap goes first: it is the reason the file is open, and the approval that accepts it sits
+  // with it instead of at the bottom of the page. Then the facts, and the card beside them on a
+  // desk, under them on a phone.
+  return `<div class="file">
+    <p class="file-top-back">${back}</p>
+    <p class="eyebrow">${esc(t('admin.cardFileTitle'))}</p>
+    <h1 class="page file-name">${esc(profile.full_name || profile.email || '')}</h1>
+    <p class="file-status">${statusChip}</p>
+    ${missing.length ? `<section class="card file-card file-missing">
+      <p class="file-k">${esc(t('admin.fileMissing'))}</p>
+      <p class="sub">${esc(missing.join(' · '))}</p>
+      <p class="hint">${esc(t('admin.fileMissingHint'))}</p>
+      ${pending ? '' : approveNoDoc}
+    </section>` : ''}
+    <div class="file-grid">
+      <section class="card file-card">
+        ${fact(t('admin.appEmail'), profile.email, true)}
+        ${fact(t('admin.appPhone'), trainee.contact_phone, true)}
+        ${fact(t('admin.appUniversity'), trainee.university_name)}
+        ${fact(t('admin.appYear'), trainee.year_of_study ? yearLabel(trainee.year_of_study, trainee.graduation_year) : '')}
+        ${fact(t('admin.appSpecialty'), app ? applicantSpecialty(app) : t('admin.fileNoSpecialty'))}
+        ${fact(t('admin.fileSubmitted'), profile.created_at ? applicantWhen(profile.created_at) : '')}
+      </section>
+      ${pending ? `<section class="card file-card">
+        <p class="file-k">${esc(t('admin.fileCard'))}</p>
+        ${cardBlock}
+      </section>` : ''}
+    </div>
+    <p class="file-back">${back}</p>`;
+}
+
+// Approving an account with no card, or whose profile is still missing fields. The database
+// writes an audit row saying no document backed it, so the gap stays visible afterwards.
+async function approveWithoutDocument(profileId, button) {
+  if (!window.confirm(t('admin.approveNoDocConfirm'))) return;
+  const scrollY = window.scrollY;
+  button.disabled = true;
+  try {
+    if (demo) { notice(t('admin.approveNoDocDone'), 'ok'); return; }
+    const { error } = await supabase.rpc('admin_approve_account_without_document', { p_profile_id: profileId });
+    if (error) throw error;
+    notice(t('admin.approveNoDocDone'), 'ok');
+    state.cardOpen = null;
+    await loadAdminData();
+    writeHash(routeHash(['admin', 'cards']), { replace: true });
+    await refreshAdminView();
+    holdCardPosition(profileId, scrollY);
+  } catch (error) {
+    console.error('approve without document failed', error);
+    notice(friendlyError(error, 'admin.approveNoDocFailed'), 'error');
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function cardsList() {
   const cards = waitingCards();
   if (!cards.length) return emptyState({ icon: ICON.inbox, title: t('empty.cardsTitle'), hint: t('empty.cardsHint') });
@@ -3580,7 +3720,7 @@ function cardsList() {
       thumb = `<span class="thumb none">${esc(t('admin.cardNotUploaded'))}</span>`;
       acts = remind();
     }
-    return `<article class="item" data-card-row="${esc(entry.trainee_profile_id)}" tabindex="-1" data-search="${esc(search)}">
+    return `<article class="item" data-card-row="${esc(entry.trainee_profile_id)}" data-card-open="${esc(entry.trainee_profile_id)}" tabindex="0" role="link" data-search="${esc(search)}">
       <span class="av" aria-hidden="true">${esc((name.trim().charAt(0) || '·'))}</span>
       <div><div class="nm">${esc(name)}</div><div class="meta">${esc(meta)}</div></div>
       ${thumb}
@@ -3671,6 +3811,39 @@ function openCardShot(url) {
   document.body.appendChild(overlay);
 }
 
+// Opening a file and coming back. The lane, the filter and the scroll position are kept, so a
+// reviewer working down a lane lands back on the row they left instead of the top of the board.
+function openCardFile(id) {
+  if (!id) return;
+  state.cardBoardScroll = window.scrollY;
+  state.cardOpen = id;
+  writeHash(routeHash(['admin', 'cards', id]));
+  renderAdmin();
+}
+
+function closeCardFile() {
+  const id = state.cardOpen;
+  const scrollY = state.cardBoardScroll || 0;
+  state.cardOpen = null;
+  writeHash(routeHash(['admin', 'cards']));
+  renderAdmin();
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: scrollY });
+    const row = document.querySelector(`[data-card-row="${id}"]`);
+    if (row) row.focus({ preventScroll: true });
+  });
+}
+
+// The card in the account file is the same card, bigger: the tap opens it full screen once the
+// signed URL is in hand.
+async function openFileCard(button) {
+  const id = button.dataset.fileDoc;
+  if (state.cardThumbs && state.cardThumbs[id]) { openCardShot(state.cardThumbs[id]); return; }
+  if (demo) { openCardShot('/demo-university-card.svg'); return; }
+  await loadCardThumb(button);
+  if (state.cardThumbs && state.cardThumbs[id]) openCardShot(state.cardThumbs[id]);
+}
+
 // Search and lane filters work on the rendered rows, so the page never re-renders under the
 // reviewer's fingers: typing keeps the caret, and a decision keeps the scroll position.
 function bindCardBoard() {
@@ -3709,10 +3882,19 @@ function bindCardBoard() {
     const id = button.dataset.cardThumb;
     if (state.cardThumbs && state.cardThumbs[id]) {
       button.innerHTML = `<img src="${esc(state.cardThumbs[id])}" alt="${esc(t('admin.cardThumb'))}">`;
-      button.addEventListener('click', () => openCardShot(state.cardThumbs[id]));
-    } else {
-      button.addEventListener('click', () => loadCardThumb(button));
     }
+  });
+  // The whole row opens the account file, not just the thumbnail. A decision button and a
+  // reminder link keep their own tap.
+  board.querySelectorAll('[data-card-open]').forEach((row) => {
+    const open = (event) => {
+      if (event.target.closest('a, [data-review-doc]')) return;
+      openCardFile(row.dataset.cardOpen);
+    };
+    row.addEventListener('click', open);
+    row.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openCardFile(row.dataset.cardOpen); }
+    });
   });
   // Load a thumbnail when its row comes near the screen, three at a time. Firing one signed URL
   // and one fetch for every row at once is what left most of a long lane with empty boxes.
@@ -4737,7 +4919,7 @@ async function loadAdminData() {
     // Six accounts, one per shape the board has to show: a card waiting on a decision, an
     // account that never uploaded one, an account with no phone to remind, and a profile whose
     // university or year is still empty.
-    const card = (id, name, email, trainee, docs) => ({ trainee_profile_id: id, hasRequest: false, trainee_profiles: trainee, profiles: { full_name: name, email, account_status: 'PENDING_VERIFICATION' }, documents: docs });
+    const card = (id, name, email, trainee, docs) => ({ trainee_profile_id: id, hasRequest: false, trainee_profiles: trainee, profiles: { full_name: name, email, account_status: 'PENDING_VERIFICATION', created_at: new Date(Date.now() - 30 * 3600e3).toISOString() }, documents: docs });
     const pendingDoc = (id) => [{ id: `demo-doc-${id}`, trainee_profile_id: id, document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: `demo/${id}.png` }];
     state.cards = [
       card('demo-w1', 'مصطفى محمد', 'mustvfva17@gmail.com', { university_name: 'طب المنصورة', year_of_study: 5, contact_phone: '01012345678' }, pendingDoc('demo-w1')),
@@ -4908,7 +5090,7 @@ async function loadAdminData() {
   if (cardIds.length) {
     const [cardTrainees, cardProfiles] = await Promise.all([
       supabase.from('trainee_profiles').select('profile_id,university_name,year_of_study,graduation_year,contact_phone').in('profile_id', cardIds),
-      supabase.from('profiles').select('id,full_name,email,account_status').in('id', cardIds)
+      supabase.from('profiles').select('id,full_name,email,account_status,created_at').in('id', cardIds)
     ]);
     if (cardTrainees.error || cardProfiles.error) state.adminError = t('admin.loadFailed');
     const traineeByProfile = Object.fromEntries((cardTrainees.data || []).map((row) => [row.profile_id, row]));
