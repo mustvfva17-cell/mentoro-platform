@@ -359,6 +359,10 @@ const STRINGS = {
     'admin.fileSubmitted': 'تاريخ التسجيل', 'admin.fileCard': 'بطاقة الجامعة',
     'admin.fileNoSpecialty': 'لسه مختارش تخصص',
     'admin.fileMissing': 'ناقص قبل الاعتماد',
+    'admin.fileAttempts': 'كل المحاولات',
+    'admin.fileAttemptsNone': 'مفيش محاولات مسجّلة.',
+    'admin.fileAttemptSubmitted': 'اتقدّم {when}',
+    'admin.fileAttemptDecided': 'اتقرّر {when}',
     'admin.fileMissingHint': 'ده مش مانع للاعتماد. لو اعتمدته من غير البطاقة، السجل هيسجّل إنك اعتمدته من غير مستند.',
     'admin.approveNoDoc': 'اعتماد من غير بطاقة',
     'admin.approveNoDocHint': 'الحساب هيتوثّق على مسؤوليتك، والملف هيفضل مبيّن اللي كان ناقص.',
@@ -790,6 +794,10 @@ const STRINGS = {
     'admin.fileSubmitted': 'Signed up', 'admin.fileCard': 'University card',
     'admin.fileNoSpecialty': 'No specialty chosen yet',
     'admin.fileMissing': 'Missing before approval',
+    'admin.fileAttempts': 'Every attempt',
+    'admin.fileAttemptsNone': 'No attempts on record.',
+    'admin.fileAttemptSubmitted': 'Applied {when}',
+    'admin.fileAttemptDecided': 'Decided {when}',
     'admin.fileMissingHint': 'None of this blocks an approval. If you approve without the card, the record says no document backed it.',
     'admin.approveNoDoc': 'Approve without a card',
     'admin.approveNoDocHint': 'The account is verified on your word, and the file keeps showing what was missing.',
@@ -903,6 +911,8 @@ const state = {
   cardThumbs: {},
   // The account file open on the new-accounts tab, by trainee profile id.
   cardOpen: null,
+  fileHistory: null,
+  fileHistoryFor: null,
   // Where the board was scrolled when a file was opened, so Back lands on the same row.
   cardBoardScroll: 0,
   adminTab: 'queue',
@@ -3613,7 +3623,8 @@ function cardFile(id) {
   const trainee = item.trainee_profiles || {};
   const docs = item.documents || [];
   const pending = docs.find((doc) => doc.status === 'PENDING');
-  const app = (state.applications || []).find((row) => row.profile_id === id);
+  const app = (state.applications || []).find((row) => row.profile_id === id && row.status !== 'DECLINED')
+    || (state.applications || []).find((row) => row.profile_id === id);
   const status = profile.account_status || '';
   const statusChip = status === 'VERIFIED'
     ? `<span class="chip chip--ok">${esc(t('admin.accountVerified'))}</span>`
@@ -3670,7 +3681,66 @@ function cardFile(id) {
         ${cardBlock}
       </section>` : ''}
     </div>
+    ${attemptHistory(id)}
     <p class="file-back">${back}</p>`;
+}
+
+// Every attempt this person has made, refused ones included. The queue hides DECLINED rows so its
+// totals agree with the specialty counters; the file is where the reviewer sees that this is a
+// second attempt and what the first one was refused for.
+function attemptHistory(profileId) {
+  // The file can be reached by a direct link, not only by tapping a row, so the history is asked
+  // for here too: whoever renders the file for the first time triggers the read once.
+  if (state.fileHistoryFor !== profileId) {
+    loadFileHistory(profileId).then(() => { if (state.cardOpen === profileId) renderAdmin(); });
+  }
+  const rows = state.fileHistoryFor === profileId ? state.fileHistory : null;
+  if (!rows || !rows.length) {
+    return `<section class="card file-card file-attempts">
+      <p class="file-k">${esc(t('admin.fileAttempts'))}</p>
+      <p class="sub">${esc(t('admin.fileAttemptsNone'))}</p>
+    </section>`;
+  }
+  return `<section class="card file-card file-attempts">
+    <p class="file-k">${esc(t('admin.fileAttempts'))}</p>
+    <ul class="attempt-list">
+      ${rows.map((row) => {
+        const meta = APPLICANT_STATE[row.status] || APPLICANT_STATE.UNDER_REVIEW;
+        const labelKey = row.status === 'WAITING' && row.waiting_position ? 'admin.appWaiting' : meta[1];
+        const when = applicantWhen(row.submitted_at);
+        const decided = row.decided_at ? applicantWhen(row.decided_at) : '';
+        return `<li class="attempt-row">
+          <div class="attempt-head">
+            <b>${esc(state.lang === 'ar' ? (row.specialty_ar || '') : (row.specialty_en || row.specialty_ar || ''))}</b>
+            <span class="chip ${esc(meta[0])}">${esc(t(labelKey, { n: row.waiting_position || '' }))}</span>
+          </div>
+          <span class="attempt-when">${esc(when ? t('admin.fileAttemptSubmitted', { when }) : '')}${decided ? ' · ' + esc(t('admin.fileAttemptDecided', { when: decided })) : ''}</span>
+        </li>`;
+      }).join('')}
+    </ul>
+  </section>`;
+}
+
+async function loadFileHistory(profileId) {
+  if (!profileId) return;
+  // Claim the id before the read so a re-render cannot start a second request for the same file.
+  state.fileHistoryFor = profileId;
+  state.fileHistory = null;
+  if (demo) {
+    state.fileHistory = (state.applications || [])
+      .filter((row) => row.profile_id === profileId || row.trainee_profile_id === profileId)
+      .slice()
+      .sort((a, b) => new Date(b.submitted_at || 0) - new Date(a.submitted_at || 0));
+    return;
+  }
+  try {
+    const { data, error } = await supabase.rpc('admin_application_history', { p_profile_id: profileId });
+    if (error) throw error;
+    state.fileHistory = Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error('application history failed', error);
+    state.fileHistory = [];
+  }
 }
 
 // Approving an account with no card, or whose profile is still missing fields. The database
@@ -3851,6 +3921,10 @@ function openCardFile(id) {
   state.cardOpen = id;
   writeHash(routeHash(['admin', 'cards', id]));
   renderAdmin();
+  // The attempt history is a second read, so the file paints immediately and fills in.
+  if (state.fileHistoryFor !== id) {
+    loadFileHistory(id).then(() => { if (state.cardOpen === id) renderAdmin(); });
+  }
 }
 
 function closeCardFile() {
@@ -5047,6 +5121,20 @@ async function loadAdminData() {
     ['ريهام فؤاد', 'وليد سمير'].forEach((name, i) => {
       demoRows.push(applicant(`demo-declined-${i + 1}`, name, `declined${i + 1}@example.com`,
         `0100000000${i}`, 'DECLINED', demoCounts[0] + i + 1, demoSpecs[0], hoursAgo(30 + i)));
+    });
+    // One person, two attempts on the same specialty: a refusal yesterday and a live repeat today.
+    // The queue hides the refused row; his account file must show both.
+    const repeatPerson = applicant('demo-w1', 'مصطفى محمد', 'mustvfva17@gmail.com', '01012345678',
+      'DECLINED', 1, demoSpecs[1], hoursAgo(26), {
+        profile_id: 'demo-w1', trainee_profile_id: 'demo-w1', decided_at: hoursAgo(25),
+        account_status: 'VERIFIED', documents: [{ id: 'demo-doc-demo-w1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo/demo-w1/card.jpg' }]
+      });
+    demoRows.push(repeatPerson);
+    demoRows.push({
+      ...applicant('demo-w1-repeat', 'مصطفى محمد', 'mustvfva17@gmail.com', '01012345678', 'WAITING', 2, demoSpecs[1], hoursAgo(1), {
+        note: 'REPEAT_REQUEST', waiting_position: 1, profile_id: 'demo-w1', trainee_profile_id: 'demo-w1',
+        account_status: 'VERIFIED', documents: [{ id: 'demo-doc-demo-w1', document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: 'demo/demo-w1/card.jpg' }]
+      })
     });
     state.applications = demoRows;
     state.capacity = [

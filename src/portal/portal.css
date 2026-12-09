@@ -567,6 +567,14 @@ button.thumb { cursor: pointer; border-style: solid; }
 .file-row .file-k { margin: 0; flex: 0 0 auto; }
 .file-row .file-v { text-align: end; font-weight: 600; }
 .file-missing { border-color: var(--warn-line, var(--line-strong)); background: var(--warn-soft, #FBF6EC); }
+.file-attempts { margin-top: 12px; }
+.attempt-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.attempt-row { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.attempt-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.attempt-row:first-child { padding-top: 2px; }
+.attempt-head { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+.attempt-head b { font-size: var(--fs-3); font-weight: 600; color: var(--ink); }
+.attempt-when { font-size: var(--fs-1); color: var(--muted); }
 .file-missing .file-k { color: var(--ink); font-size: var(--fs-2); font-weight: 700; margin-bottom: 4px; }
 .file { grid-column: 1 / -1; width: 100%; max-width: 880px; margin-inline: auto; }
 .file-top-back { margin: 0 0 10px; }
