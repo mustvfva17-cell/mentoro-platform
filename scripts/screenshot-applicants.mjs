@@ -228,6 +228,10 @@ const CASES = [
       rows: document.querySelectorAll('.req-card').length,
       body: document.body.innerText,
       noCardRows: [...document.querySelectorAll('.req-card')].filter((card) => !card.querySelector('.doc-list')).length,
+      focusableRows: [...document.querySelectorAll('.req-card')].filter((card) => card.getAttribute('data-card-row') && card.getAttribute('tabindex') === '-1').length,
+      contactDir: (() => { const line = document.querySelector('.req-card p.sub span[dir="ltr"]'); return line ? getComputedStyle(line.parentElement).direction : ''; })(),
+      contactAlign: (() => { const line = document.querySelector('.req-card p.sub span[dir="ltr"]'); return line ? getComputedStyle(line.parentElement).textAlign : ''; })(),
+      cardlessDocName: (() => { const row = [...document.querySelectorAll('.req-card')].find((card) => !card.querySelector('.doc-list')); return row ? row.innerText : ''; })(),
       decisionsOnNoCard: [...document.querySelectorAll('.req-card')].filter((card) => !card.querySelector('.doc-list') && card.querySelector('[data-review-doc]')).length,
       decisions: document.querySelectorAll('[data-review-doc]').length
     })`,
@@ -239,6 +243,11 @@ const CASES = [
       if (m.noCardRows !== 1) failures.push(`${name}: ${m.noCardRows} rows without a card, expected 1`);
       if (m.decisionsOnNoCard) failures.push(`${name}: an account with no card is offered a decision`);
       if (!/لم تُرفع|Not uploaded/.test(m.body)) failures.push(`${name}: the account with no card does not say the card is missing`);
+      if (m.focusableRows !== m.rows) failures.push(`${name}: ${m.focusableRows} of ${m.rows} rows cannot take focus after a decision`);
+      if (!/بطاقة جامعية|University ID/.test(m.cardlessDocName)) failures.push(`${name}: the row with no card does not name the document it is missing`);
+      const wantDir = /-ar-/.test(name) ? 'rtl' : 'ltr';
+      if (m.contactDir !== wantDir) failures.push(`${name}: the contact line runs ${m.contactDir} on a ${wantDir} page`);
+      if (!['start', /-ar-/.test(name) ? 'right' : 'left'].includes(m.contactAlign)) failures.push(`${name}: the contact line is aligned ${m.contactAlign}`);
       if (!/طب عين شمس/.test(m.body)) failures.push(`${name}: the account with no card shows no university`);
       if (!/heba@example\.com/.test(m.body)) failures.push(`${name}: the account with no card shows no email`);
       if (!/اعتماد|Approve/.test(m.body)) failures.push(`${name}: the account with a card has no decision`);
@@ -260,6 +269,44 @@ const CASES = [
       if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow`);
       if (!/لا حسابات جديدة تنتظر المراجعة|No new accounts waiting for review/.test(m.body)) failures.push(`${name}: the empty list does not say what it is`);
     }
+  },
+  {
+    // The specialty catalogue and the two trainee screens, captured so a UI pass has a before.
+    name: 'catalogue',
+    url: (lang) => `${BASE}/?demo=1&lang=${lang}&as=admin&tab=catalogue`,
+    ready: 'h1.page',
+    check: `JSON.stringify({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      h1: (document.querySelector('h1.page') || {}).textContent || '',
+      body: document.body.innerText.slice(0, 300)
+    })`,
+    rules: (m, name) => { if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow`); }
+  },
+  {
+    name: 'trainee-home',
+    url: (lang) => `${BASE}/?demo=1&lang=${lang}`,
+    ready: '.card',
+    check: `JSON.stringify({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      dir: document.documentElement.dir,
+      body: document.body.innerText.slice(0, 300)
+    })`,
+    rules: (m, name) => { if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow`); }
+  },
+  {
+    name: 'signup',
+    url: (lang) => `${BASE}/?demo=1&lang=${lang}&as=signup`,
+    ready: 'input',
+    check: `JSON.stringify({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      dir: document.documentElement.dir,
+      fields: document.querySelectorAll('input').length,
+      body: document.body.innerText.slice(0, 300)
+    })`,
+    rules: (m, name) => { if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow`); }
   }
 ];
 
