@@ -136,20 +136,35 @@ const CASES = [
     url: (lang) => `${BASE}/?demo=1&lang=${lang}&as=admin&tab=applicants&open=demo-ortho`,
     ready: '.app-group-body .card',
     walk: `(async () => {
-      window.scrollTo(0, 900);
-      await new Promise((r) => setTimeout(r, 250));
-      const before = Math.round(window.scrollY);
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      // The open specialty sections are the filter this test has to carry across the walk.
+      const heads = [...document.querySelectorAll('.app-group-head')];
+      const closed = heads.find((h) => h.getAttribute('aria-expanded') !== 'true');
+      if (closed) { closed.click(); await wait(300); }
       const openBefore = [...document.querySelectorAll('.app-group-head')].map((h) => h.getAttribute('aria-expanded')).join(',');
-      const opener = document.querySelector('.app-group-body .card [data-app-open]');
-      if (!opener) return JSON.stringify({ error: 'no opener' });
-      opener.click();
-      for (let i = 0; i < 40 && !document.querySelector('.prows'); i += 1) await new Promise((r) => setTimeout(r, 100));
+      const cards = [...document.querySelectorAll('.app-group-body .card')];
+      const row = cards[Math.min(14, cards.length - 1)];
+      if (!row) return JSON.stringify({ error: 'no row' });
+      const rowId = row.getAttribute('data-app-row');
+      row.scrollIntoView({ block: 'center' });
+      await wait(250);
+      const before = Math.round(window.scrollY);
+      // The new-tab leg: the record link has to be a real anchor carrying the record address,
+      // so it opens in its own tab and stands on its own there.
+      const link = row.querySelector('a.btn');
+      const linkHref = link.getAttribute('href');
+      const linkTarget = link.getAttribute('target');
+      const linkRel = link.getAttribute('rel');
+      row.querySelector('[data-app-open]').click();
+      for (let i = 0; i < 40 && !document.querySelector('.prows'); i += 1) await wait(100);
       const profileShown = !!document.querySelector('.prows');
       const hashAfterOpen = location.hash;
       history.back();
-      for (let i = 0; i < 40 && !document.querySelector('.app-group-body'); i += 1) await new Promise((r) => setTimeout(r, 100));
-      await new Promise((r) => setTimeout(r, 400));
+      for (let i = 0; i < 40 && !document.querySelector('.app-group-body'); i += 1) await wait(100);
+      await wait(1600);
+      const active = document.activeElement;
       return JSON.stringify({
+        rowId,
         before,
         after: Math.round(window.scrollY),
         openBefore,
@@ -157,6 +172,10 @@ const CASES = [
         hashAfterOpen,
         hashAfterBack: location.hash,
         profileShown,
+        linkHref,
+        linkTarget,
+        linkRel,
+        activeRow: active && active.getAttribute ? active.getAttribute('data-app-row') : null,
         backShown: !!document.querySelector('.app-group-body'),
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth
@@ -166,9 +185,12 @@ const CASES = [
       if (m.error) { failures.push(`${name}: ${m.error}`); return; }
       if (!m.profileShown) failures.push(`${name}: the profile never opened`);
       if (!/^#\/admin\/applicants\/.+/.test(m.hashAfterOpen || '')) failures.push(`${name}: opening wrote ${m.hashAfterOpen}`);
+      if (m.linkTarget !== '_blank' || !/noopener/.test(m.linkRel || '')) failures.push(`${name}: the record link is not a new-tab link with rel=noopener`);
+      if (m.linkHref !== m.hashAfterOpen) failures.push(`${name}: the new-tab link carries ${m.linkHref} but the record opened at ${m.hashAfterOpen}`);
       if (!m.backShown) failures.push(`${name}: back did not return to the queue`);
       if (m.openAfter !== m.openBefore) failures.push(`${name}: open sections changed on return (${m.openBefore} -> ${m.openAfter})`);
       if (Math.abs((m.after || 0) - (m.before || 0)) > 60) failures.push(`${name}: scroll not restored (${m.before} -> ${m.after})`);
+      if (m.activeRow !== m.rowId) failures.push(`${name}: focus returned to ${m.activeRow}, not the row left (${m.rowId})`);
       if (m.scrollWidth > m.clientWidth + 1) failures.push(`${name}: horizontal overflow`);
     }
   }
