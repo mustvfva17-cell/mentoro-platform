@@ -291,3 +291,38 @@ queries are name-scoped to what the frontend calls), but it breaks the invariant
 for: prod and main agree. The one real cost is a fresh project replayed from `supabase/migrations/`,
 which would lack the function until the file lands. If a verification needs a function live before
 its frontend is ready, merge the migration alone first and say so in the PR body.
+
+---
+
+## Pass 5 - 2026-12-09 - The Portfolio view
+
+### Shipped
+
+- `src/portal/main.js`: a Portfolio route (`#portfolio`), a fifth trainee tab, `loadPortfolio()`
+  calling `get_my_portfolio()`, and `renderPortfolio()`: totals strip, one card per specialty with
+  sessions / cases / procedures / emergency, curriculum progress when a roadmap exists, last saved
+  activity, a status chip, an honest "nothing saved in this specialty yet" card, an empty state when
+  there is no training at all, a print button, and a note that the page is the trainee's alone with
+  no shareable link. Arabic and English strings for every line.
+- `src/portal/portal.css`: `.pf-*` styles using the portal tokens, and a `@media print` block that
+  drops the tabbar and the print button, forces white, and keeps cards from breaking across pages.
+- `scripts/screenshot-portfolio.mjs`: renders the view in headless Chrome against the demo fixtures
+  (vite dev + `?demo=1`), takes Arabic and English shots at 1440 and 390, and fails on horizontal
+  overflow, a clipped tab label, a wrong `dir`, or a missing view. No Playwright dependency: it
+  drives Chrome over CDP with node's built-in WebSocket.
+- Two harness lessons worth keeping: a full-page `Page.captureScreenshot` resizes the viewport, so
+  the viewport shot must be taken first or it looks scrolled; and `goToSection()` in `main.js`
+  whitelists routes, so a new tab needs a branch there or the click lands on Home.
+
+### Verified
+
+`npm run build`, `npm run check:migrations` (132 files) and `npm run check:contracts` pass. The
+screenshot gate passes in all four combinations: no horizontal overflow, five tabs not clipped at
+390, `dir` correct per language, three cards and five totals rendered.
+
+### Not done
+
+- The PR is not open: pushing needs a short-lived GitHub token and the browser flow (sudo code from
+  Gmail) did not fit the pass budget. Branch `feat/cross-specialty-portfolio` holds the work.
+- Signed-out and second-account checks are not run on the deployed site yet; they need the merge.
+  The RPC itself was already proved to raise `42501` when unauthenticated on 2026-12-08.
