@@ -86,7 +86,8 @@ const CASES = [
       accepts: document.querySelectorAll('.app-group-body .card [data-app-accept]').length,
       declines: document.querySelectorAll('.app-group-body .card [data-app-decline]').length,
       noSeatNotes: [...document.querySelectorAll('.app-group-body .card .req-actions .sub')].length,
-      doctorSurfaces: document.querySelectorAll('[data-capacity-save],[data-capacity-add],[data-open-mentors]').length
+      doctorSurfaces: document.querySelectorAll('[data-capacity-save],[data-capacity-add],[data-open-mentors]').length,
+      mentionsDoctor: /فالقبول مقفول|accepting is closed/i.test(document.body.innerText)
       });
     })()`,
     rules: (m, name) => {
@@ -97,12 +98,13 @@ const CASES = [
       if (link.tag !== 'A') failures.push(`${name}: open profile is a ${link.tag}, not a link`);
       if (link.target !== '_blank') failures.push(`${name}: open profile does not target a new tab`);
       if (!/^#\/admin\/applicants\/.+/.test(link.href || '')) failures.push(`${name}: open profile href is ${link.href}`);
-      // Every undecided card either offers accept or says why it cannot, and never both; a
-      // decided card carries neither.
-      if (m.declines !== m.accepts + m.noSeatNotes) failures.push(`${name}: ${m.declines} declines vs ${m.accepts} accepts + ${m.noSeatNotes} explanations`);
+      // Accepting never needs a doctor, so every undecided card carries accept and decline.
+      // The note is information, not a gate: it only says a full specialty waits the applicant.
+      if (m.accepts !== m.declines) failures.push(`${name}: ${m.accepts} accepts vs ${m.declines} declines - every undecided card must offer both`);
       if (m.declines > m.cards) failures.push(`${name}: more declines (${m.declines}) than cards (${m.cards})`);
-      if (!m.accepts) failures.push(`${name}: no card offers accept anywhere, even where a seat is free`);
-      if (!m.noSeatNotes) failures.push(`${name}: no card explains a closed specialty`);
+      if (!m.accepts) failures.push(`${name}: no card offers accept anywhere`);
+      if (!m.noSeatNotes) failures.push(`${name}: no card explains a full specialty`);
+      if (m.mentionsDoctor) failures.push(`${name}: the queue still says accepting is closed`);
       if (m.doctorSurfaces) failures.push(`${name}: ${m.doctorSurfaces} doctor surfaces still on the page`);
     }
   },
