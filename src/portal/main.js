@@ -3285,6 +3285,13 @@ async function renderAdmin() {
 
   bindCommon();
   bindAdminEvents();
+  // The tab strip is one scrolling row on a phone; open it on the tab he is standing on rather
+  // than at the first tab, and never move the page itself.
+  const strip = document.querySelector('.tabs');
+  const activeTabButton = strip && strip.querySelector('.tab.is-active');
+  if (strip && activeTabButton && strip.scrollWidth > strip.clientWidth + 4) {
+    activeTabButton.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
   if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
 }
 
