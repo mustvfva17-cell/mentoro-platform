@@ -18,9 +18,14 @@ CREATE TABLE public.training_places (
   governorate_ar text NOT NULL,
   city_code text,
   city_ar text,
-  sort_order integer NOT NULL DEFAULT 0,
-  PRIMARY KEY (governorate_code, city_code)
+  sort_order integer NOT NULL DEFAULT 0
 );
+
+-- One row per governorate and one per city. A plain primary key would force city_code NOT NULL,
+-- which would leave no way to say "anywhere in this governorate", so the key is a unique index
+-- over the city code coalesced to empty.
+CREATE UNIQUE INDEX training_places_key
+  ON public.training_places (governorate_code, coalesce(city_code, ''));
 
 COMMENT ON TABLE public.training_places IS
   'Reference list of where an applicant may train: one row per governorate (city_code NULL, meaning anywhere in it) and one row per major city inside it. Read-only to clients; maintained by migration.';
