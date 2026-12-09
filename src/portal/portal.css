@@ -451,3 +451,7 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .app-meta-spec { color: var(--ink-soft); }
 .app-meta-dot { color: var(--muted); }
 .app-meta-univ { color: var(--muted); unicode-bidi: plaintext; }
+
+/* When a card explains why it cannot accept, the explanation gets its own line above the
+   buttons instead of being squeezed beside them. */
+.req-actions > .sub { grid-column: 1 / -1; margin: 0; }
