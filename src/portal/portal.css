@@ -607,3 +607,16 @@ button.thumb { cursor: pointer; border-style: solid; }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs .tab { flex: 0 0 auto; white-space: nowrap; }
 }
+
+/* The place step: a governorate, then its cities, with the picks kept visible above the choice
+   so a second pick never hides the first. */
+.place-step { margin: 14px 0 10px; }
+.place-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.place-picks .chip { cursor: pointer; }
+.place-gov { display: block; margin: 12px 0 6px; }
+.place-gov select { width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; color: var(--ink); }
+.place-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 6px 0 10px; }
+.place-choice { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); font-size: var(--fs-3); }
+.place-choice:last-child { border-bottom: 0; }
+.place-choice input { width: 18px; height: 18px; accent-color: var(--ink); }
+@media (min-width: 641px) { .place-choices { grid-template-columns: 1fr 1fr; column-gap: 18px; } }
