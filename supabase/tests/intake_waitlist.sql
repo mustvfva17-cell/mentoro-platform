@@ -460,7 +460,8 @@ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------------
--- 9. Capacity gates admission: no seat behind a specialty, nobody is admitted.
+-- 9. Admission no longer needs an approved mentor: a specialty with no approved
+--    capacity admits, unassigned. A full specialty still waits in the numbered list.
 -- ---------------------------------------------------------------------------
 RESET ROLE;
 
@@ -482,15 +483,27 @@ DO $$
 DECLARE
   v_id uuid := (SELECT app_id FROM walk_nocap);
 BEGIN
-  BEGIN
-    PERFORM public.admin_decide_application(v_id, 'ACCEPT');
-    RAISE EXCEPTION 'FAILED step 9a: an accept went through with no seat capacity';
-  EXCEPTION WHEN SQLSTATE 'MR010' THEN
-    RAISE NOTICE 'PASS step 9a: accepting into a specialty with no seats is refused (MR010)';
-  END;
+  PERFORM public.admin_decide_application(v_id, 'ACCEPT');
+  RAISE NOTICE 'PASS step 9a: accepting into a specialty with no approved mentor went through';
 END $$;
 
 RESET ROLE;
+
+DO $$
+DECLARE
+  v_status text;
+  v_mentor uuid;
+BEGIN
+  SELECT status, mentor_profile_id INTO v_status, v_mentor
+  FROM public.intake_applications WHERE id = (SELECT app_id FROM walk_nocap);
+  IF v_status IS DISTINCT FROM 'ACCEPTED' THEN
+    RAISE EXCEPTION 'FAILED step 9a: accept left the application at % instead of ACCEPTED', coalesce(v_status, 'nothing');
+  END IF;
+  IF v_mentor IS NOT NULL THEN
+    RAISE EXCEPTION 'FAILED step 9a: an unassigned admission picked up a mentor anyway';
+  END IF;
+  RAISE NOTICE 'PASS step 9a: the admission is recorded with no mentor, explicitly';
+END $$;
 
 -- 9b: a mentor who is not approved to train cannot hold seats, and their row stops counting.
 UPDATE public.mentor_profiles SET profile_status = 'PENDING_REVIEW'
