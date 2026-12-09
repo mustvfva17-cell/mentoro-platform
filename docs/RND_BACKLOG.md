@@ -1,3 +1,14 @@
+## 2026-12-09 - next: the same direction on the queue and التخصصات
+
+Plan agreed with him. The queue (applicationsList/applicantCard) takes the board's row anatomy -
+initial, name, university and specialty, status chip, then the one action that moves it - with
+the decision and the WhatsApp chase kept visually distinct. On the phone the specialty sections
+become one group at a time behind a sticky segmented control, the same way the new-accounts
+board shows one lane; the header loses its paragraph and the tabs collapse to a slim row. The
+specialty catalogue (specialtyCard) takes the same card shape and the same phone treatment.
+Harness cases 'queue' and 'catalogue' already cover both widths, so extend them rather than
+write new ones.
+
 ## 2026-12-09 - new accounts as a board of what is missing
 
 He picked the lanes direction for الحسابات الجديدة. The tab is now three lanes - card waiting on
