@@ -107,6 +107,9 @@ const STRINGS = {
     'admin.tabApplicants': 'المتقدمين · {n}', 'admin.applicantsTitle': 'المتقدمين',
     'admin.applicantsLede': 'كل من قدّم على التخصصات، بالترتيب. الأسبق تقديمًا يأتي أولًا، ويمكنك تحريك أي متقدم أو نقله إلى رقم محدد.',
     'admin.appPosition': 'الترتيب', 'admin.appSaveRank': 'حفظ الترتيب', 'admin.appRankSaved': 'تم حفظ الترتيب.',
+    'admin.appPlace': 'مكانه في القائمة: {n}', 'admin.appPlaceLabel': 'مكانه في القائمة',
+    'admin.appOrderLabel': 'رقم الطلب في السجل',
+    'admin.appOrderHint': 'الرقم ده ترتيب الطلب في سجل التخصص، وبيزيد لما طلبات قديمة تتقفل. مش مكانه في القائمة.',
     'admin.appAccept': 'قبول', 'admin.appDecline': 'رفض',
     'admin.appAcceptConfirm': 'قبول {name}؟ سيُسند إليه مقعد عند أول مدرب متاح، وإن كانت كل المقاعد ممتلئة ينتقل إلى قائمة الانتظار.',
     'admin.appDeclineConfirm': 'رفض {name}؟ سيُشطب من القائمة، ولو كان مقبولا يتحرر مقعده لمن بعده.',
@@ -335,6 +338,7 @@ const STRINGS = {
     'msg.rateLimit': 'طلبات كتير في وقت قصير. استنى شوية وحاول تاني.',
     'msg.notTrainee': 'الحساب غير مهيأ كحساب متدرب بعد. سجّل الخروج ثم الدخول مرة أخرى.',
     'msg.alreadyHasAccess': 'لديك وصول إلى هذا التخصص بالفعل.',
+    'msg.alreadyInQueue': 'عندك طلب للتخصص ده في القائمة بالفعل، مش محتاج تبعت تاني. تقدر تتابع حالته من صفحة التخصصات.',
     'msg.specialtyUnavailable': 'هذا التخصص غير متاح الآن. اختر تخصصًا آخر أو حاول لاحقًا.',
     'msg.profileIncomplete': 'أكمل اسمك وجامعتك وسنتك الدراسية.',
     'msg.profileNotSaved': 'أُنشئ حسابك، لكن بيانات الجامعة لم تُحفظ. أرسلها لفريق mentoro على واتساب.',
@@ -534,6 +538,9 @@ const STRINGS = {
     'admin.tabApplicants': 'Applicants · {n}', 'admin.applicantsTitle': 'Applicants',
     'admin.applicantsLede': 'Everyone who applied, in order. The earliest application comes first, and you can move anyone or put them at an exact position.',
     'admin.appPosition': 'Position', 'admin.appSaveRank': 'Save position', 'admin.appRankSaved': 'Position saved.',
+    'admin.appPlace': 'Place in line: {n}', 'admin.appPlaceLabel': 'Place in line',
+    'admin.appOrderLabel': 'Application number',
+    'admin.appOrderHint': 'The order this application took in the specialty log. It grows as older applications close, and it is not their place in line.',
     'admin.appAccept': 'Accept', 'admin.appDecline': 'Decline',
     'admin.appAcceptConfirm': 'Accept {name}? They take the first mentor seat that is free, and join the waiting list if every seat in that specialty is taken.',
     'admin.appDeclineConfirm': 'Decline {name}? They leave the list, and an accepted seat frees up for whoever is next.',
@@ -762,6 +769,7 @@ const STRINGS = {
     'msg.rateLimit': 'Too many requests in a short time. Wait a little and try again.',
     'msg.notTrainee': 'This account is not set up as a trainee yet. Sign out and sign in again.',
     'msg.alreadyHasAccess': 'You already have access to this specialty.',
+    'msg.alreadyInQueue': 'You already have an application for this specialty in the queue. You can follow its status on the specialties page.',
     'msg.specialtyUnavailable': 'This specialty is not available right now. Pick another or try later.',
     'msg.profileIncomplete': 'Complete your name, university and year of study.',
     'msg.profileNotSaved': 'Your account was created, but your university details were not saved. Send them to the mentoro team on WhatsApp.',
@@ -1036,6 +1044,9 @@ function friendlyError(error, fallbackKey) {
   if (/no published logbook/i.test(message)) return t('admin.noTemplate');
   if (/already been decided/i.test(message)) return t('admin.alreadyDecided');
   if (/already have access/i.test(message)) return t('msg.alreadyHasAccess');
+  // Applying twice: the queue already holds this one. Saying "request failed" leaves the
+  // trainee tapping again, because nothing on their screen shows the application that exists.
+  if (/live application for that specialty/i.test(message)) return t('msg.alreadyInQueue');
   if (/only an active trainee|active trainee session required/i.test(message)) return t('msg.notTrainee');
   if (/not available|no longer available/i.test(message)) return t('msg.specialtyUnavailable');
   if (/valid egyptian mobile number/i.test(message)) return t('field.phoneInvalid');
@@ -1631,7 +1642,12 @@ function latestAccess() {
   // A live queue row is a pending request even though no access row was written for it.
   (state.myApplications || []).forEach((row) => {
     if (!['UNDER_REVIEW', 'WAITING', 'OFFERED'].includes(row.status)) return;
-    if (!row.specialty_id || map.has(row.specialty_id)) return;
+    if (!row.specialty_id) return;
+    // The application the reviewer is holding is the truth, not the rejection that came before
+    // it. Only a live access row outranks it, so a rejected specialty cannot keep offering
+    // "request" for a specialty the trainee is already queued for.
+    const previous = map.get(row.specialty_id);
+    if (previous && ['REQUESTED', 'APPROVED'].includes(previous.status)) return;
     map.set(row.specialty_id, {
       id: row.id,
       specialty_id: row.specialty_id,
@@ -2831,6 +2847,19 @@ function specialtyHasFreeSeat(specialtyId) {
     && Number(row.free ?? (Number(row.seats || 0) - Number(row.taken || 0))) > 0);
 }
 
+// The place an applicant actually holds: the live applications for that specialty counted in
+// review order. The stored rank is the submission order and never goes down, so three declined
+// applications leave the next live one at four - which read as a queue position that was wrong.
+function livePlace(row) {
+  if (!['UNDER_REVIEW', 'WAITING', 'OFFERED'].includes(row.status)) return null;
+  const live = (state.applications || [])
+    .filter((other) => other.specialty_id && other.specialty_id === row.specialty_id
+      && ['UNDER_REVIEW', 'WAITING', 'OFFERED'].includes(other.status))
+    .sort((a, b) => (a.rank_position || 0) - (b.rank_position || 0));
+  const index = live.findIndex((other) => other.id === row.id);
+  return index >= 0 ? index + 1 : null;
+}
+
 function applicantControls(row) {
   const decided = row.status === 'ACCEPTED' || row.status === 'DECLINED';
   // Accepting never needs a doctor: with no approved mentor in the specialty the enrollment is
@@ -2840,11 +2869,12 @@ function applicantControls(row) {
   const hasMentorCapacity = (state.capacity || []).some((row_) => row_.specialty_id === row.specialty_id);
   const allFull = hasMentorCapacity && !specialtyHasFreeSeat(row.specialty_id);
   return `<div class="field" style="margin-top:12px">
-        <label class="label" for="rank-${esc(row.id)}">${esc(t('admin.appPosition'))}</label>
+        <label class="label" for="rank-${esc(row.id)}">${esc(t('admin.appOrderLabel'))}</label>
         <div class="row" style="gap:8px;align-items:center">
           <input class="input" id="rank-${esc(row.id)}" name="rank-${esc(row.id)}" type="number" inputmode="numeric" min="1" step="1" value="${esc(String(row.rank_position || 1))}" style="max-width:110px">
           <button class="btn btn-sm" type="button" data-app-rank="${esc(row.id)}">${esc(t('admin.appSaveRank'))}</button>
         </div>
+        <p class="hint">${esc(t('admin.appOrderHint'))}</p>
       </div>
       ${decided ? '' : `<div class="req-actions">
         ${allFull ? `<p class="sub" style="margin:0 0 10px;grid-column:1/-1">${esc(t('admin.appAllFull'))}</p>` : ''}
@@ -2862,7 +2892,8 @@ const setApplicantHash = (id) => writeHash(id ? applicantHref(id) : routeHash(['
 
 function applicantCard(row) {
   const state_ = APPLICANT_STATE[row.status] || APPLICANT_STATE.UNDER_REVIEW;
-  const waiting = row.waiting_position ? `<p class="sub">${esc(t('admin.appWaiting', { n: num(row.waiting_position) }))}</p>` : '';
+  const place = livePlace(row);
+  const waiting = place ? `<p class="sub">${esc(t('admin.appPlace', { n: num(place) }))}</p>` : '';
   const offer = row.status === 'OFFERED' && row.offer_expires_at
     ? `<p class="sub">${esc(t('admin.appOfferUntil', { when: applicantWhen(row.offer_expires_at) }))}</p>` : '';
   // The assigned doctor is no longer shown: the doctor surfaces are out of the interface.
@@ -2908,7 +2939,8 @@ function applicantProfile(row) {
   ].join('');
   const application = [
     line(t('admin.appSubmittedLabel'), applicantWhen(row.submitted_at)),
-    line(t('admin.appPosition'), String(row.rank_position || '')),
+    livePlace(row) ? line(t('admin.appPlaceLabel'), String(livePlace(row))) : '',
+    line(t('admin.appOrderLabel'), String(row.rank_position || '')),
     line(t('admin.appStatusLabel'), t(state_[1])),
     row.waiting_position ? line(t('admin.appWaitingLabel'), String(row.waiting_position)) : '',
     row.offer_expires_at ? line(t('admin.appOfferLabel'), applicantWhen(row.offer_expires_at)) : ''
