@@ -508,3 +508,47 @@ button.thumb { cursor: pointer; border-style: solid; }
   .lanes-bar { align-items: stretch; }
   .lanes-search { flex: 1 1 100%; }
 }
+
+/* The decision lane shows the card itself: a real thumbnail at ~76px, fetched into a blob and
+   cached per row, with the full-screen view on tap. Nothing else in the board carries an image. */
+.thumb-shot { grid-column: 1 / -1; width: 100%; padding: 0; border: 1px solid var(--line-strong); border-radius: 10px; background: #F1EFEA; overflow: hidden; cursor: zoom-in; display: grid; place-items: center; min-height: 56px; }
+.thumb-shot img { display: block; width: 100%; height: 76px; object-fit: cover; }
+.thumb-load { color: var(--muted); font-size: var(--fs-1); padding: 16px 8px; }
+.thumb.none { border-style: dashed; border-width: 2px; color: var(--muted); }
+/* The reminder is a chase, not a decision: outline, WhatsApp mark, never the solid slot. */
+.sbtn.wa { display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: #1C6B44; border-color: #BBD7C6; background: var(--surface); }
+.sbtn.wa .wa-glyph { width: 16px; height: 16px; fill: currentColor; }
+.shot-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(16, 30, 54, .82); display: grid; place-items: center; padding: 20px; cursor: zoom-out; }
+.shot-overlay img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .6); }
+
+/* --- The phone board --------------------------------------------------------
+   A phone cannot hold three lanes: they stack, and reaching the chase lane means
+   scrolling past every decision. So the phone shows one lane at a time behind the
+   chips, and the header gives up its paragraph and its big tab pills so the first
+   account is on screen without scrolling. Desktop keeps the whole board. */
+@media (max-width: 900px) {
+  .screen-cards .eyebrow { margin-bottom: 2px; }
+  .screen-cards h1.page { font-size: 21px; margin-bottom: 2px; }
+  .screen-cards .lede { display: none; }
+  .screen-cards .admin-links { display: none; }
+  .screen-cards .tabs { display: flex; gap: 4px; overflow-x: auto; margin: 8px 0 6px; padding: 3px; border-radius: 14px; scrollbar-width: none; }
+  .screen-cards .tabs::-webkit-scrollbar { display: none; }
+  .screen-cards .tab { flex: 0 0 auto; min-height: 32px; padding: 0 12px; font-size: var(--fs-2); white-space: nowrap; }
+  .screen-cards .lanes-counts { font-size: var(--fs-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 4px 0 0; }
+  .screen-cards .lanes-bar { position: sticky; top: 0; z-index: 6; background: var(--paper); display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 6px 0 8px; margin: 4px 0 8px; }
+  .screen-cards .lanes-search input { min-height: 36px; font-size: var(--fs-3); }
+  .screen-cards .lanes-chips { display: grid; grid-auto-flow: column; gap: 4px; }
+  .screen-cards .lanes-chips .chip { justify-content: center; padding: 7px 6px; font-size: var(--fs-1); }
+  .screen-cards .lanes { display: block; }
+  .screen-cards .lanes .lane[hidden] { display: none; }
+  .screen-cards .lane { padding: 8px; border-radius: 16px; }
+  .screen-cards .lhead { padding: 0 2px 6px; }
+  .screen-cards .item { grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 8px; margin-bottom: 6px; }
+  .screen-cards .av { width: 28px; height: 28px; font-size: var(--fs-2); }
+  .screen-cards .nm { font-size: var(--fs-3); }
+  .screen-cards .meta { font-size: var(--fs-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .screen-cards .thumb-shot { min-height: 44px; }
+  .screen-cards .thumb-shot img { height: 56px; }
+  .screen-cards .thumb { min-height: 30px; }
+  .screen-cards .sbtn { min-height: 34px; font-size: var(--fs-1); }
+}

@@ -343,11 +343,12 @@ const STRINGS = {
     'pick.title': 'اختر التخصص لإرسال طلبك', 'pick.lede': 'وصلت بطاقتك. اختر التخصص الذي تريد البدء به حتى يصل طلبك إلى فريق المراجعة.',
     'pick.choose': 'اختر التخصص', 'pick.send': 'أرسل الطلب', 'pick.none': 'اختر التخصص أولًا.',
     'admin.cardsCounts': '{a} حسابًا بانتظار البطاقة، و{b} بطاقة تنتظر قرارك، و{c} حسابًا بياناته ناقصة.',
+    'admin.cardsCountsShort': '{b} بطاقة تنتظر قرارك · {a} بانتظار البطاقة · {c} ناقص',
     'admin.laneAll': 'الكل', 'admin.laneNoCard': 'بانتظار البطاقة', 'admin.laneCard': 'بطاقة تنتظر قرارك', 'admin.laneIncomplete': 'بيانات ناقصة',
     'admin.laneEmpty': 'مفيش حساب هنا دلوقتي.',
     'admin.cardSearch': 'ابحث بالاسم أو البريد أو الرقم', 'admin.cardSearchNone': 'مفيش حساب مطابق للبحث.',
     'admin.remindCard': 'تذكير بالبطاقة', 'admin.noPhone': 'مفيش رقم متسجل',
-    'admin.cardThumb': 'بطاقة جامعية · اضغط للتكبير',
+    'admin.cardThumb': 'بطاقة جامعية', 'admin.cardNotUploaded': 'لم تُرفع البطاقة',
     'admin.missingUniversity': 'الجامعة ناقصة', 'admin.missingYear': 'السنة ناقصة',
     'admin.laneIncompleteHint': 'أي حساب ينقصه حقل مطلوب يظهر هنا.',
     'admin.waCardNudge': 'أهلًا، معاك فريق mentoro. حسابك على المنصة مستني المراجعة، وناقصه بس صورة بطاقة الجامعة أو إيصال القيد. ارفعها من صفحة حسابك، وأول ما نراجعها يتفتح لك لوجبوك تخصصك.',
@@ -757,11 +758,12 @@ const STRINGS = {
     'pick.title': 'Pick a specialty to send your request', 'pick.lede': 'Your card is in. Choose the specialty you want to start with so your request reaches the review team.',
     'pick.choose': 'Choose a specialty', 'pick.send': 'Send request', 'pick.none': 'Choose a specialty first.',
     'admin.cardsCounts': '{a} accounts waiting on a card, {b} cards waiting on your decision, {c} accounts with a required field empty.',
+    'admin.cardsCountsShort': '{b} waiting on you · {a} waiting on a card · {c} incomplete',
     'admin.laneAll': 'All', 'admin.laneNoCard': 'Waiting on a card', 'admin.laneCard': 'Card waiting on you', 'admin.laneIncomplete': 'Incomplete',
     'admin.laneEmpty': 'No account here right now.',
     'admin.cardSearch': 'Search by name, email or phone', 'admin.cardSearchNone': 'No account matches that search.',
     'admin.remindCard': 'Remind about the card', 'admin.noPhone': 'No phone on file',
-    'admin.cardThumb': 'University card · tap to enlarge',
+    'admin.cardThumb': 'University card', 'admin.cardNotUploaded': 'Card not uploaded',
     'admin.missingUniversity': 'University missing', 'admin.missingYear': 'Year missing',
     'admin.laneIncompleteHint': 'Any account missing a required field shows here.',
     'admin.waCardNudge': 'Hello, this is the mentoro team. Your account is waiting for review and the only thing missing is a photo of your university card or enrolment receipt. Upload it from your account page and your specialty logbook opens as soon as we review it.',
@@ -865,6 +867,8 @@ const state = {
   trainings: [],
   queue: [],
   documents: [],
+  // Blob URLs for the card thumbnails already fetched this page life, keyed by trainee.
+  cardThumbs: {},
   adminTab: 'queue',
   adminPermissions: null,
   admins: null,
@@ -1019,9 +1023,9 @@ function friendlyError(error, fallbackKey) {
   return t(fallbackKey);
 }
 
-function shell(body, { tabbar = null } = {}) {
+function shell(body, { tabbar = null, screen = null } = {}) {
   app.innerHTML = `
-    <div class="shell${tabbar ? ' shell--nav' : ''}">
+    <div class="shell${tabbar ? ' shell--nav' : ''}${screen ? ` screen-${screen}` : ''}">
       <header class="topbar">
         <div class="topbar-in">
           <a class="brand" href="./" aria-label="mentoro"><img src="/mentoro_lockup.png" alt="mentoro"></a>
@@ -1552,6 +1556,9 @@ const specialtyName = (item) => (state.lang === 'en'
 
 // Icons are drawn, not glyphs: at 24px a text character reads as a smudge.
 const ICON = {
+  // WhatsApp's own mark, drawn rather than fetched: the reminder leaves the product for the
+  // admin's own phone, so it has to read as WhatsApp at a glance and not as another decision.
+  whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true" class="wa-glyph"><path d="M12.04 3.2a8.7 8.7 0 0 0-7.4 13.3L3.5 20.8l4.4-1.1a8.7 8.7 0 1 0 4.14-16.5Zm0 1.9a6.8 6.8 0 0 1 0 13.6 6.7 6.7 0 0 1-3.4-.9l-.3-.2-2.5.6.6-2.4-.2-.3a6.8 6.8 0 0 1 5.8-10.4Zm-2.7 3.1c-.2 0-.5.1-.7.4-.3.3-.8.8-.8 1.8s.8 2 .9 2.2c.1.2 1.5 2.4 3.7 3.3 1.8.7 2.2.6 2.6.5.4 0 1.3-.5 1.4-1 .2-.6.2-1 .1-1.1 0-.1-.2-.2-.4-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.4.1a6.6 6.6 0 0 1-2-1.2 7.4 7.4 0 0 1-1.3-1.7c-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.3 0-.4l-.6-1.5c-.2-.4-.3-.4-.5-.4h-.4Z"/></svg>',
   home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.5l8.5 7.1"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5.2h4V20"/></svg>',
   admin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8"/><path d="M8 12.5h8"/><path d="M8 16.5h5"/></svg>',
   logbooks: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5H18a1.5 1.5 0 0 1 1.5 1.5v15H6.5A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 3.5Z"/><path d="M8.5 3.5v16"/><path d="M12 8h4.5"/><path d="M12 11.5h4.5"/></svg>',
@@ -3139,7 +3146,7 @@ async function renderAdmin() {
       <h1 class="page">${esc(t('admin.title'))}</h1>
       <div class="empty" style="margin-top:16px"><p class="empty-title">${esc(t('admin.adminsNoArea'))}</p></div>
       ${noticeMarkup()}
-    `, { tabbar: tabbar('admin') });
+    `, { tabbar: tabbar('admin'), screen: activeTab });
     bindCommon();
     return;
   }
@@ -3181,7 +3188,7 @@ async function renderAdmin() {
             action: `<button class="btn btn-ghost btn-sm" type="button" data-tab="queue">${esc(t('empty.traineesAction'))}</button>`
           })}
     ${noticeMarkup()}
-  `, { tabbar: tabbar('admin') });
+  `, { tabbar: tabbar('admin'), screen: activeTab });
 
   bindCommon();
   bindAdminEvents();
@@ -3445,7 +3452,7 @@ async function previewVerificationImage(objectPath, button) {
   button.disabled = true;
   try {
     if (demo) {
-      holder.innerHTML = `<img class="doc-image" src="/mentoro_lockup.png" alt="${esc(t('admin.appDocUniversityId'))}"><p class="hint">${esc(t('admin.appDemoImage'))}</p>`;
+      holder.innerHTML = `<img class="doc-image" src="/demo-university-card.svg" alt="${esc(t('admin.appDocUniversityId'))}"><p class="hint">${esc(t('admin.appDemoImage'))}</p>`;
       return;
     }
     const { data, error } = await supabase.storage.from('trainee-verification').createSignedUrl(objectPath, 60);
@@ -3507,13 +3514,19 @@ function cardLaneOf(item) {
   return 'nocards';
 }
 
+// The phone shows one lane at a time behind the chips; the desktop keeps the whole board.
+function isPhoneBoard() {
+  return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+}
+
 function cardsList() {
   const cards = state.cards || [];
   if (!cards.length) return emptyState({ icon: ICON.inbox, title: t('empty.cardsTitle'), hint: t('empty.cardsHint') });
   const lanes = { nocards: [], card: [], incomplete: [] };
   cards.forEach((item) => lanes[cardLaneOf(item)].push(item));
-  const counts = t('admin.cardsCounts', { a: num(lanes.nocards.length), b: num(lanes.card.length), c: num(lanes.incomplete.length) });
-  const active = state.cardLane || 'all';
+  const counts = t(isPhoneBoard() ? 'admin.cardsCountsShort' : 'admin.cardsCounts', { a: num(lanes.nocards.length), b: num(lanes.card.length), c: num(lanes.incomplete.length) });
+  const phone = isPhoneBoard();
+  const active = phone ? (state.cardLane && state.cardLane !== 'all' ? state.cardLane : 'card') : (state.cardLane || 'all');
 
   // One account, one compact row: who it is, what is missing, and the one action that moves it.
   const item = (entry) => {
@@ -3529,16 +3542,23 @@ function cardsList() {
       // The reminder is a link out to WhatsApp on the admin's own phone: nothing is sent from
       // here, and an account with no number gets a plain note instead of a dead button.
       return link
-        ? `<a class="sbtn ghost" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(t('admin.remindCard'))}</a>`
+        ? `<a class="sbtn wa" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${ICON.whatsapp}<span>${esc(t('admin.remindCard'))}</span></a>`
         : `<span class="quiet">${esc(t('admin.noPhone'))}</span>`;
     };
     let thumb = '';
     let acts = '';
     if (lane === 'card') {
       const doc = (entry.documents || []).find((row) => row.status === 'PENDING');
+      // The picture is the point of this lane, so the row carries a real thumbnail. The signed
+      // URL is never written to the DOM: it is fetched into a blob and cached per row for the
+      // life of the page, and the tap opens that blob full screen.
       thumb = doc && doc.object_path
-        ? `<button class="thumb" type="button" data-view-doc="${esc(doc.object_path)}">${esc(t('admin.cardThumb'))}</button>`
-        : `<span class="thumb">${esc(t('admin.cardThumb'))}</span>`;
+        ? `<button class="thumb-shot" type="button" data-card-thumb="${esc(entry.trainee_profile_id)}" data-doc-path="${esc(doc.object_path)}" aria-label="${esc(t('admin.cardThumb'))}">
+            ${state.cardThumbs && state.cardThumbs[entry.trainee_profile_id]
+              ? `<img src="${esc(state.cardThumbs[entry.trainee_profile_id])}" alt="${esc(t('admin.cardThumb'))}">`
+              : `<span class="thumb-load">${esc(t('admin.cardThumb'))}</span>`}
+          </button>`
+        : `<span class="thumb">${esc(t('admin.cardNotUploaded'))}</span>`;
       const awaiting = ['PENDING_VERIFICATION', 'REJECTED'].includes(profile.account_status);
       if (doc && awaiting && can('APPROVE_REQUESTS')) {
         acts = `<button class="sbtn pri" type="button" data-review-doc="${esc(doc.id)}" data-trainee="${esc(entry.trainee_profile_id)}" data-decision="APPROVE">${esc(t('admin.docApprove'))}</button>
@@ -3551,7 +3571,7 @@ function cardsList() {
       thumb = `<span class="thumb none">${esc(missing.join(' · '))}</span>`;
       acts = remind();
     } else {
-      thumb = `<span class="thumb none">${esc(t('admin.cardNone'))}</span>`;
+      thumb = `<span class="thumb none">${esc(t('admin.cardNotUploaded'))}</span>`;
       acts = remind();
     }
     return `<article class="item" data-card-row="${esc(entry.trainee_profile_id)}" tabindex="-1" data-search="${esc(search)}">
@@ -3573,18 +3593,70 @@ function cardsList() {
     <div class="lanes-bar">
       <label class="lanes-search"><input type="search" data-card-search value="${esc(state.cardSearch || '')}" placeholder="${esc(t('admin.cardSearch'))}" aria-label="${esc(t('admin.cardSearch'))}"></label>
       <div class="lanes-chips">
-        ${chip('all', t('admin.laneAll'), cards.length)}
+        ${phone ? '' : chip('all', t('admin.laneAll'), cards.length)}
         ${chip('card', t('admin.laneCard'), lanes.card.length)}
         ${chip('nocards', t('admin.laneNoCard'), lanes.nocards.length)}
-        ${chip('incomplete', t('admin.laneIncomplete'), lanes.incomplete.length)}
+        ${lanes.incomplete.length ? chip('incomplete', t('admin.laneIncomplete'), lanes.incomplete.length) : ''}
       </div>
     </div>
-    <div class="lanes" data-lanes>
+    <div class="lanes" data-lanes data-view="${esc(active)}">
       ${laneMarkup('card', t('admin.laneCard'))}
       ${laneMarkup('nocards', t('admin.laneNoCard'))}
-      ${laneMarkup('incomplete', t('admin.laneIncomplete'), t('admin.laneIncompleteHint'))}
+      ${lanes.incomplete.length ? laneMarkup('incomplete', t('admin.laneIncomplete'), t('admin.laneIncompleteHint')) : ''}
       <p class="quiet lanes-none" data-card-none hidden>${esc(t('admin.cardSearchNone'))}</p>
     </div>`;
+}
+
+// One card thumbnail: a 60-second signed URL, fetched straight into a blob, so the link never
+// lands in the DOM, in state or in a log. The blob is cached for the life of the page, and the
+// same blob is what the full-screen view shows.
+async function loadCardThumb(button) {
+  const id = button.dataset.cardThumb;
+  const path = button.dataset.docPath;
+  if (!id || !path) return;
+  try {
+    if (demo) {
+      // The demo thumbnail is a plain sample document, not the wordmark: a card-shaped picture is
+      // what the reviewer is meant to read at a glance, and branding there reads as a bug.
+      button.innerHTML = `<img src="/demo-university-card.svg" alt="${esc(t('admin.cardThumb'))}">`;
+      return;
+    }
+    const { data, error } = await supabase.storage.from('trainee-verification').createSignedUrl(path, 60);
+    if (error) throw error;
+    const response = await fetch(data.signedUrl);
+    if (!response.ok) throw new Error('image');
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    state.cardThumbs[id] = url;
+    button.innerHTML = '';
+    const img = document.createElement('img');
+    img.alt = t('admin.cardThumb');
+    img.src = url;
+    button.appendChild(img);
+    button.onclick = () => openCardShot(url);
+  } catch (error) {
+    // A thumbnail that cannot load is not a decision: the row keeps working without it.
+    console.error('card thumbnail failed', error);
+    button.innerHTML = `<span class="thumb-load">${esc(t('admin.cardThumb'))}</span>`;
+  }
+}
+
+// Tap the thumbnail and the card fills the screen, from the blob already in memory.
+function openCardShot(url) {
+  if (!url) return;
+  const overlay = document.createElement('div');
+  overlay.className = 'shot-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = t('admin.cardThumb');
+  overlay.appendChild(img);
+  const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (event) => { if (event.key === 'Escape') close(); };
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(overlay);
 }
 
 // Search and lane filters work on the rendered rows, so the page never re-renders under the
@@ -3597,7 +3669,11 @@ function bindCardBoard() {
   const none = board.querySelector('[data-card-none]');
   const apply = () => {
     const query = (state.cardSearch || '').trim().toLowerCase();
-    const laneFilter = state.cardLane || 'all';
+    const phone = isPhoneBoard();
+    const laneFilter = phone
+      ? (state.cardLane && state.cardLane !== 'all' ? state.cardLane : 'card')
+      : (state.cardLane || 'all');
+    board.dataset.view = laneFilter;
     let shown = 0;
     board.querySelectorAll('.lane').forEach((lane) => {
       const key = lane.dataset.lane;
@@ -3614,6 +3690,19 @@ function bindCardBoard() {
     if (none) none.hidden = shown > 0;
     chips.forEach((chip) => chip.classList.toggle('is-active', chip.dataset.cardLane === laneFilter));
   };
+  // Decision-lane rows only, and only the ones on screen: one short-lived URL per row, fetched
+  // into a blob and kept for the life of the page. Nothing wider, nothing cached across pages.
+  document.querySelectorAll('[data-card-thumb]').forEach((button) => {
+    const id = button.dataset.cardThumb;
+    const path = button.dataset.docPath;
+    if (!path) return;
+    if (state.cardThumbs && state.cardThumbs[id]) {
+      button.addEventListener('click', () => openCardShot(state.cardThumbs[id]));
+      return;
+    }
+    button.addEventListener('click', () => loadCardThumb(button));
+    loadCardThumb(button);
+  });
   input?.addEventListener('input', () => { state.cardSearch = input.value; apply(); });
   chips.forEach((chip) => chip.addEventListener('click', () => {
     state.cardLane = chip.dataset.cardLane;
