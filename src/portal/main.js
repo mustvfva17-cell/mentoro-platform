@@ -2841,8 +2841,15 @@ function applicantsList() {
     setApplicantHash(null);
     notice(t('admin.appNotFound'), 'error');
   }
+  // A declined application has left the queue: the database already stops returning it, and
+  // this filter keeps a stale payload or a demo row from putting it back on screen. The row
+  // stays in the database with its decision and its timestamp, and out of every count below.
+  const live = rows.filter((row) => row.status !== 'DECLINED');
+  if (!live.length) {
+    return emptyState({ icon: ICON.inbox, title: t('admin.appEmptyTitle'), hint: t('admin.appEmptyHint') });
+  }
   const bySpecialty = new Map();
-  rows.forEach((row) => {
+  live.forEach((row) => {
     const key = row.specialty_id || row.specialty_slug || '';
     if (!bySpecialty.has(key)) bySpecialty.set(key, []);
     bySpecialty.get(key).push(row);
@@ -2851,7 +2858,17 @@ function applicantsList() {
   // cards. The header carries the count, and the waiting number when there is one, which is
   // what tells him at a glance where the work is. Which sections are open lives in state, so
   // accepting someone does not fold the section he was working in.
-  const groups = [...bySpecialty.entries()].map(([key, list]) => {
+  // The specialty with the most live applicants sits at the top, because that is where the
+  // work is. Ties break on the specialty name in the interface language, then on the id, so
+  // the order never depends on the order the query happened to return.
+  const collate = new Intl.Collator(state.lang === 'ar' ? 'ar-EG' : 'en-GB');
+  const sections = [...bySpecialty.entries()].sort((a, b) => {
+    if (b[1].length !== a[1].length) return b[1].length - a[1].length;
+    const byName = collate.compare(applicantSpecialty(a[1][0]), applicantSpecialty(b[1][0]));
+    if (byName) return byName;
+    return String(a[0]).localeCompare(String(b[0]));
+  });
+  const groups = sections.map(([key, list]) => {
     const ordered = list.slice().sort((a, b) => (a.rank_position || 0) - (b.rank_position || 0));
     const open = state.openApplicants.has(key);
     const waiting = list.filter((row) => row.status === 'WAITING' || row.status === 'OFFERED').length;
@@ -4356,16 +4373,20 @@ async function loadAdminData() {
     const hoursAgo = (n) => new Date(Date.now() - n * 3600e3).toISOString();
     // 70 rows across five specialties, the shape the live queue has: a couple of accepted
     // seats, one live offer, a waiting tail, and the rest under review.
+    // The fixture order is deliberately not the sorted order: the queue sorts by live applicant
+    // count, so a page that renders the fixture order fails the harness.
     const demoSpecs = [
       ortho2,
       oph,
-      { id: 'demo-gs', slug: 'gs', name_ar: 'الجراحة العامة', name_en: 'General Surgery' },
       { id: 'demo-obgyn', slug: 'obgyn', name_ar: 'النساء والتوليد', name_en: 'Obstetrics & Gynecology' },
+      { id: 'demo-gs', slug: 'gs', name_ar: 'الجراحة العامة', name_en: 'General Surgery' },
       { id: 'demo-cardio', slug: 'cardio', name_ar: 'القلب والأوعية', name_en: 'Cardiology' }
     ];
     const demoFirst = ['ياسمين', 'كريم', 'نورهان', 'عمر', 'سلمى', 'أحمد', 'مريم', 'حسام', 'دينا', 'طارق', 'هبة', 'مصطفى', 'رنا', 'خالد', 'آية', 'شريف', 'ندى', 'بلال', 'سارة', 'محمود'];
     const demoLast = ['محمود', 'السيد', 'علي', 'حسن', 'فؤاد', 'فتحي', 'إبراهيم', 'عبد الله', 'سالم', 'منصور'];
-    const demoCounts = [22, 16, 14, 11, 7];
+    // Two specialties tie at 14 so the tie-break is exercised: General Surgery comes before
+    // Obstetrics & Gynecology by name in both languages, and it sits after it in the fixture.
+    const demoCounts = [16, 22, 14, 14, 7];
     const demoUnis = ['طب المنصورة', 'طب القاهرة', 'طب طنطا', 'طب عين شمس', 'طب الإسكندرية'];
     const demoRows = [];
     demoSpecs.forEach((spec, si) => {
@@ -4381,6 +4402,12 @@ async function loadAdminData() {
             university_name: demoUnis[(si + i) % demoUnis.length]
           }));
       }
+    });
+    // Two declined applications, still in the payload the way an older server response would
+    // carry them: the queue must not show them, and no count may include them.
+    ['ريهام فؤاد', 'وليد سمير'].forEach((name, i) => {
+      demoRows.push(applicant(`demo-declined-${i + 1}`, name, `declined${i + 1}@example.com`,
+        `0100000000${i}`, 'DECLINED', demoCounts[0] + i + 1, demoSpecs[0], hoursAgo(30 + i)));
     });
     state.applications = demoRows;
     state.capacity = [
