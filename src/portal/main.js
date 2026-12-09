@@ -3122,7 +3122,7 @@ async function renderAdmin() {
   const queue = trainees.filter((entry) => entry.pending.length).sort((a, b) => String(pendingSince(a)).localeCompare(String(pendingSince(b))));
   const approved = trainees.filter((entry) => entry.approved.length).sort((a, b) => String(b.lastDecided || '').localeCompare(String(a.lastDecided || '')));
   const list = state.adminTab === 'queue' ? queue : approved;
-  const cardCount = (state.cards || []).length;
+  const cardCount = waitingCards().length;
   // Which screens this administrator may open at all. The database refuses the actions either
   // way; this only stops the page from offering a door that opens onto nothing.
   const allowedTabs = [
@@ -3519,8 +3519,14 @@ function isPhoneBoard() {
   return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
 }
 
+// One rule for the whole board and its tab counter: an account that is not waiting on a
+// decision is not on it. The board and the number can never disagree.
+function waitingCards() {
+  return (state.cards || []).filter((item) => ['PENDING_VERIFICATION', 'REJECTED'].includes((item.profiles || {}).account_status));
+}
+
 function cardsList() {
-  const cards = state.cards || [];
+  const cards = waitingCards();
   if (!cards.length) return emptyState({ icon: ICON.inbox, title: t('empty.cardsTitle'), hint: t('empty.cardsHint') });
   const lanes = { nocards: [], card: [], incomplete: [] };
   cards.forEach((item) => lanes[cardLaneOf(item)].push(item));
@@ -3610,10 +3616,11 @@ function cardsList() {
 // One card thumbnail: a 60-second signed URL, fetched straight into a blob, so the link never
 // lands in the DOM, in state or in a log. The blob is cached for the life of the page, and the
 // same blob is what the full-screen view shows.
-async function loadCardThumb(button) {
+async function loadCardThumb(button, attempt = 0) {
   const id = button.dataset.cardThumb;
   const path = button.dataset.docPath;
   if (!id || !path) return;
+  if (state.cardThumbs && state.cardThumbs[id]) return;
   try {
     if (demo) {
       // The demo thumbnail is a plain sample document, not the wordmark: a card-shaped picture is
@@ -3635,7 +3642,12 @@ async function loadCardThumb(button) {
     button.appendChild(img);
     button.onclick = () => openCardShot(url);
   } catch (error) {
-    // A thumbnail that cannot load is not a decision: the row keeps working without it.
+    // One quiet retry: a burst of storage reads fails now and then, and a row that keeps its
+    // decision but loses its picture reads as a missing card.
+    if (attempt < 1) {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      return loadCardThumb(button, attempt + 1);
+    }
     console.error('card thumbnail failed', error);
     button.innerHTML = `<span class="thumb-load">${esc(t('admin.cardThumb'))}</span>`;
   }
@@ -3692,17 +3704,43 @@ function bindCardBoard() {
   };
   // Decision-lane rows only, and only the ones on screen: one short-lived URL per row, fetched
   // into a blob and kept for the life of the page. Nothing wider, nothing cached across pages.
-  document.querySelectorAll('[data-card-thumb]').forEach((button) => {
+  const thumbs = [...document.querySelectorAll('[data-card-thumb]')];
+  thumbs.forEach((button) => {
     const id = button.dataset.cardThumb;
-    const path = button.dataset.docPath;
-    if (!path) return;
     if (state.cardThumbs && state.cardThumbs[id]) {
+      button.innerHTML = `<img src="${esc(state.cardThumbs[id])}" alt="${esc(t('admin.cardThumb'))}">`;
       button.addEventListener('click', () => openCardShot(state.cardThumbs[id]));
-      return;
+    } else {
+      button.addEventListener('click', () => loadCardThumb(button));
     }
-    button.addEventListener('click', () => loadCardThumb(button));
-    loadCardThumb(button);
   });
+  // Load a thumbnail when its row comes near the screen, three at a time. Firing one signed URL
+  // and one fetch for every row at once is what left most of a long lane with empty boxes.
+  const pending = thumbs.filter((button) => !(state.cardThumbs && state.cardThumbs[button.dataset.cardThumb]));
+  const queue = [];
+  let running = 0;
+  const pump = () => {
+    while (running < 3 && queue.length) {
+      const button = queue.shift();
+      running += 1;
+      loadCardThumb(button).finally(() => { running -= 1; pump(); });
+    }
+  };
+  const observer = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        queue.push(entry.target);
+        pump();
+      });
+    }, { rootMargin: '200px' })
+    : null;
+  pending.forEach((button) => {
+    if (observer) observer.observe(button);
+    else queue.push(button);
+  });
+  if (!observer) pump();
   input?.addEventListener('input', () => { state.cardSearch = input.value; apply(); });
   chips.forEach((chip) => chip.addEventListener('click', () => {
     state.cardLane = chip.dataset.cardLane;
@@ -4707,7 +4745,10 @@ async function loadAdminData() {
       card('demo-w2', 'هبة سامي', 'heba@example.com', { university_name: 'طب عين شمس', year_of_study: 3, contact_phone: '01000000001' }, []),
       card('demo-w4', 'نور الهدى فتحي', 'nour@example.com', { university_name: 'طب طنطا', year_of_study: 7, contact_phone: '01200000002' }, []),
       card('demo-w5', 'منة الله رأفت', 'menna@example.com', { university_name: 'طب الإسكندرية', year_of_study: 4, contact_phone: '' }, []),
-      card('demo-w6', 'كريم عبد الله', 'karim@example.com', { university_name: null, year_of_study: null, contact_phone: '01500000003' }, [])
+      card('demo-w6', 'كريم عبد الله', 'karim@example.com', { university_name: null, year_of_study: null, contact_phone: '01500000003' }, []),
+      // Already approved, with an old document row still saying PENDING: production had five of
+      // these sitting in the decision lane, so the fixture keeps one to prove the board drops it.
+      { trainee_profile_id: 'demo-w7', hasRequest: false, trainee_profiles: { university_name: 'طب عين شمس', year_of_study: 4, contact_phone: '01000000007' }, profiles: { full_name: 'سلمى عبد العال', email: 'salma@example.com', account_status: 'VERIFIED' }, documents: pendingDoc('demo-w7') }
     ];
     // Four trainees, seven access rows: the list has to read as four people, and one of them
     // (محمد) holds two pending specialties so the profile screen has something real to show.
@@ -4872,13 +4913,19 @@ async function loadAdminData() {
     if (cardTrainees.error || cardProfiles.error) state.adminError = t('admin.loadFailed');
     const traineeByProfile = Object.fromEntries((cardTrainees.data || []).map((row) => [row.profile_id, row]));
     const profileById = Object.fromEntries((cardProfiles.data || []).map((row) => [row.id, row]));
-    state.cards = cardIds.map((id) => ({
-      trainee_profile_id: id,
-      trainee_profiles: traineeByProfile[id] || null,
-      profiles: profileById[id] || null,
-      hasRequest: ids.includes(id),
-      documents: (pendingDocs || []).filter((doc) => doc.trainee_profile_id === id)
-    }));
+    // A card is only a decision while the account is still waiting for one. Production had five
+    // accounts already VERIFIED whose old document row still said PENDING, and they sat in the
+    // decision lane forever; the lane now reads the account status, not the document alone.
+    const WAITING = ['PENDING_VERIFICATION', 'REJECTED'];
+    state.cards = cardIds
+      .filter((id) => WAITING.includes((profileById[id] || {}).account_status))
+      .map((id) => ({
+        trainee_profile_id: id,
+        trainee_profiles: traineeByProfile[id] || null,
+        profiles: profileById[id] || null,
+        hasRequest: ids.includes(id),
+        documents: (pendingDocs || []).filter((doc) => doc.trainee_profile_id === id && doc.status === 'PENDING')
+      }));
   }
   // An account waiting for review belongs in this list from the moment it signs up, not only
   // once its card lands. The account that never uploaded a card is the one that needs the nudge,
