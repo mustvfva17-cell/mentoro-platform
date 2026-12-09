@@ -24,6 +24,22 @@ const STRINGS = {
   ar: {
     'nav.home': 'الرئيسية', 'nav.logbooks': 'اللوجبوك', 'nav.specialties': 'التخصصات',
     'nav.admin': 'الإدارة', 'nav.account': 'حسابي', 'nav.lang': 'English',
+    'nav.portfolio': 'ملفي التدريبي',
+    'portfolio.title': 'ملفي التدريبي',
+    'portfolio.lede': 'كل تخصص تدربت فيه في صفحة واحدة: الجلسات والحالات والإجراءات، وتقدم خريطة المنهج، وآخر نشاط محفوظ.',
+    'portfolio.print': 'طباعة أو حفظ PDF',
+    'portfolio.totalSpecialties': 'تخصصات', 'portfolio.totalSessions': 'جلسات',
+    'portfolio.totalCases': 'حالات', 'portfolio.totalProcedures': 'إجراءات',
+    'portfolio.totalEmergency': 'طوارئ',
+    'portfolio.emptyTitle': 'لا يوجد تدريب بعد',
+    'portfolio.emptyHint': 'بعد الموافقة على تخصص يظهر سجلك هنا: الجلسات والحالات والإجراءات وتقدم المنهج.',
+    'portfolio.emptyCard': 'لا توجد مدخلات محفوظة في هذا التخصص بعد.',
+    'portfolio.lastActivity': 'آخر نشاط: {when}',
+    'portfolio.noActivity': 'لم يُحفظ أي نشاط بعد',
+    'portfolio.statusActive': 'جارٍ', 'portfolio.statusCompleted': 'مكتمل',
+    'portfolio.statusCancelled': 'ملغى', 'portfolio.statusOther': 'قيد المراجعة',
+    'portfolio.roadmap': 'خريطة المنهج: {done} من {total}',
+    'portfolio.ownerNote': 'هذه الصفحة لك وحدك. لا يوجد رابط للمشاركة ولا نسخة تُرسل تلقائيًا. للطباعة أو الحفظ كـ PDF استخدم زر الطباعة.',
     'meta.title': 'mentoro — بوابة المتدرب',
     'auth.tagline': 'إرشاد سريري في مصر',
     'auth.signupTitle': 'ابدأ تدريبك',
@@ -395,6 +411,22 @@ const STRINGS = {
   en: {
     'nav.home': 'Home', 'nav.logbooks': 'Logbooks', 'nav.specialties': 'Specialties',
     'nav.admin': 'Admin', 'nav.account': 'Account', 'nav.lang': 'العربية',
+    'nav.portfolio': 'Portfolio',
+    'portfolio.title': 'My portfolio',
+    'portfolio.lede': 'Every specialty you have trained in, on one page: sessions, cases and procedures, curriculum progress, and the last saved activity.',
+    'portfolio.print': 'Print or save as PDF',
+    'portfolio.totalSpecialties': 'Specialties', 'portfolio.totalSessions': 'Sessions',
+    'portfolio.totalCases': 'Cases', 'portfolio.totalProcedures': 'Procedures',
+    'portfolio.totalEmergency': 'Emergency',
+    'portfolio.emptyTitle': 'No training yet',
+    'portfolio.emptyHint': 'Once a specialty is approved, your record appears here: sessions, cases, procedures and curriculum progress.',
+    'portfolio.emptyCard': 'Nothing saved in this specialty yet.',
+    'portfolio.lastActivity': 'Last activity: {when}',
+    'portfolio.noActivity': 'No activity saved yet',
+    'portfolio.statusActive': 'In progress', 'portfolio.statusCompleted': 'Completed',
+    'portfolio.statusCancelled': 'Cancelled', 'portfolio.statusOther': 'Under review',
+    'portfolio.roadmap': 'Curriculum: {done} of {total}',
+    'portfolio.ownerNote': 'This page is yours alone. There is no shareable link and no copy is sent anywhere. Use the print button to print or save it as a PDF.',
     'meta.title': 'mentoro — Trainee portal',
     'auth.tagline': 'Clinical mentorship in Egypt',
     'auth.signupTitle': 'Start your training',
@@ -962,6 +994,7 @@ function render() {
       : state.route === 'admins' ? renderAdmins()
         : state.route === 'reports' ? renderReports()
           : renderAdmin();
+  if (state.route === 'portfolio') return renderPortfolio();
   if (state.route === 'logbooks') return renderLogbooks();
   if (state.route === 'specialties') return renderSpecialties();
   if (state.route === 'account') return renderAccount();
@@ -1359,6 +1392,7 @@ const ICON = {
   admin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8"/><path d="M8 12.5h8"/><path d="M8 16.5h5"/></svg>',
   logbooks: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5H18a1.5 1.5 0 0 1 1.5 1.5v15H6.5A2.5 2.5 0 0 1 4 17.5v-11A2.5 2.5 0 0 1 6.5 3.5Z"/><path d="M8.5 3.5v16"/><path d="M12 8h4.5"/><path d="M12 11.5h4.5"/></svg>',
   specialties: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>',
+  portfolio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v13h-15z"/><path d="M8 3.8h8v2.7H8z"/><path d="M8.5 11h7"/><path d="M8.5 14.5h4.5"/></svg>',
   account: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>',
   inbox: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 6.2 5.2A2 2 0 0 1 8.1 3.8h7.8a2 2 0 0 1 1.9 1.4L20 13.5"/><path d="M4 13.5h4l1.2 2.4h5.6L16 13.5h4v4.3a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 17.8Z"/></svg>'
 };
@@ -1372,6 +1406,7 @@ function tabbar(active) {
     : [
         { key: 'home', label: t('nav.home'), icon: ICON.home },
         { key: 'logbooks', label: t('nav.logbooks'), icon: ICON.logbooks },
+        { key: 'portfolio', label: t('nav.portfolio'), icon: ICON.portfolio },
         { key: 'specialties', label: t('nav.specialties'), icon: ICON.specialties },
         { key: 'account', label: t('nav.account'), icon: ICON.account }
       ];
@@ -1812,6 +1847,106 @@ async function renderLogbooks() {
     : (openTrainings.length === 1 ? instanceOf(openTrainings[0])?.id : null);
   if (target) return renderLogbookHub(target);
   return renderLogbookList(openTrainings);
+}
+
+// The portfolio is the one page that spans specialties: it reads every enrollment of the
+// signed-in trainee through get_my_portfolio(), which is scoped to auth.uid() and returns
+// counts only, never entry text. Nothing here can be shared or linked.
+async function loadPortfolio() {
+  if (demo) return demoPortfolio();
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('get_my_portfolio');
+  if (error) { notice(friendlyError(error, 'msg.network'), 'error'); return null; }
+  return data;
+}
+
+function demoPortfolio() {
+  return {
+    totals: { specialties: 3, sessions: 11, cases: 24, procedures: 7, emergency: 3 },
+    specialties: [
+      { slug: 'cardiology', name_en: 'Cardiology', name_ar: 'أمراض القلب', status: 'ACTIVE', sessions: 6, cases: 14, procedures: 4, emergency: 2, roadmap_done: 9, roadmap_total: 24, last_activity: new Date(Date.now() - 2 * 86400000).toISOString(), has_entries: true },
+      { slug: 'general-surgery', name_en: 'General Surgery', name_ar: 'الجراحة العامة', status: 'ACTIVE', sessions: 5, cases: 10, procedures: 3, emergency: 1, roadmap_done: 4, roadmap_total: 18, last_activity: new Date(Date.now() - 9 * 86400000).toISOString(), has_entries: true },
+      { slug: 'pediatrics', name_en: 'Pediatrics', name_ar: 'طب الأطفال', status: 'CANCELLED', sessions: 0, cases: 0, procedures: 0, emergency: 0, roadmap_done: 0, roadmap_total: 0, last_activity: null, has_entries: false }
+    ]
+  };
+}
+
+const portfolioStatusKey = (status) => (status === 'ACTIVE' ? 'portfolio.statusActive'
+  : status === 'COMPLETED' ? 'portfolio.statusCompleted'
+    : status === 'CANCELLED' ? 'portfolio.statusCancelled' : 'portfolio.statusOther');
+
+const portfolioChip = (status) => (status === 'ACTIVE' ? 'chip chip--ok'
+  : status === 'COMPLETED' ? 'chip chip--soft'
+    : status === 'CANCELLED' ? 'chip chip--red' : 'chip chip--wait');
+
+function portfolioDate(value) {
+  if (!value) return '';
+  const at = new Date(value);
+  if (Number.isNaN(at.getTime())) return '';
+  // Western digits everywhere on this screen, matching the rest of the portal.
+  // Latin digits in both languages: the portal keeps one numeral style per screen, and an
+  // Arabic month name reads correctly where the English one lands out of order under RTL.
+  const locale = state.lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+  return at.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+async function renderPortfolio() {
+  if (state.isAdmin) return renderAdmin();
+  state.route = 'portfolio';
+  const data = await loadPortfolio();
+  const totals = (data && data.totals) || { specialties: 0, sessions: 0, cases: 0, procedures: 0, emergency: 0 };
+  const rows = (data && Array.isArray(data.specialties)) ? data.specialties : [];
+  const nameOf = (row) => (state.lang === 'ar' ? (row.name_ar || row.name_en) : (row.name_en || row.name_ar)) || row.slug;
+  const figure = (value, label) => `<div class="pf-figure"><b>${esc(num(value || 0))}</b><span>${esc(label)}</span></div>`;
+
+  const card = (row) => {
+    const when = portfolioDate(row.last_activity);
+    const hasWork = row.has_entries || row.sessions || row.cases || row.procedures;
+    const roadmap = row.roadmap_total
+      ? `<p class="pf-line">${esc(t('portfolio.roadmap', { done: num(row.roadmap_done || 0), total: num(row.roadmap_total || 0) }))}</p>`
+      : '';
+    return `<article class="card pf-card">
+      <header class="pf-card-head">
+        <h2>${esc(nameOf(row))}</h2>
+        <span class="${portfolioChip(row.status)}">${esc(t(portfolioStatusKey(row.status)))}</span>
+      </header>
+      ${hasWork ? `<div class="pf-figures">
+        ${figure(row.sessions, t('portfolio.totalSessions'))}
+        ${figure(row.cases, t('portfolio.totalCases'))}
+        ${figure(row.procedures, t('portfolio.totalProcedures'))}
+        ${figure(row.emergency, t('portfolio.totalEmergency'))}
+      </div>
+      ${roadmap}
+      <p class="pf-when">${esc(when ? t('portfolio.lastActivity', { when }) : t('portfolio.noActivity'))}</p>`
+        : `<p class="pf-empty">${esc(t('portfolio.emptyCard'))}</p>`}
+    </article>`;
+  };
+
+  shell(`
+    <div class="pf-head">
+      <div>
+        <h1 class="page">${esc(t('portfolio.title'))}</h1>
+        <p class="lede">${esc(t('portfolio.lede'))}</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-print>${esc(t('portfolio.print'))}</button>
+    </div>
+    ${rows.length ? `<section class="pf-totals" aria-label="${esc(t('portfolio.title'))}">
+      ${figure(totals.specialties, t('portfolio.totalSpecialties'))}
+      ${figure(totals.sessions, t('portfolio.totalSessions'))}
+      ${figure(totals.cases, t('portfolio.totalCases'))}
+      ${figure(totals.procedures, t('portfolio.totalProcedures'))}
+      ${figure(totals.emergency, t('portfolio.totalEmergency'))}
+    </section>
+    <div class="pf-grid">${rows.map(card).join('')}</div>
+    <p class="pf-note">${esc(t('portfolio.ownerNote'))}</p>`
+      : `<div style="margin-top:16px">${emptyState({ icon: ICON.portfolio, title: t('portfolio.emptyTitle'), hint: t('portfolio.emptyHint'), action: `<a class="btn btn-ghost btn-sm" href="#specialties" data-go="specialties">${esc(t('logbooks.goSpecialties'))}</a>` })}</div>`}
+  `, { tabbar: tabbar('portfolio') });
+  bindCommon();
+  // The tab is reached from a scrolled page, and Chrome's scroll anchoring can keep the old
+  // position after the content is replaced, so reset once the record is on screen.
+  window.scrollTo({ top: 0 });
+  const printButton = document.querySelector('[data-print]');
+  if (printButton) printButton.addEventListener('click', () => window.print());
 }
 
 // The specialties tab is the catalogue: what is open, what is pending, what can be asked for.
@@ -3363,6 +3498,7 @@ async function goToSection(section) {
   }
   if (section === 'admin') return goToSection('home');
   if (section === 'logbooks') { await loadTraineeData(); state.hubInstance = null; state.route = 'logbooks'; return renderLogbooks(); }
+  if (section === 'portfolio') { await loadTraineeData(); state.route = 'portfolio'; return renderPortfolio(); }
   if (section === 'specialties') { await loadTraineeData(); state.hubInstance = null; state.route = 'specialties'; return renderSpecialties(); }
   if (state.route !== 'home') await loadTraineeData();
   window.scrollTo({ top: 0 });

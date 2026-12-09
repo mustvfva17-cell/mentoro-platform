@@ -243,3 +243,86 @@ Priority order for the missing work:
   `/home/sandbox/.vault/...` that does not exist in either shell box, so the Groq and Gemini keys
   cannot reach the workspace box where `orchestrate.mjs` runs. Until that is fixed, the pipeline
   cannot run from this pass, and the release gate above is the fallback for anything that ships.
+
+---
+
+## Pass 4 - 2026-12-08 - Cross-specialty portfolio, data layer
+
+### Shipped to production
+
+- `supabase/migrations/20261208120000_add_cross_specialty_portfolio.sql` adds
+  `public.get_my_portfolio()`: SECURITY DEFINER, `search_path=''`, raises `42501` when
+  `auth.uid()` is null, `REVOKE ALL ... FROM PUBLIC, anon`, `GRANT EXECUTE ... TO authenticated`.
+  It returns one row per enrollment of the calling trainee: specialty slug, `name_en`,
+  `name_ar`, enrollment `status`, counts of sessions / cases / procedures / emergency entries,
+  roadmap done and total, `last_activity` from `logbook_html_states.updated_at`, and
+  `has_entries`. Plus a `totals` object. It reads only the caller's own rows, so no cross-account
+  read is possible through it.
+- Applied to mentoro-prod via the SQL editor (`Success. No rows returned`).
+
+### The bug this pass found, and the fix
+
+The first live call returned `{"totals":{...all zeros},"specialties":[]}` for the test trainee,
+who demonstrably had a Cardiology enrollment, a logbook instance and a saved session. Cause:
+the function filtered `te.status IN ('ACTIVE','COMPLETED')`, and that trainee's enrollment is
+`CANCELLED` (it was cancelled during an earlier admin-flow test). Data was fine; the filter was
+wrong for the product.
+
+Decision: drop the status filter and return `status` per row instead. A trainee whose enrollment
+was later cancelled still did the work, and silently hiding it loses their record. The portal
+labels the card with the status rather than pretending it is active training.
+
+Verified after the fix, as the test trainee:
+`{"totals":{"cases":0,"sessions":1,"emergency":0,"procedures":0,"specialties":1},"specialties":[{"slug":"cardiology","status":"CANCELLED","name_en":"Cardiology","name_ar":"أمراض القلب","sessions":1,"has_entries":true,"last_activity":"2026-12-07T12:54:28Z",...}]}`
+
+Verified unauthenticated: `ERROR: 42501: not authenticated`.
+
+### Not done this pass
+
+- The portal view itself (Arabic-first, totals strip, one card per specialty, honest empty state,
+  print stylesheet) is not built, so there is nothing to screenshot yet and no PR. The RPC is
+  live and proven; the UI is the next pass's first job.
+
+### Standing rule from this pass
+
+Do not apply a migration to mentoro-prod ahead of the branch that carries it. The drift does not
+fail CI or the release gate (no script compares prod schema to the migrations, and the gate's
+queries are name-scoped to what the frontend calls), but it breaks the invariant the gate exists
+for: prod and main agree. The one real cost is a fresh project replayed from `supabase/migrations/`,
+which would lack the function until the file lands. If a verification needs a function live before
+its frontend is ready, merge the migration alone first and say so in the PR body.
+
+---
+
+## Pass 5 - 2026-12-09 - The Portfolio view
+
+### Shipped
+
+- `src/portal/main.js`: a Portfolio route (`#portfolio`), a fifth trainee tab, `loadPortfolio()`
+  calling `get_my_portfolio()`, and `renderPortfolio()`: totals strip, one card per specialty with
+  sessions / cases / procedures / emergency, curriculum progress when a roadmap exists, last saved
+  activity, a status chip, an honest "nothing saved in this specialty yet" card, an empty state when
+  there is no training at all, a print button, and a note that the page is the trainee's alone with
+  no shareable link. Arabic and English strings for every line.
+- `src/portal/portal.css`: `.pf-*` styles using the portal tokens, and a `@media print` block that
+  drops the tabbar and the print button, forces white, and keeps cards from breaking across pages.
+- `scripts/screenshot-portfolio.mjs`: renders the view in headless Chrome against the demo fixtures
+  (vite dev + `?demo=1`), takes Arabic and English shots at 1440 and 390, and fails on horizontal
+  overflow, a clipped tab label, a wrong `dir`, or a missing view. No Playwright dependency: it
+  drives Chrome over CDP with node's built-in WebSocket.
+- Two harness lessons worth keeping: a full-page `Page.captureScreenshot` resizes the viewport, so
+  the viewport shot must be taken first or it looks scrolled; and `goToSection()` in `main.js`
+  whitelists routes, so a new tab needs a branch there or the click lands on Home.
+
+### Verified
+
+`npm run build`, `npm run check:migrations` (132 files) and `npm run check:contracts` pass. The
+screenshot gate passes in all four combinations: no horizontal overflow, five tabs not clipped at
+390, `dir` correct per language, three cards and five totals rendered.
+
+### Not done
+
+- The PR is not open: pushing needs a short-lived GitHub token and the browser flow (sudo code from
+  Gmail) did not fit the pass budget. Branch `feat/cross-specialty-portfolio` holds the work.
+- Signed-out and second-account checks are not run on the deployed site yet; they need the merge.
+  The RPC itself was already proved to raise `42501` when unauthenticated on 2026-12-08.
