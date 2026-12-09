@@ -3122,7 +3122,7 @@ async function renderAdmin() {
   const queue = trainees.filter((entry) => entry.pending.length).sort((a, b) => String(pendingSince(a)).localeCompare(String(pendingSince(b))));
   const approved = trainees.filter((entry) => entry.approved.length).sort((a, b) => String(b.lastDecided || '').localeCompare(String(a.lastDecided || '')));
   const list = state.adminTab === 'queue' ? queue : approved;
-  const cardCount = (state.cards || []).length;
+  const cardCount = waitingCards().length;
   // Which screens this administrator may open at all. The database refuses the actions either
   // way; this only stops the page from offering a door that opens onto nothing.
   const allowedTabs = [
@@ -3519,9 +3519,14 @@ function isPhoneBoard() {
   return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
 }
 
+// One rule for the whole board and its tab counter: an account that is not waiting on a
+// decision is not on it. The board and the number can never disagree.
+function waitingCards() {
+  return (state.cards || []).filter((item) => ['PENDING_VERIFICATION', 'REJECTED'].includes((item.profiles || {}).account_status));
+}
+
 function cardsList() {
-  // One rule for the whole board: an account that is not waiting on a decision is not on it.
-  const cards = (state.cards || []).filter((item) => ['PENDING_VERIFICATION', 'REJECTED'].includes((item.profiles || {}).account_status));
+  const cards = waitingCards();
   if (!cards.length) return emptyState({ icon: ICON.inbox, title: t('empty.cardsTitle'), hint: t('empty.cardsHint') });
   const lanes = { nocards: [], card: [], incomplete: [] };
   cards.forEach((item) => lanes[cardLaneOf(item)].push(item));
