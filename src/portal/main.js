@@ -1370,9 +1370,12 @@ async function handleSignup(form) {
         notice(friendlyError(contact.error, 'msg.phoneNotSaved'), 'error');
       }
     }
+    // Applying is the step after the account is approved, never the step after signing up: the
+    // specialty chosen here is saved as a preference and offered back, pre-selected, once the
+    // review team confirms the account.
     if (specialtyId) {
-      const request = await supabase.rpc('request_specialty_access', { p_specialty_id: specialtyId, p_note: null });
-      if (request.error) notice(friendlyError(request.error, 'msg.requestError'), 'error');
+      const preferred = await supabase.auth.updateUser({ data: { preferred_specialty_id: specialtyId } });
+      if (preferred.error) notice(friendlyError(preferred.error, 'msg.requestError'), 'error');
     }
     if (profileSaved && !state.notice) notice(t('msg.signupDone'), 'ok');
     await boot();
@@ -1682,7 +1685,7 @@ async function renderHome() {
         <div class="field">
           <select id="pick-specialty" aria-label="${esc(t('pick.choose'))}">
             <option value="">${esc(t('pick.choose'))}</option>
-            ${pickable.map((item) => `<option value="${esc(item.id)}">${esc(specialtyName(item))}</option>`).join('')}
+            ${pickable.map((item) => `<option value="${esc(item.id)}"${item.id === (state.user?.user_metadata || {}).preferred_specialty_id ? ' selected' : ''}>${esc(specialtyName(item))}</option>`).join('')}
           </select>
         </div>
         <div class="actions"><button class="btn btn-primary btn-block" type="button" id="pick-request">${esc(t('pick.send'))}</button></div>
@@ -4541,13 +4544,11 @@ async function finishPendingSignup() {
     if (pending.contact_phone) {
       await supabase.rpc('set_my_contact_phone', { p_phone: pending.contact_phone });
     }
-    if (pending.specialty_id) {
-      const request = await supabase.rpc('request_specialty_access', { p_specialty_id: pending.specialty_id, p_note: null });
-      // "already have access" is the good outcome for a retry, not a failure.
-      if (request.error && !/already have access/i.test(String(request.error.message || ''))) throw request.error;
-    }
-    await supabase.auth.updateUser({ data: { pending_signup: null } });
-    state.user = { ...state.user, user_metadata: { ...meta, pending_signup: null } };
+    // The specialty is a preference, not an application: it comes back pre-selected once the
+    // review team confirms the account, and applying is the trainee's own next step.
+    const preferredSpecialty = pending.specialty_id || meta.preferred_specialty_id || null;
+    await supabase.auth.updateUser({ data: { pending_signup: null, preferred_specialty_id: preferredSpecialty } });
+    state.user = { ...state.user, user_metadata: { ...meta, pending_signup: null, preferred_specialty_id: preferredSpecialty } };
   } catch (error) {
     notice(friendlyError(error, 'msg.profileNotSaved'), 'error');
   }
