@@ -85,6 +85,12 @@ const CASES = [
       openLinks: [...document.querySelectorAll('.app-group-body .card a.btn')].slice(0, 2).map((a) => ({ tag: a.tagName, href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.getAttribute('rel') })),
       accepts: document.querySelectorAll('.app-group-body .card [data-app-accept]').length,
       declines: document.querySelectorAll('.app-group-body .card [data-app-decline]').length,
+      // The queue sorts its sections by live applicant count, so the counts are read in the
+      // order the page shows them, and a declined application must appear in none of them.
+      groupCounts: [...document.querySelectorAll('.app-group')].map((g) => g.querySelectorAll('.app-group-body .card').length),
+      groupNames: [...document.querySelectorAll('.app-group-name')].map((n) => n.textContent.trim()),
+      declinedCards: [...document.querySelectorAll('.app-group-body .card')]
+        .filter((card) => /ريهام فؤاد|وليد سمير|Declined|مرفوض/.test(card.textContent)).length,
       noSeatNotes: [...document.querySelectorAll('.app-group-body .card .req-actions .sub')].length,
       doctorSurfaces: document.querySelectorAll('[data-capacity-save],[data-capacity-add],[data-open-mentors]').length,
       mentionsDoctor: /فالقبول مقفول|accepting is closed/i.test(document.body.innerText)
@@ -106,6 +112,19 @@ const CASES = [
       if (!m.noSeatNotes) failures.push(`${name}: no card explains a full specialty`);
       if (m.mentionsDoctor) failures.push(`${name}: the queue still says accepting is closed`);
       if (m.doctorSurfaces) failures.push(`${name}: ${m.doctorSurfaces} doctor surfaces still on the page`);
+      // A declined application leaves the queue and every count with it, and the specialty with
+      // the most live applicants sits first. The fixture order is not the sorted order, and two
+      // specialties tie, so a queue that skipped the sort or the tie-break fails here.
+      const counts = m.groupCounts || [];
+      const liveCards = counts.reduce((sum, n) => sum + n, 0);
+      if (m.declinedCards) failures.push(`${name}: ${m.declinedCards} declined applications are still in the queue`);
+      if (liveCards !== 73) failures.push(`${name}: ${liveCards} cards in the queue, expected 73 live applicants`);
+      if (counts.join(',') !== '22,16,14,14,7') failures.push(`${name}: specialty sections read ${counts.join(',')}, expected 22,16,14,14,7 (most live applicants first, ties by name)`);
+      const names = m.groupNames || [];
+      const tie = /-ar-/.test(name) ? ['الجراحة العامة', 'النساء والتوليد'] : ['General Surgery', 'Obstetrics & Gynecology'];
+      if (names.indexOf(tie[0]) < 0 || names.indexOf(tie[1]) < 0 || names.indexOf(tie[0]) > names.indexOf(tie[1])) {
+        failures.push(`${name}: the two specialties tied at 14 are not in name order (${names.join(' | ')})`);
+      }
     }
   },
   {
