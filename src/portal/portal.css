@@ -383,3 +383,33 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .stat-value { font-size: var(--fs-7); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 .stat-label { font-size: var(--fs-2); color: var(--muted); line-height: 1.5; }
 @media (min-width: 900px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Portfolio: the one page that spans specialties. Reads counts only. */
+.pf-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pf-head .page { margin-block-end: 6px; }
+.pf-totals {
+  display: flex; flex-wrap: wrap; gap: 18px 28px;
+  margin-block: 18px 4px; padding: 16px 18px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.pf-figure { display: flex; flex-direction: column; gap: 2px; min-inline-size: 62px; }
+.pf-figure b { font-size: var(--fs-4); line-height: 1.1; color: var(--ink); }
+.pf-figure span { font-size: var(--fs-1); color: var(--muted); }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-block-start: 14px; }
+.pf-card { display: flex; flex-direction: column; gap: 10px; }
+.pf-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pf-card-head h2 { font-size: var(--fs-3); margin: 0; }
+.pf-figures { display: flex; flex-wrap: wrap; gap: 14px 20px; }
+.pf-figures .pf-figure b { font-size: var(--fs-3); }
+.pf-line, .pf-when { margin: 0; color: var(--muted); font-size: var(--fs-1); }
+.pf-empty { margin: 0; color: var(--muted); font-size: var(--fs-2); line-height: 1.7; }
+.pf-note { margin-block-start: 18px; color: var(--muted); font-size: var(--fs-1); max-width: 70ch; line-height: 1.7; }
+
+@media print {
+  .tabbar, .toast-slot, [data-print] { display: none !important; }
+  body, .app { background: #fff !important; }
+  .pf-totals, .pf-card { border: 1px solid #bbb; box-shadow: none; break-inside: avoid; }
+  .pf-grid { grid-template-columns: repeat(2, 1fr); }
+  .pf-note { color: #333; }
+  a[href]::after { content: none !important; }
+}
