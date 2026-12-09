@@ -458,3 +458,14 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 /* When a card explains why it cannot accept, the explanation gets its own line above the
    buttons instead of being squeezed beside them. */
 .req-actions > .sub { grid-column: 1 / -1; margin: 0; }
+
+/* The card preview: the photo the trainee is about to send, then one clear yes. Nothing is
+   uploaded until that yes, so the picture has to be big enough to actually check. */
+.card-preview { margin-top: 10px; }
+.card-preview img { display: block; width: 100%; max-width: 320px; max-height: 260px; object-fit: contain; border-radius: 12px; border: 1px solid rgba(0,0,0,0.12); margin-top: 10px; }
+/* The card section's own list: the document, its state, and the way to take it back. */
+.card .doc-list li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; }
+@media (max-width: 420px) {
+  .card .doc-list li { grid-template-columns: 1fr auto; }
+  .card .doc-list li .btn { grid-column: 1 / -1; }
+}
