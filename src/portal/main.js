@@ -2817,7 +2817,7 @@ function applicantCard(row) {
         <span class="app-open-name">${esc(row.full_name || row.email || '')}</span>
         <span class="chip ${state_[0]}">${esc(t(state_[1]))}</span>
       </button>
-      <p class="sub" dir="ltr" style="text-align:start">${esc(row.email || '')}${row.phone ? ` · ${esc(row.phone)}` : ''}</p>
+      <p class="sub"><span dir="ltr">${esc(row.email || '')}${row.phone ? ` · ${esc(row.phone)}` : ''}</span></p>
       <p class="sub">${row.has_account === false
         ? `<span class="chip chip--wait">${esc(t('admin.appNoAccount'))}</span>`
         : `<span class="chip chip--ok">${esc(t('admin.appHasAccount'))}</span>`}</p>
@@ -3493,18 +3493,36 @@ function cardsList() {
     const card = docs.length
       ? `<ul class="doc-list">${docs.map((doc) => documentRow(doc, { id: item.trainee_profile_id, profile })).join('')}</ul>
       <p class="hint">${esc(t('admin.imageHint'))}</p>`
-      : `<p class="sub"><span class="chip chip--soft">${esc(t('admin.cardNone'))}</span></p>
+      : `<p class="sub"><b>${esc(t('doc.UNIVERSITY_ID'))}</b> <span class="chip chip--soft">${esc(t('admin.cardNone'))}</span></p>
       <p class="hint">${esc(t('admin.cardMissing'))}</p>`;
-    return `<article class="card req-card">
+    return `<article class="card req-card" data-card-row="${esc(item.trainee_profile_id)}" tabindex="-1">
       <div class="req-head">
         <b>${esc(name)}</b>
         ${noRequest}
       </div>
       <p class="sub">${esc(profileLine(trainee) || t('admin.incomplete'))}</p>
-      <p class="sub" dir="ltr" style="text-align:start">${esc(profile.email || '')}${trainee.contact_phone ? ' · ' + esc(trainee.contact_phone) : ''}</p>
+      <p class="sub"><span dir="ltr">${esc(profile.email || '')}${trainee.contact_phone ? ' · ' + esc(trainee.contact_phone) : ''}</span></p>
       ${card}
     </article>`;
   }).join('');
+}
+
+// A decision re-reads the list, which used to land the reviewer back at the top of it. The row
+// they just decided keeps its place and takes focus; once that account is out of the waiting
+// list, the first account still waiting takes the focus instead.
+function holdCardPosition(id, scrollY) {
+  const attempt = (n) => {
+    const same = document.querySelector(`[data-card-row="${id}"]`);
+    const row = same || document.querySelector('[data-card-row]');
+    if (row) {
+      if (same) window.scrollTo({ top: scrollY });
+      else row.scrollIntoView({ block: 'center' });
+      row.focus({ preventScroll: true });
+      if (document.activeElement === row) return;
+    }
+    if (n < 8) setTimeout(() => attempt(n + 1), 120);
+  };
+  requestAnimationFrame(() => attempt(0));
 }
 
 // One word for where a trainee's card stands, for the request card and its approve gate.
@@ -3709,6 +3727,8 @@ async function reviewDocument(documentId, traineeProfileId, decision, button) {
     if (!reason) { notice(t('admin.docRejectReason'), 'error'); return; }
   }
   button.disabled = true;
+  // Where the reviewer was standing, so the list does not jump to the top under them.
+  const scrollY = window.scrollY;
   try {
     if (demo) { notice(decision === 'APPROVE' ? t('admin.docApproved') : t('admin.docRejected'), 'ok'); return; }
     const { error } = await supabase.rpc('admin_review_trainee_verification', {
@@ -3721,6 +3741,7 @@ async function reviewDocument(documentId, traineeProfileId, decision, button) {
     notice(decision === 'APPROVE' ? t('admin.docApproved') : t('admin.docRejected'), 'ok');
     await loadAdminData();
     await refreshAdminView();
+    holdCardPosition(traineeProfileId, scrollY);
   } catch (error) {
     // The user sees Arabic, but a failure nobody can read is a failure nobody can fix:
     // the admin document review shipped with a missing id and the generic copy hid it.
