@@ -48,3 +48,8 @@ begin
   );
 end;
 $$;
+
+-- The trainee reads this through their own session only. Nothing else may execute it, and the
+-- function itself refuses a caller with no auth.uid() even if a grant is ever added by mistake.
+revoke all on function public.get_my_portfolio() from public, anon;
+grant execute on function public.get_my_portfolio() to authenticated;
