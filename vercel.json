@@ -38,6 +38,10 @@
     {
       "source": "/workspace/:path*",
       "destination": "/workspace.html"
+    },
+    {
+      "source": "/apply",
+      "destination": "/apply.html"
     }
   ],
   "crons": [

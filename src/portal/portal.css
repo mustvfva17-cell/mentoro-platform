@@ -384,6 +384,36 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .stat-label { font-size: var(--fs-2); color: var(--muted); line-height: 1.5; }
 @media (min-width: 900px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
 
+/* One closed section per specialty in المتقدمين: a short list first, the cards on demand. */
+.app-group { padding: 0; overflow: hidden; margin-top: 12px; }
+.app-group-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 14px 16px; background: transparent; border: 0; text-align: start; cursor: pointer; font: inherit; color: inherit; }
+.app-group-chev { color: var(--muted); font-size: 12px; width: 14px; flex: 0 0 auto; }
+.app-group-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; flex: 1 1 auto; }
+.app-group-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.app-group-body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
+.app-group-body .card { box-shadow: none; background: var(--paper); }
+
+/* Narrow screens: the name gets the whole line and the counts sit under it, so a long
+   specialty name cannot make one row taller than its neighbours. */
+@media (max-width: 520px) {
+  .app-group-head { flex-wrap: wrap; align-items: center; padding: 12px 14px; }
+  .app-group-chev { order: 0; }
+  .app-group-name { order: 1; flex: 1 1 auto; }
+  .app-group-meta { order: 2; flex: 1 1 100%; justify-content: flex-start; margin-top: 8px; }
+}
+
+/* The applicant profile: the row's name opens it, the account and documents sit in it. */
+.app-open-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 0; background: transparent; border: 0; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.app-open-name { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+.prows { margin-top: 10px; border-top: 1px solid var(--line); }
+.prow { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.prow-k { color: var(--muted); }
+.prow-v { font-weight: 600; text-align: end; unicode-bidi: plaintext; }
+.doc-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.doc-line .doc-name { font-weight: 600; }
+.doc-holder:not(:empty) { margin-top: 12px; }
+.doc-image { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+
 /* Portfolio: the one page that spans specialties. Reads counts only. */
 .pf-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .pf-head .page { margin-block-end: 6px; }
