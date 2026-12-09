@@ -997,6 +997,9 @@ function shell(body, { tabbar = null } = {}) {
    which is what puts him back where he was when he returns to a list. */
 const scrollMemory = new Map();
 let lastAppliedHash = null;
+// True while a hash change is being applied because the browser moved through history, which is
+// the only time the queue should pull focus back to the row the administrator left.
+let historyDriven = false;
 
 function parseRoute() {
   const bare = String(location.hash || '').replace(/^#/, '');
@@ -1030,6 +1033,24 @@ function restoreScroll(hash) {
   requestAnimationFrame(() => window.scrollTo({ top: y }));
 }
 
+// Coming back to the queue with the browser's own Back: the row they left takes focus, so a
+// keyboard user carries on from there instead of from the top of the list.
+function focusRestoredRow() {
+  const id = state.queueFocusId;
+  if (!id) return;
+  // The queue can render more than once while a route settles, so the remembered row is kept
+  // and focused again if a later render replaced it.
+  const attempt = (n) => {
+    const row = document.querySelector(`[data-app-row="${id}"]`);
+    if (row) {
+      row.focus({ preventScroll: true });
+      if (document.activeElement === row) return;
+    }
+    if (n < 8) setTimeout(() => attempt(n + 1), 120);
+  };
+  requestAnimationFrame(() => attempt(0));
+}
+
 // Reading a hash back into a screen. The same functions the app already uses render it, so a
 // pasted link and a tapped tab land in exactly the same place.
 async function applyRoute() {
@@ -1048,7 +1069,9 @@ async function applyRoute() {
       state.applicantOpen = sub === 'applicants' && id ? id : null;
       state.route = 'admin';
       await renderAdmin();
-      return restoreScroll(hash);
+      restoreScroll(hash);
+      if (historyDriven) focusRestoredRow();
+      return;
     }
   }
   const section = ['home', 'logbooks', 'portfolio', 'specialties', 'account'].includes(head) ? head : 'home';
@@ -1065,7 +1088,10 @@ async function applyRoute() {
 
 window.addEventListener('hashchange', () => {
   if (location.hash === lastAppliedHash) { lastAppliedHash = null; return; }
-  applyRoute().catch((error) => { notice(friendlyError(error, 'msg.network'), 'error'); });
+  historyDriven = true;
+  applyRoute()
+    .catch((error) => { notice(friendlyError(error, 'msg.network'), 'error'); })
+    .finally(() => { historyDriven = false; });
 });
 
 function render() {
@@ -2656,7 +2682,9 @@ function applicantCard(row) {
   const offer = row.status === 'OFFERED' && row.offer_expires_at
     ? `<p class="sub">${esc(t('admin.appOfferUntil', { when: applicantWhen(row.offer_expires_at) }))}</p>` : '';
   // The assigned doctor is no longer shown: the doctor surfaces are out of the interface.
-  return `<section class="card" style="margin-top:12px">
+  // tabindex lets the card take focus when the administrator comes back to the queue, so the
+  // keyboard lands on the row they left instead of at the top of the page.
+  return `<section class="card" data-app-row="${esc(row.id)}" tabindex="-1" style="margin-top:12px">
       <button class="app-open-head" type="button" data-app-open="${esc(row.id)}">
         <span class="app-open-name">${esc(row.full_name || row.email || '')}</span>
         <span class="chip ${state_[0]}">${esc(t(state_[1]))}</span>
@@ -3090,6 +3118,7 @@ function bindAdminEvents() {
   });
   document.querySelectorAll('[data-app-open]').forEach((button) => {
     button.addEventListener('click', () => {
+      state.queueFocusId = button.dataset.appOpen;
       state.applicantOpen = button.dataset.appOpen;
       setApplicantHash(state.applicantOpen);
       renderAdmin();
