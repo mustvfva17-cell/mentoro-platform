@@ -55,6 +55,10 @@ const SPECIALTY: Record<string, string> = {
   "emergency": "الطوارئ",
   "family": "طب الأسرة",
   "dermatology": "الجلدية",
+  "pediatric-surgery": "جراحة الأطفال",
+  "radiology": "الأشعة",
+  "infectious-diseases": "الأمراض المعدية",
+  "vascular-surgery": "جراحة الأوعية الدموية",
   "other": "أخرى",
 };
 
@@ -214,12 +218,18 @@ Deno.serve(async (req) => {
   if (v("lang")) props["اللغة"] = { select: { name: v("lang") } };
   if (v("page")) props["الصفحة"] = { url: v("page") };
 
+  // التخصصات المطلوبة is a multi-select: an applicant may ask for more than one
+  // specialty, so take every slug in `specialty` (comma-separated) and `specialties`.
   const unmapped: string[] = [];
-  if (v("specialty") && SPECIALTY[v("specialty")]) {
-    props["التخصص"] = { select: { name: SPECIALTY[v("specialty")] } };
-  } else if (v("specialty")) {
-    unmapped.push("specialty=" + v("specialty"));
+  const requested = [v("specialty"), v("specialties")]
+    .flatMap(raw => raw.split(","))
+    .map(slug => slug.trim())
+    .filter(Boolean);
+  const chosen = [...new Set(requested.map(slug => SPECIALTY[slug]).filter(Boolean))];
+  if (chosen.length) {
+    props["التخصصات المطلوبة"] = { multi_select: chosen.map(name => ({ name })) };
   }
+  for (const slug of requested) if (!SPECIALTY[slug]) unmapped.push("specialty=" + slug);
   if (v("governorate") && !GOVERNORATE[v("governorate")]) unmapped.push("governorate=" + v("governorate"));
   if (v("stage") && !STAGE[v("stage")]) unmapped.push("stage=" + v("stage"));
   if (v("degree") && !DEGREE[v("degree")]) unmapped.push("degree=" + v("degree"));
