@@ -50,6 +50,11 @@ const STRINGS = {
     'field.email': 'البريد الإلكتروني', 'field.phone': 'رقم الموبايل (واتساب)',
     'field.emailInvalid': 'البريد الإلكتروني ده شكله مش مظبوط. راجعه قبل ما تكمل، التأكيد بيتبعت على العنوان اللي بتكتبه.',
     'field.emailTypo': 'هل تقصد {email}؟ اضغط هنا لو هي الصح.',
+    'field.emailDisposable': 'ده بريد مؤقت بيقفل بعد شوية، ومش هنقدر نوصلك عليه تاني. اكتب بريدك الحقيقي.',
+    'account.emailTitle': 'بريد الحساب', 'account.emailLede': 'لو كتبت بريد غلط، صححه من هنا. بنبعت رسالة تأكيد على العنوان الجديد، والبريد بيتغير لما تفتحها.',
+    'account.emailCurrent': 'البريد الحالي', 'account.emailNew': 'البريد الجديد', 'account.emailSave': 'ابعت رسالة التأكيد',
+    'account.emailSame': 'ده نفس البريد المسجل بالفعل.', 'account.emailSent': 'بعتنا رسالة تأكيد على {email}. افتحها عشان البريد يتغير.',
+    'account.emailFailed': 'الرسالة ما اتبعتتش. جرّب تاني بعد شوية.',
     'field.phoneHint': 'نستخدمه في التنبيهات فقط.', 'field.password': 'كلمة السر',
     'field.passwordPh': '8 حروف على الأقل', 'field.passwordHint': '8 حروف على الأقل', 'field.university': 'الجامعة',
     'field.universityPh': 'طب المنصورة', 'field.year': 'السنة الدراسية',
@@ -498,6 +503,11 @@ const STRINGS = {
     'field.email': 'Email', 'field.phone': 'Mobile (WhatsApp)',
     'field.emailInvalid': 'That email address does not look right. Check it before you continue; the confirmation goes to the address you type.',
     'field.emailTypo': 'Did you mean {email}? Tap it if that is the right one.',
+    'field.emailDisposable': 'That is a throwaway mailbox that stops working after a while, so we could never reach you there. Use your real address.',
+    'account.emailTitle': 'Account email', 'account.emailLede': 'If you typed the wrong address, fix it here. We send a confirmation to the new address, and the email changes when you open it.',
+    'account.emailCurrent': 'Current email', 'account.emailNew': 'New email', 'account.emailSave': 'Send the confirmation',
+    'account.emailSame': 'That is already the address on the account.', 'account.emailSent': 'We sent a confirmation to {email}. Open it and the address changes.',
+    'account.emailFailed': 'The message did not send. Try again in a little while.',
     'field.phoneHint': 'Used for notifications only.', 'field.password': 'Password',
     'field.passwordPh': 'At least 8 characters', 'field.passwordHint': 'At least 8 characters', 'field.university': 'University',
     'field.universityPh': 'Mansoura Medicine', 'field.year': 'Year of study',
@@ -1591,7 +1601,7 @@ function paintEmailProblem(problem) {
   // person taps it, so an address that really is unusual is never rewritten for them.
   slot.innerHTML = problem.status === 'typo'
     ? `<button type="button" class="link-quiet" id="email-suggestion">${esc(t('field.emailTypo', { email: problem.suggestion }))}</button>`
-    : esc(t('field.emailInvalid'));
+    : esc(problem.status === 'disposable' ? t('field.emailDisposable') : t('field.emailInvalid'));
   document.querySelector('#email-suggestion')?.addEventListener('click', () => {
     if (!input) return;
     input.value = problem.suggestion;
@@ -1960,6 +1970,39 @@ async function renderHome() {
   `, { tabbar: tabbar('home') });
 
   bindCommon();
+
+  document.querySelector('#email-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const input = document.querySelector('#acc-email');
+    const slot = document.querySelector('#acc-email-error');
+    const nextEmail = String(input?.value || '').trim();
+    const paint = (text) => {
+      if (input) { if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+      if (!slot) return;
+      slot.hidden = !text;
+      slot.textContent = text || '';
+    };
+    const problem = checkEmailAddress(nextEmail);
+    if (problem.status !== 'ok') {
+      paint(problem.status === 'disposable' ? t('field.emailDisposable') : t('field.emailInvalid'));
+      input?.focus();
+      return;
+    }
+    paint('');
+    if (nextEmail.toLowerCase() === String(email || '').toLowerCase()) {
+      notice(t('account.emailSame'), 'error');
+      return;
+    }
+    if (demo) { notice(t('account.emailSent', { email: nextEmail }), 'ok'); return; }
+    try {
+      const { error } = await supabase.auth.updateUser({ email: nextEmail }, { emailRedirectTo: `${location.origin}${location.pathname}` });
+      if (error) throw error;
+      notice(t('account.emailSent', { email: nextEmail }), 'ok');
+      if (input) input.value = '';
+    } catch (error) {
+      notice(friendlyError(error, 'account.emailFailed'), 'error');
+    }
+  });
   bindOpenButtons();
   document.querySelector('#pick-request')?.addEventListener('click', (event) => {
     const chosen = String(document.querySelector('#pick-specialty')?.value || '');
@@ -2521,6 +2564,26 @@ async function renderAccount() {
       </div>
     </section>`;
 
+  // The address on the account is the only way back in, so it has to be fixable from inside.
+  // Supabase sends a confirmation to the new address and moves the account when it is opened;
+  // with the project's mail path this is the one step that depends on delivery.
+  const emailCard = `
+    <section class="card" style="margin-top:14px">
+      <h2>${esc(t('account.emailTitle'))}</h2>
+      <p class="sub" style="margin-top:6px">${esc(t('account.emailLede'))}</p>
+      <div style="display:grid;gap:10px;margin-top:12px">
+        ${line(t('account.emailCurrent'), esc(email || ''), 'ltr')}
+      </div>
+      <form class="form" id="email-form" style="margin-top:12px" novalidate>
+        <div class="field">
+          <label for="acc-email">${esc(t('account.emailNew'))}</label>
+          <input id="acc-email" name="email" type="email" dir="ltr" autocomplete="email" required placeholder="name@example.com">
+          <span class="field-error" id="acc-email-error" role="alert" hidden></span>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">${esc(t('account.emailSave'))}</button>
+      </form>
+    </section>`;
+
   const access = latestAccess();
   const accessRows = state.isAdmin ? '' : state.specialties.map((specialty) => {
     const training = trainingFor(specialty.id);
@@ -2571,6 +2634,7 @@ async function renderAccount() {
       </div>
     </section>
     ${state.isAdmin ? `<section class="card" style="margin-top:14px"><p class="sub">${esc(t('account.adminNote'))}</p></section>` : detailsCard}
+    ${state.isAdmin ? '' : emailCard}
     ${state.isAdmin ? '' : `<section class="card" style="margin-top:14px">
       <h2 >${esc(t('account.specialties'))}</h2>
       ${accessRows ? `<div class="list" style="margin-top:12px">${accessRows}</div>` : `<p class="sub" style="margin-top:8px">${esc(t('account.specialtiesEmpty'))}</p>`}
