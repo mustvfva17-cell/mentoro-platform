@@ -114,10 +114,70 @@ function text(v: string) {
   return { rich_text: [{ type: "text", text: { content: v } }] };
 }
 
+type IntakeRow = { id: string; notion_properties: Record<string, unknown>; attempts: number };
+const backfill = async (id: string | null) => {
+  const rows = await claim(id, id ? 1 : 5);
+  const results = await Promise.allSettled(rows.map(row => deliver(row)));
+  return results.map((r, i) => r.status === "fulfilled" ? r.value : { id: rows[i].id, state: "check_sending" });
+};
+const serviceKey = () => Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+async function db(path: string, method: string, body: unknown, prefer?: string) {
+  const key = serviceKey();
+  return fetch(`${Deno.env.get("SUPABASE_URL")}/rest/v1/${path}`, {
+    method, headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(prefer ? { Prefer: prefer } : {}) },
+    body: JSON.stringify(body), signal: AbortSignal.timeout(5000),
+  });
+}
+async function claim(id: string | null, limit: number): Promise<IntakeRow[]> {
+  const r = await db("rpc/claim_mentoro_intake", "POST", { p_id: id, p_limit: limit });
+  if (!r.ok) throw new Error(`claim_${r.status}`);
+  return await r.json();
+}
+async function record(row: IntakeRow, props: Record<string, unknown>) {
+  const r = await db(`mentoro_intake_outbox?id=eq.${row.id}&state=eq.sending`, "PATCH", props, "return=minimal");
+  if (!r.ok) throw new Error(`status_${r.status}`);
+}
+async function deliver(row: IntakeRow, idForTest?: string) {
+  const retryAfter = new Date(Date.now() + Math.min(3600, 60 * 2 ** Math.min(row.attempts - 1, 6)) * 1000).toISOString();
+  let result: Record<string, unknown>;
+  try {
+    const res = await fetch("https://api.notion.com/v1/pages", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + Deno.env.get("NOTION_TOKEN"), "Notion-Version": NOTION_VERSION, "Content-Type": "application/json" },
+      body: JSON.stringify({ parent: { type: "data_source_id", data_source_id: idForTest ?? Deno.env.get("NOTION_DATA_SOURCE_ID") }, properties: row.notion_properties }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (res.ok) {
+      const page = await res.json();
+      if (typeof page.id !== "string" || !page.id) throw new Error("missing_notion_id");
+      result = { state: "synced", notion_page_id: page.id, last_error: null };
+    } else {
+      // A definitive 4xx rejected the write. 5xx and timeouts are ambiguous:
+      // don't create a second Notion page until an operator checks for the first.
+      const safeRetry = res.status >= 400 && res.status < 500 && res.status !== 408;
+      result = { state: safeRetry ? "pending" : "needs_review", last_error: `notion_http_${res.status}`, retry_after: retryAfter };
+    }
+  } catch {
+    result = { state: "needs_review", last_error: "notion_delivery_uncertain", retry_after: retryAfter };
+  }
+  await record(row, result);
+  if (result.state !== "synced") console.error("notion_intake_unsynced", row.id, result.last_error);
+  return { id: row.id, state: result.state };
+}
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return reply({ ok: false, error: "method_not_allowed" }, 405);
 
+  const admin = Boolean(serviceKey()) && req.headers.get("authorization") === `Bearer ${serviceKey()}`;
+  if (new URL(req.url).searchParams.get("action") === "backfill") {
+    if (!admin) return reply({ ok: false }, 403);
+    try {
+      const body = await req.json().catch(() => ({}));
+      const id = typeof body.id === "string" && /^[0-9a-f-]{36}$/i.test(body.id) ? body.id : null;
+      if (body.id !== undefined && !id) return reply({ ok: false }, 400);
+      return reply({ ok: true, results: await backfill(id) });
+    } catch { return reply({ ok: false, error: "backfill_failed" }, 503); }
+  }
   const raw = await req.text();
   const ct = (req.headers.get("content-type") || "").toLowerCase();
   let p: Record<string, string> = {};
@@ -167,24 +227,21 @@ Deno.serve(async (req) => {
   const notes = [v("notes"), unmapped.length ? "[" + unmapped.join(", ") + "]" : ""].filter(Boolean).join("\n");
   if (notes) props["ملاحظات"] = text(notes);
 
-  const notionRes = await fetch("https://api.notion.com/v1/pages", {
-    method: "POST",
-    headers: {
-      "Authorization": "Bearer " + Deno.env.get("NOTION_TOKEN"),
-      "Notion-Version": NOTION_VERSION,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      parent: { type: "data_source_id", data_source_id: Deno.env.get("NOTION_DATA_SOURCE_ID") },
-      properties: props,
-    }),
-  });
-  if (!notionRes.ok) {
-    console.error("notion_failed", notionRes.status, await notionRes.text());
-    return reply({ ok: false, error: "notion_failed" }, 502);
+  let saved: string;
+  try {
+    const response = await db("mentoro_intake_outbox?select=id", "POST", { notion_properties: props }, "return=representation");
+    if (!response.ok) throw new Error(`save_${response.status}`);
+    const [row] = await response.json();
+    if (typeof row?.id !== "string") throw new Error("missing_saved_id");
+    saved = row.id;
+  } catch {
+    console.error("mentoro_intake_save_failed");
+    return reply({ ok: false, error: "submission_not_confirmed" }, 503);
   }
-  const page = await notionRes.json();
-  console.log("notion_page", page.id, stamp.label);
+  try {
+    const [row] = await claim(saved, 1);
+    if (row) await deliver(row, admin && v("forceNotionFailure") === "1" ? "00000000-0000-0000-0000-000000000000" : undefined);
+  } catch { console.error("mentoro_intake_sync_not_confirmed", saved); }
 
   if (v("noMail") !== "1") {
     try {
@@ -201,5 +258,10 @@ Deno.serve(async (req) => {
     console.log("mail_skipped");
   }
 
-  return reply({ ok: true });
+  // Later real submissions also drain due retries without delaying their response.
+  // Quiet periods can use the authorized backfill route instead.
+  const runtime = (globalThis as typeof globalThis & { EdgeRuntime?: { waitUntil(promise: Promise<unknown>): void } }).EdgeRuntime;
+  if (!admin && runtime) runtime.waitUntil(backfill(null).catch(() => console.error("mentoro_intake_backfill_failed")));
+  return reply({ ok: true, ...(admin ? { id: saved } : {}) });
 });
+
