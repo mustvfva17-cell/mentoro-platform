@@ -620,3 +620,7 @@ button.thumb { cursor: pointer; border-style: solid; }
 .place-choice:last-child { border-bottom: 0; }
 .place-choice input { width: 18px; height: 18px; accent-color: var(--ink); }
 @media (min-width: 641px) { .place-choices { grid-template-columns: 1fr 1fr; column-gap: 18px; } }
+
+/* The open-the-logbook button opens a second tab, so it says so: the glyph carries the meaning
+   on the button and the hint under it spells it out. */
+.btn .ext-icon { width: 1em; height: 1em; margin-inline-start: 6px; vertical-align: -0.125em; }
