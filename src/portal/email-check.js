@@ -66,6 +66,19 @@ export const DOMAIN_TYPOS = {
   'icloud.comm': 'icloud.com'
 };
 
+// Throwaway-mailbox providers: an address here works for a few minutes and then dies, so an
+// account on one can never be reached again. Refused for the same reason a typo is.
+export const DISPOSABLE_DOMAINS = [
+  'mailinator.com', 'mailinator.net', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamailblock.com',
+  'sharklasers.com', '10minutemail.com', '10minutemail.net', 'tempmail.com', 'tempmail.net', 'tempmailo.com',
+  'temp-mail.org', 'tempr.email', 'throwawaymail.com', 'yopmail.com', 'yopmail.fr', 'yopmail.net',
+  'trashmail.com', 'getnada.com', 'dispostable.com', 'maildrop.cc', 'fakeinbox.com', 'mintemail.com',
+  'spam4.me', 'mailnesia.com', 'moakt.com', 'emailondeck.com', 'discard.email', 'mailcatch.com',
+  'mytemp.email', 'inboxkitten.com', '1secmail.com', '1secmail.net', '1secmail.org', 'harakirimail.com',
+  'mohmal.com', 'mail.tm', 'dropmail.me', 'spamgourmet.com', 'sneakemail.com', 'mailnull.com',
+  'burnermail.io', 'mozmail.com', 'temporarymail.com', 'email-fake.com', 'mailpoof.com'
+];
+
 // Top-level domains that do not exist, and the one that was meant. These catch the same
 // slip on a domain nobody has a list for: something.con, company.cmo, hospital.ner.
 export const TLD_TYPOS = {
@@ -126,6 +139,10 @@ export function checkEmailAddress(raw) {
   const lowerDomain = domain.toLowerCase();
   const typo = DOMAIN_TYPOS[lowerDomain];
   if (typo) return result('typo', { suggestion: `${local}@${typo}` });
+
+  if (DISPOSABLE_DOMAINS.some((d) => lowerDomain === d || lowerDomain.endsWith(`.${d}`))) {
+    return result('disposable');
+  }
 
   const tldTypo = TLD_TYPOS[tld.toLowerCase()];
   if (tldTypo) {

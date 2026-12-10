@@ -53,6 +53,21 @@ for (const [address, suggestion] of providerTypos) {
   check(`suggests ${suggestion} for ${address}`, problem.suggestion === suggestion, problem.suggestion || 'no suggestion');
 }
 
+// 2b. Throwaway mailboxes. The address works for minutes and then dies, so an account on one
+// can never be reached again. A normal domain that merely ends in the same letters must pass.
+const throwaway = [
+  'someone@mailinator.com',
+  'someone@sub.yopmail.com',
+  'someone@10minutemail.com',
+  'someone@guerrillamail.com',
+  'someone@temp-mail.org'
+];
+for (const address of throwaway) {
+  const problem = checkEmailAddress(address);
+  check(`refuses throwaway ${address}`, problem.status === 'disposable', describeEmailProblem(problem));
+}
+check('accepts notmailinator.com', checkEmailAddress('someone@notmailinator.com').status === 'ok');
+
 // 3. Malformed addresses.
 const malformed = [
   ['no-at-sign.example.com', 'at_count'],
