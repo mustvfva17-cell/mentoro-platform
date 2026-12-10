@@ -182,7 +182,7 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
               '<div class="field admin-form-wide"><label for="license-notes">Admin notes (optional)</label><textarea id="license-notes" name="notes" rows="2" maxlength="2000" placeholder="Order reference or private admin note"></textarea></div>' +
             '</div><button class="button button--primary" type="submit">Generate license key</button>' +
           '</form>' +
-          '<div id="admin-license-issued" class="empty-state" hidden><strong>New license key — shown once</strong><p>Send the student the logbook link below and share the license key privately. The key cannot be recovered later.</p><code id="admin-license-code"></code><button class="button button--secondary button--small" id="admin-license-copy" type="button">Copy license key</button><div id="admin-license-student-link-wrap" hidden><p><strong>Student logbook link</strong></p><a id="admin-license-student-link" target="_blank" rel="noopener noreferrer"></a><button class="button button--secondary button--small" id="admin-license-copy-link" type="button">Copy student link</button></div><p id="admin-license-link-unavailable" hidden>There is no confirmed standalone student URL configured for this specialty yet.</p></div>' +
+          '<div id="admin-license-issued" class="empty-state" hidden><strong>New license key — shown once</strong><p>Send the student the logbook link below and share the license key privately. The key cannot be recovered later. The student signs in to the portal to open the cloud copy of the logbook; the link on its own opens the same logbook as a copy saved on their device.</p><code id="admin-license-code"></code><button class="button button--secondary button--small" id="admin-license-copy" type="button">Copy license key</button><div id="admin-license-student-link-wrap" hidden><p><strong>Student logbook link</strong></p><a id="admin-license-student-link" target="_blank" rel="noopener noreferrer"></a><button class="button button--secondary button--small" id="admin-license-copy-link" type="button">Copy student link</button></div><p id="admin-license-link-unavailable" hidden>There is no student logbook link configured for this specialty.</p></div>' +
           '<div class="section-heading" style="margin-top:18px"><h3>Accounts and licenses</h3></div><div class="admin-toolbar"><input type="search" id="admin-account-search" placeholder="Search accounts by name or email" aria-label="Search accounts"></div><div id="admin-license-accounts"><div class="loading-panel"><span class="spinner"></span><p>Loading accounts…</p></div></div>' +
           '<div class="section-heading" style="margin-top:18px"><h3>Issued licenses</h3><button class="button button--secondary button--small" id="admin-license-refresh" type="button">Refresh</button></div>' +
           '<div id="admin-license-list"><div class="loading-panel"><span class="spinner"></span><p>Loading licenses…</p></div></div>' +
@@ -406,21 +406,38 @@ export async function renderAdminWorkspace({ user, supabase, shell, esc, dateTim
     const licenseStudentLink = document.querySelector('#admin-license-student-link');
     const licenseStudentLinkUnavailable = document.querySelector('#admin-license-link-unavailable');
     const licenseStudentLinkCopyButton = document.querySelector('#admin-license-copy-link');
-    const STANDALONE_LOGBOOK_URLS = Object.freeze({
-      'general-surgery': 'https://mentoro-general-surgery-logbook.vercel.app/',
-      ophthalmology: 'https://mentoro-ophthalmology.vercel.app/',
-      cardiology: 'https://cardiology-logbook-smoky.vercel.app/',
-      neurology: 'https://mentoro-neurology-logbook-project-v.vercel.app/',
-      'anaesthesia-critical-care': 'https://mentoro-anesthesia-critical-care-lo.vercel.app/',
-      pediatrics: 'https://mentoro-pediatrics.vercel.app/',
-      'medical-oncology': 'https://mentoro-oncology.vercel.app/',
-      orthopedics: 'https://mentoro-orthopedics.vercel.app/',
-      gastroenterology: 'https://mentoro-gastroenterology.vercel.app/',
-      obgyn: 'https://mentoro-obgyn.vercel.app/',
-      'ophthalmology-clinical': 'https://mentoro-ophthalmology-clinical.vercel.app/',
-      ent: 'https://mentoro-ent.vercel.app/',
-      'pediatric-surgery': 'https://mentoro-pediatric-surgery.vercel.app/'
+    // Where a student opens the logbook for a specialty. Every entry used to point at a separate
+    // Vercel deployment of the standalone logbook; those deployments now redirect to the portal, so
+    // the link landed the student on the portal home instead of a logbook. The logbooks are served
+    // by the portal itself, one directory per specialty. The device gate in front of /logbooks/*
+    // answers 403 to a request without a launch ticket, so this is the right address but the cloud
+    // copy still opens from the portal (that is what mints the ticket); opened straight from the
+    // link the logbook runs as a copy saved on the student's device.
+    //
+    // The directory is not always the specialty slug: anaesthesia is 'anesthesia-icu', and the one
+    // ophthalmology specialty is served from 'ophthalmology-student'. 'ophthalmology-clinical' is
+    // retired and redirects there, and the faculty copy stays off the platform, so it gets no link
+    // rather than a link that lands somewhere else.
+    const PORTAL_ORIGIN = 'https://mentoro-portal.pages.dev';
+    const PORTAL_LOGBOOK_DIRECTORIES = Object.freeze({
+      'general-surgery': 'general-surgery',
+      ophthalmology: 'ophthalmology-student',
+      cardiology: 'cardiology',
+      neurology: 'neurology',
+      'anaesthesia-critical-care': 'anesthesia-icu',
+      pediatrics: 'pediatrics',
+      'medical-oncology': 'medical-oncology',
+      orthopedics: 'orthopedics',
+      gastroenterology: 'gastroenterology',
+      obgyn: 'obgyn',
+      ent: 'ent',
+      'pediatric-surgery': 'pediatric-surgery'
     });
+    const STANDALONE_LOGBOOK_URLS = Object.freeze(
+      Object.fromEntries(
+        Object.entries(PORTAL_LOGBOOK_DIRECTORIES).map(([slug, directory]) => [slug, `${PORTAL_ORIGIN}/logbooks/${directory}/`])
+      )
+    );
 
     async function callLicenseAdmin(action, payload = {}) {
       const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
