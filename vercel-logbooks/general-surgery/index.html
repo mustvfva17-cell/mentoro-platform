@@ -1995,6 +1995,20 @@ html.dark .mfs-box{background:#1c2331;color:#e7ebf3}html.dark .mfs-btn{backgroun
 .mx-actions{margin:14px 0}
 @media(max-width:560px){.mx-bar{grid-template-columns:1fr 52px}.mx-bar .mx-track{grid-column:1/-1;order:3}}
 @media print{#view-summary .mx-actions{display:none}}
+
+/* The entry sheet is a native <dialog> and at desktop widths it scrolls as one block: the dialog
+   itself overflows, the fields carry their own 65vh scroller inside it, the footer slides down
+   under the sheet edge and a horizontal scrollbar appears under the whole sheet. Pin the frame,
+   let the fields scroll, and keep the footer where the thumb expects it. Scoped to desktop so the
+   mobile sheet rules above stay exactly as they are. */
+@media (min-width: 761px) {
+  dialog { padding: 0; overflow: hidden; max-height: min(88dvh, 900px); }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 22px; }
+  dialog .dialog-head { flex: 0 0 auto; }
+  dialog .dialog-fields { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto; overflow-x: hidden; }
+  dialog .dialog-actions { flex: 0 0 auto; margin-top: 0; padding-top: 15px; }
+}
 </style>
 <script id="mentoro-flow-js">
 /* MENTORO Flow: shared mobile layer. Source of truth: shared/logbook-flow/flow.js. Generated copies: do not edit by hand.

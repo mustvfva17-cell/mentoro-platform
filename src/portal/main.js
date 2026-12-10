@@ -74,7 +74,7 @@ const STRINGS = {
     'home.leadMentored': 'تدريب مع مرشد',
     'home.meter': '{done} في خطة المنهج · {sessions}',
     'home.meterTotal': '{done} من {total} بندًا في خطة المنهج · {sessions}',
-    'home.open': 'افتح اللوجبوك', 'home.specialties': 'التخصصات',
+    'home.open': 'افتح اللوجبوك', 'home.openNewTab': 'يفتح في تبويب جديد', 'home.specialties': 'التخصصات',
     'home.available': '{n} متاحة', 'home.rowOpen': 'مفتوحة · {n} تدريب',
     'home.rowPending': 'طلبك لدى فريق mentoro', 'home.rowLocked': 'يحتاج موافقة للفتح',
     'home.request': 'اطلب الوصول', 'home.caption': '{university} · سنة {year}',
@@ -522,7 +522,7 @@ const STRINGS = {
     'home.leadMentored': 'Training with a mentor',
     'home.meter': '{done} · {sessions}',
     'home.meterTotal': '{done} of {total} curriculum items · {sessions}',
-    'home.open': 'Open the logbook', 'home.specialties': 'Specialties',
+    'home.open': 'Open the logbook', 'home.openNewTab': 'Opens in a new tab', 'home.specialties': 'Specialties',
     'home.available': '{n} available', 'home.rowOpen': 'Open · {n} training',
     'home.rowPending': 'Your request is with the mentoro team', 'home.rowLocked': 'Needs approval to open',
     'home.request': 'Request access', 'home.caption': '{university} · year {year}',
@@ -1256,6 +1256,30 @@ function render() {
 
 /* --------------------------------------------------------------- auth */
 
+// One press must be enough. The auth card is rebuilt on every render, and on a freshly rendered
+// card the first press on Sign in is swallowed: the form under the pointer is replaced and no
+// submit event ever fires, so the fields clear and nothing is sent. A binding made once on the
+// document survives every re-render, and asking for the submit explicitly makes the press land on
+// the form that is actually on screen.
+let authFormBound = false;
+function bindAuthFormOnce() {
+  if (authFormBound) return;
+  authFormBound = true;
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (!form || form.id !== 'auth-form') return;
+    event.preventDefault();
+    if (form.dataset.mode === 'signup') handleSignup(form);
+    else handleLogin(form);
+  }, true);
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    const button = target instanceof Element ? target.closest('#auth-form button[type="submit"]') : null;
+    if (!button || !button.form || typeof button.form.requestSubmit !== 'function') return;
+    event.preventDefault();
+    button.form.requestSubmit(button);
+  }, true);
+}
 function renderSignup(mode = 'signup') {
   const nextRoute = mode === 'login' ? 'login' : 'signup';
   if (state.route !== nextRoute) state.notice = null;
@@ -1269,7 +1293,7 @@ function renderSignup(mode = 'signup') {
     </div>
 
     <div class="auth-body">
-      <form class="form" id="auth-form">
+      <form class="form" id="auth-form" data-mode="${isSignup ? 'signup' : 'login'}">
         ${isSignup ? `
         <div class="field">
           <label for="full-name">${esc(t('field.name'))}</label>
@@ -1351,10 +1375,7 @@ function renderSignup(mode = 'signup') {
   document.querySelector('#to-login')?.addEventListener('click', () => renderSignup('login'));
   bindGradToggle(document);
   document.querySelector('#to-signup')?.addEventListener('click', () => renderSignup('signup'));
-  document.querySelector('#auth-form')?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    isSignup ? handleSignup(event.target) : handleLogin(event.target);
-  });
+  bindAuthFormOnce();
   document.querySelector('#google-signin')?.addEventListener('click', handleGoogleSignIn);
 }
 
@@ -1898,7 +1919,8 @@ async function renderHome() {
       <p class="sub">${esc(lead.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
       ${meterBlock(leadSummary, leadTotal)}
       <div class="actions">
-        <button class="btn btn-primary btn-block" type="button" data-open="${esc(instanceOf(lead)?.id || '')}">${esc(t('home.open'))}</button>
+        <button class="btn btn-primary btn-block" type="button" data-open="${esc(instanceOf(lead)?.id || '')}">${esc(t('home.open'))} <svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.2 3.4H4.1A1.6 1.6 0 0 0 2.5 5v6.9A1.6 1.6 0 0 0 4.1 13.5H11a1.6 1.6 0 0 0 1.6-1.6V9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.7 2.5H13.5V6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.2 2.8 7.9 8.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="hint">${esc(t('home.openNewTab'))}</p>
       </div>
     </section>` : ''}
 
@@ -2122,7 +2144,8 @@ async function renderLogbookList(openTrainings) {
       <p class="sub">${esc(training.kind === 'DIRECT' ? t('home.leadDirect') : t('home.leadMentored'))}</p>
       ${meterBlock(summary, total)}
       <div class="actions">
-        <button class="btn btn-primary btn-block" type="button" data-hub="${esc(instance?.id || '')}">${esc(t('home.open'))}</button>
+        <button class="btn btn-primary btn-block" type="button" data-hub="${esc(instance?.id || '')}">${esc(t('home.open'))} <svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.2 3.4H4.1A1.6 1.6 0 0 0 2.5 5v6.9A1.6 1.6 0 0 0 4.1 13.5H11a1.6 1.6 0 0 0 1.6-1.6V9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.7 2.5H13.5V6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.2 2.8 7.9 8.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <p class="hint">${esc(t('home.openNewTab'))}</p>
       </div>
     </section>`;
   });
