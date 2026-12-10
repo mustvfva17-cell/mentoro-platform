@@ -384,3 +384,51 @@ screenshot taken while signed in as him.
   a new signup; the list was built with its own filter and the reason was not established.
 - **One profile with no matching auth user.** Three profiles were created on Dec 8 but only two auth
   users were, and the extra profile predates the first new auth user by four hours. Unknown origin.
+
+---
+
+## Pass 6 - 2026-12-10 - the student logbook link, and what the logbook route really is
+
+### Shipped (PR #155)
+
+- **The admin screen's "student logbook link" pointed at thirteen Vercel hosts that all redirect
+  to the portal home**, so twelve of thirteen links landed a student on the home page instead of a
+  logbook. `src/admin-workspace.js` now derives the map from the portal's own directories:
+  `https://mentoro-portal.pages.dev/logbooks/<directory>/`, with the two names that differ from the
+  specialty slug written out (`anaesthesia-critical-care` -> `anesthesia-icu`, `ophthalmology` ->
+  `ophthalmology-student`). `ophthalmology-clinical` is retired and now gets no link rather than a
+  link that redirects somewhere else. The issued panel says the student signs in for the cloud copy
+  and that the bare link is a copy saved on their device.
+
+### What the route actually is (measured, not assumed)
+
+- `GET /logbooks/<directory>/` answers **403** to an anonymous request on all twelve real
+  directories: the device gate is in front of it.
+- Signed in, `/logbooks/cardiology/` serves the real Cardiology runtime and says **"Opened without
+  the portal, changes are saved on this device only"**. With `?instance=...` and no ticket it says
+  "Local preview". The cloud logbook only opens from the portal, because that is what mints the
+  one-use launch ticket the gate trades for a device cookie. **No static link can hand a student
+  their cloud logbook**; that is a property of the gate, not a bug in the link.
+
+### Found, not fixed
+
+- **The standing test trainee has no live logbook any more.** Its enrollment `ed41d82e-...` is
+  `CANCELLED` and its account is `PENDING_VERIFICATION`, so Home correctly says "No open logbook
+  yet". The logbook instance from the Dec 7 proof (`fe02c077-...`) is no longer reachable through an
+  active enrollment. Every logbook-facing item on the queue (the "New session" dialog overflow, the
+  new-tab affordance, a trainee walk with screenshots) is blocked until a trainee with a live
+  enrollment exists again. Needs a decision: reopen the test trainee through the real admin path, or
+  accept that logbook work is checked against fixtures only.
+- **The license panel issues per-specialty keys for standalone logbooks that have no deployment.**
+  The link now goes somewhere real; a key with nothing to unlock it is the deeper problem. Either
+  tie licenses to a logbook instance or retire the panel. Product call.
+- **Migrations are still applied by hand.** Two this week went in through the SQL editor. Nothing
+  verifies what production has actually run, and the one time this pass relied on it, a migration
+  failed on first run because a primary key made a nullable column NOT NULL.
+
+### Proposed
+
+- **An unassigned admission has no path to a doctor.** Acceptance now works in any specialty, and
+  the enrollment records `mentor_profile_id` NULL. Nothing in the product later assigns a mentor to
+  that enrollment, and only two doctors are approved. Worth deciding what turns an unassigned
+  enrollment into a supervised one before the queue fills with them.
