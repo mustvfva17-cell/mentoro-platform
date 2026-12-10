@@ -432,3 +432,33 @@ screenshot taken while signed in as him.
   the enrollment records `mentor_profile_id` NULL. Nothing in the product later assigns a mentor to
   that enrollment, and only two doctors are approved. Worth deciding what turns an unassigned
   enrollment into a supervised one before the queue fills with them.
+
+---
+
+## Pass 7 - 2026-12-10 - the two Dec 9 loose ends, answered from production
+
+### Answered (reads only, nothing written)
+
+- **The never-signed-in account that was not on the 54 list is not an account.** Of 121 auth
+  users, 55 have never signed in, and two of those have no email at all:
+  `b1a7c0de-0001-4a11-8c1a-6d0e00000001` (Dr Ibrahim Mandour) and
+  `b1a7c0de-0002-4a11-8c1a-6d0e00000002` (Dr Abdel Moneim El-Hosy). Both were created at the same
+  instant (2026-12-05 10:32:51), carry no provider in `app_metadata` and no password, and hold role
+  `MENTOR` with status `PENDING_VERIFICATION`: they are the placeholder rows behind the two approved
+  doctors and their 500 seats each, and they can never sign in. The real pool today is 53, one below
+  the 54 on the list because one of those has signed in since. So nothing is missing; the extra row
+  is a placeholder.
+  **Consequence:** any future "has not signed in yet" reminder list has to exclude accounts with no
+  email, or it will chase those two placeholders forever.
+- **The profile with no matching auth user is gone.** `public.profiles` left-joined to `auth.users`
+  returns 0 orphans today, so the Dec 8 extra profile now resolves. Nothing to chase.
+
+### Still blocked
+
+- The logbook items (the "New session" dialog overflow, the new-tab affordance, a trainee walk with
+  screenshots) still need a trainee with a live enrollment. Reopening the standing test trainee is
+  authorized, but the admin sign-in on production is not established: `mustafaelwazan@std.mans.edu.eg`
+  holds `SUPER_ADMIN` in `public.profile_roles`, the account is not banned and has a bcrypt password,
+  yet the password stored in the vault is rejected by mentoro-portal.pages.dev ("That email or
+  password is not right.") with no session created. Waiting on a confirmed password; no other way
+  into admin will be tried.
