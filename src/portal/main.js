@@ -5321,23 +5321,36 @@ async function loadTraineeData() {
 // it the portal had to divide by a hard-coded 68, which understated every specialty that
 // has a different number of items. When the file cannot be read the meter shows counts
 // only instead of a made-up percentage.
+// One small public file, built from every logbook's content.json, outside /logbooks/. The device
+// gate answers 403 to /logbooks/<slug>/content.json until the trainee has opened that logbook in
+// this browser, which left the meter without a denominator on a first visit and made the card say
+// the plan was not loaded. Reading the totals here needs no gate and no cookie.
+let roadmapTotalsPromise = null;
+function loadRoadmapTotalsIndex() {
+  if (!roadmapTotalsPromise) {
+    roadmapTotalsPromise = fetch('/curriculum-totals.json', { cache: 'force-cache' })
+      .then((response) => (response.ok ? response.json() : {}))
+      .catch(() => ({}));
+  }
+  return roadmapTotalsPromise;
+}
+
+function logbookSlugOf(training) {
+  const path = htmlPathOf(training);
+  const match = /^\/logbooks\/([^/]+)\//.exec(path || '');
+  return match ? match[1] : '';
+}
+
 async function loadRoadmapTotals(trainings) {
   const totals = {};
-  await Promise.all(trainings.map(async (training) => {
+  const index = await loadRoadmapTotalsIndex();
+  for (const training of trainings) {
     const instance = instanceOf(training);
-    const path = htmlPathOf(training);
-    if (!instance || !path) return;
-    try {
-      const response = await fetch(path.replace(/[^/]+$/, 'content.json'), { cache: 'force-cache' });
-      if (!response.ok) return;
-      const content = await response.json();
-      if (!Array.isArray(content?.roadmap)) return;
-      const trackable = content.roadmap.filter((row) => Array.isArray(row) && row[1] && row[1] !== '—');
-      if (trackable.length) totals[instance.id] = trackable.length;
-    } catch (error) {
-      /* no total: the meter falls back to counts */
-    }
-  }));
+    const slug = logbookSlugOf(training);
+    if (!instance || !slug) continue;
+    const total = Number(index[slug]);
+    if (Number.isFinite(total) && total > 0) totals[instance.id] = total;
+  }
   return totals;
 }
 
