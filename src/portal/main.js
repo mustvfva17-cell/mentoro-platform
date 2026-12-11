@@ -5761,6 +5761,10 @@ async function boot() {
   await ensureTraineeProfile();
   await finishPendingSignup();
   await loadTraineeData();
+  // A trainee link keeps its route on a cold load, the way the administrator branch above does.
+  // Without this, opening #/logbooks or #/portfolio in a fresh tab (or refreshing on it) dropped
+  // the trainee on Home and the link looked broken.
+  if (parseRoute().segs.length) return applyRoute();
   state.route = 'home';
   return renderHome();
 }
