@@ -3444,7 +3444,15 @@ async function renderAdmin() {
   // One row per trainee, not one per specialty request. The counter used to count enrollment
   // rows, so eight students with thirteen requests read as thirteen trainees.
   const trainees = state.trainees || [];
-  const queue = trainees.filter((entry) => entry.pending.length).sort((a, b) => String(pendingSince(a)).localeCompare(String(pendingSince(b))));
+  // Requests reads the applications the current flow writes - the same rows the Applicants tab
+  // reads, from intake_applications - instead of the access rows it used to read. Those access
+  // rows are only written for an account holder the flow reaches, so an applicant parked as
+  // WAITING in a specialty with no approved mentor never showed up here. One source, one
+  // decision path: the cards below are the Applicants cards, so Accept and Decline here run
+  // the same admin_decide_application the Applicants tab runs.
+  const queue = (state.applications || [])
+    .filter((row) => ['UNDER_REVIEW', 'WAITING', 'OFFERED'].includes(row.status))
+    .sort((a, b) => String(a.submitted_at || '').localeCompare(String(b.submitted_at || '')));
   const approved = trainees.filter((entry) => entry.approved.length).sort((a, b) => String(b.lastDecided || '').localeCompare(String(a.lastDecided || '')));
   const list = state.adminTab === 'queue' ? queue : approved;
   const cardCount = waitingCards().length;
@@ -3458,12 +3466,13 @@ async function renderAdmin() {
   const activeTab = allowedTabs.includes(state.adminTab) ? state.adminTab : (allowedTabs[0] || null);
   state.adminTab = activeTab;
 
-  if (activeTab === 'applicants') {
-    // Read on demand: the queue is its own table, and an admin who never opens this tab
-    // should not pay for the read on every visit to the admin area.
+  // Requests and Applicants read the same rows, so both need them before the list is drawn:
+  // the queue above is computed from state.applications, and a null there would render as an
+  // empty queue rather than as a read still in flight.
+  if (activeTab === 'applicants' || activeTab === 'queue') {
     if (state.applications === null) await loadApplications();
-    if (can('MANAGE_DOCTORS') && state.adminMentors === null) await loadMentors();
   }
+  if (activeTab === 'applicants' && can('MANAGE_DOCTORS') && state.adminMentors === null) await loadMentors();
 
   if (activeTab === 'verified' && state.verified === null) await loadVerifiedAccounts();
 
@@ -3501,7 +3510,7 @@ async function renderAdmin() {
     ${state.waFollowUp ? waFollowUpCard() : ''}
     ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'verified' ? (state.cardOpen ? cardFile(state.cardOpen) : verifiedList()) : state.adminTab === 'applicants' ? applicantsList()
       : state.adminTab === 'cards' ? (state.cardOpen ? cardFile(state.cardOpen) : cardsList())
-      : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? list.map((entry) => (state.adminTab === 'queue' ? traineeRequestCard(entry) : traineeRow(entry))).join('')
+      : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? (state.adminTab === 'queue' ? list.map(applicantCard).join('') : list.map((entry) => traineeRow(entry)).join(''))
       : emptyState(state.adminTab === 'queue'
         ? {
             icon: ICON.inbox,
