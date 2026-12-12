@@ -3441,6 +3441,10 @@ async function saveCapacity(mentorId, specialtyId, seats, button) {
 async function renderAdmin() {
   state.route = 'admin';
   state.profileId = null;
+  // The Requests tab is built from the applications, so they have to be here before the queue
+  // is computed below. Loading them later left the first paint of the tab empty - an admin who
+  // landed on Requests read "no new requests" while fifty-seven applications waited.
+  if (!demo && state.applications === null) await loadApplications();
   // One row per trainee, not one per specialty request. The counter used to count enrollment
   // rows, so eight students with thirteen requests read as thirteen trainees.
   const trainees = state.trainees || [];
