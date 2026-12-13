@@ -1,0 +1,28 @@
+<!-- Public form: consent to WhatsApp messages (required) -->
+<!-- Put directly under the phone field, in BOTH forms (trainee and mentor). -->
+<div class="field field-full consent">
+  <label for="t-consent">
+    <input id="t-consent" name="consent" type="checkbox" value="yes" required>
+    <span data-i18n="f.consent">أوافق إن Mentoro تبعتلي رسائل واتساب على الرقم ده بخصوص طلبي.</span>
+  </label>
+</div>
+
+<!-- app.js i18n -->
+<!-- ar: "أوافق إن Mentoro تبعتلي رسائل واتساب على الرقم ده بخصوص طلبي." -->
+<!-- en: "I agree to receive WhatsApp messages from Mentoro about my application on this number." -->
+
+<!-- app.js validate(): the form uses novalidate, so include checkboxes -->
+<!--
+form.querySelectorAll('input, select, textarea').forEach(function (el) {
+  var ok = el.type === 'checkbox' ? el.checked : String(el.value || '').trim().length > 0;
+  ...
+});
+-->
+
+<!-- mentoro-intake edge function: store the consent record with the submission -->
+<!--
+consent: form.get('consent') === 'yes',
+consent_text: 'أوافق إن Mentoro تبعتلي رسائل واتساب على الرقم ده بخصوص طلبي.',
+consent_version: '2026-12-12',
+consent_at: new Date().toISOString(),
+-->

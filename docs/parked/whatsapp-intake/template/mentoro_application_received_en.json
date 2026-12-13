@@ -1,0 +1,13 @@
+{
+  "name": "mentoro_application_received_en",
+  "language": "en",
+  "category": "UTILITY",
+  "parameter_format": "POSITIONAL",
+  "components": [
+    {
+      "type": "BODY",
+      "text": "Hi {{1}} 👋\nWe received your application to Mentoro and we are reviewing it now. We will reply on this number.\nIf a training opportunity fits your specialty, we will arrange it as soon as possible.\nTo stop receiving WhatsApp messages from us, reply: STOP",
+      "example": { "body_text": [["Ahmed"]] }
+    }
+  ]
+}

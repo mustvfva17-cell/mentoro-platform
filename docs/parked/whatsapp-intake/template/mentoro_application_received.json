@@ -1,0 +1,13 @@
+{
+  "name": "mentoro_application_received",
+  "language": "ar",
+  "category": "UTILITY",
+  "parameter_format": "POSITIONAL",
+  "components": [
+    {
+      "type": "BODY",
+      "text": "أهلًا {{1}} 👋\nوصلنا طلبك في Mentoro، وهنراجعه ونتواصل معاك على نفس الرقم.\nلو في فرصة تدريب مناسبة لتخصصك، هنرتبهالك في أقرب وقت.\nلو مش عايز رسائل واتساب مننا، اكتب: إلغاء",
+      "example": { "body_text": [["أحمد"]] }
+    }
+  ]
+}
