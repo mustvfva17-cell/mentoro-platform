@@ -375,7 +375,7 @@ const STRINGS = {
     'place.wholeGov': 'كل {gov}', 'place.pickGovFirst': 'اختار محافظة الأول علشان تشوف مدنها.',
     'place.noneYet': 'لسه ما اخترتش مكان.', 'place.submit': 'أرسل الطلب', 'place.cancel': 'رجوع',
     'place.optional': 'اختياري: لو ما اخترتش، الطلب بيتبعت عادي وبنشوف مكان التدريب بعدين.',
-    'place.onFile': 'مكان التدريب',
+    'place.onFile': 'مكان التدريب', 'place.none': 'غير محدد',
     'admin.fileMissing': 'ناقص قبل الاعتماد',
     'admin.fileAttempts': 'كل المحاولات',
     'admin.fileAttemptsNone': 'مفيش محاولات مسجّلة.',
@@ -828,7 +828,7 @@ const STRINGS = {
     'place.wholeGov': 'Anywhere in {gov}', 'place.pickGovFirst': 'Choose a governorate to see its cities.',
     'place.noneYet': 'Nothing picked yet.', 'place.submit': 'Send the request', 'place.cancel': 'Back',
     'place.optional': 'Optional: send it empty and the place can be settled later.',
-    'place.onFile': 'Preferred place',
+    'place.onFile': 'Preferred place', 'place.none': 'Not specified',
     'admin.fileMissing': 'Missing before approval',
     'admin.fileAttempts': 'Every attempt',
     'admin.fileAttemptsNone': 'No attempts on record.',
@@ -3177,7 +3177,9 @@ function applicantCard(row) {
         <span class="app-meta-spec">${esc(applicantSpecialty(row))}</span>
         ${row.university_name ? `<span class="app-meta-dot" aria-hidden="true">·</span><span class="app-meta-univ">${esc(row.university_name)}</span>` : ''}
       </p>
-      ${row.preferred_place_names && row.preferred_place_names.length ? `<p class="sub">${esc(t('place.onFile'))}: ${esc(row.preferred_place_names.join(' · '))}</p>` : ''}
+      <p class="sub">${esc(t('place.onFile'))}: ${row.preferred_place_names && row.preferred_place_names.length
+        ? esc(row.preferred_place_names.join(' · '))
+        : `<span class="muted">${esc(t('place.none'))}</span>`}</p>
       ${waiting}${offer}
       <p class="sub">${esc(t('admin.appSubmitted', { when: applicantWhen(row.submitted_at) }))}</p>
       ${row.note ? `<p class="sub" style="unicode-bidi:plaintext;margin-top:6px">${esc(row.note)}</p>` : ''}
