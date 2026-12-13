@@ -462,3 +462,51 @@ screenshot taken while signed in as him.
   yet the password stored in the vault is rejected by mentoro-portal.pages.dev ("That email or
   password is not right.") with no session created. Waiting on a confirmed password; no other way
   into admin will be tried.
+
+---
+
+## Pass 8 - 2026-12-13 - admin sign-in works, the queue reads applications, place demand is stored
+
+### Shipped
+
+- **Admin sign-in is no longer a blocker.** The vault entry "Mentoro admin production" signs in to
+  mentoro-portal.pages.dev. Pass 7 recorded the stored password as rejected; it is not. Every
+  admin flow is now testable on production, which unblocks the whole admin side of this backlog.
+- **The admin Requests tab reads the applications** (`#165`, then hotfix `5784efe`). It read
+  `trainee_specialty_access`, which the current flow only writes for an account it reaches, so a
+  WAITING applicant in a specialty with no approved mentor never appeared there. It now lists live
+  `intake_applications` through `admin_list_applications` and renders them with the same card, so
+  Accept and Decline run the same `admin_decide_application`. Proof: 33 rows before, 57 after, with
+  WAITING cards in specialties that have no approved mentor.
+  The first version computed the queue before the applications loaded and painted an empty Requests
+  tab; the hotfix loads them first. That is the second time this lazy-load pattern has produced a
+  false empty state (the Applicants counter did the same), so anything computed above a lazy read is
+  worth checking for it.
+- **The applicant's governorate is now in the database** (`#166`). The public form only ever wrote it
+  to Notion. `mentoro_intake_outbox.governorate_ar` is a stored generated column over the payload the
+  row already carried, so the function, the Notion write and the outbox path are untouched. Proven
+  with a synthetic no-mail submission and removed afterwards.
+- **The specialty card says the logbook opens in a new tab** (`#167`): the external-link mark and the
+  line the home card already had.
+
+### Found, not fixed
+
+- **Governorate coverage is thin and cannot be repaired from the database.** 46 of 71 Notion rows
+  have no governorate (the Dec 5-7 submissions predate the field), and 13 governorate-bearing people
+  have no database row at all: they applied through the public form, which writes the outbox and
+  Notion and nothing else. Any place-level demand report has to read Notion in place for those.
+- **Mentors cannot be placed by governorate.** `mentor_profiles` has no location column; the only
+  hint is free-text `institution`. A "we need a doctor in X" list can say where the applicants are,
+  never where the doctors are.
+- **Three PENDING verification documents sit on accounts already VERIFIED**, so the review queue
+  counts cards nobody needs to decide.
+
+### Proposed
+
+- **Show the governorate on the admin application card.** The data now exists in
+  `intake_applications.preferred_places` (code form) and in the outbox column, but `admin_list_applications`
+  does not return it, so the admin deciding an applicant cannot see where they want to train. It is a
+  one-line addition to the RPC's jsonb plus one line on the card. Not shipped unasked: it changes what
+  the admin screen shows.
+- **Capture the governorate for the 46 older applications** if he wants a place-level picture of the
+  whole cohort; the only route is asking those applicants, since the data was never collected.
