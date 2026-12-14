@@ -510,3 +510,44 @@ screenshot taken while signed in as him.
   the admin screen shows.
 - **Capture the governorate for the 46 older applications** if he wants a place-level picture of the
   whole cohort; the only route is asking those applicants, since the data was never collected.
+
+---
+
+## Pass 9 - 2026-12-14 - the accepted applicant keeps the doctor the queue resolved
+
+### Shipped
+
+- **Accept now assigns the mentor** (`#170`, merged as `526e0c0`, applied to `mentoro-prod` the same
+  day). `admin_decide_application` resolved the next approved doctor and then dropped it: the
+  enrollment it created was `DIRECT`, and the enrollment constraint required a `DIRECT` row to have
+  no mentor, so every trainee admitted through the queue started unassigned. Two changes: a `DIRECT`
+  enrollment may carry the mentor the accept resolved, and the accept stamps it on the enrollment it
+  just created. Nothing else about the enrollment moved - still no offering, slot or end date, still
+  one logbook instance.
+  Proven on production with a synthetic orthopedics applicant accepted from the Requests screen:
+  enrollment `10c6d66a-...` came back `DIRECT` / `ACTIVE` / mentor `b1a7c0de-...` (the doctor
+  `intake_next_mentor` returns); the same path before the fix produced a null mentor. Test rows
+  removed, counts back to 78 applications / 19 enrollments / 19 instances.
+- **A contract test now guards it** (`scripts/check-intake-accept-mentor.mjs`, wired into
+  `npm run check:contracts`). It reads the last migration that defines `admin_decide_application`
+  and the last definition of the enrollment constraint, and fails if the accept stops stamping the
+  mentor or if the constraint goes back to forbidding one on a `DIRECT` row. The bug was silent for
+  exactly one reason: nothing checked that the two halves agreed.
+
+### Found, not fixed
+
+- **The first two attempts at this fix failed for two different reasons, both worth remembering.**
+  The private helper `app_private.admin_decide_specialty_access` takes `(access_id, decision, note
+  text, request_id uuid)` - the third parameter is a note, not a mentor, so passing a uuid there
+  raises a runtime type error. And the RPC aborts as a whole on any error, so the admin sees the
+  generic "تعذّر تنفيذ الإجراء. لم يتغيّر شيء" with no cause. Reproducing the failing statement
+  directly in SQL is what surfaced the real constraint.
+- **Three `PENDING` verification documents still sit on accounts that are already `VERIFIED`.** The
+  admin board already hides those accounts (`waitingCards()` filters on account status), so the
+  count is honest, but the rows stay in the table and would show up in any raw queue query.
+
+### Proposed
+
+- Nothing new. The open proposals from Pass 8 stand: the governorate on the admin card is now
+  shipped (`#168`, `#169`), and capturing the governorate for the 46 older applications still needs
+  the applicants themselves.
