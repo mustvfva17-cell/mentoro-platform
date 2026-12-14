@@ -119,6 +119,45 @@ function text(v: string) {
 }
 
 type IntakeRow = { id: string; notion_properties: Record<string, unknown>; attempts: number };
+// One client must not be able to spend the shared quota. The identifier is hashed before it
+// reaches the database, and the limits are deliberately generous: a real applicant fills this
+// form once, maybe twice in an afternoon, and never sees the limiter.
+const RATE_LIMITS = { ip: { max: 30, window: 3600 }, email: { max: 10, window: 3600 } };
+
+async function sha256Hex(value: string) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function clientIp(req: Request) {
+  const ip = req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-real-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
+  return ip && ip.length <= 128 ? ip : "";
+}
+
+// Fails open on purpose: if the limiter itself is unreachable the form still takes the
+// application. The database is the same one the form writes to, so a real outage stops both.
+async function withinRateLimit(req: Request, email: string) {
+  const checks: { hash: string; max: number; window: number }[] = [];
+  const ip = clientIp(req);
+  if (ip) checks.push({ hash: await sha256Hex("intake-ip:" + ip), ...RATE_LIMITS.ip });
+  if (email) checks.push({ hash: await sha256Hex("intake-email:" + email.toLowerCase()), ...RATE_LIMITS.email });
+  for (const check of checks) {
+    const r = await db("rpc/consume_public_endpoint_attempt", "POST", {
+      p_identifier_hash: check.hash,
+      p_max_attempts: check.max,
+      p_window_seconds: check.window,
+    }).catch(() => null);
+    if (!r || !r.ok) continue;
+    const data = await r.json().catch(() => null);
+    if (!data || data.allowed !== true) {
+      return { allowed: false, retryAfter: Math.max(1, Number(data?.retry_after_seconds) || 60) };
+    }
+  }
+  return { allowed: true, retryAfter: 0 };
+}
+
 const backfill = async (id: string | null) => {
   const rows = await claim(id, id ? 1 : 5);
   const results = await Promise.allSettled(rows.map(row => deliver(row)));
@@ -195,6 +234,11 @@ Deno.serve(async (req) => {
     p = Object.fromEntries(new URLSearchParams(raw));
   }
   const v = (k: string) => String(p[k] ?? "").trim();
+
+  const gate = await withinRateLimit(req, v("email"));
+  if (!gate.allowed) {
+    return reply({ ok: false, error: "rate_limited", retry_after_seconds: gate.retryAfter }, 429);
+  }
 
   const name = v("name"), phone = v("phone"), email = v("email");
   const type = (v("type") || "trainee").toLowerCase();
