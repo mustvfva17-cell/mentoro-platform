@@ -4820,7 +4820,9 @@ function placesSelect(draft) {
     const name = list[0].governorate_ar || code;
     const options = list.map((row) => {
       const value = row.city_code ? `${row.governorate_code}:${row.city_code}` : row.governorate_code;
-      const label = row.city_code ? placeLabel(value) : (state.lang === 'ar' ? `كل ${name}` : `All of ${name}`);
+      // The place names stay as they are in both languages - they are proper nouns and the list
+      // only carries the Arabic - so only the "whole governorate" marker is translated.
+      const label = row.city_code ? placeLabel(value) : (state.lang === 'ar' ? `كل ${name}` : `${name} (all)`);
       return `<option value="${esc(value)}" ${chosen.has(value) ? 'selected' : ''}>${esc(label)}</option>`;
     }).join('');
     return `<optgroup label="${esc(name)}">${options}</optgroup>`;
