@@ -5022,7 +5022,9 @@ async function saveMentor(form) {
     }
     const picked = [...(form.querySelector('#mentor-places')?.selectedOptions || [])].map((option) => option.value);
     const places = await supabase.rpc('admin_set_mentor_places', { p_mentor_profile_id: mentorId, p_places: picked });
-    if (places.error) {
+    // Until the places migration is applied the function does not exist. Saving the doctor must
+    // still work: the places are the new part, not a precondition for the rest of the form.
+    if (places.error && !/could not find the function|does not exist|PGRST202/i.test(String(places.error.message || places.error.code || ''))) {
       notice(friendlyError(places.error, 'admin.mentorPlacesFailed'), 'error');
       return;
     }
