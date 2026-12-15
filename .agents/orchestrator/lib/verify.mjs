@@ -6,8 +6,17 @@
 
 import { spawnSync } from 'node:child_process';
 
+// These run on every pass, whether or not the caller asked for them and whether or not the
+// planner proposed them. A pass that writes SQL cannot merge without the schema and contract
+// checks; a pass that writes anything at all cannot merge with a broken contract suite.
+const ALWAYS = [
+  'npm run check:migrations',
+  'node scripts/check-migration-schema-refs.mjs',
+  'npm run check:contracts',
+];
+
 export function defaultCommands(paths) {
-  const commands = [];
+  const commands = [...ALWAYS];
   for (const path of paths) {
     if (/\.(mjs|cjs|js)$/.test(path)) commands.push(`node --check ${path}`);
   }
