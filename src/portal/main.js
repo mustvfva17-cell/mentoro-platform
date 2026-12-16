@@ -95,6 +95,9 @@ const STRINGS = {
     'admin.stateRejected': 'مرفوض', 'admin.stateRevoked': 'ملغى',
     'admin.requestedWhen': 'طُلب {when}', 'admin.decidedWhen': 'القرار {when}', 'admin.reasonLine': 'السبب: {note}',
     'admin.openProfile': 'افتح الملف',
+    'admin.mentorPlaces': 'أماكن العيادات', 'admin.mentorPlacesHint': 'كل مدينة فيها عيادة للطبيب. اختر المحافظة وحدها لو بياخد متدربين في أي مكان فيها.',
+    'admin.mentorPlacesFailed': 'اتحفظت بيانات الطبيب، لكن الأماكن ما اتحفظتش. جرّب تاني.',
+    'admin.coverageLine': '{n} طلب في محافظات مفيش فيها دكتور معتمد.', 'admin.coverageAllCovered': 'كل الطلبات المفتوحة في محافظات فيها دكتور.',
     'admin.mentorsTitle': 'الأطباء', 'admin.mentorsLede': 'كل طبيب هنا يظهر على صفحة الأطباء العامة ما دامت حالته ظاهرة.',
     'admin.mentorsLink': 'الأطباء', 'admin.mentorsBack': 'رجوع إلى الطلبات والمتدربين',
     'admin.mentorsEmpty': 'لا أطباء مسجلون بعد', 'admin.mentorsEmptyHint': 'أضف طبيبًا، وتظهر بياناته على الصفحة العامة بعد ضبطها.',
@@ -548,6 +551,9 @@ const STRINGS = {
     'admin.stateRejected': 'Refused', 'admin.stateRevoked': 'Revoked',
     'admin.requestedWhen': 'Requested {when}', 'admin.decidedWhen': 'Decided {when}', 'admin.reasonLine': 'Reason: {note}',
     'admin.openProfile': 'Open profile',
+    'admin.mentorPlaces': 'Clinic places', 'admin.mentorPlacesHint': 'Every city where the doctor has a clinic. Pick the governorate alone if they take trainees anywhere in it.',
+    'admin.mentorPlacesFailed': 'The doctor was saved, but the places were not. Try again.',
+    'admin.coverageLine': '{n} requests sit in governorates with no approved doctor.', 'admin.coverageAllCovered': 'Every open request is in a governorate that has a doctor.',
     'admin.mentorsTitle': 'Doctors', 'admin.mentorsLede': 'Every doctor here appears on the public doctors page while their profile is visible.',
     'admin.mentorsLink': 'Doctors', 'admin.mentorsBack': 'Back to requests and trainees',
     'admin.mentorsEmpty': 'No doctors yet', 'admin.mentorsEmptyHint': 'Add a doctor and their details appear on the public page.',
@@ -3441,6 +3447,22 @@ async function saveCapacity(mentorId, specialtyId, seats, button) {
   });
 }
 
+// One honest line about supply: how many open requests sit in a governorate no approved doctor
+// covers. Silence when the data is not there, and silence when everything is covered - a line
+// that always says zero is a line nobody reads.
+function coverageLine() {
+  const coverage = state.coverage;
+  if (!coverage || !Array.isArray(coverage.governorates)) return '';
+  const uncovered = Number(coverage.uncovered_requests || 0);
+  if (!uncovered) return `<p class="hint" style="margin:0 0 10px">${esc(t('admin.coverageAllCovered'))}</p>`;
+  const names = coverage.governorates
+    .filter((row) => !row.has_doctor)
+    .slice(0, 4)
+    .map((row) => row.governorate_ar)
+    .join('، ');
+  return `<p class="hint" style="margin:0 0 10px"><strong>${esc(t('admin.coverageLine', { n: num(uncovered) }))}</strong>${names ? ` ${esc(names)}` : ''}</p>`;
+}
+
 async function renderAdmin() {
   state.route = 'admin';
   state.profileId = null;
@@ -3448,6 +3470,11 @@ async function renderAdmin() {
   // is computed below. Loading them later left the first paint of the tab empty - an admin who
   // landed on Requests read "no new requests" while fifty-seven applications waited.
   if (!demo && state.applications === null) await loadApplications();
+  // Where demand has no doctor. Read with the queue so the line and the cards are one picture.
+  if (!demo && state.coverage === undefined) {
+    const coverage = await supabase.rpc('admin_place_coverage');
+    state.coverage = coverage.error ? null : coverage.data;
+  }
   // One row per trainee, not one per specialty request. The counter used to count enrollment
   // rows, so eight students with thirteen requests read as thirteen trainees.
   const trainees = state.trainees || [];
@@ -3517,7 +3544,7 @@ async function renderAdmin() {
     ${state.waFollowUp ? waFollowUpCard() : ''}
     ${state.adminError ? `<div class="empty"><p class="empty-title">${esc(state.adminError)}</p><button class="btn btn-sm" type="button" data-retry-admin>${esc(t('admin.retry'))}</button></div>` : state.adminTab === 'verified' ? (state.cardOpen ? cardFile(state.cardOpen) : verifiedList()) : state.adminTab === 'applicants' ? applicantsList()
       : state.adminTab === 'cards' ? (state.cardOpen ? cardFile(state.cardOpen) : cardsList())
-      : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? (state.adminTab === 'queue' ? list.map(applicantCard).join('') : list.map((entry) => traineeRow(entry)).join(''))
+      : state.adminTab === 'catalogue' ? (state.catalogue.length ? state.catalogue.map(specialtyCard).join('') : emptyState({ icon: ICON.specialties, title: t('empty.specialtiesTitle'), hint: t('empty.specialtiesHint') })) : list.length ? (state.adminTab === 'queue' ? `${coverageLine()}${list.map(applicantCard).join('')}` : list.map((entry) => traineeRow(entry)).join(''))
       : emptyState(state.adminTab === 'queue'
         ? {
             icon: ICON.inbox,
@@ -4768,6 +4795,41 @@ async function openMentors() {
   await renderMentors();
 }
 
+// One doctor's places, in the same code form the form posts back. The reference list itself is
+// the one the applicant already picks from (loadTrainingPlaces / state.places).
+async function loadMentorPlaces(mentorId) {
+  if (!mentorId) return [];
+  if (demo) return ['DK:MANS', 'CAI'];
+  const { data, error } = await supabase.rpc('admin_mentor_places', { p_mentor_profile_id: mentorId });
+  if (error) return [];
+  return (data && data.places) || [];
+}
+
+// The multi-select: one optgroup per governorate, the first option being the whole governorate,
+// then its cities. Selecting a governorate and one of its cities is allowed and harmless - the
+// coverage rule treats the governorate as covering every city in it.
+function placesSelect(draft) {
+  const rows = state.places || [];
+  const chosen = new Set(draft.places || []);
+  const groups = new Map();
+  for (const row of rows) {
+    if (!groups.has(row.governorate_code)) groups.set(row.governorate_code, []);
+    groups.get(row.governorate_code).push(row);
+  }
+  const body = [...groups.entries()].map(([code, list]) => {
+    const name = list[0].governorate_ar || code;
+    const options = list.map((row) => {
+      const value = row.city_code ? `${row.governorate_code}:${row.city_code}` : row.governorate_code;
+      // The place names stay as they are in both languages - they are proper nouns and the list
+      // only carries the Arabic - so only the "whole governorate" marker is translated.
+      const label = row.city_code ? placeLabel(value) : (state.lang === 'ar' ? `كل ${name}` : `${name} (all)`);
+      return `<option value="${esc(value)}" ${chosen.has(value) ? 'selected' : ''}>${esc(label)}</option>`;
+    }).join('');
+    return `<optgroup label="${esc(name)}">${options}</optgroup>`;
+  }).join('');
+  return `<select id="mentor-places" name="places" multiple size="10" style="width:100%">${body}</select>`;
+}
+
 async function loadMentors() {
   if (demo) {
     if (params.get('empty')) { state.adminMentors = []; return; }
@@ -4843,6 +4905,9 @@ function mentorForm(draft) {
         <div class="field"><label for="mentor-availability">${esc(t('admin.mentorAvailability'))}</label>
           <input id="mentor-availability" name="availability_note" autocomplete="off" value="${esc(draft.availability_note || '')}">
           <span class="hint">${esc(t('admin.mentorAvailabilityHint'))}</span></div>
+        <div class="field"><label for="mentor-places">${esc(t('admin.mentorPlaces'))}</label>
+          ${placesSelect(draft)}
+          <span class="hint">${esc(t('admin.mentorPlacesHint'))}</span></div>
         <div class="field"><label for="mentor-photo">${esc(t('admin.mentorPhoto'))}</label>
           <input id="mentor-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
           <span class="hint">${esc(t('admin.mentorPhotoHint'))}</span></div>
@@ -4858,6 +4923,7 @@ function mentorForm(draft) {
 async function renderMentors() {
   state.route = 'mentors';
   if (!state.adminMentors) await loadMentors();
+  if (!state.places) await loadTrainingPlaces();
   const mentors = state.adminMentors || [];
   shell(`
     <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
@@ -4887,9 +4953,14 @@ function bindMentorEvents() {
     button.addEventListener('click', () => {
       const row = (state.adminMentors || []).find((item) => item.profile_id === button.dataset.editMentor);
       if (!row) return;
-      state.mentorDraft = { ...row };
+      state.mentorDraft = { ...row, places: [] };
       window.scrollTo({ top: 0 });
       renderMentors();
+      loadMentorPlaces(row.profile_id).then((places) => {
+        if (!state.mentorDraft || state.mentorDraft.profile_id !== row.profile_id) return;
+        state.mentorDraft = { ...state.mentorDraft, places };
+        renderMentors();
+      });
     });
   });
   document.querySelectorAll('[data-cancel-mentor]').forEach((button) => {
@@ -4951,9 +5022,18 @@ async function saveMentor(form) {
         if (withPhoto.error) notice(t('admin.mentorPhotoFailed'), 'error');
       }
     }
+    const picked = [...(form.querySelector('#mentor-places')?.selectedOptions || [])].map((option) => option.value);
+    const places = await supabase.rpc('admin_set_mentor_places', { p_mentor_profile_id: mentorId, p_places: picked });
+    // Until the places migration is applied the function does not exist. Saving the doctor must
+    // still work: the places are the new part, not a precondition for the rest of the form.
+    if (places.error && !/could not find the function|does not exist|PGRST202/i.test(String(places.error.message || places.error.code || ''))) {
+      notice(friendlyError(places.error, 'admin.mentorPlacesFailed'), 'error');
+      return;
+    }
     notice(t('admin.mentorSaved'), 'ok');
     state.mentorDraft = null;
     state.adminMentors = null;
+    state.coverage = undefined; // the line above the queue depends on where doctors now are
     await renderMentors();
   } catch (error) {
     notice(friendlyError(error, 'admin.mentorSaveFailed'), 'error');
