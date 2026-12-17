@@ -397,6 +397,10 @@ function renderDashboard() {
   const logged = trackable.filter((item) => roadmapStatus(item.id)).length;
   const pct = trackable.length ? Math.round(logged / trackable.length * 100) : 0;
   document.getElementById("statCoverage").textContent = pct + "%";
+  // The lead metric carries a bar so the number reads at a glance; the element only exists in
+  // the redesigned dashboard, so a missing one is not an error.
+  const coverageBar = document.getElementById("coverageBar");
+  if (coverageBar) coverageBar.style.width = Math.max(0, Math.min(100, pct)) + "%";
   document.getElementById("coverageText").textContent = logged + " of " + trackable.length + " roadmap items logged";
   document.getElementById("latestSession").textContent = data.sessions.length ? "Latest: " + (data.sessions[data.sessions.length - 1].date || "—") : "No sessions yet";
   const activity = allEntries().map((row) => ({ type: row.type, item: row.item })).sort((a, b) => String(b.item.date || "").localeCompare(String(a.item.date || ""))).slice(0, 5);
