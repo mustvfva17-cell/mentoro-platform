@@ -145,9 +145,30 @@ html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
 @media (max-width: 760px) {
   .stat-lead { gap: var(--space-2); }
   .stat-card--lead strong { font-size: 38px; }
-  .stat-grid--secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
-  .stat-grid--secondary .stat-card:last-child { grid-column: 1 / -1; }
+  /* Three figures stay three across: a two-up pair with one orphan full-width read
+     as a layout accident. Type drops so each cell still fits its label. */
+  /* The secondary grid must own the full row: at this width the base sheet splits
+     .stat-lead into two columns, which squeezed the three figures into half the card. */
+  /* flow.css pins this grid to two columns with !important; the redesign layer is the
+     one that should decide here, so the override carries the same weight plus the
+     longer selector. */
+  html.mf .stat-lead .stat-grid--secondary {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html.mf .stat-lead .stat-grid--secondary .stat-card { padding: 10px; }
+  html.mf .stat-lead .stat-grid--secondary .stat-card strong { font-size: 20px; }
+  html.mf .stat-lead .stat-grid--secondary .stat-card span,
+  html.mf .stat-lead .stat-grid--secondary .stat-card small { font-size: 10px; line-height: 1.25; }
   .nav-group-label { padding-inline: 4px; }
+  /* Same override as the base one above; the flow layer re-paints this banner pink
+     at this width with !important, so it needs the same weight to stay neutral. */
+  html.mf .privacy-banner {
+    background: var(--paper) !important;
+    border: 1px solid var(--line-rd) !important;
+    color: var(--muted-rd) !important;
+  }
 }
 
 /* ---- dark theme, re-derived from the same tokens --------------------------- */
@@ -167,3 +188,29 @@ html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
 :root[data-theme=dark] .activity-row,
 :root[data-theme=dark] .focus-row { background: #161C25; }
 :root[data-theme=dark] .button.primary { color: #10141A; }
+
+/* ---- one meaning per colour ------------------------------------------------- */
+/* Pink is the active nav wash and nothing else. The privacy banner and the
+   standalone-mode chip were both pink too, so the colour said nothing. */
+.privacy-banner {
+  background: var(--paper);
+  border: 1px solid var(--line-rd);
+  color: var(--muted-rd);
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin: 0 0 18px;
+  font-size: 11px;
+}
+.sync-status {
+  background: var(--surface-rd);
+  border: 1px solid var(--line-rd);
+  color: var(--ink-soft);
+  border-radius: 99px;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+.sync-status.error {
+  background: var(--paper);
+  border-color: var(--red-rd);
+  color: var(--red-rd);
+}

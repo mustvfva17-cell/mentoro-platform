@@ -31,6 +31,8 @@
     "+ Log today's exposure": "+ سجّل تدريب اليوم",
     "Local preview": "معاينة محلية",
     "Clinical logbook": "سجل التدريب",
+    "Cardiology logbook": "سجل التدريب",
+    "Observe · Discuss · Participate · Reflect · Improve": "لاحظ · ناقش · شارك · تأمل · طوّر",
     "No sessions yet": "لا جلسات بعد",
     "Cases recorded": "حالات مسجّلة",
     "Procedures and discussions": "الإجراءات والمناقشات",
