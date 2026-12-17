@@ -144,6 +144,21 @@ model with its own job, and he sees only the final result. Built and documented 
 - **A long-lived Muse AI session** in the browser profile is approved; sign in again with the email
   code if it drops rather than losing the pass.
 
+### Pass 11 (Dec 17, layout rebuild)
+
+- **Shipped:** #179 layout rebuild (three nav groups, lead coverage metric, redesign.css layer),
+  #180 fixes on top. Both verified on production at 1440/390 in Arabic and English.
+- **The active nav rail is a detached bar, not a border.** As a `border-inline-start` or an inset
+  box-shadow it hugged the pill's rounded corner and read as an edge clipped by the rail, and the
+  two directions never looked level. A `::before` bar with `inset-block: 9px` and
+  `inset-inline-start: 5px` looks identical in both directions and cannot touch either edge.
+- **The Photos shortcut is a top-bar button at desktop widths.** flow.js used to append a fixed
+  pill bottom-left, which is where the sidebar foot's Export / Print buttons live; moving it over
+  the content put it on top of a card's Open button. It now sits next to Dark mode / العربية and
+  before + Log activity. The floating pill stays for the phone layout, where the tab bar is.
+- **Stylesheet order matters in this logbook.** redesign.css must load after flow.css, or the flow
+  layer's `.nav-item` and `.mp-pill` rules win and the redesign silently loses.
+
 ### Proposed (needs Mustafa's decision)
 
 - **A test trainee account on production** for exercising the request -> approval -> logbook flow

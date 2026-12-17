@@ -51,14 +51,23 @@ html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
   text-align: start;
 }
 .nav-item:hover { background: rgba(16, 30, 54, .04); }
+.nav-item { position: relative; }
 .nav-item.active {
   background: #F3E7E9;
   color: var(--red-rd);
   box-shadow: none;
-  /* The rail is a real inline-start border, not an inset shadow: an inset shadow's
-     caps broke the rounded corner in RTL and read as an outline clipped by the rail. */
-  border-inline-start: 3px solid var(--red-rd);
-  padding-inline-start: 9px;
+}
+/* The rail floats inside the pill with air on all four sides. As a border or an inset
+   shadow it hugged the rounded corner and, in RTL, read as an edge clipped by the rail;
+   a detached bar looks the same in both directions and cannot touch either edge. */
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  inset-block: 9px;
+  inset-inline-start: 5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--red-rd);
 }
 
 .sidebar { border-inline-end: 1px solid var(--line-rd); border-right: 0; background: var(--surface-rd); }
@@ -67,11 +76,21 @@ html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
 /* The Photos shortcut is a fixed pill the flow layer docks bottom-left for the phone
    layout. On desktop that is exactly where the sidebar foot's Export / Print buttons
    are, so at desktop widths it moves to the content corner instead. */
-@media (min-width: 761px) {
-  /* The pill is a floating action, so it belongs over the scrolling content, on the side
-     away from the sidebar. Docked bottom-left it sat on top of Export / Print. */
-  html:not([dir="rtl"]) .mp-pill { left: auto; right: 28px; bottom: 28px; }
-  html[dir="rtl"] .mp-pill { right: auto; left: 28px; bottom: 28px; }
+/* Photos sits in the top bar at desktop widths (flow.js moves it there), so it stops
+   covering Export / Print or any card button. The floating pill stays for the phone. */
+.mp-pill--inline {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  box-shadow: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-rd);
+  border-radius: 10px;
+  background: var(--surface-rd);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 /* ---- one lead metric, three secondary figures ----------------------------- */
