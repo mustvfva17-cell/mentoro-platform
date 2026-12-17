@@ -612,3 +612,15 @@ screenshot taken while signed in as him.
 - The doctor-places migration waits on his OK (main is taking it to him with the preview screens).
 - The rate-limit edge function deploy needs a Supabase token or a dashboard paste; until then the
   limiter is inert, and it fails open by design.
+
+### Pass 12 (Dec 17)
+
+- Shipped: the Arabic chrome that his rule covers ("Cardiology logbook" under the logo, the MENTORO
+  model line, Emergency), Emergency moved into Today, the 390 figure fold fixed (the flow layer pins
+  that grid to two columns with `!important`; the redesign layer overrides it at equal weight plus a
+  longer selector), and pink reduced to one meaning (the active nav item).
+- Shipped: the dashboard hero card removed on his instruction, Recent activity moved beside Next
+  focus so the page opens on the trainee's records. Guarded the `quickAddHero` binding.
+- Verification note: `mentoro-portal.pages.dev` answers curl with a Cloudflare 403, so command-line
+  polls read an error body and look like a stale deploy. Verify that site in a browser only.
+- Not rolled out: the redesign layer stays on cardiology until he has reviewed it.
