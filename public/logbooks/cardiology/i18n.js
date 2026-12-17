@@ -51,6 +51,12 @@
     "Before you start": "قبل ما تبدأ",
     "I understand": "فهمت",
     "Open": "افتح",
+    "Home": "الرئيسية",
+    "Entries": "المدخلات",
+    "Roadmap": "المنهج",
+    "Log": "سجّل",
+    "More": "المزيد",
+    "Photos": "صور",
     "Procedures": "الإجراءات",
     "Cases recorded": "حالات مسجّلة",
     "Opened without the portal · changes are saved on this device only": "مفتوح من غير البوابة · التغييرات محفوظة على الجهاز ده بس",
@@ -87,6 +93,16 @@
     "Open Core items in your clinical roadmap": "بنود أساسية مفتوحة في خريطة المنهج"
   };
 
+  // Sentences the app builds with a number in the middle ("0 of 117 roadmap items logged"). The
+  // number stays Western, the words around it follow the language, as the UI rules require.
+  const AR_PATTERNS = [
+    [/^(\d+) of (\d+) roadmap items logged$/, "$1 من $2 بند في المنهج مسجّل"],
+    [/^(\d+) of (\d+) items logged$/, "$1 من $2 بند مسجّل"],
+    [/^of (\d+) roadmap items logged$/, "من $1 بند في المنهج مسجّل"],
+    [/^of (\d+) items logged$/, "من $1 بند مسجّل"],
+    [/^of (\d+) logged$/, "من $1 مسجّل"]
+  ];
+
   const readLang = () => {
     try { return localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar"; } catch (_) { return "ar"; }
   };
@@ -97,8 +113,14 @@
     const raw = node.nodeValue;
     const key = raw.trim();
     if (!key) return;
-    const target = current === "ar" ? AR[key] : null;
-    if (target === undefined || target === null) return;
+    let target = current === "ar" ? AR[key] : null;
+    if (target === undefined || target === null) {
+      if (current !== "ar") return;
+      for (const [pattern, replacement] of AR_PATTERNS) {
+        if (pattern.test(key)) { target = key.replace(pattern, replacement); break; }
+      }
+      if (target === undefined || target === null) return;
+    }
     const leading = raw.match(/^\s*/)[0];
     const trailing = raw.match(/\s*$/)[0];
     node.nodeValue = leading + target + trailing;
@@ -107,6 +129,9 @@
   const ATTRS = ["placeholder", "title", "aria-label"];
   const apply = () => {
     const html = document.documentElement;
+    document.querySelectorAll("[data-lang-toggle]").forEach((button) => {
+      button.textContent = current === "ar" ? "English" : "العربية";
+    });
     html.lang = current === "ar" ? "ar" : "en";
     html.dir = current === "ar" ? "rtl" : "ltr";
     // English source strings are kept on the nodes so switching back is exact.
@@ -148,6 +173,8 @@
     });
     observer.observe(document.body, { childList: true, subtree: true });
     document.querySelectorAll("[data-lang-toggle]").forEach((button) => {
+      button.textContent = current === "ar" ? "English" : "العربية";
+      button.setAttribute("aria-label", current === "ar" ? "Switch to English" : "التبديل إلى العربية");
       button.addEventListener("click", () => setLang(current === "ar" ? "en" : "ar"));
     });
   };
