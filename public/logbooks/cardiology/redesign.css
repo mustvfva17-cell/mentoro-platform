@@ -51,15 +51,47 @@ html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
   text-align: start;
 }
 .nav-item:hover { background: rgba(16, 30, 54, .04); }
+.nav-item { position: relative; }
 .nav-item.active {
   background: #F3E7E9;
   color: var(--red-rd);
-  box-shadow: inset 3px 0 0 var(--red-rd);
+  box-shadow: none;
 }
-html[dir="rtl"] .nav-item.active { box-shadow: inset -3px 0 0 var(--red-rd); }
+/* The rail floats inside the pill with air on all four sides. As a border or an inset
+   shadow it hugged the rounded corner and, in RTL, read as an edge clipped by the rail;
+   a detached bar looks the same in both directions and cannot touch either edge. */
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  inset-block: 9px;
+  inset-inline-start: 5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--red-rd);
+}
 
 .sidebar { border-inline-end: 1px solid var(--line-rd); border-right: 0; background: var(--surface-rd); }
 .sidebar-foot p { color: var(--muted-rd); }
+
+/* The Photos shortcut is a fixed pill the flow layer docks bottom-left for the phone
+   layout. On desktop that is exactly where the sidebar foot's Export / Print buttons
+   are, so at desktop widths it moves to the content corner instead. */
+/* Photos sits in the top bar at desktop widths (flow.js moves it there), so it stops
+   covering Export / Print or any card button. The floating pill stays for the phone. */
+.mp-pill--inline {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  box-shadow: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-rd);
+  border-radius: 10px;
+  background: var(--surface-rd);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
 
 /* ---- one lead metric, three secondary figures ----------------------------- */
 .stat-lead {

@@ -398,7 +398,17 @@
     purgeStale(); scan();
     new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
     if (!document.querySelector(".mf-nav")) {
-      var pill = btn("Photos", "mp-pill", gallery); pill.setAttribute("aria-label", "Photos on this device"); document.body.appendChild(pill);
+      var pill = btn("Photos", "mp-pill", gallery); pill.setAttribute("aria-label", "Photos on this device");
+      /* Desktop: the pill is a floating shortcut over the content, so it belongs in the top
+         bar next to the theme and language buttons. Phone keeps the floating pill. */
+      var actions = document.querySelector(".top-actions");
+      if (actions && window.matchMedia("(min-width: 761px)").matches) {
+        pill.classList.add("mp-pill--inline");
+        var add = actions.querySelector("#quickAddButton");
+        if (add) actions.insertBefore(pill, add); else actions.appendChild(pill);
+      } else {
+        document.body.appendChild(pill);
+      }
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
