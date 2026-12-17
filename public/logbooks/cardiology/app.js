@@ -640,7 +640,9 @@ function bindEvents() {
   document.querySelectorAll("[data-go]").forEach((button) => button.addEventListener("click", () => setView("roadmap")));
   document.querySelectorAll("[data-add]").forEach((button) => button.addEventListener("click", () => openEntryDialog(button.dataset.add)));
   document.getElementById("quickAddButton").addEventListener("click", () => openEntryDialog("session"));
-  document.getElementById("quickAddHero").addEventListener("click", () => openEntryDialog("session"));
+  // The dashboard hero card was removed; the top bar carries the primary "Log activity" action.
+  const quickAddHero = document.getElementById("quickAddHero");
+  if (quickAddHero) quickAddHero.addEventListener("click", () => openEntryDialog("session"));
   document.getElementById("exportButton").addEventListener("click", exportBackup);
   document.getElementById("printButton").addEventListener("click", () => window.print());
   document.getElementById("themeButton").addEventListener("click", () => {

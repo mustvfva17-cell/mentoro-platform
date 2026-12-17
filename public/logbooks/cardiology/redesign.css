@@ -113,6 +113,12 @@ html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
 }
 .stat-lead-bar span { display: block; height: 100%; width: 0; background: var(--red-rd); border-radius: 99px; }
 
+/* ---- dashboard: the trainee's own records sit beside the roadmap focus ---- */
+@media (min-width: 1051px) {
+  .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-3); }
+}
+.panel-heading .button { white-space: nowrap; flex: 0 0 auto; }
+
 /* ---- the page head reads as a page, not a banner -------------------------- */
 .view .eyebrow { color: var(--red-rd); letter-spacing: .08em; }
 .view h1 { color: var(--ink); letter-spacing: -.04em; }

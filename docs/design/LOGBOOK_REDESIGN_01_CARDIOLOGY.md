@@ -77,3 +77,12 @@ logbook in one click, and the logbook is where they spend their real time.
    the alternative.
 3. **Density.** The current screens are comfortable but long. A tighter row height shows more of the
    record without a click, at the cost of air. He is the one who reads this daily.
+
+## Dec 17: the hero card came out
+
+He was shown the redesign with the hero card in it and told it was coming out unless he objected.
+It is out. The dashboard now opens on the trainee's own records: the figures, then Recent activity
+beside Next focus, with the top bar carrying the single "Log activity" action. One revert away:
+restore the removed `article.panel.hero-panel` block in `index.html` and the `quickAddHero` binding
+in `app.js` comes back with it (the binding is guarded now, so its absence is not an error).
+The layer has not been rolled to the other logbooks; cardiology is the one he reviews first.
