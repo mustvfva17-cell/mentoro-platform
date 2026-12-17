@@ -551,3 +551,49 @@ screenshot taken while signed in as him.
 - Nothing new. The open proposals from Pass 8 stand: the governorate on the admin card is now
   shipped (`#168`, `#169`), and capturing the governorate for the 46 older applications still needs
   the applicants themselves.
+
+---
+
+## Pass 10 - 2026-12-17 - the pipeline gets a gate, and the dialog overflow gets a cause
+
+### Shipped
+
+- **The orchestrator's review stage enforces the schema gate unasked** (`#174`, `42b6c5e`). Every
+  pass now runs `check:migrations`, the new `scripts/check-migration-schema-refs.mjs` and
+  `check:contracts` whatever the caller asked for, and a failure fails the pass. The schema check
+  reads the schema the migrations define, in order, and refuses an INSERT or UPDATE naming a table
+  or column no migration has created at that point; a throwaway migration with an invented column
+  fails it and names the column.
+- **The New entry dialog stopped scrolling sideways** (`#175`, `8f4cb9e`). The cause was not the
+  field grid: the hidden upload input (`mp-file`) is absolutely positioned at 1px by `flow.css`, but
+  the dialog rule `.dialog-fields input{width:100%}` outranks it, so the invisible input stretched
+  to the dialog's full width and pushed 38px past the edge. Reproduced on the live portal as the
+  trainee (clientWidth 718, scrollWidth 757), fixed by excluding `mp-file` from that rule in every
+  specialty and its standalone copy, and measured after at 718 with no page overflow. At 390 the
+  dialog is full width with single-column fields.
+- **Second real task through the pipeline**, artifact
+  `.agents/orchestrator/runs/2026-12-16T09-14-10-846Z`. It planned, implemented, reviewed and
+  verified in 45 seconds; its patch aimed at the grids and did not fix the overflow, and the live
+  measurement caught that. The pipeline produces work fast; the verification that counts is still a
+  person or an agent measuring the real screen.
+
+### Found, not fixed
+
+- **The branch preview alias is not usable for verification.** `fix-new-entry-dialog-overflow.
+  mentoro-portal.pages.dev` and the short-hash form both return "Deployment Not Found", so a branch
+  cannot be checked on a live URL. That is why the fix was proved by measuring production after the
+  merge instead of before it, which is the wrong order.
+- **Three `PENDING` verification documents still sit on accounts already `VERIFIED`** (carried from
+  Pass 8). The admin board hides those accounts, so the count he reads is honest; the rows linger.
+
+### Proposed
+
+- **The logbook redesign brief** is written and waiting on Muse: `docs/design/
+  LOGBOOK_REDESIGN_01_CARDIOLOGY.md`. Its first open decision is whether the logbook becomes
+  Arabic-first, which decides whether this is a real redesign or a repaint.
+
+### Blocked
+
+- The doctor-places migration waits on his OK (main is taking it to him with the preview screens).
+- The rate-limit edge function deploy needs a Supabase token or a dashboard paste; until then the
+  limiter is inert, and it fails open by design.
