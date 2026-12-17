@@ -76,23 +76,6 @@ html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
 /* The Photos shortcut is a fixed pill the flow layer docks bottom-left for the phone
    layout. On desktop that is exactly where the sidebar foot's Export / Print buttons
    are, so at desktop widths it moves to the content corner instead. */
-/* Photos sits in the top bar at desktop widths (flow.js moves it there), so it stops
-   covering Export / Print or any card button. The floating pill stays for the phone. */
-.mp-pill--inline {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  box-shadow: none;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--line-rd);
-  border-radius: 10px;
-  background: var(--surface-rd);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 700;
-}
-
 /* ---- one lead metric, three secondary figures ----------------------------- */
 .stat-lead {
   display: grid;

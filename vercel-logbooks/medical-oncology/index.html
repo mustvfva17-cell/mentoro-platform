@@ -1998,6 +1998,8 @@ html[data-theme=dark]{--mp-surface:#1c2638;--mp-text:#eef2f8;--mp-muted:#9aa7b8;
 .mp-meta{flex:1;min-width:0;display:flex;flex-direction:column}.mp-meta strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mp-meta small{color:var(--mp-muted)}
 .mp-empty{padding:18px;text-align:center;color:var(--mp-muted)}
 .mp-pill{position:fixed;left:16px;bottom:16px;z-index:40;box-shadow:0 6px 18px rgba(20,33,58,.18)}
+/* Desktop: the shortcut sits in the top bar instead of floating over the content. */
+.mp-pill--inline{position:static;inset:auto;z-index:auto;box-shadow:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font-size:12px;font-weight:700}
 @media (min-width:761px){.mp-pill{left:auto;right:16px}}
 @media (min-width:761px){.mp-ov{align-items:center}.mp-card{border-radius:24px}}
 [data-theme=dark] .mp-card,[data-theme=dark] .mp-ghost,[data-theme=dark] .mp-pill{background:#1c2638;color:#eef2f8;border-color:#35425a}
@@ -2451,7 +2453,18 @@ html.dark .mfs-box{background:#1c2331;color:#e7ebf3}html.dark .mfs-btn{backgroun
     purgeStale(); scan();
     new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
     if (!document.querySelector(".mf-nav")) {
-      var pill = btn("Photos", "mp-pill", gallery); pill.setAttribute("aria-label", "Photos on this device"); document.body.appendChild(pill);
+      var pill = btn("Photos", "mp-pill", gallery); pill.setAttribute("aria-label", "Photos on this device");
+      /* Desktop: a floating pill over the content covers card buttons and the sidebar foot,
+         so the shortcut belongs in the top bar beside the theme and language buttons.
+         The phone layout keeps the floating pill; there the tab bar is the primary nav. */
+      var actions = document.querySelector(".top-actions");
+      if (actions && window.matchMedia("(min-width: 761px)").matches) {
+        pill.classList.add("mp-pill--inline");
+        var add = actions.querySelector("#quickAddButton");
+        if (add) actions.insertBefore(pill, add); else actions.appendChild(pill);
+      } else {
+        document.body.appendChild(pill);
+      }
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

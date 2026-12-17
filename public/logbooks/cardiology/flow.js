@@ -399,8 +399,9 @@
     new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
     if (!document.querySelector(".mf-nav")) {
       var pill = btn("Photos", "mp-pill", gallery); pill.setAttribute("aria-label", "Photos on this device");
-      /* Desktop: the pill is a floating shortcut over the content, so it belongs in the top
-         bar next to the theme and language buttons. Phone keeps the floating pill. */
+      /* Desktop: a floating pill over the content covers card buttons and the sidebar foot,
+         so the shortcut belongs in the top bar beside the theme and language buttons.
+         The phone layout keeps the floating pill; there the tab bar is the primary nav. */
       var actions = document.querySelector(".top-actions");
       if (actions && window.matchMedia("(min-width: 761px)").matches) {
         pill.classList.add("mp-pill--inline");
