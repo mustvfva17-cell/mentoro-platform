@@ -1,0 +1,154 @@
+/* Cardiology logbook: the redesign layer.
+ *
+ * Loaded after style.css and only by this logbook while the sweep runs one specialty at a time.
+ * It re-derives the logbook from the portal's tokens instead of its own palette, so the two
+ * surfaces read as one product: --ink #101E36, --paper #FAFAF8, --red #A92332, --action #1B2430,
+ * --muted #5B6472, --line #E6E3DC, --ok #2E6B4F.
+ *
+ * Rules of the house (mentoro-ui-rules): logical properties so RTL needs no second stylesheet,
+ * 44px touch targets, nothing scrolls sideways at 390, and every state drawn.
+ */
+
+:root {
+  --ink: #101E36;
+  --ink-soft: #24334E;
+  --paper: #FAFAF8;
+  --surface-rd: #FFFFFF;
+  --red-rd: #A92332;
+  --action: #1B2430;
+  --muted-rd: #5B6472;
+  --line-rd: #E6E3DC;
+  --ok-rd: #2E6B4F;
+  --error-rd: #B14A5E;
+  --radius-rd: 14px;
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 16px;
+  --space-4: 24px;
+}
+
+html { background: var(--paper); color: var(--ink); }
+body { background: var(--paper); color: var(--ink); }
+
+/* ---- navigation: three groups instead of nine flat items ------------------ */
+.navigation { gap: var(--space-4); }
+.nav-group { display: grid; gap: 4px; }
+.nav-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--muted-rd);
+  padding: 0 12px 4px;
+  text-transform: none;
+}
+html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
+.nav-item {
+  border-radius: 10px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  padding: 10px 12px;
+  min-height: 44px;
+  text-align: start;
+}
+.nav-item:hover { background: rgba(16, 30, 54, .04); }
+.nav-item.active {
+  background: #F3E7E9;
+  color: var(--red-rd);
+  box-shadow: inset 3px 0 0 var(--red-rd);
+}
+html[dir="rtl"] .nav-item.active { box-shadow: inset -3px 0 0 var(--red-rd); }
+
+.sidebar { border-inline-end: 1px solid var(--line-rd); border-right: 0; background: var(--surface-rd); }
+.sidebar-foot p { color: var(--muted-rd); }
+
+/* ---- one lead metric, three secondary figures ----------------------------- */
+.stat-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 2fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  align-items: stretch;
+}
+.stat-grid--secondary { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+
+.stat-card {
+  background: var(--surface-rd);
+  border: 1px solid var(--line-rd);
+  border-radius: var(--radius-rd);
+  box-shadow: none;
+  padding: var(--space-3);
+}
+.stat-card span { color: var(--muted-rd); font-size: 12px; }
+.stat-card strong { color: var(--ink); font-size: 28px; letter-spacing: -.03em; }
+.stat-card small { color: var(--muted-rd); }
+
+.stat-card--lead {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  border-inline-start: 3px solid var(--red-rd);
+}
+.stat-card--lead strong { font-size: 46px; line-height: 1; color: var(--red-rd); }
+.stat-lead-bar {
+  margin-top: var(--space-2);
+  height: 8px;
+  border-radius: 99px;
+  background: #EFEDE7;
+  overflow: hidden;
+}
+.stat-lead-bar span { display: block; height: 100%; width: 0; background: var(--red-rd); border-radius: 99px; }
+
+/* ---- the page head reads as a page, not a banner -------------------------- */
+.view .eyebrow { color: var(--red-rd); letter-spacing: .08em; }
+.view h1 { color: var(--ink); letter-spacing: -.04em; }
+.view .intro { color: var(--muted-rd); max-width: 68ch; }
+
+/* ---- panels and rows ------------------------------------------------------ */
+.panel {
+  background: var(--surface-rd);
+  border: 1px solid var(--line-rd);
+  border-radius: var(--radius-rd);
+  box-shadow: none;
+}
+.panel-heading h2 { color: var(--ink); }
+.panel-heading p { color: var(--muted-rd); }
+.record-card, .activity-row, .focus-row { border-color: var(--line-rd); background: var(--paper); }
+.button { border-radius: 10px; min-height: 44px; }
+.button.primary { background: var(--action); border-color: var(--action); }
+.empty-state { border-color: var(--line-rd); color: var(--muted-rd); }
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid rgba(169, 35, 50, .35);
+  outline-offset: 2px;
+}
+
+/* ---- 390: the lead metric stays first, the rest fold to two-up ------------- */
+@media (max-width: 1050px) {
+  .stat-lead { grid-template-columns: minmax(0, 1fr); }
+  .stat-grid--secondary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .stat-lead { gap: var(--space-2); }
+  .stat-card--lead strong { font-size: 38px; }
+  .stat-grid--secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .stat-grid--secondary .stat-card:last-child { grid-column: 1 / -1; }
+  .nav-group-label { padding-inline: 4px; }
+}
+
+/* ---- dark theme, re-derived from the same tokens --------------------------- */
+:root[data-theme=dark] {
+  --ink: #F3F5F8;
+  --ink-soft: #C8D0DC;
+  --paper: #10141A;
+  --surface-rd: #1B222C;
+  --line-rd: #303B49;
+  --muted-rd: #9AA7B8;
+  --red-rd: #E34C5E;
+  --action: #F3F5F8;
+}
+:root[data-theme=dark] .nav-item.active { background: rgba(227, 76, 94, .14); }
+:root[data-theme=dark] .stat-lead-bar { background: #222B37; }
+:root[data-theme=dark] .record-card,
+:root[data-theme=dark] .activity-row,
+:root[data-theme=dark] .focus-row { background: #161C25; }
+:root[data-theme=dark] .button.primary { color: #10141A; }
