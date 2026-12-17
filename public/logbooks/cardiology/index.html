@@ -43,7 +43,7 @@
   <main class="main-area" id="workspace">
     <header class="topbar">
       <div><div class="crumb">MENTORO <span>/</span> Cardiology</div><div class="mobile-title">Cardiology logbook</div></div>
-      <div class="top-actions"><span id="syncStatus" class="sync-status">Local preview</span><button class="button secondary theme-toggle" id="themeButton">Dark mode</button><button class="button primary" id="quickAddButton">+ Log activity</button></div>
+      <div class="top-actions"><span id="syncStatus" class="sync-status">Local preview</span><button class="button secondary theme-toggle" id="themeButton">Dark mode</button><button class="button secondary" type="button" data-lang-toggle aria-label="Switch language">العربية</button><button class="button primary" id="quickAddButton">+ Log activity</button></div>
     </header>
 
     <div class="privacy-banner">Do not enter patient-identifying information, including names, hospital IDs, phone numbers, or addresses.</div>
@@ -111,6 +111,7 @@
 <dialog id="entryDialog"><form id="entryForm" method="dialog"><div class="dialog-head"><div><div class="eyebrow">Cardiology logbook</div><h2 id="dialogTitle">New entry</h2></div><button type="button" class="icon-button" id="dialogClose" aria-label="Close">×</button></div><div id="dialogFields" class="dialog-fields"></div><div class="dialog-actions"><button type="button" class="button secondary" id="dialogCancel">Cancel</button><button type="submit" class="button primary">Save entry</button></div></form></dialog>
 
 <script src="../shared/license-runtime.js" defer></script>
+<script src="./i18n.js" defer></script>
 <script src="./app.js" defer></script>
 <script src="./flow.js" defer></script>
 </body>
