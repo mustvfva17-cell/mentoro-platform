@@ -54,12 +54,25 @@ html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
 .nav-item.active {
   background: #F3E7E9;
   color: var(--red-rd);
-  box-shadow: inset 3px 0 0 var(--red-rd);
+  box-shadow: none;
+  /* The rail is a real inline-start border, not an inset shadow: an inset shadow's
+     caps broke the rounded corner in RTL and read as an outline clipped by the rail. */
+  border-inline-start: 3px solid var(--red-rd);
+  padding-inline-start: 9px;
 }
-html[dir="rtl"] .nav-item.active { box-shadow: inset -3px 0 0 var(--red-rd); }
 
 .sidebar { border-inline-end: 1px solid var(--line-rd); border-right: 0; background: var(--surface-rd); }
 .sidebar-foot p { color: var(--muted-rd); }
+
+/* The Photos shortcut is a fixed pill the flow layer docks bottom-left for the phone
+   layout. On desktop that is exactly where the sidebar foot's Export / Print buttons
+   are, so at desktop widths it moves to the content corner instead. */
+@media (min-width: 761px) {
+  /* The pill is a floating action, so it belongs over the scrolling content, on the side
+     away from the sidebar. Docked bottom-left it sat on top of Export / Print. */
+  html:not([dir="rtl"]) .mp-pill { left: auto; right: 28px; bottom: 28px; }
+  html[dir="rtl"] .mp-pill { right: auto; left: 28px; bottom: 28px; }
+}
 
 /* ---- one lead metric, three secondary figures ----------------------------- */
 .stat-lead {
