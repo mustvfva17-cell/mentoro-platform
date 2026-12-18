@@ -5869,6 +5869,15 @@ async function boot() {
   }
   await ensureTraineeProfile();
   await finishPendingSignup();
+  // Provisioning writes the trainee's details on the first signed-in boot, which is after the
+  // profile row above was read. Without this re-read the account page showed "Not provided" for
+  // a name that was already saved, and only a reload showed the truth.
+  const { data: provisionedProfile } = await supabase
+    .from('profiles')
+    .select('id,email,full_name,account_status')
+    .eq('id', state.user.id)
+    .maybeSingle();
+  if (provisionedProfile) state.profile = { ...state.profile, ...provisionedProfile };
   await loadTraineeData();
   // A trainee link keeps its route on a cold load, the way the administrator branch above does.
   // Without this, opening #/logbooks or #/portfolio in a fresh tab (or refreshing on it) dropped
