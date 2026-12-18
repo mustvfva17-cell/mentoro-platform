@@ -40,6 +40,7 @@
     "Recent activity": "آخر النشاط",
     "Latest saved records": "أحدث ما حُفظ",
     "Nothing logged yet.": "لا شيء مسجّل بعد.",
+    "Start with what you saw today: a session, a case or a procedure. It takes a minute, and the roadmap counts it.": "ابدأ باللي شفته النهاردة: جلسة، أو حالة، أو إجراء. مش هياخد دقيقة، وخريطة المنهج هتحسبه.",
     "Next focus": "التركيز القادم",
     "View roadmap": "افتح خريطة المنهج",
     "Clinical curriculum": "المنهج",

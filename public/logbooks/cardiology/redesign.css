@@ -119,6 +119,18 @@ html[dir="rtl"] .nav-group-label { letter-spacing: 0; }
 }
 .panel-heading .button { white-space: nowrap; flex: 0 0 auto; }
 
+/* ---- first-session empty state: says what to do, not just that it is empty -- */
+.empty-first {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 6px 2px 2px;
+  max-width: 46ch;
+}
+.empty-first-title { margin: 0; color: var(--ink); font-size: 13px; font-weight: 600; }
+.empty-first-body { margin: 0; color: var(--muted-rd); font-size: 12px; line-height: 1.6; }
+.empty-first .button { margin-top: 4px; }
+
 /* ---- the page head reads as a page, not a banner -------------------------- */
 .view .eyebrow { color: var(--red-rd); letter-spacing: .08em; }
 .view h1 { color: var(--ink); letter-spacing: -.04em; }
