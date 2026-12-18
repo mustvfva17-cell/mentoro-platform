@@ -406,7 +406,10 @@ function renderDashboard() {
   const activity = allEntries().map((row) => ({ type: row.type, item: row.item })).sort((a, b) => String(b.item.date || "").localeCompare(String(a.item.date || ""))).slice(0, 5);
   document.getElementById("recentActivity").innerHTML = activity.length ? activity.map((row) =>
     "<div class=\"activity-row\"><span class=\"activity-dot\"></span><div><strong>" + esc(formatRecordTitle(row.type, row.item)) + "</strong><small>" + esc(row.type) + " · " + esc(row.item.date || "—") + "</small></div></div>"
-  ).join("") : "<p class=\"muted\">Nothing logged yet.</p>";
+  ).join("") : "<div class=\"empty-first\"><p class=\"empty-first-title\">Nothing logged yet.</p><p class=\"empty-first-body\">Start with what you saw today: a session, a case or a procedure. It takes a minute, and the roadmap counts it.</p><button class=\"button primary\" id=\"quickAddEmpty\" type=\"button\">+ Log today's exposure</button></div>";
+  // The empty state carries the first action, so a new trainee is never looking at a dead panel.
+  const emptyAdd = document.getElementById("quickAddEmpty");
+  if (emptyAdd) emptyAdd.addEventListener("click", () => openEntryDialog("session"));
   const next = trackable.filter((item) => item.tier === "Core" && !roadmapStatus(item.id)).slice(0, 5);
   document.getElementById("nextFocus").innerHTML = next.length ? next.map((item) =>
     "<div class=\"focus-row\"><div><strong>" + esc(item.item) + "</strong><small>" + esc(item.groupLabel) + "</small></div><button class=\"button secondary\" data-go=\"roadmap\">Open</button></div>"
