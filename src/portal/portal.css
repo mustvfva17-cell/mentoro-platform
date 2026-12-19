@@ -158,6 +158,14 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .form-note { font-size: var(--fs-1); color: var(--muted); text-align: center; }
 
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #F2EFE8; border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 18px 0 16px; }
+/* A scrolling lane strip marks the edge that still has lanes behind it, so a half-cut label
+   reads as "there is more" instead of as a broken word. Set by renderAdmin(). */
+.tabs[data-overflow=end] { mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%); }
+.tabs[data-overflow=start] { mask-image: linear-gradient(to right, transparent 0, #000 20px); }
+.tabs[data-overflow=both] { mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%); }
+[dir=rtl] .tabs[data-overflow=end] { mask-image: linear-gradient(to left, #000 calc(100% - 20px), transparent 100%); }
+[dir=rtl] .tabs[data-overflow=start] { mask-image: linear-gradient(to left, transparent 0, #000 20px); }
+[dir=rtl] .tabs[data-overflow=both] { mask-image: linear-gradient(to left, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%); }
 .tab { min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: var(--fs-3); font-weight: 600; }
 .tab.is-active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(16,30,54,.12); }
 

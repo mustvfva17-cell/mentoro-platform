@@ -86,6 +86,7 @@ const STRINGS = {
     'chip.approved': 'معتمد', 'chip.open': 'مفتوح', 'chip.review': 'قيد المراجعة',
     'admin.eyebrow': 'لوحة الإدارة', 'admin.title': 'الطلبات', 'admin.cardsTitle': 'الحسابات الجديدة',
     'admin.lede': 'كل متدرب هنا في صف واحد. افتح ملفه لترى كل تخصصاته وتقرر في كل واحد على حدة.',
+    'admin.traineesTitle': 'المتدربون', 'admin.traineesLede': 'كل متدرب معتمد في صف واحد. افتح ملفه لترى تخصصاته وسجله، وتراجع قراره.',
     'admin.backToList': 'رجوع إلى الطلبات والمتدربين',
     'admin.profileLede': 'كل تخصص على حدة، بحالته وأدواته.',
     'admin.specialtiesHeading': 'التخصصات', 'admin.cardHeading': 'بطاقة الجامعة',
@@ -542,6 +543,7 @@ const STRINGS = {
     'chip.approved': 'Approved', 'chip.open': 'Open', 'chip.review': 'Under review',
     'admin.eyebrow': 'Admin', 'admin.title': 'Requests', 'admin.cardsTitle': 'New accounts',
     'admin.lede': 'One row per trainee. Open a profile to see every specialty they asked for and decide on each one.',
+    'admin.traineesTitle': 'Trainees', 'admin.traineesLede': 'One row per approved trainee. Open a profile to see their specialties, their record, and the decision.',
     'admin.backToList': 'Back to requests and trainees',
     'admin.profileLede': 'Every specialty on its own, with its state and its controls.',
     'admin.specialtiesHeading': 'Specialties', 'admin.cardHeading': 'University card',
@@ -3523,8 +3525,8 @@ async function renderAdmin() {
 
   shell(`
     <p class="eyebrow">${esc(t('admin.eyebrow'))}</p>
-    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : state.adminTab === 'applicants' ? t('admin.applicantsTitle') : state.adminTab === 'cards' ? t('admin.cardsTitle') : state.adminTab === 'verified' ? t('admin.verifiedTitle') : t('admin.title'))}</h1>
-    <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'applicants' ? t('admin.applicantsLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : state.adminTab === 'verified' ? t('admin.verifiedLede') : t('admin.lede'))}</p>
+    <h1 class="page">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyTitle') : state.adminTab === 'applicants' ? t('admin.applicantsTitle') : state.adminTab === 'cards' ? t('admin.cardsTitle') : state.adminTab === 'verified' ? t('admin.verifiedTitle') : state.adminTab === 'approved' ? t('admin.traineesTitle') : t('admin.title'))}</h1>
+    <p class="lede">${esc(state.adminTab === 'catalogue' ? t('admin.specialtyLede') : state.adminTab === 'applicants' ? t('admin.applicantsLede') : state.adminTab === 'cards' ? t('admin.cardsLede') : state.adminTab === 'verified' ? t('admin.verifiedLede') : state.adminTab === 'approved' ? t('admin.traineesLede') : t('admin.lede'))}</p>
     <div class="admin-links">
       ${''/* the doctors link is hidden with the rest of the doctor surfaces */}
       ${can('VIEW_REPORTS') ? `<button class="btn btn-ghost btn-sm" type="button" data-open-reports>${esc(t('admin.reportsLink'))}</button>` : ''}
@@ -3569,6 +3571,18 @@ async function renderAdmin() {
   const activeTabButton = strip && strip.querySelector('.tab.is-active');
   if (strip && activeTabButton && strip.scrollWidth > strip.clientWidth + 4) {
     activeTabButton.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  // A lane label cut mid-word reads as broken unless the strip says there is more of it. The fade
+  // marks the edge that still has lanes behind it, and follows the scroll in either direction.
+  if (strip) {
+    const markStrip = () => {
+      if (strip.scrollWidth - strip.clientWidth <= 4) { strip.removeAttribute('data-overflow'); return; }
+      const atStart = Math.abs(strip.scrollLeft) <= 2;
+      const atEnd = Math.abs(strip.scrollLeft) + strip.clientWidth >= strip.scrollWidth - 2;
+      strip.setAttribute('data-overflow', atStart ? 'end' : atEnd ? 'start' : 'both');
+    };
+    markStrip();
+    strip.addEventListener('scroll', markStrip, { passive: true });
   }
   if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
 }
