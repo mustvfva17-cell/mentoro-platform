@@ -2146,9 +2146,9 @@ async function renderLogbookHub(instanceId) {
         icon: ICON.logbooks,
         title: t('empty.planTitle'),
         hint: t('empty.planHint'),
-        action: `<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(instance.id)}">${esc(t('hub.open'))}</button>
+        action: `<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(instance.id)}">${esc(t('hub.open'))} <svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.2 3.4H4.1A1.6 1.6 0 0 0 2.5 5v6.9A1.6 1.6 0 0 0 4.1 13.5H11a1.6 1.6 0 0 0 1.6-1.6V9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.7 2.5H13.5V6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.2 2.8 7.9 8.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
           <button class="btn btn-ghost btn-sm" type="button" data-record="${esc(instance.id)}">${esc(t('hub.record'))}</button>`
-      })}</div>`}
+      })}<p class="hint" style="margin-top:8px">${esc(t('home.openNewTab'))}</p></div>`}
 
     <div class="section-head"><h2>${esc(t('hub.sections'))}</h2></div>
     <div class="list hub-sections">
