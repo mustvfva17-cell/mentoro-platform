@@ -17,7 +17,7 @@ export function adminDialog({ title, intro = '', danger = false, fields = [], co
       if (field.value !== undefined) attrs.push('value="' + esc(field.value) + '"');
       if (field.placeholder) attrs.push('placeholder="' + esc(field.placeholder) + '"');
       if (field.maxlength) attrs.push('maxlength="' + field.maxlength + '"');
-      attrs.push('autocomplete="off"');
+      attrs.push('autocomplete="off"', 'aria-describedby="admin-dialog-error"');
       return '<div class="field"><label for="' + id + '">' + esc(field.label) + '</label><input ' + attrs.join(' ') + '></div>';
     }).join('');
     const typed = typedConfirm
@@ -28,7 +28,7 @@ export function adminDialog({ title, intro = '', danger = false, fields = [], co
         '<h2 id="admin-dialog-title">' + esc(title) + '</h2>' +
         (intro ? '<p class="admin-dialog-intro">' + intro + '</p>' : '') +
         '<form novalidate>' + inputs + typed +
-          '<p class="admin-dialog-error" role="alert" hidden></p>' +
+          '<p class="admin-dialog-error" id="admin-dialog-error" role="alert" hidden></p>' +
           '<div class="admin-dialog-actions"><button type="button" class="button button--secondary" data-dialog-cancel>Cancel</button>' +
           '<button type="submit" class="button ' + (danger ? 'button--danger' : 'button--primary') + '" data-dialog-confirm>' + esc(confirmLabel) + '</button></div>' +
         '</form></div>';
@@ -41,6 +41,12 @@ export function adminDialog({ title, intro = '', danger = false, fields = [], co
     const matches = () => !typedConfirm || typedInput.value.trim().toLowerCase() === String(typedConfirm.expected).trim().toLowerCase();
     const sync = () => { confirmButton.disabled = !matches(); };
     typedInput?.addEventListener('input', sync);
+    form.querySelectorAll('input').forEach((field) => field.addEventListener('input', () => {
+      if (!field.hasAttribute('aria-invalid')) return;
+      field.removeAttribute('aria-invalid');
+      errorNode.hidden = true;
+      errorNode.textContent = '';
+    }));
     sync();
 
     const close = (value) => {
@@ -64,13 +70,13 @@ export function adminDialog({ title, intro = '', danger = false, fields = [], co
           const n = Number(raw);
           if (!Number.isInteger(n) || n < (field.min ?? 0) || n > (field.max ?? 999)) {
             errorNode.textContent = field.label + ' must be a whole number from ' + (field.min ?? 0) + ' to ' + (field.max ?? 999) + '.';
-            errorNode.hidden = false; input.focus(); return;
+            errorNode.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); return;
           }
           values[field.name] = n;
         } else {
           if (field.required && raw.length < (field.minlength ?? 1)) {
             errorNode.textContent = field.label + ' is required' + (field.minlength ? ' (at least ' + field.minlength + ' characters)' : '') + '.';
-            errorNode.hidden = false; input.focus(); return;
+            errorNode.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); return;
           }
           values[field.name] = raw;
         }
