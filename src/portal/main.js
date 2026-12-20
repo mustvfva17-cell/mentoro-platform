@@ -3534,13 +3534,13 @@ async function renderAdmin() {
     </div>
     ${!can('APPROVE_REQUESTS') && can('VIEW_REPORTS') ? `<p class="hint" style="margin-top:10px"><span class="chip chip--soft">${esc(t('admin.adminsReadOnly'))}</span></p>` : ''}
 
-    <div class="tabs">
-      ${allowedTabs.includes('queue') ? `<button class="tab ${state.adminTab === 'queue' ? 'is-active' : ''}" type="button" data-tab="queue">${esc(t('admin.tabRequests', { n: num(queue.length) }))}</button>` : ''}
-      ${allowedTabs.includes('cards') ? `<button class="tab ${state.adminTab === 'cards' ? 'is-active' : ''}" type="button" data-tab="cards">${esc(t('admin.tabCards', { n: num(cardCount) }))}</button>` : ''}
-      ${allowedTabs.includes('approved') ? `<button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>` : ''}
-      ${allowedTabs.includes('catalogue') ? `<button class="tab ${state.adminTab === 'catalogue' ? 'is-active' : ''}" type="button" data-tab="catalogue">${esc(t('admin.tabSpecialties', { n: num(state.catalogue.filter((row) => !isSpecialtyOpen(row)).length) }))}</button>` : ''}
-      ${allowedTabs.includes('applicants') ? `<button class="tab ${state.adminTab === 'applicants' ? 'is-active' : ''}" type="button" data-tab="applicants">${esc(t('admin.tabApplicants', { n: num((state.applications || []).filter((row) => row.status === 'UNDER_REVIEW' || row.status === 'WAITING').length) }))}</button>` : ''}
-      ${allowedTabs.includes('verified') ? `<button class="tab ${state.adminTab === 'verified' ? 'is-active' : ''}" type="button" data-tab="verified">${esc(t('admin.tabVerified', { n: num((state.verified || []).length) }))}</button>` : ''}
+    <div class="tabs" role="tablist">
+      ${allowedTabs.includes('queue') ? `<button class="tab ${state.adminTab === 'queue' ? 'is-active' : ''}" type="button" role="tab" aria-selected="${state.adminTab === 'queue' ? 'true' : 'false'}" data-tab="queue">${esc(t('admin.tabRequests', { n: num(queue.length) }))}</button>` : ''}
+      ${allowedTabs.includes('cards') ? `<button class="tab ${state.adminTab === 'cards' ? 'is-active' : ''}" type="button" role="tab" aria-selected="${state.adminTab === 'cards' ? 'true' : 'false'}" data-tab="cards">${esc(t('admin.tabCards', { n: num(cardCount) }))}</button>` : ''}
+      ${allowedTabs.includes('approved') ? `<button class="tab ${state.adminTab === 'approved' ? 'is-active' : ''}" type="button" role="tab" aria-selected="${state.adminTab === 'approved' ? 'true' : 'false'}" data-tab="approved">${esc(t('admin.tabTrainees', { n: num(approved.length) }))}</button>` : ''}
+      ${allowedTabs.includes('catalogue') ? `<button class="tab ${state.adminTab === 'catalogue' ? 'is-active' : ''}" type="button" role="tab" aria-selected="${state.adminTab === 'catalogue' ? 'true' : 'false'}" data-tab="catalogue">${esc(t('admin.tabSpecialties', { n: num(state.catalogue.filter((row) => !isSpecialtyOpen(row)).length) }))}</button>` : ''}
+      ${allowedTabs.includes('applicants') ? `<button class="tab ${state.adminTab === 'applicants' ? 'is-active' : ''}" type="button" role="tab" aria-selected="${state.adminTab === 'applicants' ? 'true' : 'false'}" data-tab="applicants">${esc(t('admin.tabApplicants', { n: num((state.applications || []).filter((row) => row.status === 'UNDER_REVIEW' || row.status === 'WAITING').length) }))}</button>` : ''}
+      ${allowedTabs.includes('verified') ? `<button class="tab ${state.adminTab === 'verified' ? 'is-active' : ''}" type="button" role="tab" aria-selected="${state.adminTab === 'verified' ? 'true' : 'false'}" data-tab="verified">${esc(t('admin.tabVerified', { n: num((state.verified || []).length) }))}</button>` : ''}
     </div>
 
     ${state.waFollowUp ? waFollowUpCard() : ''}
