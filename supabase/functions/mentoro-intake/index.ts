@@ -257,6 +257,11 @@ Deno.serve(async (req) => {
   if (STAGE[v("stage")]) props["المرحلة"] = { select: { name: STAGE[v("stage")] } };
   if (DEGREE[v("degree")]) props["الدرجة"] = { select: { name: DEGREE[v("degree")] } };
   if (GOVERNORATE[v("governorate")]) props["المحافظة"] = { select: { name: GOVERNORATE[v("governorate")] } };
+  // المدينة: the city or area inside the governorate, as the visitor picked it on the form. The
+  // list the form shows is the portal's training_places list, so the names already match the ones
+  // a mentor's places use. Optional: an applicant who picks only a governorate sends nothing here.
+  const city = v("city").slice(0, 60);
+  if (city) props["المدينة"] = { select: { name: city } };
   if (v("workplace")) props["مكان العمل"] = text(v("workplace"));
   if (v("availability")) props["المتاح"] = text(v("availability"));
   if (v("lang")) props["اللغة"] = { select: { name: v("lang") } };
@@ -318,4 +323,3 @@ Deno.serve(async (req) => {
   if (!admin && runtime) runtime.waitUntil(backfill(null).catch(() => console.error("mentoro_intake_backfill_failed")));
   return reply({ ok: true, ...(admin ? { id: saved } : {}) });
 });
-
