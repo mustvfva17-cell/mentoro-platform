@@ -174,7 +174,6 @@ const STRINGS = {
     'admin.specialtyStateOpen': 'مفتوح للمتدربين', 'admin.specialtyStateDraft': 'مسودة، لم يُفتح بعد', 'admin.specialtyStateNone': 'بلا لوجبوك',
     'admin.specialtyNoVersion': 'هذا التخصص لا يملك نسخة HTML، فلا يمكن فتحه من هنا.',
     'admin.approve': 'الموافقة وفتح اللوجبوك', 'admin.reject': 'رفض',
-    'admin.reviewCard': 'راجع بطاقة الجامعة', 'admin.closeCard': 'اقفل بطاقة الجامعة',
     'admin.viewImage': 'اعرض الصورة', 'admin.imageError': 'تعذّر فتح الصورة الآن.',
     'admin.imageHint': 'الرابط صالح 60 ثانية فقط ولا يُخزَّن.',
     'admin.university': 'الجامعة', 'admin.faculty': 'الكلية', 'admin.year': 'السنة',
@@ -631,7 +630,6 @@ const STRINGS = {
     'admin.specialtyStateOpen': 'Open to trainees', 'admin.specialtyStateDraft': 'Draft, not open yet', 'admin.specialtyStateNone': 'No logbook',
     'admin.specialtyNoVersion': 'This specialty has no HTML version, so it cannot be opened from here.',
     'admin.approve': 'Approve and open the logbook', 'admin.reject': 'Reject',
-    'admin.reviewCard': 'Review university card', 'admin.closeCard': 'Close university card',
     'admin.viewImage': 'View image', 'admin.imageError': 'Could not open the image right now.',
     'admin.imageHint': 'The link is valid for 60 seconds and is never stored.',
     'admin.university': 'University', 'admin.faculty': 'Faculty', 'admin.year': 'Year',
@@ -3584,7 +3582,6 @@ async function renderAdmin() {
     markStrip();
     strip.addEventListener('scroll', markStrip, { passive: true });
   }
-  if (demo && params.get('open')) document.querySelector('[data-id-card]')?.click();
 }
 
 // The outcome message stays one tap away after a decision, on whichever screen is showing.
@@ -3827,16 +3824,6 @@ function bindAdminEvents() {
   });
   document.querySelectorAll('[data-goto-cards]').forEach((button) => {
     button.addEventListener('click', async () => { state.adminTab = 'cards'; state.profileId = null; await renderAdmin(); });
-  });
-  document.querySelectorAll('[data-id-card]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const panel = document.querySelector(`#id-card-${button.dataset.idCard}`);
-      if (!panel) return;
-      const open = panel.hasAttribute('hidden');
-      panel.toggleAttribute('hidden', !open);
-      button.setAttribute('aria-expanded', String(open));
-      button.textContent = open ? t('admin.closeCard') : t('admin.reviewCard');
-    });
   });
   document.querySelectorAll('[data-view-doc]').forEach((button) => {
     button.addEventListener('click', () => openVerificationImage(button.dataset.viewDoc, button));
