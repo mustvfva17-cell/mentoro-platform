@@ -624,3 +624,35 @@ screenshot taken while signed in as him.
 - Verification note: `mentoro-portal.pages.dev` answers curl with a Cloudflare 403, so command-line
   polls read an error body and look like a stale deploy. Verify that site in a browser only.
 - Not rolled out: the redesign layer stays on cardiology until he has reviewed it.
+
+---
+
+## Pass 13 - 2026-12-20 - the gate learns what the trainee already sent
+
+### Shipped
+
+- **The pending-account gate told every trainee to upload a card, including the ones who had
+  already sent it.** The copy was one fixed sentence, so a trainee whose card was in review read
+  "upload your card below" directly above the list showing that same card as `Under review`, and
+  sent it again. The body now follows the newest document on file: nothing sent (the original
+  ask), sent and waiting ("your card reached us on <date>", with the date from the document's
+  `created_at`), or rejected ("your card needs a clearer photo"). 7 of the 33 pending accounts are
+  in the sent-and-waiting state today.
+- **The demo could not show that state, which is why the copy went unnoticed.** `?account=` always
+  built an account with no documents. `?card=pending` and `?card=rejected` now put a card on the
+  pending account, so the screen can be reviewed in the state most pending signups are in.
+- **The card's "Remove" button was the widest thing on the card at 390.** Below 420px the document
+  row put it on its own full-width line, above the upload button, so a destructive action looked
+  like the main one. It now sits end-aligned under the state chip at 36px tall; the row is 72px
+  instead of 76 and the button is ~52px wide instead of 276.
+
+### Found, not fixed
+
+- **33 accounts are pending, the oldest since 2026-11-04.** The gate says what is being checked but
+  not how long it has been waiting or who to ask. Worth a decision: show the wait since the
+  document date, or leave the queue silent.
+
+### Notes
+
+- The `[data-id-card]` handler removed in `#191` was dead: nothing in the repo rendered the
+  attribute or the `#id-card-<id>` panel it toggled.

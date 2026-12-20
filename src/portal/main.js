@@ -187,6 +187,8 @@ const STRINGS = {
     'gate.waitChip': 'الحساب قيد المراجعة', 'gate.refusedChip': 'الحساب مرفوض',
     'gate.waitTitle': 'حسابك عند فريق mentoro للمراجعة',
     'gate.waitBody': 'بنشوف الجامعة وصورة الكارنيه، وأول ما نتأكد بنفتح لك التقديم على أي تخصص. لحد ساعتها كمّل بياناتك وارفع صورة الكارنيه من تحت.',
+    'gate.waitBodyCard': 'بطاقتك وصلت يوم {date}، وفريق المراجعة بيدقق الجامعة والكارنيه. أول ما نتأكد بنفتح لك التقديم على أي تخصص، وتقدر تستبدل الصورة من تحت لو فيها حاجة غلط.',
+    'gate.waitBodyCardRefused': 'بطاقتك محتاجة صورة أوضح. ارفع صورة تانية للكارنيه من تحت، وهنراجعها من جديد.',
     'gate.refusedTitle': 'ما قدرناش نأكد حسابك',
     'gate.refusedBody': 'المراجعة رفضت الحساب. ارفع صورة أوضح للكارنيه وهنراجعه تاني، والتقديم بيفتح بعد الموافقة.',
     'gate.missing': 'ناقص في بياناتك: {fields}.',
@@ -643,6 +645,8 @@ const STRINGS = {
     'gate.waitChip': 'Account under review', 'gate.refusedChip': 'Account refused',
     'gate.waitTitle': 'Your account is with the mentoro team',
     'gate.waitBody': 'We check your university and your university card. Applying to any specialty opens once we confirm your account. In the meantime, complete your details and upload your card below.',
+    'gate.waitBodyCard': 'Your card reached us on {date}. The team is checking your university and your card; applying opens once it is confirmed, and you can replace the image below if it is the wrong one.',
+    'gate.waitBodyCardRefused': 'Your card needs a clearer photo. Upload another one below and we will look at it again.',
     'gate.refusedTitle': 'We could not confirm your account',
     'gate.refusedBody': 'The review refused this account. Upload a clearer photo of your card and we will look again; applying opens after approval.',
     'gate.missing': 'Still missing: {fields}.',
@@ -1850,6 +1854,21 @@ const openTrainingsOf = () => state.trainings.filter((item) => ['CONFIRMED', 'AC
 const accountApproved = () => (state.profile?.account_status || '') === 'VERIFIED';
 const accountRefused = () => (state.profile?.account_status || '') === 'REJECTED';
 
+function gateBodyText() {
+  if (accountRefused()) return t('gate.refusedBody');
+  const key = gateWaitBody();
+  const card = (state.documents || [])[0];
+  return key === 'gate.waitBodyCard' ? t(key, { date: portfolioDate(card.created_at) }) : t(key);
+}
+
+function gateWaitBody() {
+  const card = (state.documents || [])[0];
+  if (!card) return 'gate.waitBody';
+  if (card.status === 'REJECTED') return 'gate.waitBodyCardRefused';
+  if (card.status === 'APPROVED') return 'gate.waitBody';
+  return 'gate.waitBodyCard';
+}
+
 function missingProfileFields() {
   const profile = state.profile || {};
   return [
@@ -1893,7 +1912,7 @@ async function renderHome() {
     ${!accountApproved() && !approved ? `<section class="card" style="margin-top:18px">
       <div class="row"><span class="chip chip--${accountRefused() ? 'red' : 'wait'}"><i class="dot"></i>${esc(t(accountRefused() ? 'gate.refusedChip' : 'gate.waitChip'))}</span></div>
       <h2 style="margin-top:12px">${esc(t(accountRefused() ? 'gate.refusedTitle' : 'gate.waitTitle'))}</h2>
-      <p class="sub">${esc(t(accountRefused() ? 'gate.refusedBody' : 'gate.waitBody'))}</p>
+      <p class="sub">${esc(gateBodyText())}</p>
       ${missingProfileFields().length ? `<p class="sub">${esc(t('gate.missing', { fields: missingProfileFields().map((field) => t('gate.field.' + field)).join(state.lang === 'ar' ? '، ' : ', ') }))}</p>` : ''}
       <div class="actions">
         <button class="btn btn-ghost btn-sm" type="button" data-open-profile>${esc(t('gate.complete'))}</button>
@@ -5384,6 +5403,18 @@ async function loadTraineeData() {
       state.myApplications = [];
       state.trainings = [];
       state.documents = [];
+      // ?card=pending or ?card=rejected puts a university card on the pending account, which is
+      // the state most pending signups are actually in: card sent, waiting on the review.
+      const demoCard = params.get('card');
+      if (demoCard === 'pending' || demoCard === 'rejected') {
+        state.documents = [{
+          id: 'demo-doc-1',
+          document_type: 'UNIVERSITY_ID',
+          status: demoCard === 'rejected' ? 'REJECTED' : 'PENDING',
+          object_path: 'demo/university-card.jpg',
+          created_at: new Date(Date.now() - 3 * 24 * 3600e3).toISOString()
+        }];
+      }
       return;
     }
     state.access = [];

@@ -475,7 +475,9 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .card .doc-list li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; }
 @media (max-width: 420px) {
   .card .doc-list li { grid-template-columns: 1fr auto; }
-  .card .doc-list li .btn { grid-column: 1 / -1; }
+  /* The way to take a card back sits under the state it removes, end-aligned and quiet. Full
+     width made a destructive button the widest thing on the card, right above the upload. */
+  .card .doc-list li .btn { grid-column: 2; justify-self: end; min-height: 36px; padding: 0 10px; font-size: var(--fs-2); }
 }
 
 /* --- New accounts as a board of what is missing -----------------------------
