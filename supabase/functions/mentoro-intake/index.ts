@@ -92,6 +92,15 @@ const GOVERNORATE: Record<string, string> = {
   "matrouh": "مطروح",
 };
 
+// Which academic year, asked only of a medical student on the form.
+const YEAR: Record<string, string> = {
+  "first": "السنة الأولى",
+  "second": "السنة الثانية",
+  "third": "السنة الثالثة",
+  "fourth": "السنة الرابعة",
+  "fifth": "السنة الخامسة",
+};
+
 function reply(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -262,6 +271,8 @@ Deno.serve(async (req) => {
   // a mentor's places use. Optional: an applicant who picks only a governorate sends nothing here.
   const city = v("city").slice(0, 60);
   if (city) props["المدينة"] = { select: { name: city } };
+  // السنة الدراسية: only a medical student is asked, so any other stage sends nothing.
+  if (YEAR[v("year")]) props["السنة الدراسية"] = { select: { name: YEAR[v("year")] } };
   if (v("workplace")) props["مكان العمل"] = text(v("workplace"));
   if (v("availability")) props["المتاح"] = text(v("availability"));
   if (v("lang")) props["اللغة"] = { select: { name: v("lang") } };
@@ -282,6 +293,7 @@ Deno.serve(async (req) => {
   if (v("governorate") && !GOVERNORATE[v("governorate")]) unmapped.push("governorate=" + v("governorate"));
   if (v("stage") && !STAGE[v("stage")]) unmapped.push("stage=" + v("stage"));
   if (v("degree") && !DEGREE[v("degree")]) unmapped.push("degree=" + v("degree"));
+  if (v("year") && !YEAR[v("year")]) unmapped.push("year=" + v("year"));
 
   const notes = [v("notes"), unmapped.length ? "[" + unmapped.join(", ") + "]" : ""].filter(Boolean).join("\n");
   if (notes) props["ملاحظات"] = text(notes);
