@@ -1319,7 +1319,7 @@ function renderSignup(mode = 'signup') {
         </div>` : ''}
         <div class="field">
           <label for="email">${esc(t('field.email'))}</label>
-          <input id="email" name="email" type="email" dir="ltr" autocomplete="email" required placeholder="name@gmail.com">
+          <input id="email" name="email" type="email" dir="ltr" autocomplete="email" required placeholder="name@gmail.com"${isSignup ? ' aria-describedby="email-error"' : ''}>
           ${isSignup ? `<p class="field-error" id="email-error" role="alert" hidden></p>` : ''}
         </div>
         ${isSignup ? `
@@ -1709,7 +1709,7 @@ function tabbar(active) {
       ];
   return `<nav class="tabbar">
     <a class="nav-brand" href="./" aria-label="mentoro"><img src="/mentoro_lockup.png" alt="mentoro"></a>
-    ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}" data-go="${item.key}"><span class="ic">${item.icon}</span>${esc(item.label)}</a>`).join('')}
+    ${items.map((item) => `<a class="${active === item.key ? 'is-active' : ''}" href="#${item.key}" data-go="${item.key}"${active === item.key ? ' aria-current="page"' : ''}><span class="ic">${item.icon}</span>${esc(item.label)}</a>`).join('')}
   </nav>`;
 }
 
@@ -2586,7 +2586,7 @@ async function renderAccount() {
       <form class="form" id="email-form" style="margin-top:12px" novalidate>
         <div class="field">
           <label for="acc-email">${esc(t('account.emailNew'))}</label>
-          <input id="acc-email" name="email" type="email" dir="ltr" autocomplete="email" required placeholder="name@example.com">
+          <input id="acc-email" name="email" type="email" dir="ltr" autocomplete="email" required placeholder="name@example.com" aria-describedby="acc-email-error">
           <span class="field-error" id="acc-email-error" role="alert" hidden></span>
         </div>
         <button class="btn btn-primary btn-block" type="submit">${esc(t('account.emailSave'))}</button>
