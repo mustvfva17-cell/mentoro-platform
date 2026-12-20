@@ -271,8 +271,9 @@ Deno.serve(async (req) => {
   // a mentor's places use. Optional: an applicant who picks only a governorate sends nothing here.
   const city = v("city").slice(0, 60);
   if (city) props["المدينة"] = { select: { name: city } };
-  // السنة الدراسية: only a medical student is asked, so any other stage sends nothing.
-  if (YEAR[v("year")]) props["السنة الدراسية"] = { select: { name: YEAR[v("year")] } };
+  // السنة الدراسية: only a medical student is asked, so a year sent with any other stage is
+  // ignored here as well, not just hidden on the form.
+  if (v("stage") === "student" && YEAR[v("year")]) props["السنة الدراسية"] = { select: { name: YEAR[v("year")] } };
   if (v("workplace")) props["مكان العمل"] = text(v("workplace"));
   if (v("availability")) props["المتاح"] = text(v("availability"));
   if (v("lang")) props["اللغة"] = { select: { name: v("lang") } };
