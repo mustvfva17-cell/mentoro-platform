@@ -92,6 +92,15 @@ const GOVERNORATE: Record<string, string> = {
   "matrouh": "مطروح",
 };
 
+// Which academic year, asked only of a medical student on the form.
+const YEAR: Record<string, string> = {
+  "first": "السنة الأولى",
+  "second": "السنة الثانية",
+  "third": "السنة الثالثة",
+  "fourth": "السنة الرابعة",
+  "fifth": "السنة الخامسة",
+};
+
 function reply(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -257,6 +266,14 @@ Deno.serve(async (req) => {
   if (STAGE[v("stage")]) props["المرحلة"] = { select: { name: STAGE[v("stage")] } };
   if (DEGREE[v("degree")]) props["الدرجة"] = { select: { name: DEGREE[v("degree")] } };
   if (GOVERNORATE[v("governorate")]) props["المحافظة"] = { select: { name: GOVERNORATE[v("governorate")] } };
+  // المدينة: the city or area inside the governorate, as the visitor picked it on the form. The
+  // list the form shows is the portal's training_places list, so the names already match the ones
+  // a mentor's places use. Optional: an applicant who picks only a governorate sends nothing here.
+  const city = v("city").slice(0, 60);
+  if (city) props["المدينة"] = { select: { name: city } };
+  // السنة الدراسية: only a medical student is asked, so a year sent with any other stage is
+  // ignored here as well, not just hidden on the form.
+  if (v("stage") === "student" && YEAR[v("year")]) props["السنة الدراسية"] = { select: { name: YEAR[v("year")] } };
   if (v("workplace")) props["مكان العمل"] = text(v("workplace"));
   if (v("availability")) props["المتاح"] = text(v("availability"));
   if (v("lang")) props["اللغة"] = { select: { name: v("lang") } };
@@ -277,6 +294,7 @@ Deno.serve(async (req) => {
   if (v("governorate") && !GOVERNORATE[v("governorate")]) unmapped.push("governorate=" + v("governorate"));
   if (v("stage") && !STAGE[v("stage")]) unmapped.push("stage=" + v("stage"));
   if (v("degree") && !DEGREE[v("degree")]) unmapped.push("degree=" + v("degree"));
+  if (v("year") && !YEAR[v("year")]) unmapped.push("year=" + v("year"));
 
   const notes = [v("notes"), unmapped.length ? "[" + unmapped.join(", ") + "]" : ""].filter(Boolean).join("\n");
   if (notes) props["ملاحظات"] = text(notes);
@@ -318,4 +336,3 @@ Deno.serve(async (req) => {
   if (!admin && runtime) runtime.waitUntil(backfill(null).catch(() => console.error("mentoro_intake_backfill_failed")));
   return reply({ ok: true, ...(admin ? { id: saved } : {}) });
 });
-
