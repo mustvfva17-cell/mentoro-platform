@@ -150,13 +150,16 @@ export function applyAdminLayout({ root, esc, formatDate, enrollments = [], trai
     bar.setAttribute('role', 'group');
     bar.setAttribute('aria-label', 'Filter enrollments');
     const filters = [['all', 'All'], ['action', 'Needs action'], ['CONFIRMED', 'Confirmed'], ['ACTIVE', 'Active'], ['COMPLETED', 'Completed'], ['CANCELLED', 'Cancelled']];
-    bar.innerHTML = filters.map(([key, label], i) => '<button type="button" class="admin-filter-item' + (i === 0 ? ' is-active' : '') + '" data-admin-enrollment-filter="' + key + '">' + label + '</button>').join('');
+    bar.innerHTML = filters.map(([key, label], i) => '<button type="button" class="admin-filter-item' + (i === 0 ? ' is-active' : '') + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" data-admin-enrollment-filter="' + key + '">' + label + '</button>').join('');
     const grid = enrollmentSection.querySelector('.mentor-queue-grid');
     (grid || enrollmentSection.lastElementChild).before(bar);
     bar.addEventListener('click', (event) => {
       const button = event.target.closest('[data-admin-enrollment-filter]');
       if (!button) return;
-      bar.querySelectorAll('.admin-filter-item').forEach((item) => item.classList.toggle('is-active', item === button));
+      bar.querySelectorAll('.admin-filter-item').forEach((item) => {
+        item.classList.toggle('is-active', item === button);
+        item.setAttribute('aria-pressed', String(item === button));
+      });
       const key = button.dataset.adminEnrollmentFilter;
       enrollmentSection.querySelectorAll('[data-admin-enrollment-card]').forEach((card) => {
         card.hidden = !(key === 'all' || (key === 'action' ? card.dataset.needsAction === 'true' : card.dataset.status === key));

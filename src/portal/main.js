@@ -4245,7 +4245,7 @@ function cardsList() {
       ${hint ? `<p class="quiet">${esc(hint)}</p>` : ''}
     </section>`;
 
-  const chip = (key, label, n) => `<button class="chip ${active === key ? 'is-active' : ''}" type="button" data-card-lane="${key}">${esc(label)} · ${num(n)}</button>`;
+  const chip = (key, label, n) => `<button class="chip ${active === key ? 'is-active' : ''}" type="button" aria-pressed="${active === key ? 'true' : 'false'}" data-card-lane="${key}">${esc(label)} · ${num(n)}</button>`;
   return `<p class="lanes-counts">${esc(counts)}</p>
     <div class="lanes-bar">
       <label class="lanes-search"><input type="search" data-card-search value="${esc(state.cardSearch || '')}" placeholder="${esc(t('admin.cardSearch'))}" aria-label="${esc(t('admin.cardSearch'))}"></label>
@@ -4388,7 +4388,11 @@ function bindCardBoard() {
       if (visible) shown += laneShown;
     });
     if (none) none.hidden = shown > 0;
-    chips.forEach((chip) => chip.classList.toggle('is-active', chip.dataset.cardLane === laneFilter));
+    chips.forEach((chip) => {
+      const on = chip.dataset.cardLane === laneFilter;
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', String(on));
+    });
   };
   // Decision-lane rows only, and only the ones on screen: one short-lived URL per row, fetched
   // into a blob and kept for the life of the page. Nothing wider, nothing cached across pages.
