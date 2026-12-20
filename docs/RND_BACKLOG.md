@@ -643,8 +643,9 @@ screenshot taken while signed in as him.
   pending account, so the screen can be reviewed in the state most pending signups are in.
 - **The card's "Remove" button was the widest thing on the card at 390.** Below 420px the document
   row put it on its own full-width line, above the upload button, so a destructive action looked
-  like the main one. It now sits end-aligned under the state chip at 36px tall; the row is 72px
-  instead of 76 and the button is ~52px wide instead of 276.
+  like the main one. It now sits end-aligned under the state chip at 36px tall: measured at 390,
+  the row is 276x72 with a 56x36 button, where it was 276x76 with a 276px-wide one. At 1440 the row
+  is unchanged (458x40, 62x40 button).
 
 ### Found, not fixed
 
