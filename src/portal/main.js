@@ -274,7 +274,7 @@ const STRINGS = {
     'account.adminNote': 'أدوات الإدارة في لوحة الإدارة. هذه الشاشة لحسابك وتسجيل الخروج.',
     'field.faculty': 'الكلية', 'field.facultyPh': 'كلية الطب',
     'docStatus.PENDING': 'قيد المراجعة', 'docStatus.APPROVED': 'معتمد', 'docStatus.REJECTED': 'مرفوض',
-    'admin.incomplete': 'بيانات الجامعة غير مكتملة',
+    'admin.incomplete': 'بيانات الجامعة غير مكتملة', 'admin.waitedToday': 'اترفعت النهارده', 'admin.waitedDays': 'مستنية من {n} يوم',
     'admin.emptyQueue': 'لا توجد طلبات جديدة الآن.', 'admin.emptyTrainees': 'لا يوجد متدربون معتمدون بعد.',
     'admin.revoke': 'إلغاء الوصول',
     'admin.revokeConfirm': 'إلغاء وصول المتدرب؟ تبقى بياناته محفوظة ويصبح اللوجبوك للقراءة فقط.',
@@ -732,7 +732,7 @@ const STRINGS = {
     'account.adminNote': 'Admin tools live in the admin dashboard. This screen is your account and sign out.',
     'field.faculty': 'Faculty', 'field.facultyPh': 'Faculty of Medicine',
     'docStatus.PENDING': 'Under review', 'docStatus.APPROVED': 'Approved', 'docStatus.REJECTED': 'Refused',
-    'admin.incomplete': 'University details incomplete',
+    'admin.incomplete': 'University details incomplete', 'admin.waitedToday': 'Uploaded today', 'admin.waitedDays': 'Waiting {n} days',
     'admin.emptyQueue': 'No new requests right now.', 'admin.emptyTrainees': 'No approved trainees yet.',
     'admin.revoke': 'Revoke access',
     'admin.revokeConfirm': 'Revoke this trainee? Their data is kept and the logbook becomes read-only.',
@@ -4182,6 +4182,16 @@ async function loadVerifiedAccounts() {
   }
 }
 
+// A card's wait, short enough to survive the row's one-line meta on a phone.
+function cardAge(value) {
+  const at = new Date(value).getTime();
+  if (Number.isNaN(at)) return '';
+  const days = Math.floor((Date.now() - at) / 86400000);
+  if (days <= 0) return t('admin.waitedToday');
+  // Latin digits, like every other count on this board.
+  return t('admin.waitedDays', { n: String(days) });
+}
+
 function cardsList() {
   const cards = waitingCards();
   if (!cards.length) return emptyState({ icon: ICON.inbox, title: t('empty.cardsTitle'), hint: t('empty.cardsHint') });
@@ -4199,7 +4209,11 @@ function cardsList() {
     const name = profile.full_name || profile.email || '';
     const phone = trainee.contact_phone || '';
     const search = [name, profile.email, phone, trainee.university_name, trainee.faculty_name].filter(Boolean).join(' ').toLowerCase();
-    const meta = [profileLine(trainee), phone].filter(Boolean).join(' · ') || t('admin.incomplete');
+    const cardDoc = lane === 'card' ? (entry.documents || []).find((row) => row.status === 'PENDING') : null;
+    // How long it has waited leads the line, because the lane is ordered by it and the meta line
+    // truncates on a phone: a date at the end of it was the first thing to disappear.
+    const waited = cardDoc && cardDoc.created_at ? cardAge(cardDoc.created_at) : '';
+    const meta = [waited, profileLine(trainee), phone].filter(Boolean).join(' · ') || t('admin.incomplete');
     const remind = () => {
       const link = waLink(phone, t('admin.waCardNudge'));
       // The reminder is a link out to WhatsApp on the admin's own phone: nothing is sent from
@@ -5523,10 +5537,12 @@ async function loadAdminData() {
     // account that never uploaded one, an account with no phone to remind, and a profile whose
     // university or year is still empty.
     const card = (id, name, email, trainee, docs) => ({ trainee_profile_id: id, hasRequest: false, trainee_profiles: trainee, profiles: { full_name: name, email, account_status: 'PENDING_VERIFICATION', created_at: new Date(Date.now() - 30 * 3600e3).toISOString() }, documents: docs });
-    const pendingDoc = (id) => [{ id: `demo-doc-${id}`, trainee_profile_id: id, document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: `demo/${id}.png` }];
+    // The upload date is part of the row now, so the fixture carries one: the oldest card in the
+    // lane is the one the reviewer has to reach first.
+    const pendingDoc = (id, days = 16) => [{ id: `demo-doc-${id}`, trainee_profile_id: id, document_type: 'UNIVERSITY_ID', status: 'PENDING', object_path: `demo/${id}.png`, created_at: new Date(Date.now() - days * 24 * 3600e3).toISOString() }];
     state.cards = [
       card('demo-w1', 'مصطفى محمد', 'mustvfva17@gmail.com', { university_name: 'طب المنصورة', year_of_study: 5, contact_phone: '01012345678' }, pendingDoc('demo-w1')),
-      card('demo-w3', 'أحمد سيد', 'ahmed@example.com', { university_name: 'طب القاهرة', year_of_study: 6, contact_phone: '01198765432' }, pendingDoc('demo-w3')),
+      card('demo-w3', 'أحمد سيد', 'ahmed@example.com', { university_name: 'طب القاهرة', year_of_study: 6, contact_phone: '01198765432' }, pendingDoc('demo-w3', 2)),
       card('demo-w2', 'هبة سامي', 'heba@example.com', { university_name: 'طب عين شمس', year_of_study: 3, contact_phone: '01000000001' }, []),
       card('demo-w4', 'نور الهدى فتحي', 'nour@example.com', { university_name: 'طب طنطا', year_of_study: 7, contact_phone: '01200000002' }, []),
       card('demo-w5', 'منة الله رأفت', 'menna@example.com', { university_name: 'طب الإسكندرية', year_of_study: 4, contact_phone: '' }, []),
@@ -5718,7 +5734,9 @@ async function loadAdminData() {
   // Every trainee with a card waiting for review, with or without a specialty request: the card
   // is its own decision.
   state.cards = [];
-  const { data: pendingDocs, error: pendingDocsError } = await supabase.from('verification_documents').select('id,trainee_profile_id,document_type,status,object_path,created_at').eq('status', 'PENDING').order('created_at', { ascending: false });
+  // Oldest card first: a review queue that serves the newest upload leaves the person who has
+  // waited longest at the bottom of the lane for good.
+  const { data: pendingDocs, error: pendingDocsError } = await supabase.from('verification_documents').select('id,trainee_profile_id,document_type,status,object_path,created_at').eq('status', 'PENDING').order('created_at', { ascending: true });
   if (pendingDocsError) state.adminError = t('admin.loadFailed');
   const cardIds = [...new Set((pendingDocs || []).map((doc) => doc.trainee_profile_id).filter(Boolean))];
   if (cardIds.length) {
