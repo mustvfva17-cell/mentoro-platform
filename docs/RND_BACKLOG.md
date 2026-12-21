@@ -657,3 +657,31 @@ screenshot taken while signed in as him.
 
 - The `[data-id-card]` handler removed in `#191` was dead: nothing in the repo rendered the
   attribute or the `#id-card-<id>` panel it toggled.
+
+---
+
+## Pass 14 - 2026-12-21 - the card queue serves the person who has waited longest
+
+### Shipped
+
+- **The cards lane was ordered newest-first.** The query behind it asked for the newest pending
+  document first, so the lane worked top-down through the freshest uploads and the oldest card sank
+  to the bottom for good. Seven cards are waiting today: four uploaded on 5 Dec, two on 6 Dec, one
+  on 9 Dec. The four oldest were last in the lane and had waited 16 days. Now oldest first.
+- **The row says how long it has waited.** The meta line leads with the wait ("مستنية من 16 يوم",
+  "Waiting 16 days"), because the lane is sorted by it and the meta line truncates on a phone: a
+  date at the end of it was the first thing to disappear at 390. Latin digits, like every other
+  count on the board.
+- **The demo fixture carries upload dates**, so the order and the wait can be reviewed without a
+  database.
+
+### Checked
+
+- 390 and 1440, Arabic and English: no horizontal overflow, the lane reads oldest-first, and the
+  wait is visible at 390 before the truncation point.
+
+### Found, not fixed
+
+- **Seven cards wait, the oldest since 5 Dec.** The lane is now fair; the queue is still his to
+  clear, and the reminder button only exists in the no-card lane. A reminder for a card that is
+  waiting on a decision would be a message to the trainee, not to him, so it was left alone.
