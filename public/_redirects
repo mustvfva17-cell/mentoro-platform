@@ -10,6 +10,7 @@
 # bookmarks still point at it.
 /portal             /                 301
 
-# /mentors is the public doctors page. Cloudflare Pages resolves it to mentors.html the
-# same way it resolves /workspace, so it needs no rule here (and a rule would 308 against
-# that resolution). Vercel has no such convention, so vercel.json rewrites it.
+# The public doctors page was removed on 2026-12-06 (no doctors are listed publicly),
+# so /mentors and /mentors.html send visitors to the portal home.
+/mentors            /                 301
+/mentors.html       /                 301

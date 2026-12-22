@@ -42,10 +42,6 @@
     {
       "source": "/apply",
       "destination": "/apply.html"
-    },
-    {
-      "source": "/mentors",
-      "destination": "/mentors.html"
     }
   ],
   "crons": [
@@ -55,6 +51,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/mentors",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/logbooks",
       "destination": "/",
