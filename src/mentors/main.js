@@ -87,7 +87,10 @@ function setLang(next) {
 let doctors = null;
 let loadError = null;
 
-const SPECIALTY = 'specialties(slug,name_ar,name_en)';
+// The doctor's specialty is embedded through the foreign key on the profile. It has to be named:
+// since mentor_capacity (2026-12-08) there are two relationships between mentor_profiles and
+// specialties, and a bare `specialties(...)` embed fails with PGRST201 instead of returning rows.
+const SPECIALTY = 'specialties!mentor_profiles_specialty_id_fkey(slug,name_ar,name_en)';
 
 async function loadDoctors() {
   loadError = null;
@@ -151,6 +154,14 @@ function specialtyOf(doc) {
   return lang === 'ar' ? (row.name_ar || row.name_en || '') : (row.name_en || row.name_ar || '');
 }
 
+// The approved bios name the specialty inside the title line ("مدرس الجراحة العامة"), so the
+// chip would print the same words a second time. It stays for a doctor whose title does not
+// name the specialty, and it is dropped when it would only repeat the line above it.
+function specialtyAlreadyInTitle(title, specialty) {
+  const core = String(specialty || '').replace(/^(طب|أمراض|جراحة)\s+/, '').trim();
+  return Boolean(core) && String(title || '').includes(core);
+}
+
 function card(doc) {
   const name = primaryName(doc);
   const alt = secondaryName(doc);
@@ -171,7 +182,7 @@ function card(doc) {
         ${alt ? `<p class="doc-name-alt">${esc(alt)}</p>` : ''}
         ${title ? `<p class="doc-title">${esc(title)}</p>` : ''}
         ${institution ? `<p class="doc-inst">${esc(institution)}</p>` : ''}
-        ${specialty ? `<div class="doc-meta"><span class="chip">${esc(specialty)}</span></div>` : ''}
+        ${specialty && !specialtyAlreadyInTitle(title, specialty) ? `<div class="doc-meta"><span class="chip">${esc(specialty)}</span></div>` : ''}
         ${availability ? `<p class="doc-avail"><b>${esc(t('page.avail'))}</b> ${esc(availability)}</p>` : ''}
         ${bio ? `<p class="doc-bio">${esc(bio)}</p>` : ''}
       </div>

@@ -10,9 +10,10 @@ import { resolve } from 'node:path';
 //   verify.html    the public training-record check, reached at /verify and
 //                  /verify/<code> (a Pages Function serves it under a code,
 //                  vercel.json rewrites it on Vercel)
-//
-// mentors.html is no longer built: the public doctors page was removed on 2026-12-06
-// and /mentors now redirects to the portal home (public/_redirects, vercel.json).
+//   mentors.html   the public doctors page, reached at /mentors (Cloudflare Pages
+//                  resolves the extensionless path; vercel.json rewrites it). It was
+//                  taken down on 2026-12-06 and put back on 2026-12-22 at Mustafa's
+//                  request, with the doctors he approved.
 export default defineConfig({
   build: {
     rollupOptions: {
@@ -20,7 +21,8 @@ export default defineConfig({
         portal: resolve(__dirname, 'index.html'),
         workspace: resolve(__dirname, 'workspace.html'),
         verify: resolve(__dirname, 'verify.html'),
-        apply: resolve(__dirname, 'apply.html')
+        apply: resolve(__dirname, 'apply.html'),
+        mentors: resolve(__dirname, 'mentors.html')
       }
     }
   }
