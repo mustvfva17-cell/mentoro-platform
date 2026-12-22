@@ -49,6 +49,8 @@ export function implementerPrompt({ task, step, contexts, critique, verifyFailur
         OUTPUT_RULES,
         'Output contract: {"summary":string,"edits":[{"path":string,"find":string,"replace":string}],"files":[{"path":string,"content":string}],"notes":string}',
         'Use "edits" for existing files and "files" only for new ones. Leave either array empty when unused. summary is one sentence a human can read in the final report.',
+        'The repo enforces couplings you must respect: a logbook flow or CSS change is mirrored in the standalone copy under vercel-logbooks/<slug>/, and `npm run check:contracts` fails while the two copies differ. If your change touches public/logbooks/<slug>/, change the mirror too, or run `node scripts/sync-logbook-flow.mjs` and say so in notes.',
+        'When the verifier failed, you must return at least one edit or file that changes behaviour. If you believe no code change can fix it, return a summary that says exactly why and what a human has to decide, and leave the arrays empty.',
       ].join('\n'),
     },
     {

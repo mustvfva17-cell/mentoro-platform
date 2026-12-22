@@ -13,6 +13,7 @@ const files = readdirSync(dir).filter((name) => name.endsWith('.sql')).sort();
 
 const problems = [];
 const tables = new Map(); // table -> Set(columns), or null when the shape is not knowable
+const droppedColumns = new Map(); // table -> Set(columns) that were dropped by an earlier migration
 
 const addColumns = (table, columns) => {
   if (!tables.has(table)) tables.set(table, new Set());
@@ -52,8 +53,31 @@ for (const name of files) {
     }
     // A dropped column must not be counted as existing afterwards.
     for (const column of body.matchAll(/drop\s+column\s+(?:if\s+exists\s+)?"?([a-z0-9_]+)"?/gi)) {
+      const col = column[1].toLowerCase();
       const set = tables.get(table);
-      if (set) set.delete(column[1].toLowerCase());
+      if (set && set.has(col)) {
+        set.delete(col);
+        if (!droppedColumns.has(table)) droppedColumns.set(table, new Set());
+        droppedColumns.get(table).add(col);
+      } else if (set) {
+        problems.push(`${name}: ALTER TABLE public.${table} drops column "${col}", which no migration creates`);
+      }
+    }
+    // A renamed column replaces the old name in the known set.
+    for (const column of body.matchAll(/rename\s+column\s+"?([a-z0-9_]+)"?\s+to\s+"?([a-z0-9_]+)"?/gi)) {
+      const oldCol = column[1].toLowerCase();
+      const newCol = column[2].toLowerCase();
+      const set = tables.get(table);
+      if (set && set.has(oldCol)) {
+        set.delete(oldCol);
+        set.add(newCol);
+        // A later write that still uses the old name is the same class of mistake as a dropped
+        // column, and says so rather than reading like a column nobody ever created.
+        if (!droppedColumns.has(table)) droppedColumns.set(table, new Set());
+        droppedColumns.get(table).add(oldCol);
+      } else if (set) {
+        problems.push(`${name}: ALTER TABLE public.${table} renames column "${oldCol}", which no migration creates`);
+      }
     }
   }
 
@@ -75,7 +99,13 @@ function checkReferences(name, sql) {
     const listed = columns.split(',').map((column) => column.trim().replace(/"/g, '').toLowerCase()).filter(Boolean);
     for (const column of listed) {
       if (!/^[a-z0-9_]+$/.test(column)) continue;
-      if (!known.has(column)) problems.push(`${name}: INSERT into public.${table} names column "${column}", which no migration creates`);
+      if (!known.has(column)) {
+        if (droppedColumns.has(table) && droppedColumns.get(table).has(column)) {
+          problems.push(`${name}: INSERT into public.${table} names column "${column}", which was dropped or renamed away by an earlier migration`);
+        } else {
+          problems.push(`${name}: INSERT into public.${table} names column "${column}", which no migration creates`);
+        }
+      }
     }
   }
 
@@ -87,7 +117,13 @@ function checkReferences(name, sql) {
     for (const assignment of assignments.matchAll(/(?:^|,)\s*"?([a-z0-9_]+)"?\s*=/gi)) {
       const column = assignment[1].toLowerCase();
       if (['set', 'where', 'returning'].includes(column)) continue;
-      if (!known.has(column)) problems.push(`${name}: UPDATE public.${table} sets column "${column}", which no migration creates`);
+      if (!known.has(column)) {
+        if (droppedColumns.has(table) && droppedColumns.get(table).has(column)) {
+          problems.push(`${name}: UPDATE public.${table} sets column "${column}", which was dropped or renamed away by an earlier migration`);
+        } else {
+          problems.push(`${name}: UPDATE public.${table} sets column "${column}", which no migration creates`);
+        }
+      }
     }
   }
 }
