@@ -314,16 +314,27 @@ export async function orchestrate({
         const step = plan.steps[0];
         workingContexts = refreshContexts(repoRoot, contexts);
         try {
-          const served = await callRole('implementer', {
-            messages: implementerPrompt({
-              task, step, contexts: workingContexts, critique: '', verifyFailure: `${failure.command}\n${failure.tail}\n\n${instruction}`,
-            }),
-            maxTokens: 2000,
-            json: true,
-            label: `repair:${repair}`,
-          });
-          const payload = extractJson(served.reply.text);
-          const applied = applyChanges(repoRoot, payload);
+          // A repair that answers with nothing is the failure this loop exists to avoid: the
+          // Dec 16 run died that way and its fix never shipped. One stricter retry, then stop.
+          let applied = null;
+          for (let attempt = 1; attempt <= 2 && !applied; attempt += 1) {
+            const strict = attempt === 2
+              ? '\n\nYour previous reply changed nothing. Return at least one edit or file that changes behaviour now; if none can fix it, say exactly why in summary.'
+              : '';
+            const served = await callRole('implementer', {
+              messages: implementerPrompt({
+                task, step, contexts: workingContexts, critique: '', verifyFailure: `${failure.command}\n${failure.tail}\n\n${instruction}${strict}`,
+              }),
+              maxTokens: 2000,
+              json: true,
+              label: `repair:${repair}:a${attempt}`,
+            });
+            const payload = extractJson(served.reply.text);
+            const changed = applyChanges(repoRoot, payload);
+            if (touchedPaths(changed).length) applied = changed;
+            else record({ event: 'repair-empty', attempt });
+          }
+          if (!applied) throw new Error('The implementer returned no edits and no files twice.');
           touched = [...new Set([...touched, ...touchedPaths(applied)])];
           results.push({ id: `repair-${repair}`, title: 'verifier-driven repair', status: 'accepted', rounds: [{ round: repair, stage: 'repair', diff: summarizeChanges(applied) }] });
         } catch (error) {
