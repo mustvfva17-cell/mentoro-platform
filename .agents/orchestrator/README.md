@@ -129,3 +129,7 @@ npm run check:orchestrator
 Offline, no network, no writes outside a temp directory. CI runs it as part of
 `npm run check:contracts`: catalog roles, reviewer independence, the clinical guard, the edit
 engine's apply/revert rules, JSON extraction and a full offline pipeline pass.
+
+The migration schema check has its own self-test, `scripts/test-migration-schema-refs.mjs`, run as
+part of `npm run check:contracts`: four fixture cases cover a clean history, a write after a
+dropped column, a write after a rename, and a drop of a column that never existed.
