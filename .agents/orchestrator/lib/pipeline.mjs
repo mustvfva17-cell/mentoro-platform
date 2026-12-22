@@ -286,7 +286,12 @@ export async function orchestrate({
   }
 
   // ---- deterministic verification ---------------------------------------
-  if (!dryRun && results.every((result) => ['accepted', 'noop'].includes(result.status))) {
+  // The tree is what gets judged, not the step bookkeeping. A step that failed after its edit
+  // landed still has to face the checks: the Dec 22 run wrote both files it was asked for, then
+  // reported failure because a later step's model returned an empty reply, and no check ever ran.
+  const stepsAccepted = results.every((result) => ['accepted', 'noop'].includes(result.status));
+  if (!dryRun && (stepsAccepted || touched.length)) {
+    if (!stepsAccepted) record({ event: 'verify-after-failed-step', failed: results.filter((r) => r.status === 'failed').map((r) => r.id) });
     const planned = sanitizeCommands([...verifyCommands, ...plan.verification.commands], { repoRoot });
     const unique = [...new Set([...defaultCommands(touched), ...planned.kept])];
     if (planned.rejected.length) { rejectedCommands.push(...planned.rejected); record({ event: 'verify-commands-rejected', rejected: planned.rejected }); }
@@ -350,9 +355,11 @@ export async function orchestrate({
   }
 
   // ---- report ------------------------------------------------------------
-  const ok = results.length > 0
-    && results.every((result) => ['accepted', 'noop', 'dry-run'].includes(result.status))
-    && (dryRun || verification.ok);
+  const allStepsAccepted = results.length > 0
+    && results.every((result) => ['accepted', 'noop', 'dry-run'].includes(result.status));
+  // A failed step no longer vetoes a run whose tree passes every check, but a run that touched
+  // nothing and failed its steps is still a failure.
+  const ok = dryRun ? allStepsAccepted : (verification.ok && (allStepsAccepted || touched.length > 0));
 
   let summary = '';
   if (!dryRun && ok) {
