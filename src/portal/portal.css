@@ -447,10 +447,16 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .pf-note { margin-block-start: 18px; color: var(--muted); font-size: var(--fs-1); max-width: 70ch; line-height: 1.7; }
 
 @media print {
+  @page { size: A4 portrait; margin: 12mm; }
   .tabbar, .toast-slot, [data-print] { display: none !important; }
   body, .app { background: #fff !important; }
   .pf-totals, .pf-card { border: 1px solid #bbb; box-shadow: none; break-inside: avoid; }
-  .pf-grid { grid-template-columns: repeat(2, 1fr); }
+  /* One card per row on paper. Two columns at a print width squeeze each card to about
+     150px, and its meta lines then clip at the card edge; the page also came out as a
+     narrow strip with half of it empty. Full width reads as the sheet it is. */
+  .pf-grid { grid-template-columns: 1fr; gap: 10px; }
+  .pf-totals { break-inside: avoid; }
+  .pf-card-head h2, .pf-figures .pf-figure b { font-size: 12pt; }
   .pf-note { color: #333; }
   a[href]::after { content: none !important; }
 }
