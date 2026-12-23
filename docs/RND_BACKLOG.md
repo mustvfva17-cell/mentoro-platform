@@ -685,3 +685,38 @@ screenshot taken while signed in as him.
 - **Seven cards wait, the oldest since 5 Dec.** The lane is now fair; the queue is still his to
   clear, and the reminder button only exists in the no-card lane. A reminder for a card that is
   waiting on a decision would be a message to the trainee, not to him, so it was left alone.
+
+---
+
+## Pass 15 - 2026-12-23 - the portfolio prints as a sheet, and the signup guard is confirmed live
+
+### Shipped
+
+- **The Portfolio printed as a narrow strip with clipped cards.** On paper the view kept its
+  two-column grid, so at a print width each card was about 150 px wide and its meta lines
+  ("خريطة المنهج: 9 من 34", "آخر نشاط") ran past the card edge, while half the A4 sheet stayed
+  empty. The print stylesheet now sets `@page { size: A4 portrait; margin: 12mm }`, drops the grid
+  to one card per row, keeps each card unbroken across pages, and fixes the card headings at 12pt.
+  Rendered both languages through `Page.printToPDF` and read the pages: three cards, no clipping,
+  no horizontal run-off, the tab bar and the print button gone.
+- **The portfolio's own screenshot gate was re-run** (`scripts/screenshot-portfolio.mjs`): Arabic
+  and English at 1440 and 390, `dir` correct in both, five tabs not clipped, no page overflow.
+
+### Checked
+
+- **Finding 9 is answered: the signup email guard is live in production.** `mentoro-prod` has both
+  `public.email_address_problem` and `public.guard_signup_email_address` (SECURITY DEFINER), and
+  the trigger `guard_signup_email_address` is present on `auth.users`. A direct `/auth/v1/signup`
+  with the public key therefore cannot create an account on a misspelled provider domain.
+- **The outbox is clean**: 48 rows synced, none pending, none stuck. The four submissions since
+  yesterday all synced, so the option-set repair from the previous pass holds. The row that was
+  stuck on 21 Dec is in Notion.
+
+### Found, not fixed
+
+- **The printed page still lays the app out at about 426 px of a 794 px sheet**, so the A4 sheet is
+  half empty even with one card per row. The `@page` rule does not widen the app container, and the
+  cause was not found inside this pass's budget. Next pass: measure the print viewport width first,
+  then decide between widening the shell in print or accepting a narrower, denser sheet.
+- **The totals strip puts five figures in a three-column grid**, so the fifth ("طوارئ") sits alone on
+  a second row with two empty cells under it. It reads fine on screen; on paper it looks unfinished.
