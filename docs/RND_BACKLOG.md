@@ -720,3 +720,30 @@ screenshot taken while signed in as him.
   then decide between widening the shell in print or accepting a narrower, denser sheet.
 - **The totals strip puts five figures in a three-column grid**, so the fifth ("طوارئ") sits alone on
   a second row with two empty cells under it. It reads fine on screen; on paper it looks unfinished.
+
+---
+
+## Pass 16 - 2026-12-24 - the printed portfolio fills the sheet
+
+### Shipped
+
+- **The A4 sheet came out half empty, and the cause is now known.** The portal shell is
+  `width: min(430px, 100%)` below the 901px desktop breakpoint, and a printed page is narrower than
+  that breakpoint, so print inherited the phone column and the Portfolio printed as a 426px strip
+  inside a 794px sheet. The print stylesheet now sets `.shell { width: 100%; max-width: none }` and
+  lets the cards flow with `repeat(auto-fit, minmax(300px, 1fr))`: two columns at A4 portrait, one
+  on anything narrower.
+- **Proof**: both languages rendered through `Page.printToPDF` with `preferCSSPageSize`, pages read
+  back as images. Arabic: totals strip on one row, two cards side by side, third card alone, no
+  clipping, tab bar and print button gone. English: same, `dir` correct.
+
+### Corrected
+
+- Pass 15 recorded the narrow printed column as "found, not fixed, cause not found". The cause was
+  the shell's phone width, not the print rules, and it is fixed above.
+
+### Checked
+
+- `check:migrations`, `check:contracts`, `build` green.
+- Intake outbox clean: 50 synced, none pending, none stuck; two applications arrived since the last
+  pass and both synced.
