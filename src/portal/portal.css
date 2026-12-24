@@ -451,10 +451,12 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
   .tabbar, .toast-slot, [data-print] { display: none !important; }
   body, .app { background: #fff !important; }
   .pf-totals, .pf-card { border: 1px solid #bbb; box-shadow: none; break-inside: avoid; }
-  /* One card per row on paper. Two columns at a print width squeeze each card to about
-     150px, and its meta lines then clip at the card edge; the page also came out as a
-     narrow strip with half of it empty. Full width reads as the sheet it is. */
-  .pf-grid { grid-template-columns: 1fr; gap: 10px; }
+  /* The portal shell is a 430px phone column below 901px, and paper is narrower than that
+     breakpoint, so the sheet came out as a narrow strip with half of it empty. On paper the
+     shell takes the page and the cards flow into as many columns as the width allows; two
+     at A4 portrait, one on anything narrower. */
+  .shell { width: 100%; max-width: none; }
+  .pf-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
   .pf-totals { break-inside: avoid; }
   .pf-card-head h2, .pf-figures .pf-figure b { font-size: 12pt; }
   .pf-note { color: #333; }
