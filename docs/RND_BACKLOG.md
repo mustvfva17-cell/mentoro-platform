@@ -747,3 +747,35 @@ screenshot taken while signed in as him.
 - `check:migrations`, `check:contracts`, `build` green.
 - Intake outbox clean: 50 synced, none pending, none stuck; two applications arrived since the last
   pass and both synced.
+
+---
+
+## Pass 17 - 2026-12-25 - the portfolio's owner-only access becomes an enforced contract
+
+### Shipped
+
+- **`scripts/check-portfolio-access.mjs`**, wired into `check:contracts`. It reads the migrations in
+  order and fails if `public.get_my_portfolio()` ever stops being owner-only: PUBLIC or anon holding
+  EXECUTE, a missing `security definer`, a missing `set search_path = ''`, a caller-supplied
+  argument, or a body that stops referencing `auth.uid()`. Proved it can fail: a throwaway
+  migration granting `to anon` fails it with "anon can execute get_my_portfolio()", and the same
+  migration removed passes it again.
+
+### Checked - the access proof the portfolio brief asks for
+
+- **Signed out, from production**: `public.get_my_portfolio` is `SECURITY DEFINER` with
+  `proconfig = search_path=""`, `has_function_privilege('anon', …)` is **false** and
+  `has_function_privilege('authenticated', …)` is **true**. An unauthenticated caller cannot execute
+  it, so a signed-out browser has no path to any trainee's portfolio.
+- **Second account**: the function takes no arguments, and its body resolves the owner from
+  `auth.uid()`. There is no parameter through which one account can name another, so a second
+  account can only ever read its own rows. This is proven from the function definition rather than
+  by signing in as a second trainee; the check above keeps it that way.
+- No shareable token or link exists for the portfolio: the view is a signed-in route, the RPC is
+  authenticated-only, and the print path produces a local PDF.
+
+### Checked
+
+- `check:migrations`, `check:contracts`, `build` green.
+- Intake outbox clean: 51 synced, none pending, none stuck; one application since the last pass,
+  synced.
