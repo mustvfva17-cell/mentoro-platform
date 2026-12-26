@@ -779,3 +779,31 @@ screenshot taken while signed in as him.
 - `check:migrations`, `check:contracts`, `build` green.
 - Intake outbox clean: 51 synced, none pending, none stuck; one application since the last pass,
   synced.
+
+---
+
+## Pass 18 - 2026-12-26 - the Portfolio tab may lead nowhere for a pending account (unconfirmed)
+
+### Found, not fixed - needs a signed-in retest first
+
+- **On a live signed-in session (a pending account, incomplete profile), tapping the Portfolio tab
+  changed the URL to `#/portfolio` but the Home screen stayed rendered**, and navigating straight to
+  `#/portfolio` in the same session did the same. The tab is offered to every non-admin account, so
+  if this reproduces, a brand-new trainee has a tab that silently does nothing.
+- **Not reproduced.** The session on that browser profile ended before a second attempt (the portal
+  came back on the signed-out landing page), so there is no cause yet and nothing was changed.
+  Next pass, with a fresh sign-in: open `#/portfolio` as a pending account and as the approved test
+  trainee, capture console errors, and only then decide. Do not "fix" this blind.
+
+### Checked
+
+- **`public.get_my_portfolio` is present and correct in production**: `SECURITY DEFINER`,
+  `proconfig = search_path=""`, `anon` cannot execute it, `authenticated` can. So a dead Portfolio
+  tab is not a missing RPC.
+- `check:migrations`, `check:contracts`, `build` green.
+- Intake outbox clean: 51 synced, none pending, none stuck; no new application since 24 Dec.
+
+### Note
+
+- The Supabase dashboard session on the `config-b` browser profile has signed out; the SQL work this
+  pass ran on `config-h`. Worth knowing before planning a pass that expects the dashboard.
