@@ -807,3 +807,34 @@ screenshot taken while signed in as him.
 
 - The Supabase dashboard session on the `config-b` browser profile has signed out; the SQL work this
   pass ran on `config-h`. Worth knowing before planning a pass that expects the dashboard.
+
+---
+
+## Pass 19 - 2026-12-27 - the Portfolio's roadmap line reads ٠ من ٠, and the retest that came before it
+
+### Found, not fixed in production - a migration is written and waiting for his OK
+
+- **The Portfolio's roadmap line is always zero.** Signed in as the test trainee at 390 in Arabic,
+  the Cardiology card read "خريطة المنهج: ٠ من ٠" while Home and the logbook read "٧ من ١١٧ بندًا"
+  from the same state. `get_my_portfolio()` counts an item as done only when the stored value is the
+  JSON boolean `true`; the logbook writes the string `"done"`, which is what
+  `app_private.get_my_logbook_summary` has always counted. So `roadmap_done` is 0 for every trainee.
+- **`20261227090000_portfolio_roadmap_done_counts_done.sql` is written and in the repo, not applied.**
+  It replaces the function with the same shape and access rules and counts both spellings. It touches
+  no table, column, grant or policy. It needs his OK before it goes to `mentoro-prod`, because a
+  function replacement on his database is his call.
+- **Second half, for the same follow-up:** `roadmap_total` is the size of the trainee's own roadmap
+  map, not the curriculum, so it reads 0 until an item is logged and would read the wrong number even
+  then. The portal already has the curriculum total from `src/logbook-catalogue.json` (117 for
+  Cardiology), so the client should show that total beside the RPC's done count. Not shipped yet: on
+  today's RPC it would print "٠ من ١١٧" next to Home's "٧ من ١١٧", which is worse than hiding the
+  line. It goes in with the migration.
+
+### Checked - the dead Portfolio tab did not reproduce
+
+- Signed in as the approved test trainee, tapping the Portfolio tab rendered the view correctly:
+  `#/portfolio`, heading "ملفي التدريبي", totals strip (1 specialty, 3 sessions, 2 cases, 2
+  procedures, 0 emergency), one Cardiology card, no console errors, no unhandled rejections. The
+  Pass 18 observation was on a pending account with an incomplete profile, which this pass could not
+  recreate without creating a real signup; that case stays open and needs a pending account to test.
+- `check:migrations`, `check:contracts`, `build` green.
