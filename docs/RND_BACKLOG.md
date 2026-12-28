@@ -852,7 +852,20 @@ screenshot taken while signed in as him.
   curriculum total, exactly as Home does, and leaves any row that already carries a total untouched.
   If either read fails the line is simply not shown, as before: no invented number.
 - This does not need the Pass 19 migration. That migration is still worth applying, because it makes
-  the done count right inside the RPC for every caller; this pass makes the screen honest meanwhile.
+  the done count right inside the RPC for every caller.
+
+### Corrected after the deploy - the change did not fire, and the numbers still disagree
+
+- **The enrichment never ran for the test trainee**, because its guard only fires when a row arrives
+  without a roadmap total, and this row arrives with one. Live, the Cardiology card still reads
+  "خريطة المنهج: ٠ من ١٠" while Home reads "٧ من ١١٧ بندًا". So the claim above that "the Portfolio
+  now reads what Home reads" is wrong, and nothing about the number changed on screen.
+- **The three sources do not reconcile, and that is the real work.** This trainee's
+  `logbook_html_states.state->'roadmap'` for instance fe02c077 is an **empty object**: 0 keys, 0
+  "done", 0 true. The RPC's total of 10 therefore cannot come from that map, Home's 117 is the
+  catalogue total, and its 7 is drawn from something else again. Next pass: find where Home's done
+  count actually comes from, then make the RPC and the card read that one source. Do not touch the
+  line again until the source is known.
 
 ### Checked
 
