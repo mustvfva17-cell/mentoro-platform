@@ -838,3 +838,22 @@ screenshot taken while signed in as him.
   Pass 18 observation was on a pending account with an incomplete profile, which this pass could not
   recreate without creating a real signup; that case stays open and needs a pending account to test.
 - `check:migrations`, `check:contracts`, `build` green.
+
+---
+
+## Pass 20 - 2026-12-28 - the Portfolio's roadmap line now reads what Home reads
+
+### Shipped
+
+- **The Portfolio card's roadmap progress comes from the same two sources Home uses.** The RPC counts
+  roadmap items inside the trainee's own map, so a trainee who has done the work still read
+  "خريطة المنهج: ٠ من ٠" while Home read "٧ من ١١٧ بندًا". When a row arrives without a roadmap total,
+  the view now asks `get_my_logbook_summary` for the done count and `curriculum-totals.json` for the
+  curriculum total, exactly as Home does, and leaves any row that already carries a total untouched.
+  If either read fails the line is simply not shown, as before: no invented number.
+- This does not need the Pass 19 migration. That migration is still worth applying, because it makes
+  the done count right inside the RPC for every caller; this pass makes the screen honest meanwhile.
+
+### Checked
+
+- `check:migrations`, `check:contracts`, `build` green.

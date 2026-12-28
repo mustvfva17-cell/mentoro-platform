@@ -2303,14 +2303,33 @@ async function renderPortfolio() {
   const data = await loadPortfolio();
   const totals = (data && data.totals) || { specialties: 0, sessions: 0, cases: 0, procedures: 0, emergency: 0 };
   const rows = (data && Array.isArray(data.specialties)) ? data.specialties : [];
+  // The RPC counts roadmap progress inside the trainee's own map, so a trainee who has done the
+  // work can still read "0 of 0". Home reads the logbook summary and the curriculum total instead,
+  // and both screens have to agree: when the RPC has no roadmap numbers, ask the same two sources
+  // Home uses. A row that already carries a total is left exactly as the RPC returned it.
+  const roadmapFix = {};
+  if (!demo && rows.some((row) => !row.roadmap_total)) {
+    const trainings = openTrainingsOf().filter((training) => rows.some((row) => row.slug === logbookSlugOf(training)));
+    if (trainings.length) {
+      const [summaries, catalogueTotals] = await Promise.all([loadSummaries(trainings), loadRoadmapTotals(trainings)]);
+      trainings.forEach((training) => {
+        const instance = instanceOf(training);
+        const summary = instance ? summaries[instance.id] : null;
+        const total = instance ? catalogueTotals[instance.id] : null;
+        const slug = logbookSlugOf(training);
+        if (summary && total && slug) roadmapFix[slug] = { done: summary.roadmap_done || 0, total };
+      });
+    }
+  }
   const nameOf = (row) => (state.lang === 'ar' ? (row.name_ar || row.name_en) : (row.name_en || row.name_ar)) || row.slug;
   const figure = (value, label) => `<div class="pf-figure"><b>${esc(num(value || 0))}</b><span>${esc(label)}</span></div>`;
 
   const card = (row) => {
     const when = portfolioDate(row.last_activity);
     const hasWork = row.has_entries || row.sessions || row.cases || row.procedures;
-    const roadmap = row.roadmap_total
-      ? `<p class="pf-line">${esc(t('portfolio.roadmap', { done: num(row.roadmap_done || 0), total: num(row.roadmap_total || 0) }))}</p>`
+    const progress = roadmapFix[row.slug] || { done: row.roadmap_done || 0, total: row.roadmap_total || 0 };
+    const roadmap = progress.total
+      ? `<p class="pf-line">${esc(t('portfolio.roadmap', { done: num(progress.done), total: num(progress.total) }))}</p>`
       : '';
     return `<article class="card pf-card">
       <header class="pf-card-head">
