@@ -2308,7 +2308,11 @@ async function renderPortfolio() {
   // and both screens have to agree: when the RPC has no roadmap numbers, ask the same two sources
   // Home uses. A row that already carries a total is left exactly as the RPC returned it.
   const roadmapFix = {};
-  if (!demo && rows.some((row) => !row.roadmap_total)) {
+  if (!demo && rows.length) {
+    // Same two reads Home uses, for the same set of logbooks Home counts (open ones only). A row
+    // whose specialty has no open logbook gets no progress line at all: a cancelled or refused
+    // enrollment has no curriculum progress to report, and the RPC's own total is the size of the
+    // trainee's map, not the curriculum.
     const trainings = openTrainingsOf().filter((training) => rows.some((row) => row.slug === logbookSlugOf(training)));
     if (trainings.length) {
       const [summaries, catalogueTotals] = await Promise.all([loadSummaries(trainings), loadRoadmapTotals(trainings)]);
@@ -2327,8 +2331,8 @@ async function renderPortfolio() {
   const card = (row) => {
     const when = portfolioDate(row.last_activity);
     const hasWork = row.has_entries || row.sessions || row.cases || row.procedures;
-    const progress = roadmapFix[row.slug] || { done: row.roadmap_done || 0, total: row.roadmap_total || 0 };
-    const roadmap = progress.total
+    const progress = roadmapFix[row.slug];
+    const roadmap = progress && progress.total
       ? `<p class="pf-line">${esc(t('portfolio.roadmap', { done: num(progress.done), total: num(progress.total) }))}</p>`
       : '';
     return `<article class="card pf-card">
