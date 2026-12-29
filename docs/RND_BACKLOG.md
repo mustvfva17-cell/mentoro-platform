@@ -870,3 +870,33 @@ screenshot taken while signed in as him.
 ### Checked
 
 - `check:migrations`, `check:contracts`, `build` green.
+
+---
+
+## Pass 21 - 2026-12-29 - the roadmap line now reads the logbook Home reads
+
+### Shipped
+
+- **The Portfolio's roadmap line is computed the way Home computes it, for the same logbooks.**
+  Yesterday's attempt was guarded on a row arriving without a total, so it never ran. It now always
+  reads `get_my_logbook_summary` (the done count, which counts the `"done"` values the logbook writes)
+  and `curriculum-totals.json` (117 for Cardiology) for every open logbook, and a row whose specialty
+  has no open logbook shows no line at all.
+- **Why the old numbers could not be right:** the RPC's `roadmap_total` is the size of the trainee's
+  own roadmap map, and its `roadmap_done` counts the boolean `true`. The test trainee's ACTIVE
+  Cardiology instance has 10 keys and 0 booleans, so the card read "0 of 10" while Home read
+  "7 of 117" from the same enrollment.
+
+### Checked - the data, before changing anything
+
+- The test trainee has **two Cardiology enrollments**: one ACTIVE (instance 350b9615, roadmap 10
+  keys) and one CANCELLED (instance fe02c077, roadmap 0 keys). That is why the instance the brief
+  names, fe02c077, showed an empty map: it belongs to the cancelled enrollment. The ACTIVE one is the
+  logbook Home reads.
+- `check:migrations`, `check:contracts`, `build` green.
+- Intake outbox clean: 51 synced, none pending, none stuck.
+
+### Still open
+
+- The Pass 19 migration (`20261227090000`) is still unapplied and still worth applying: it fixes the
+  RPC's done count for every caller, not just this screen.
