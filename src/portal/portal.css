@@ -439,7 +439,11 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 /* auto-fit, not auto-fill: with one specialty on a desktop, auto-fill kept four 250px tracks and
    the single card sat at the edge with three empty columns beside it. auto-fit collapses the empty
    tracks, so one card fills the row, two split it, three share it. */
-.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-block-start: 14px; }
+/* auto-fit, not auto-fill, and a maximum track width: with one specialty, auto-fill kept four
+   250px tracks with three empty ones beside the card, and stretching the card to the full sheet
+   left a wide void inside it. auto-fit collapses the empty tracks and the 420px cap keeps the card
+   the size its four figures were designed for, with the room for two more beside it. */
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 420px)); justify-content: start; gap: 12px; margin-block-start: 14px; }
 .pf-card { display: flex; flex-direction: column; gap: 10px; }
 .pf-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .pf-card-head h2 { font-size: var(--fs-3); margin: 0; }
