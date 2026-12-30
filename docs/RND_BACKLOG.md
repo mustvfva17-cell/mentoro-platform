@@ -900,3 +900,20 @@ screenshot taken while signed in as him.
 
 - The Pass 19 migration (`20261227090000`) is still unapplied and still worth applying: it fixes the
   RPC's done count for every caller, not just this screen.
+
+---
+
+## Pass 22 - 2026-12-30 - one specialty on a desktop no longer sits in a corner
+
+### Shipped
+
+- **The Portfolio's card grid used `auto-fill`**, so at 1440 with one specialty the browser kept four
+  250px tracks and the single card sat at the right edge with three empty columns beside it, while
+  the totals strip above it spanned the full width. `auto-fit` collapses the empty tracks: one card
+  fills the row, two split it, three share it. The 390 layout is unchanged, one column either way.
+
+### Checked
+
+- Signed in as the test trainee at 1440 in Arabic: the Portfolio renders with the desktop sidebar, no
+  horizontal overflow (scrollWidth = clientWidth = 1440), the roadmap line reads 7 of 117, and the
+  card is the defect above.

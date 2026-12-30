@@ -436,7 +436,10 @@ h1.page { font-size: var(--fs-7); margin-bottom: 6px; }
 .pf-figure { display: flex; flex-direction: column; gap: 2px; min-inline-size: 62px; }
 .pf-figure b { font-size: var(--fs-4); line-height: 1.1; color: var(--ink); }
 .pf-figure span { font-size: var(--fs-1); color: var(--muted); }
-.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-block-start: 14px; }
+/* auto-fit, not auto-fill: with one specialty on a desktop, auto-fill kept four 250px tracks and
+   the single card sat at the edge with three empty columns beside it. auto-fit collapses the empty
+   tracks, so one card fills the row, two split it, three share it. */
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-block-start: 14px; }
 .pf-card { display: flex; flex-direction: column; gap: 10px; }
 .pf-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .pf-card-head h2 { font-size: var(--fs-3); margin: 0; }
