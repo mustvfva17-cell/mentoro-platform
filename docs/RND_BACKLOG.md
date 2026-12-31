@@ -917,3 +917,35 @@ screenshot taken while signed in as him.
 - Signed in as the test trainee at 1440 in Arabic: the Portfolio renders with the desktop sidebar, no
   horizontal overflow (scrollWidth = clientWidth = 1440), the roadmap line reads 7 of 117, and the
   card is the defect above.
+
+---
+
+## Pass 23 - 2026-12-31 - the Portfolio's access proof, checked end to end
+
+### Checked - the brief's access requirement, all four ways
+
+- **Anonymous, at the database**: `public.get_my_portfolio()` is SECURITY DEFINER with `search_path=""`,
+  `has_function_privilege('anon', …)` is false and `('authenticated', …)` is true. Nothing anon can
+  call returns portfolio data.
+- **Signed out, in the browser**: a session with no login opening `#/portfolio` renders the sign-up
+  landing page, with no portfolio markup, no cards and no data.
+- **A second account**: the function takes no arguments and resolves the owner from `auth.uid()`, so
+  one account cannot name another. Enforced statically by `scripts/check-portfolio-access.mjs`.
+- **An admin**: an admin session opening `#/portfolio` gets the admin workspace, not a trainee
+  portfolio; admins reach trainee data only through the existing admin gates.
+- No token, no shareable link and no generated file exist for this view: it is a signed-in route over
+  an authenticated-only RPC, and printing produces a local PDF.
+
+### Checked - the view itself, both languages
+
+- 390 Arabic and 390 English as the test trainee: heading, totals strip, one Cardiology card with
+  "Curriculum: 7 of 117", last activity, the owner note and the print button. Direction correct in
+  both, no horizontal overflow, tab bar intact.
+- `check:migrations`, `check:contracts`, `build` green.
+- Intake outbox clean: 52 synced, none pending, none stuck; one application since the last pass and
+  it synced.
+
+### Left for the next pass
+
+- The remaining scope items on the portfolio RPC (sign-offs, and discussions in the totals) need a
+  migration, so they wait with `20261227090000` for his OK on applying schema to production.
