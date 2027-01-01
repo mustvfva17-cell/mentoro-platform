@@ -2402,7 +2402,7 @@ async function renderSpecialties() {
         if (training) {
           return `<div class="list-row">
             <div class="mark">${esc(initial(name))}</div>
-            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowOpen', { n: countPhrase('trainings', state.trainings.filter((row) => row.specialty_id === specialty.id).length) }))}</span></div>
+            <div class="body"><b>${esc(name)}</b><span>${esc(t('home.rowOpen', { n: countPhrase('trainings', state.trainings.filter((row) => row.specialty_id === specialty.id && ['CONFIRMED', 'ACTIVE'].includes(row.status)).length) }))}</span></div>
             <span class="chip chip--ok">${esc(t('chip.open'))}</span>
           </div>`;
         }

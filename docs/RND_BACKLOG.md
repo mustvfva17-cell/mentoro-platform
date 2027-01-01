@@ -949,3 +949,30 @@ screenshot taken while signed in as him.
 
 - The remaining scope items on the portfolio RPC (sign-offs, and discussions in the totals) need a
   migration, so they wait with `20261227090000` for his OK on applying schema to production.
+
+---
+
+## Pass 24 - 2027-01-01 - the specialties list stopped counting a cancelled logbook as open
+
+### Shipped
+
+- **The Specialties tab said "مفتوحة · تدريبان" for a specialty with one open logbook and one
+  cancelled one.** The count behind that line counted every enrollment for the specialty, whatever
+  its status, so a cancelled enrollment read as an open training. It now counts only `CONFIRMED` and
+  `ACTIVE`, the same set the rest of the portal treats as open. With the test trainee the line goes
+  from "2 trainings" to "1 training", which is what she actually has open.
+
+### Checked - the 390 Arabic walk this pass
+
+- Portfolio (Arabic and English), the logbook hub, the Specialties list and Account, all at 390 as
+  the test trainee: direction correct, no horizontal overflow on any of them, tab bar intact.
+- The logbook hub reads "آخر تحديث من ٢٢ يوم" and the counts use the Arabic dual forms correctly
+  ("تسجيلان", "٣ تسجيلات"); checked the strings before calling anything a defect, and the colloquial
+  "من ٢٢ يوم" is consistent with the rest of the portal's Egyptian copy.
+- Intake outbox clean: 53 synced, none pending, none stuck.
+- `check:migrations`, `check:contracts`, `build` green.
+
+### Left for the next pass
+
+- The UI half of sign-offs and discussions, which cannot be built or verified until
+  `20261231090000` is applied: shipping it blind would add a code path nobody can see working.
