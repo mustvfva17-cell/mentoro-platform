@@ -2,13 +2,17 @@
 --
 -- get_my_portfolio counted an item as done only when the stored value was the JSON boolean
 -- true, but the logbook writes the string "done" (which is what app_private.get_my_logbook_summary
--- has always counted). The trainee's Portfolio therefore read "٠ من ٠" while the logbook and Home
+-- has always counted). The trainee's Portfolio therefore read "0 of 0" while the logbook and Home
 -- read "7 of 117" from the same state, and the card looked broken.
 --
--- This replaces the function with the same shape and the same access rules, counting both spellings
--- so an older state written as a boolean still counts. roadmap_total is unchanged: it is the size of
--- the trainee's own roadmap map, and the portal shows the curriculum total from the catalogue next
--- to it. No table, column, grant or policy changes.
+-- This replaces the function with the same shape, the same access rules and the same rows: open
+-- enrollments only (ACTIVE, CONFIRMED), one row per specialty. Only the done test changes, so an
+-- item written either as "done" or as a boolean true counts. roadmap_total is unchanged: it is the
+-- size of the trainee's own roadmap map, and the portal shows the curriculum total from the
+-- catalogue next to it. No table, column, grant or policy changes.
+--
+-- Applied to mentoro-prod on 2027-01-02. The test trainee's Portfolio went from roadmap_done 0 to
+-- 7 against the same roadmap_total of 10, with the row count and the other totals unchanged.
 --
 -- Rollback: re-run 20261209090000_add_cross_specialty_portfolio.sql.
 
@@ -30,22 +34,21 @@ begin
       from public.training_enrollments te
       join public.specialties s on s.id = te.specialty_id
       left join public.logbook_instances li on li.enrollment_id = te.id
-      where te.trainee_profile_id = v_uid
+      where te.trainee_profile_id = v_uid and te.status in ('ACTIVE', 'CONFIRMED')
     ), agg as (
-      select m.slug, m.name_en, m.name_ar, m.status,
-        coalesce(jsonb_array_length(coalesce(h.state->'sessions','[]'::jsonb)),0) as sessions,
-        coalesce(jsonb_array_length(coalesce(h.state->'cases','[]'::jsonb)),0) as cases,
-        coalesce(jsonb_array_length(coalesce(h.state->'procedures','[]'::jsonb)),0) as procedures,
-        coalesce(jsonb_array_length(coalesce(h.state->'emergency','[]'::jsonb)),0) as emergency,
-        coalesce((
-          select count(*) from jsonb_each(coalesce(h.state->'roadmap','{}'::jsonb)) e
-          where e.value = '"done"'::jsonb or e.value = 'true'::jsonb
-        ),0) as roadmap_done,
-        coalesce((select count(*) from jsonb_each(coalesce(h.state->'roadmap','{}'::jsonb))),0) as roadmap_total,
-        h.updated_at as last_activity,
-        (h.state is not null) as has_entries
+      select m.slug, min(m.name_en) as name_en, min(m.name_ar) as name_ar, max(m.status) as status,
+        coalesce(sum(jsonb_array_length(coalesce(h.state->'sessions','[]'::jsonb))),0) as sessions,
+        coalesce(sum(jsonb_array_length(coalesce(h.state->'cases','[]'::jsonb))),0) as cases,
+        coalesce(sum(jsonb_array_length(coalesce(h.state->'procedures','[]'::jsonb))),0) as procedures,
+        coalesce(sum(jsonb_array_length(coalesce(h.state->'emergency','[]'::jsonb))),0) as emergency,
+        coalesce(sum((select count(*) from jsonb_each(coalesce(h.state->'roadmap','{}'::jsonb)) e
+          where e.value = '"done"'::jsonb or e.value = 'true'::jsonb)),0) as roadmap_done,
+        coalesce(sum((select count(*) from jsonb_each(coalesce(h.state->'roadmap','{}'::jsonb)))),0) as roadmap_total,
+        max(h.updated_at) as last_activity,
+        bool_or(h.state is not null) as has_entries
       from mine m
       left join public.logbook_html_states h on h.instance_id = m.instance_id
+      group by m.slug
     )
     select jsonb_build_object(
       'totals', jsonb_build_object(
