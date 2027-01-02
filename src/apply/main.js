@@ -33,12 +33,7 @@ const STRINGS = {
     'door.haveAccount': 'عندك حساب بالفعل؟',
     'door.signIn': 'سجّل الدخول واطلب تخصصك',
     'door.privacy': 'بياناتك ما تظهرش لأي متقدم آخر، ولا بنعرض أسماء المدربين هنا.',
-    'door.error': 'مش عارفين نحمّل التخصصات دلوقتي. جرّب تاني، أو كمّل التسجيل واختار تخصصك من البوابة.',
-    'closed.eyebrow': 'التقديم متوقف مؤقتًا',
-    'closed.title': 'التقديم على الدفعة الثانية لم يُفتح بعد',
-    'closed.body': 'نعتذر عن استقبال طلبات جديدة في الوقت الحالي، نظرًا لاكتمال الدفعة الأولى من المتدربين. سيتم الإعلان عن فتح الدفعة الثانية قريبًا، فتابعونا.',
-    'closed.haveAccount': 'عندك حساب بالفعل؟',
-    'closed.signIn': 'سجّل الدخول من البوابة'
+    'door.error': 'مش عارفين نحمّل التخصصات دلوقتي. جرّب تاني، أو كمّل التسجيل واختار تخصصك من البوابة.'
   },
   en: {
     'brand': 'mentoro',
@@ -56,23 +51,13 @@ const STRINGS = {
     'door.haveAccount': 'Already have an account?',
     'door.signIn': 'Sign in and request your specialty',
     'door.privacy': 'Your details are never shown to another applicant, and no mentor names appear here.',
-    'door.error': 'We could not load the specialties right now. Try again, or continue to signup and pick your specialty there.',
-    'closed.eyebrow': 'Applications are paused',
-    'closed.title': 'Applications for the second batch have not opened yet',
-    'closed.body': 'We are not accepting new applications at the moment, because the first batch of trainees is complete. The second batch will be announced soon, so keep an eye out.',
-    'closed.haveAccount': 'Already have an account?',
-    'closed.signIn': 'Sign in from the portal'
+    'door.error': 'We could not load the specialties right now. Try again, or continue to signup and pick your specialty there.'
   }
 };
 
 let lang = 'ar';
 try { lang = localStorage.getItem(LANG_KEY) || 'ar'; } catch (error) { /* private mode */ }
 if (lang !== 'ar' && lang !== 'en') lang = 'ar';
-
-/* The public application form is closed while the first batch runs. Flipping this back to false
-   restores the door and its specialty picker exactly as it was. Signup and the portal's own
-   request-access flow are untouched: this closes applying, not having an account. */
-const APPLICATIONS_CLOSED = true;
 
 const state = { specialties: [], error: null };
 
@@ -142,19 +127,7 @@ function renderDoor() {
   }
 }
 
-function renderClosed() {
-  shell(`
-    <p class="eyebrow">${esc(t('closed.eyebrow'))}</p>
-    <h1>${esc(t('closed.title'))}</h1>
-    <div class="card">
-      <p class="lede" style="margin:0">${esc(t('closed.body'))}</p>
-      <p class="hint" style="margin-top:18px">${esc(t('closed.haveAccount'))} <a href="${esc(portalUrl(''))}">${esc(t('closed.signIn'))}</a></p>
-    </div>
-  `);
-}
-
 function render() {
-  if (APPLICATIONS_CLOSED) { renderClosed(); return; }
   renderDoor();
 }
 
