@@ -994,3 +994,19 @@ screenshot taken while signed in as him.
   before the close.
 - Untouched, by his instruction: existing applications, the waiting list and the queue; signup; and
   the in-portal "اطلب الوصول" for accounts that already exist.
+
+---
+
+## Applied to mentoro-prod - 2027-01-02 - the portfolio's roadmap counter
+
+### Shipped
+
+- **`20261227090000_portfolio_roadmap_done_counts_done.sql` is applied to production.** The old
+  function definition was captured first, then `get_my_portfolio()` was replaced. On the test trainee
+  (Cardiology) `roadmap_done` went from 0 to 7 against the same `roadmap_total` of 10, with the row
+  count and the session/case/procedure totals unchanged.
+- **The file in the repo now carries exactly what runs in production.** The earlier draft also dropped
+  the `ACTIVE, CONFIRMED` filter and the per-specialty grouping, so a cancelled enrollment would have
+  come back as a second card for the same specialty (the test trainee has exactly that pair) and a
+  cancelled training would have shown up in the Portfolio again. Only the done test changed: an item
+  counts when it is stored as `"done"` or as a boolean `true`.
