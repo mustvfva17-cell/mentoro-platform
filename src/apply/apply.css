@@ -77,3 +77,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px s
 .steps { margin: 0 0 18px; padding-inline-start: 20px; color: var(--muted); font-size: 14px; line-height: 1.9; }
 html[dir="rtl"] .steps { list-style-type: arabic-indic; }
 .steps li { margin: 0 0 4px; }
+
+/* At 12.5px the underline of an Arabic link in the hint line sits across the glyphs, so the link
+   reads as struck through. Give the line room under the text; Latin links look the same or better. */
+.hint a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
