@@ -976,3 +976,21 @@ screenshot taken while signed in as him.
 
 - The UI half of sign-offs and discussions, which cannot be built or verified until
   `20261231090000` is applied: shipping it blind would add a code path nobody can see working.
+
+---
+
+## Pass 25 - 2027-01-02 - applications closed on the public form, with the apology in its place
+
+### Shipped
+
+- **The public application page (`apply.html`) no longer takes applications.** Its door, the specialty
+  picker and the "create your account and continue" button are replaced by one card: an eyebrow, a
+  heading, the apology Mustafa wrote (in the professional wording he approved) and a quiet line for
+  people who already have an account. Both languages, one switch: `APPLICATIONS_CLOSED` in
+  `src/apply/main.js`; flip it to false and the door comes back exactly as it was.
+- **The intake endpoint refuses new submissions server-side**, in `supabase/functions/mentoro-intake`:
+  a POST that is not the admin backfill gets 503 `applications_closed` with both messages. Hiding the
+  form is not closing the door. The backfill action still runs, because it only drains rows accepted
+  before the close.
+- Untouched, by his instruction: existing applications, the waiting list and the queue; signup; and
+  the in-portal "اطلب الوصول" for accounts that already exist.

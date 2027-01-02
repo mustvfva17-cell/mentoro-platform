@@ -5,6 +5,9 @@
 // the same one applicants already trigger, from the same account, to the same people.
 
 const NOTION_VERSION = "2025-09-03";
+
+// The public application form is closed until the second batch opens.
+const INTAKE_CLOSED = true;
 const MAILER_URL = "https://script.google.com/macros/s/AKfycbyB3dwkAfgqCC6w6FVym9vrtDfdZuvX7sjn9ZgnkJvyoSPatbojrGP4LUQAs5iYoRZb/exec";
 
 const CORS = {
@@ -219,6 +222,19 @@ async function deliver(row: IntakeRow, idForTest?: string) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return reply({ ok: false, error: "method_not_allowed" }, 405);
+
+  // Applications are closed while the first batch runs. A POST straight to this endpoint is refused
+  // here, not only hidden on the page: the form is a door, and a door with the page changed is not a
+  // closed door. The backfill action below still runs, because it only drains rows that were
+  // accepted before the close. Flip this to false to reopen; nothing else has to change.
+  if (INTAKE_CLOSED) {
+    return reply({
+      ok: false,
+      error: "applications_closed",
+      message_ar: "نعتذر عن استقبال طلبات جديدة في الوقت الحالي، نظرًا لاكتمال الدفعة الأولى من المتدربين. سيتم الإعلان عن فتح الدفعة الثانية قريبًا، فتابعونا.",
+      message_en: "We are not accepting new applications at the moment, because the first batch of trainees is complete. The second batch will be announced soon.",
+    }, 503);
+  }
 
   const admin = Boolean(serviceKey()) && req.headers.get("authorization") === `Bearer ${serviceKey()}`;
   if (new URL(req.url).searchParams.get("action") === "backfill") {
