@@ -379,7 +379,8 @@ const STRINGS = {
     'place.governorate': 'المحافظة', 'place.chooseGov': 'اختار محافظة',
     'place.wholeGov': 'كل {gov}', 'place.pickGovFirst': 'اختار محافظة الأول علشان تشوف مدنها.',
     'place.noneYet': 'لسه ما اخترتش مكان.', 'place.submit': 'أرسل الطلب', 'place.cancel': 'رجوع',
-    'place.optional': 'اختياري: لو ما اخترتش، الطلب بيتبعت عادي وبنشوف مكان التدريب بعدين.',
+    'place.required': 'مطلوب: لازم تختار محافظة واحدة على الأقل قبل ما تبعت الطلب.',
+    'place.needOne': 'اختار محافظة واحدة على الأقل قبل ما تبعت الطلب.',
     'place.onFile': 'مكان التدريب', 'place.none': 'غير محدد',
     'admin.fileMissing': 'ناقص قبل الاعتماد',
     'admin.fileAttempts': 'كل المحاولات',
@@ -837,7 +838,8 @@ const STRINGS = {
     'place.governorate': 'Governorate', 'place.chooseGov': 'Choose a governorate',
     'place.wholeGov': 'Anywhere in {gov}', 'place.pickGovFirst': 'Choose a governorate to see its cities.',
     'place.noneYet': 'Nothing picked yet.', 'place.submit': 'Send the request', 'place.cancel': 'Back',
-    'place.optional': 'Optional: send it empty and the place can be settled later.',
+    'place.required': 'Required: pick at least one governorate before sending the request.',
+    'place.needOne': 'Pick at least one governorate before sending the request.',
     'place.onFile': 'Preferred place', 'place.none': 'Not specified',
     'admin.fileMissing': 'Missing before approval',
     'admin.fileAttempts': 'Every attempt',
@@ -2505,7 +2507,7 @@ function placeStep() {
       <button class="btn btn-primary" type="button" data-place-submit>${esc(t('place.submit'))}</button>
       <button class="btn btn-ghost" type="button" data-place-cancel>${esc(t('place.cancel'))}</button>
     </div>
-    <p class="hint">${esc(t('place.optional'))}</p>
+    <p class="hint">${esc(t('place.required'))}</p>
   </section>`;
 }
 
@@ -2538,6 +2540,9 @@ function bindPlaceStep() {
     submit.addEventListener('click', async () => {
       const request = state.requestFor;
       if (!request) return;
+      // The governorate is required, and the server refuses a request without one: say so here
+      // rather than send something that will come back as an error.
+      if (!(state.placePicks || []).length) { notice(t('place.needOne'), 'error'); return; }
       submit.disabled = true;
       state.requestFor = null;
       await requestAccess(request.id, submit, { repeat: request.repeat, places: state.placePicks || [] });
@@ -2888,17 +2893,25 @@ async function requestAccess(specialtyId, button, { repeat = false, places = [] 
   button.disabled = true;
   try {
     if (demo) { notice(t('msg.requestSent'), 'ok'); return renderHome(); }
-    const { data: application, error } = await supabase.rpc('request_specialty_access', {
+    // The places go in with the request, so an application can never exist without them.
+    let { data: application, error } = await supabase.rpc('request_specialty_access', {
       p_specialty_id: specialtyId,
-      p_note: repeat ? 'REPEAT_REQUEST' : null
+      p_note: repeat ? 'REPEAT_REQUEST' : null,
+      p_places: places
     });
-    if (error) throw error;
-    // The places are a second, small write: the application exists first, and a failed pick must
-    // never look like a refused application. An empty answer reads as a gap on the file.
-    if (places.length && application?.id) {
-      const placed = await supabase.rpc('set_my_preferred_places', { p_application_id: application.id, p_places: places });
-      if (placed.error) console.error('saving the preferred places failed', placed.error);
+    // Against a database that does not take the places yet, the request goes without them and they
+    // are written straight after, as they were before.
+    if (error && error.code === 'PGRST202') {
+      ({ data: application, error } = await supabase.rpc('request_specialty_access', {
+        p_specialty_id: specialtyId,
+        p_note: repeat ? 'REPEAT_REQUEST' : null
+      }));
+      if (!error && places.length && application?.id) {
+        const placed = await supabase.rpc('set_my_preferred_places', { p_application_id: application.id, p_places: places });
+        if (placed.error) console.error('saving the preferred places failed', placed.error);
+      }
     }
+    if (error) throw error;
     notifyReviewer(application?.id);
     notice(t('msg.requestSent'), 'ok');
     await loadTraineeData();
