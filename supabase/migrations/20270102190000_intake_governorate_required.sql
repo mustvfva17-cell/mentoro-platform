@@ -116,7 +116,7 @@ $$;
 
 -- The two-argument forms stay and refuse, so a client that has not been updated cannot create an
 -- application without a place.
-create or replace function public.request_intake_application(p_specialty_slug text, p_note text)
+create or replace function public.request_intake_application(p_specialty_slug text, p_note text default null)
 returns jsonb
 language plpgsql
 security definer
@@ -127,7 +127,7 @@ begin
 end;
 $$;
 
-create or replace function public.request_specialty_access(p_specialty_id uuid, p_note text)
+create or replace function public.request_specialty_access(p_specialty_id uuid, p_note text default null)
 returns jsonb
 language plpgsql
 security definer
